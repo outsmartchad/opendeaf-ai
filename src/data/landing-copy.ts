@@ -60,8 +60,7 @@ export interface LandingCopy {
   railLabels: [string, string, string, string];
   hero: {
     kicker: string;
-    titleLine1: string;
-    titleLine2: string;
+    title: string;
     subhead: string;
     ctaPrimary: string;
     ctaSecondary: string;
@@ -79,7 +78,7 @@ export interface LandingCopy {
     heading: string;
     lead: string;
     splitOffline: EditorialSplitCopy;
-    splitGrammar: EditorialSplitCopy;
+    splitApi: EditorialSplitCopy;
     splitMotion: EditorialSplitCopy;
     phoneStatus: string;
     phoneLocation: string;
@@ -134,9 +133,8 @@ export interface LandingCopy {
 export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
   en: {
     htmlLang: 'en',
-    pageTitle: 'OpenDeaf1 — Open-Weights 3D Sign Language',
-    pageDesc:
-      'Open-weights 3D sign language foundation models starting with Hong Kong Sign Language (HKSL). 588 MB offline on iPhone (~85 ms), 55-bone + ARKit-52 continuous motion, Apache-2.0.',
+    pageTitle: 'OpenDeaf1 — The World\'s First Open-Weights Foundation Model Family for 3D Sign Language',
+    pageDesc: 'Built to scale to every sign language on Earth. Hong Kong Sign Language is our flagship release. Explore offline Edge or the 3D sign translation API.',
     nav: {
       demos: 'Demos',
       models: 'Open Weights',
@@ -147,16 +145,14 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     },
     railLabels: ['01 HERO', '02 DEMOS', '03 WEIGHTS', '04 MISSION'],
     hero: {
-      kicker: 'OPENDEAF1 · HONG KONG SIGN LANGUAGE',
-      titleLine1: 'Open-Weights 3D',
-      titleLine2: 'Sign Language.',
-      subhead:
-        'Cantonese and 60 languages to continuous 55-bone 3D HKSL signing. Runs 100% offline on iPhone in 588\u00A0MB.',
-      ctaPrimary: 'Explore Open Weights',
-      ctaSecondary: 'Read Mission',
-      ctaEval: 'Join Deaf Blind Eval (/eval/) ↗',
-      pills: ['588 MB Offline · ~85 ms', '55-Bone + ARKit-52', 'Apache-2.0'],
-      stageHud: 'LIVE 3D HKSL · 30 FPS',
+      kicker: 'OPENDEAF · FRONTIER AI LAB',
+      title: 'The World\'s First Open-Weights Foundation Model Family for 3D Sign Language.',
+      subhead: 'OpenDeaf1 is built to scale to every sign language on Earth. Hong Kong Sign Language (HKSL) is our flagship release and first benchmark.',
+      ctaPrimary: 'Offline Edge',
+      ctaSecondary: '3D Translation API',
+      ctaEval: 'Join the HKSL blind evaluation ↗',
+      pills: ['60+ input languages', '55-Bone + ARKit-52', 'Research preview'],
+      stageHud: '3D HKSL DEMO · 30 FPS',
       stageHint: 'SELECT PHRASE',
       blindEvalLink: 'Blind Eval (/eval/) ↗',
       playLabel: 'Play',
@@ -199,32 +195,32 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     capabilities: {
       index: '01 / DEMOS & ARCHITECTURE',
-      heading: 'Built for the MTR. Engineered for real grammar.',
-      lead: 'No dictionary stitching. No cloud dependency. Continuous 3D signing from semantic intent to fingertip trajectory.',
+      heading: 'Two ways to run OpenDeaf1.',
+      lead: 'A shared semantic backbone handles 60+ input languages. Each sign language needs its own grammar and vocabulary. The same 3D motion engine can extend from HKSL to ASL, CSL, BSL, JSL, LSF, Auslan and beyond.',
       splitOffline: {
-        kicker: '01 · ON-DEVICE EDGE',
-        title: 'True airplane-mode iPhone 3D signing.',
-        body: 'One 588 MB .opendeaf bundle pairs 4-bit MLX planning with CoreML 4-step Flow Matching and MotionVAE on Apple Silicon. Works underground on the MTR at ~85 ms with zero internet and zero telemetry.',
+        kicker: '01 · OpenDeaf1-0.8B Edge',
+        title: '100% offline. Even in airplane mode.',
+        body: 'Keep everyday conversations on your iPhone or Apple Silicon Mac. One 588 MB package pairs a 4-bit MLX planner with CoreML 3D motion. No cloud calls, telemetry or subscriptions. Free forever for personal use.',
         specs: [
           { k: 'BUNDLE', v: '588 MB (.opendeaf · SHA-256)' },
           { k: 'LATENCY', v: '~85 ms on Apple Silicon' },
-          { k: 'NETWORK', v: '100% Airplane Mode · Zero Cloud' },
+          { k: 'NETWORK', v: 'Airplane mode · Zero cloud' },
         ],
       },
-      splitGrammar: {
-        kicker: '02 · HKSL LINGUISTICS',
-        title: 'Real sign grammar, not word-by-word guessing.',
-        body: 'Before moving a single joint, OpenDeaf1 resolves 6-way Cantonese polarity, passive role flips, Sze (2022) HKSL non-manual expressions, and exact zero-float rational numerals.',
+      splitApi: {
+        kicker: '02 · CLOUD & AIR-GAPPED ON-PREM',
+        title: '3D Sign Translation API',
+        body: 'OpenDeaf1-4B streams 3D signing into live broadcasts and apps. Use OpenDeaf1-35B-A3B Pro for complex official PDFs with V1–V6 safety checks. Enterprises and hospitals can choose hosted cloud or an air-gapped workstation.',
         specs: [
-          { k: 'POLARITY', v: '6-Way Status · 360/360 Cant.' },
-          { k: 'DIRECTED F1', v: '0.8059 (35B) · 0.7906 (4B)' },
-          { k: 'CIVIC PDF', v: 'Exact Rationals · 20.6 ms Parse' },
+          { k: 'PRO · STATUS', v: '360/360 Cantonese · 356/360 across 60 languages' },
+          { k: 'DIRECTED EVENT', v: '0.8059 F1 (Pro) · 0.7906 F1 (4B)' },
+          { k: 'PDF PARSE', v: '20.6 ms · 4 pages · deterministic' },
         ],
       },
       splitMotion: {
         kicker: '03 · 3D KINEMATIC ENGINE',
-        title: 'Continuous 55-bone motion, zero SMPL-X lock-in.',
-        body: 'Our 4-step Shortcut CFM DiT (32M) and 6-Group MotionVAE (10M) generate smooth rot6d finger trajectories and 52 ARKit facial cues at 30 FPS — commercial-safe on open VRM/MHR rigs with 0.0 mm self-penetration.',
+        title: 'Meaning moves from brows to fingertips.',
+        body: 'A raised eyebrow can change a sentence. Our shared 3D representation uses rot6d for 55 bones and ARKit-52 for facial movement. A 4-step flow model and MotionVAE generate continuous motion at 30 FPS.',
         specs: [
           { k: 'GENERATOR', v: '4-Step CFM (36.5 ms · 3.61× Faster)' },
           { k: 'RIG SPEC', v: '55-Bone rot6d + ARKit-52 @ 30 FPS' },
@@ -298,8 +294,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     weights: {
       index: '02 / OPEN WEIGHTS',
-      heading: 'Five open models. One shared 3D pipeline.',
-      lead: 'From 588 MB airplane-mode iPhone to single-workstation 35B MoE. Apache-2.0 code and weights — inspect every checkpoint.',
+      heading: 'Five models. Open weights.',
+      lead: 'Inspect the planners, motion generator and decoder. The code is Apache-2.0. The v1 motion weights are a research preview subject to upstream terms.',
       evalLinkLabel: 'Benchmarks & Blind Eval →',
       cards: [
         {
@@ -347,7 +343,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           metricA: '17.25 ms / 3s',
           metricB: '0.0 mm Pen.',
           summary: '4-step Shortcut Flow Matching DiT — 3.61× faster continuous motion.',
-          license: 'Apache-2.0',
+          license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-Motion-32M-Fast',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast',
         },
@@ -359,24 +355,24 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           metricA: '6.17 ms Decode',
           metricB: '55-Bone + ARKit-52',
           summary: '6-Group continuous 3D motion codec outputting rot6d and facial cues.',
-          license: 'Apache-2.0',
+          license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
         },
       ],
-      quickstartLabel: 'PYTHON QUICKSTART · 3 LINES',
+      quickstartLabel: 'PYTHON · LOAD THE MLX PLANNER',
       copyLabel: 'Copy',
       copiedLabel: 'Copied',
       links: {
-        api: 'API Playground (/api/) ↗',
-        enterprise: 'Air-Gapped On-Prem (/enterprise/) ↗',
+        api: 'API Playground ↗',
+        enterprise: 'Air-Gapped On-Prem ↗',
         eval: 'Full Benchmarks & Blind Eval (/eval/) ↗',
       },
     },
     mission: {
       index: '03 / MISSION',
-      statement: 'Sign language infrastructure should belong to the Deaf community — never locked behind a cloud paywall.',
-      body: 'OpenDeaf exists so sign language AI is open-weight, runs offline in your pocket, and stays auditable by native signers. Automated benchmarks only prove our pipeline works — Deaf signers decide whether it communicates.',
+      statement: 'Deaf communities should shape the AI that signs their languages.',
+      body: 'OpenDeaf is an AI research lab building 3D signing with Deaf communities. We publish weights so people can inspect and adapt the models. Native signers decide whether a message comes through.',
       pillars: [
         {
           index: '01 · SKELETON-ONLY DATA',
@@ -386,23 +382,22 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           index: '02 · FREE FOREVER ON EDGE',
           title: 'Private by architecture.',
-          body: 'Personal 588 MB offline weights stay free forever with zero telemetry — hospital, legal, and family chats stay on-device.',
+          body: 'The 588 MB personal edition stays free forever. Conversations stay on your device, with no telemetry.',
         },
         {
           index: '03 · HUMAN INTERPRETERS FIRST',
-          title: 'Assistive bridge, never replacement.',
-          body: 'High-stakes medical or legal clauses abstain fail-closed and defer to qualified human HKSL interpreters.',
+          title: 'Human interpreters take the lead.',
+          body: 'The verifier flags high-risk medical and legal passages for a qualified HKSL interpreter.',
         },
       ],
-      honestNote:
-        'Native HKSL Deaf signer & certified interpreter caption-hidden blind evaluation is actively in progress.',
+      honestNote: 'Automated benchmarks only. We invite Deaf HKSL signers and interpreters to evaluate the clips without captions.',
       honestCta: 'Join Blind Eval ↗',
       ctaCharter: 'Data & Ethics Charter',
       ctaEval: 'Join Blind Evaluation',
       ctaEnterprise: 'Partner / Contribute',
     },
     footer: {
-      tagline: 'OPEN-WEIGHTS 3D SIGN LANGUAGE · HONG KONG SIGN LANGUAGE',
+      tagline: 'OPENDEAF · 3D SIGN LANGUAGE RESEARCH',
       colPlatform: 'PLATFORM',
       colWeights: 'OPEN WEIGHTS',
       colEcosystem: 'ECOSYSTEM',
@@ -413,11 +408,10 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
 
   'zh-TW': {
     htmlLang: 'zh-Hant-TW',
-    pageTitle: 'OpenDeaf1 — 開源權重 3D 手語基礎模型',
-    pageDesc:
-      '開源權重 3D 手語基礎模型，從香港手語（HKSL）出發。588 MB iPhone 全離線運行（約 85 ms）、55 骨＋ARKit-52 連續動作、Apache-2.0 開源授權。',
+    pageTitle: 'OpenDeaf1 — 全球首個開源權重 3D 手語基礎模型',
+    pageDesc: 'OpenDeaf1 的架構以支援全球每一種手語為目標，首波推出香港手語（HKSL）。探索個人離線版與機構用 3D 手語翻譯 API。',
     nav: {
-      demos: '即時示範',
+      demos: '互動示範',
       models: '開源權重',
       mission: '核心使命',
       eval: '聾人盲測',
@@ -426,17 +420,15 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     },
     railLabels: ['01 首頁', '02 示範', '03 權重', '04 使命'],
     hero: {
-      kicker: 'OPENDEAF1 · 香港手語基礎模型',
-      titleLine1: '開源權重 3D',
-      titleLine2: '手語基礎模型。',
-      subhead:
-        '將粵語與 60 種語言轉化為連續 55 骨 3D 香港手語，588\u00A0MB 即可於 iPhone 100% 離線運行。',
-      ctaPrimary: '探索開源權重',
-      ctaSecondary: '閱讀核心使命',
-      ctaEval: '參與聾人無字幕盲測（/eval/）↗',
-      pills: ['588 MB 離線 · 約 85 ms', '55 骨 + ARKit-52', 'Apache-2.0'],
-      stageHud: '即時 3D 香港手語 · 30 FPS',
-      stageHint: '點擊切換示範',
+      kicker: 'OPENDEAF · 前沿人工智慧研究室',
+      title: '全球首個開源權重 3D 手語基礎模型。',
+      subhead: 'OpenDeaf1 系列以支援全球每一種手語為目標。香港手語（HKSL）是首波推出的旗艦版本，也是第一個評測基準。',
+      ctaPrimary: '個人離線版',
+      ctaSecondary: '3D 手語翻譯 API',
+      ctaEval: '參與香港手語無字幕盲測 ↗',
+      pills: ['支援 60 多種輸入語言', '55 骨 + ARKit-52', '研究預覽版'],
+      stageHud: '3D 香港手語示範 · 30 FPS',
+      stageHint: '選擇示範語句',
       blindEvalLink: '無字幕盲測 ↗',
       playLabel: '播放',
       pauseLabel: '暫停',
@@ -478,40 +470,40 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     capabilities: {
       index: '01 / 示範與核心架構',
-      heading: '地鐵斷網照常打手語，語法不再逐字拼湊。',
-      lead: '告別生硬的詞典拼接與雲端依賴——從語義意圖到指尖軌跡，端到端連續 3D 生成。',
+      heading: '兩種使用方式。',
+      lead: '共用的語意模型可處理 60 多種輸入語言。每種手語都有自己的語法與詞彙。從香港手語出發，同一套 3D 動作引擎可逐步延伸至 ASL、CSL、BSL、JSL、LSF、Auslan 等手語。',
       splitOffline: {
-        kicker: '01 · 端側真離線',
-        title: '飛航模式也能跑的 iPhone 3D 手語。',
-        body: '單一 588 MB .opendeaf 封裝整合 4-bit MLX 語義規劃與 CoreML 4 步流匹配及動作解碼器。即使置身地下鐵路完全無訊號，仍以約 85 ms 本機即時生成，零雲端上傳。',
+        kicker: '01 · OpenDeaf1-0.8B Edge',
+        title: '100% 離線，開啟飛航模式也能用。',
+        body: '單一 588 MB 套件整合 MLX 4 位元語意規劃與 CoreML 3D 動作生成。日常對話全程在 iPhone 或搭載 Apple Silicon 的 Mac 上處理，無須上傳雲端或訂閱，個人使用永久免費。',
         specs: [
           { k: '封裝體積', v: '588 MB（.opendeaf · SHA-256）' },
-          { k: '端側延遲', v: 'Apple Silicon 約 85 ms' },
+          { k: '裝置端延遲', v: 'Apple Silicon 約 85 ms' },
           { k: '連線需求', v: '100% 飛航模式 · 零遙測' },
         ],
       },
-      splitGrammar: {
-        kicker: '02 · 香港手語語法',
-        title: '理解真實手語語法，而非逐字生硬直譯。',
-        body: '在驅動任何一根骨骼前，OpenDeaf1 會先完整辨識「未」、「冇」、「唔使」、「唔准」等六類語法狀態、粵語被動語態與 Sze (2022) 非手部表情，並以零浮點有理數精確處理數字。',
+      splitApi: {
+        kicker: '02 · 雲端服務與機構內網部署',
+        title: '3D 手語翻譯 API',
+        body: 'OpenDeaf1-4B 為直播與應用程式提供即時串流。OpenDeaf1-35B-A3B Pro 處理複雜的 PDF 公文，並執行 V1–V6 安全檢查。企業與醫院可選用雲端服務，或在與外網隔離的工作站上執行。',
         specs: [
-          { k: '語法狀態', v: '六態精準辨識 · 粵語 360/360' },
-          { k: '有向事件 F1', v: '0.8059（35B）· 0.7906（4B）' },
-          { k: '公共文件', v: '精確有理數 · 20.6 ms PDF 解析' },
+          { k: 'Pro 語法狀態', v: '粵語 360/360 · 60 種語言 356/360' },
+          { k: '有向事件', v: '0.8059 F1（Pro）· 0.7906 F1（4B）' },
+          { k: 'PDF 解析', v: '4 頁 · 20.6 ms · 確定性解析' },
         ],
       },
       splitMotion: {
         kicker: '03 · 連續 3D 動作引擎',
-        title: '連續 55 骨 3D 動作，徹底擺脫 SMPL-X 商用枷鎖。',
-        body: '4 步 Shortcut CFM DiT（32M）搭配 6 分組 MotionVAE（10M），以 30 FPS 輸出 rot6d 骨骼旋轉與 52 維 ARKit 臉部表情，達成 0.0 mm 身體穿模並採用可商用 VRM／MHR 骨架標準。',
+        title: '從指尖到眉梢，動作都能傳達語意。',
+        body: '共用的 3D 動作架構以 rot6d 記錄 55 根骨骼的旋轉，搭配 ARKit 的 52 項臉部表情參數。4 步流匹配模型與 MotionVAE 每秒產生 30 格連續動作。',
         specs: [
           { k: '動作生成', v: '4 步 CFM（36.5 ms · 提速 3.61 倍）' },
           { k: '骨架規格', v: '55 骨 rot6d + ARKit-52 @ 30 FPS' },
-          { k: '幾何品質', v: '0.0 mm 穿模 · VRM / MHR 商用安全' },
+          { k: '幾何品質', v: '0.0 mm 穿模 · VRM / MHR' },
         ],
       },
       phoneStatus: '飛航模式',
-      phoneLocation: '港鐵港島線 · 本機推理',
+      phoneLocation: '港鐵港島線 · 本機推論',
       phoneEngine: 'MLX 4-BIT + COREML · 約 85 MS',
       phoneBreakdown: [
         { label: 'MLX 4-bit 規劃器', size: '423.5 MB', pct: 72 },
@@ -577,14 +569,14 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     weights: {
       index: '02 / 開源權重陣容',
-      heading: '五款開源模型，統一 3D 手語管線。',
-      lead: '從 588 MB 飛航模式手機到單機 35B 旗艦 MoE，程式碼與核心權重全面開源可檢驗。',
+      heading: '五款模型，公開權重。',
+      lead: '從語意規劃到動作生成與解碼，各階段皆可檢視。程式碼採 Apache-2.0 授權，第一版動作權重為研究預覽版，適用上游授權條款。',
       evalLinkLabel: '完整基準與盲測 →',
       cards: [
         {
           id: '0.8b',
           name: 'OpenDeaf1-0.8B',
-          tier: '端側全離線',
+          tier: '裝置端離線',
           size: '588 MB',
           metricA: 'iPhone 約 85 ms',
           metricB: 'F1 0.7383',
@@ -598,7 +590,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           name: 'OpenDeaf1-4B',
           tier: '即時串流橋接',
           size: '約 2.5 GB Q4',
-          metricA: '110 ms 首幀',
+          metricA: '首個詞元 110 ms',
           metricB: 'F1 0.7906',
           summary: '由 35B 旗艦蒸餾而來，支援即時語音串流與 4 步 CFM 動作。',
           license: 'Apache-2.0',
@@ -612,7 +604,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           size: '3B 活躍 / 35B',
           metricA: '粵語 360/360',
           metricB: 'F1 0.8059',
-          summary: '單台工作站即可部署的公共 PDF、醫院與新聞室旗艦模型。',
+          summary: '可部署於單一工作站，供醫院與新聞編輯室翻譯 PDF 公文。',
           license: 'Apache-2.0',
           hfRepo: 'OpenDeaf/OpenDeaf1-35B-A3B-Pro',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -626,7 +618,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           metricA: '17.25 ms / 3 秒',
           metricB: '0.0 mm 穿模',
           summary: '4 步 Shortcut 流匹配動作模型，較教師模型提速 3.61 倍。',
-          license: 'Apache-2.0',
+          license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-Motion-32M-Fast',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast',
         },
@@ -638,24 +630,24 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           metricA: '6.17 ms 解碼',
           metricB: '55 骨 + ARKit-52',
           summary: '6 分組連續動作編解碼器，精準輸出骨骼旋轉與臉部權重。',
-          license: 'Apache-2.0',
+          license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
         },
       ],
-      quickstartLabel: 'PYTHON 快速上手 · 3 行程式碼',
+      quickstartLabel: 'PYTHON · 載入 MLX 規劃器',
       copyLabel: '複製',
       copiedLabel: '已複製',
       links: {
-        api: 'API 互動測試（/api/）↗',
-        enterprise: '機構隔離部署（/enterprise/）↗',
+        api: 'API 互動測試 ↗',
+        enterprise: '機構隔離部署 ↗',
         eval: '完整基準與盲測（/eval/）↗',
       },
     },
     mission: {
       index: '03 / 核心使命',
-      statement: '手語基礎設施應屬於聾人社群，絕不該被鎖在封閉的雲端付費牆之後。',
-      body: 'OpenDeaf 堅持開源權重、端側離線與公開可查驗，讓日常、醫療與家庭溝通都能在裝置本地完成。自動化基準只證明工程管線成立——最終是否清晰自然，由母語聾人社群決定。',
+      statement: '讓每一種手語都能在 AI 時代保有自己的語法與表達方式。',
+      body: 'OpenDeaf 是專注於 3D 手語的人工智慧研究室。我們公開模型權重，讓各地聾人社群能檢視與調整模型。手語是否自然、意思是否清楚，由手語使用者判斷。',
       pillars: [
         {
           index: '01 · 僅提取去識別化骨架',
@@ -663,25 +655,24 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           body: '僅保留去識別化的 55 骨旋轉與 52 維表情數值，原始影像版權永遠歸屬手語者與原機構。',
         },
         {
-          index: '02 · 端側永久免費離線',
+          index: '02 · 個人版永久免費',
           title: '以架構落實隱私保護。',
           body: '588 MB 個人離線套件永久免費、零遙測追蹤，私人對話無須上傳任何遠端伺服器。',
         },
         {
           index: '03 · 專業手語傳譯優先',
-          title: '日常輔助橋樑，絕非取代傳譯員。',
-          body: '遇到醫療、法律等高風險條文時採 Fail-Closed 停機護欄，引導轉介註冊香港手語傳譯員。',
+          title: '高風險情境交由專業人員處理。',
+          body: '驗證器會標示醫療及法律文件中的高風險段落，提醒使用者尋求合格的香港手語翻譯員協助。',
         },
       ],
-      honestNote:
-        '由香港母語聾人與註冊手語傳譯員執行的正式無字幕盲測正積極進行中。',
+      honestNote: '目前僅有自動化評測結果。我們邀請以香港手語為母語的聾人及手語翻譯員參與無字幕盲測。',
       honestCta: '參與無字幕盲測 ↗',
       ctaCharter: '閱讀資料倫理憲章',
       ctaEval: '參與聾人盲測',
       ctaEnterprise: '機構合作與貢獻',
     },
     footer: {
-      tagline: '開源權重 3D 手語基礎模型 · 香港手語',
+      tagline: 'OPENDEAF · 3D 手語研究',
       colPlatform: '平台導覽',
       colWeights: '開源模型',
       colEcosystem: '開源生態',
@@ -692,11 +683,10 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
 
   'zh-CN': {
     htmlLang: 'zh-Hans-CN',
-    pageTitle: 'OpenDeaf1 — 开源权重 3D 手语基础模型',
-    pageDesc:
-      '开源权重 3D 手语基础模型，从香港手语（HKSL）出发。588 MB iPhone 全离线运行（约 85 ms）、55 骨＋ARKit-52 连续动作、Apache-2.0 开源协议。',
+    pageTitle: 'OpenDeaf1 — 全球首个开源权重 3D 手语基础模型',
+    pageDesc: 'OpenDeaf1 的架构旨在支持全球每一种手语，首发香港手语（HKSL）。探索个人离线版与面向机构的 3D 手语翻译 API。',
     nav: {
-      demos: '实时演示',
+      demos: '互动演示',
       models: '开源权重',
       mission: '核心使命',
       eval: '聋人盲测',
@@ -705,17 +695,15 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     },
     railLabels: ['01 首页', '02 演示', '03 权重', '04 使命'],
     hero: {
-      kicker: 'OPENDEAF1 · 香港手语基础模型',
-      titleLine1: '开源权重 3D',
-      titleLine2: '手语基础模型。',
-      subhead:
-        '将粤语与 60 种语言实时转化为连续 55 骨 3D 香港手语，588\u00A0MB 即可在 iPhone 100% 离线运行。',
-      ctaPrimary: '探索开源权重',
-      ctaSecondary: '阅读核心使命',
-      ctaEval: '参与聋人无字幕盲测（/eval/）↗',
-      pills: ['588 MB 离线 · 约 85 ms', '55 骨 + ARKit-52', 'Apache-2.0'],
-      stageHud: '实时 3D 香港手语 · 30 FPS',
-      stageHint: '点击切换示范',
+      kicker: 'OPENDEAF · 前沿人工智能实验室',
+      title: '全球首个开源权重 3D 手语基础模型。',
+      subhead: 'OpenDeaf1 系列旨在支持全球每一种手语。香港手语（HKSL）是首发旗舰版本，也是我们的首个评测基准。',
+      ctaPrimary: '个人离线版',
+      ctaSecondary: '3D 手语翻译 API',
+      ctaEval: '参与香港手语无字幕盲测 ↗',
+      pills: ['支持 60 多种输入语言', '55 骨 + ARKit-52', '研究预览版'],
+      stageHud: '3D 香港手语演示 · 30 FPS',
+      stageHint: '选择演示语句',
       blindEvalLink: '无字幕盲测 ↗',
       playLabel: '播放',
       pauseLabel: '暂停',
@@ -757,36 +745,36 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     capabilities: {
       index: '01 / 演示与核心架构',
-      heading: '地铁断网照常打手语，语法不再逐词拼凑。',
-      lead: '告别生硬的词典拼接与云端依赖——从语义意图到指尖轨迹，端到端连续 3D 生成。',
+      heading: '两种使用方式。',
+      lead: '共享语义模型可处理 60 多种输入语言。每种手语都有自己的语法和词汇。从香港手语出发，同一套 3D 动作引擎可逐步扩展到 ASL、CSL、BSL、JSL、LSF、Auslan 等手语。',
       splitOffline: {
-        kicker: '01 · 端侧真离线',
-        title: '飞行模式也能跑的 iPhone 3D 手语。',
-        body: '单个 588 MB .opendeaf 安装包集成 4-bit MLX 语义规划与 CoreML 4 步流匹配及动作解码器。即使在地下铁路完全无信号，仍以约 85 ms 本地实时生成，零云端上传。',
+        kicker: '01 · OpenDeaf1-0.8B Edge',
+        title: '100% 离线，开启飞行模式也能用。',
+        body: '一个 588 MB 安装包集成 MLX 4 位语义规划和 CoreML 3D 动作生成。日常对话全程在 iPhone 或搭载 Apple Silicon 的 Mac 上处理，无需上传云端或订阅，个人使用永久免费。',
         specs: [
           { k: '封装体积', v: '588 MB（.opendeaf · SHA-256）' },
           { k: '端侧延迟', v: 'Apple Silicon 约 85 ms' },
           { k: '网络需求', v: '100% 飞行模式 · 零遥测' },
         ],
       },
-      splitGrammar: {
-        kicker: '02 · 香港手语语法',
-        title: '理解真实手语语法，而非逐词生硬直译。',
-        body: '在驱动任何一根骨骼前，OpenDeaf1 会先完整区分“未”、“冇”、“唔使”、“唔准”等六类语法状态、粤语被动语态与 Sze (2022) 非手部表情，并以零浮点有理数精确处理数字。',
+      splitApi: {
+        kicker: '02 · 云端服务与机构内网部署',
+        title: '3D 手语翻译 API',
+        body: 'OpenDeaf1-4B 为直播和应用提供实时流式翻译。OpenDeaf1-35B-A3B Pro 处理复杂的 PDF 公文，并执行 V1–V6 安全检查。企业和医院可选择云端服务，也可部署在与外网隔离的工作站上。',
         specs: [
-          { k: '语法状态', v: '六态精准识别 · 粤语 360/360' },
-          { k: '有向事件 F1', v: '0.8059（35B）· 0.7906（4B）' },
-          { k: '公共文档', v: '精确有理数 · 20.6 ms PDF 解析' },
+          { k: 'Pro 语法状态', v: '粤语 360/360 · 60 种语言 356/360' },
+          { k: '有向事件', v: '0.8059 F1（Pro）· 0.7906 F1（4B）' },
+          { k: 'PDF 解析', v: '4 页 · 20.6 ms · 确定性解析' },
         ],
       },
       splitMotion: {
         kicker: '03 · 连续 3D 动作引擎',
-        title: '连续 55 骨 3D 动作，彻底摆脱 SMPL-X 商用限制。',
-        body: '4 步 Shortcut CFM DiT（32M）配合 6 分组 MotionVAE（10M），以 30 FPS 输出 rot6d 骨骼旋转与 52 维 ARKit 面部表情，实现 0.0 mm 身体穿模并采用可商用 VRM／MHR 骨架标准。',
+        title: '从指尖到眉梢，动作都能传达语义。',
+        body: '共享的 3D 动作架构用 rot6d 表示 55 根骨骼的旋转，结合 ARKit 的 52 个面部表情参数。4 步流匹配模型与 MotionVAE 每秒生成 30 帧连续动作。',
         specs: [
           { k: '动作生成', v: '4 步 CFM（36.5 ms · 提速 3.61 倍）' },
           { k: '骨架规格', v: '55 骨 rot6d + ARKit-52 @ 30 FPS' },
-          { k: '几何质量', v: '0.0 mm 穿模 · VRM / MHR 商用安全' },
+          { k: '几何质量', v: '0.0 mm 穿模 · VRM / MHR' },
         ],
       },
       phoneStatus: '飞行模式',
@@ -856,8 +844,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     weights: {
       index: '02 / 开源权重阵容',
-      heading: '五款开源模型，统一 3D 手语管线。',
-      lead: '从 588 MB 飞行模式手机到单机 35B 旗舰 MoE，代码与核心权重全面开源可审计。',
+      heading: '五款模型，开放权重。',
+      lead: '从语义规划到动作生成和解码，每个环节都可查看。代码采用 Apache-2.0 许可，第一版动作权重为研究预览版，适用上游许可条款。',
       evalLinkLabel: '完整基准与盲测 →',
       cards: [
         {
@@ -877,7 +865,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           name: 'OpenDeaf1-4B',
           tier: '实时流桥接',
           size: '约 2.5 GB Q4',
-          metricA: '110 ms 首帧',
+          metricA: '首个词元 110 ms',
           metricB: 'F1 0.7906',
           summary: '由 35B 旗舰蒸馏而来，支持实时语音流与 4 步 CFM 动作。',
           license: 'Apache-2.0',
@@ -891,7 +879,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           size: '3B 活跃 / 35B',
           metricA: '粤语 360/360',
           metricB: 'F1 0.8059',
-          summary: '单台工作站即可部署的公共 PDF、医院与新闻室旗舰模型。',
+          summary: '可部署在单台工作站上，供医院和新闻编辑部翻译 PDF 公文。',
           license: 'Apache-2.0',
           hfRepo: 'OpenDeaf/OpenDeaf1-35B-A3B-Pro',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -905,7 +893,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           metricA: '17.25 ms / 3 秒',
           metricB: '0.0 mm 穿模',
           summary: '4 步 Shortcut 流匹配动作模型，较教师模型提速 3.61 倍。',
-          license: 'Apache-2.0',
+          license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-Motion-32M-Fast',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast',
         },
@@ -917,24 +905,24 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           metricA: '6.17 ms 解码',
           metricB: '55 骨 + ARKit-52',
           summary: '6 分组连续动作编解码器，精准输出骨骼旋转与面部权重。',
-          license: 'Apache-2.0',
+          license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
         },
       ],
-      quickstartLabel: 'PYTHON 快速上手 · 3 行代码',
+      quickstartLabel: 'PYTHON · 加载 MLX 规划器',
       copyLabel: '复制',
       copiedLabel: '已复制',
       links: {
-        api: 'API 交互测试（/api/）↗',
-        enterprise: '机构离线部署（/enterprise/）↗',
+        api: 'API 交互测试 ↗',
+        enterprise: '机构离线部署 ↗',
         eval: '完整基准与盲测（/eval/）↗',
       },
     },
     mission: {
       index: '03 / 核心使命',
-      statement: '手语基础设施应属于聋人社区，绝不该被锁在封闭的云端付费墙之后。',
-      body: 'OpenDeaf 坚持开源权重、端侧离线与公开可审计，让日常、医疗与家庭沟通都能在设备本地完成。自动化基准只证明工程管线成立——最终是否清晰自然，由母语聋人社区决定。',
+      statement: '让每一种手语都能在 AI 时代保留自己的语法和表达方式。',
+      body: 'OpenDeaf 是专注于 3D 手语的人工智能实验室。我们开放模型权重，方便各地聋人社区查看和调整模型。手语是否自然、意思是否清楚，由手语使用者判断。',
       pillars: [
         {
           index: '01 · 仅提取去识别化骨架',
@@ -948,19 +936,18 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           index: '03 · 专业手语传译优先',
-          title: '日常辅助桥梁，绝非取代传译员。',
-          body: '遇到医疗、法律等高风险条款时采用 Fail-Closed 停机护栏，引导转介注册香港手语传译员。',
+          title: '高风险场景由专业人员处理。',
+          body: '校验器会标记医疗和法律文件中的高风险段落，提醒用户寻求合格的香港手语翻译员协助。',
         },
       ],
-      honestNote:
-        '由香港母语聋人与注册手语传译员执行的正式无字幕盲测正积极进行中。',
+      honestNote: '目前仅有自动化评测结果。我们邀请以香港手语为母语的聋人和手语翻译员参与无字幕盲测。',
       honestCta: '参与无字幕盲测 ↗',
       ctaCharter: '阅读数据伦理宪章',
       ctaEval: '参与聋人盲测',
       ctaEnterprise: '机构合作与贡献',
     },
     footer: {
-      tagline: '开源权重 3D 手语基础模型 · 香港手语',
+      tagline: 'OPENDEAF · 3D 手语研究',
       colPlatform: '平台导航',
       colWeights: '开源模型',
       colEcosystem: '开源生态',

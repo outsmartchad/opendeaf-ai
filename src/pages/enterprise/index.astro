@@ -3,25 +3,30 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Institutional & Air-Gapped On-Premise Deployment — OpenDeaf1 | opendeaf.ai"
-  description="Privacy-first air-gapped sign language infrastructure for Hong Kong hospitals, government bureaus, schools, and broadcasters: HK PCPD compliance, zero cloud transfer, V1–V6 fail-closed guardrails, and Deaf community co-design."
+  title="Air-Gapped 3D Sign Translation API for Institutions | OpenDeaf1"
+  description="Run OpenDeaf1-35B-A3B Pro and OpenDeaf1-4B on a private workstation for official PDFs and live 3D signing. Start an HKSL pilot with Deaf signers."
   lang="en"
   currentPath="/enterprise/"
 >
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Layer 3 · Hospitals · Government Bureaus · Schools · Broadcasters</p>
-      <h1 style="max-width: 22ch;">Air-Gapped Sign Language Infrastructure. Zero Cloud Data Transfer.</h1>
+      <p class="eyebrow">OpenDeaf1 · Enterprise · Hospitals · Public services · Broadcast</p>
+      <h1 style="max-width: 22ch;">Air-Gapped 3D Sign Translation API</h1>
       <p class="lead">
-        Public hospitals, civic bureaus, banks, and schools cannot send patient discharge summaries or confidential citizen notices to a third-party cloud.
-        OpenDeaf1 deploys completely air-gapped inside your building on a single desktop NVIDIA DGX Spark or on-premise GPU server — with deterministic numeral fidelity and fail-closed <code>V1–V6</code> safety gates.
+        Keep sensitive documents and live audio inside your network. A single workstation runs
+        <strong>OpenDeaf1-35B-A3B Pro</strong> for complex PDFs and <strong>OpenDeaf1-4B</strong> for real-time streaming.
+        Documents pass through V1–V6 safety checks before rendering.
+      </p>
+      <p class="muted">
+        Our first pilots focus on Hong Kong Sign Language (HKSL).
+        For high-throughput apps and public broadcasts, explore the <a href="/api/">hosted cloud API →</a>
       </p>
 
       <div class="honest-banner" role="status">
         <div>
           <code>"human_or_deaf_validation": false</code>
           <span style="margin-left: 0.55rem;">
-            Every institutional pilot requires formal Deaf community co-design and certified HKSL interpreter sign-off before public rollout. OpenDeaf assists comprehension; it never replaces qualified human interpreters in medical, legal, or emergency consultations.
+            Public rollout requires Deaf community co-design and certified HKSL interpreter approval. Always use qualified interpreters for medical, legal or emergency consultations.
           </span>
         </div>
         <a href="#pilot-builder" style="font-weight: 680; white-space: nowrap;">Scope a Co-Design Pilot →</a>
@@ -32,10 +37,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   <!-- Air-Gapped Topology SVG -->
   <section class="section section-subtle" id="pcpd">
     <div class="container">
-      <p class="eyebrow">HK PCPD Privacy by Architecture</p>
+      <p class="eyebrow">On-prem deployment</p>
       <h2>Nothing Leaves Your Intranet</h2>
       <p class="lead">
-        Aligned with the Hong Kong Personal Data (Privacy) Ordinance (PCPD) data protection principles: zero external API calls, non-destructive PII span indexing, and SHA-256 immutable audit logs.
+        The local engine indexes personal information in place, records source references and runs without external API calls.
       </p>
 
       <figure style="margin: 1.5rem 0;">
@@ -171,10 +176,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
             <span class="pill pill-ok">Real Government PDF Benchmark</span>
             <h3 style="margin: 0.45rem 0 0;">Hong Kong Department of Health — Elderly Health Care Voucher PDF</h3>
           </div>
-          <span class="mono" style="font-size: 1.35rem; font-weight: 750; color: var(--teal);">20.6 ms end-to-end</span>
+          <span class="mono" style="font-size: 1.35rem; font-weight: 750; color: var(--teal);">20.6 ms deterministic PDF parse</span>
         </div>
         <p class="muted" style="margin: 0 0 1rem;">
-          Uploaded end-to-end to the live DGX Spark bridge (<code>POST /api/v3/doc/upload</code>, real 4-page official PDF, <code>853 KB</code>):
+          The DGX Spark bridge parsed a four-page, 853 KB document. The timing covers parsing alone.
         </p>
         <div class="grid-4">
           <div class="card-subtle">
@@ -204,7 +209,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <p class="eyebrow">Community-First Institutional Pilots</p>
       <h2>Scope a Deaf Co-Design Pilot</h2>
       <p class="lead">
-        We partner with Hong Kong hospitals, government bureaus, Deaf NGOs, schools, and broadcasters on transparent, air-gapped co-design pilots.
+        Plan an evaluation with local Deaf signers and interpreters.
         Configure your institutional requirements below to generate a structured pilot brief (stays 100% in your browser — nothing is sent to a third-party server).
       </p>
 
@@ -230,7 +235,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
               <select id="pilot-deploy">
                 <option value="single_dgx_spark_airgapped">Single NVIDIA DGX Spark (100% Air-Gapped Intranet)</option>
                 <option value="onprem_gpu_cluster">On-Premise GPU Cluster (Kubernetes / Docker)</option>
-                <option value="apple_silicon_offline_kiosk">Offline Apple Silicon Kiosk / iPad (OpenDeaf1-0.8B 588 MB)</option>
+                <option value="apple_silicon_offline_kiosk">Separate device pilot — Offline Edge (OpenDeaf1-0.8B, 588 MB)</option>
                 <option value="hybrid_deaf_eval">Blind Evaluation Cohort First (/eval/ + Workshop)</option>
               </select>
             </div>

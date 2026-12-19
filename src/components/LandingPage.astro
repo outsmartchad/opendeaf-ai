@@ -12,10 +12,9 @@ const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
 const defaultPhrase = copy.phrases[0];
 const defaultGrammar = copy.grammarCases[0];
-const quickstartSnippet = `# Download OpenDeaf1-0.8B (Apple Silicon MLX 4-bit + CoreML) from Hugging Face
-from mlx_lm import load
-model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
-# Full 3D motion, PDF translator & iOS source: https://github.com/OpenDeaf/opendeaf`;
+const quickstartSnippet = `from mlx_lm import load
+
+model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
 ---
 
 <LandingLayout lang={lang} currentPath={currentPath}>
@@ -35,15 +34,13 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
             <span>{copy.hero.kicker}</span>
           </div>
 
-          <h1 class="hero-title">
-            {copy.hero.titleLine1}<br />{copy.hero.titleLine2}
-          </h1>
+          <h1 class="hero-title">{copy.hero.title}</h1>
 
           <p class="hero-sub">{copy.hero.subhead}</p>
 
           <div class="hero-actions">
-            <a class="btn-rect btn-rect--solid" href="#models">{copy.hero.ctaPrimary}</a>
-            <a class="btn-rect" href="#mission">{copy.hero.ctaSecondary}</a>
+            <a class="btn-rect btn-rect--solid" href="#edge">{copy.hero.ctaPrimary}</a>
+            <a class="btn-rect" href="#translation-api">{copy.hero.ctaSecondary}</a>
           </div>
 
           <a class="hero-eval-link" href="/eval/">{copy.hero.ctaEval}</a>
@@ -89,7 +86,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
               height="624"
               poster={defaultPhrase.poster}
               src={defaultPhrase.src}
-              aria-label={`${defaultPhrase.cantonese} — 3D HKSL live signing`}
+              aria-label={`${defaultPhrase.cantonese} — 3D HKSL demo`}
             ></video>
             <div class="stage-loci-tag" id="hero-loci-tag">{defaultPhrase.lociTag}</div>
             <div class="stage-progress-track" aria-hidden="true">
@@ -121,7 +118,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
                   data-phrase-poster={phrase.poster}
                   data-phrase-loci={phrase.lociTag}
                   data-phrase-caption={`${phrase.cantonese} · ${phrase.gloss}`}
-                  data-phrase-aria={`${phrase.cantonese} — 3D HKSL live signing`}
+                  data-phrase-aria={`${phrase.cantonese} — 3D HKSL demo`}
                 >
                   <span class="p-num">{phrase.index}</span>
                   <span class="p-cant">{phrase.cantoneseShort}</span>
@@ -154,7 +151,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
       </div>
 
       <!-- SPLIT 01: True Airplane-Mode iPhone 3D Signing -->
-      <div class="editorial-split">
+      <div class="editorial-split" id="edge">
         <div class="reveal-text">
           <div class="split-kicker">{copy.capabilities.splitOffline.kicker}</div>
           <h3>{copy.capabilities.splitOffline.title}</h3>
@@ -167,6 +164,9 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
               </li>
             ))}
           </ul>
+          <div class="product-links">
+            <a href="#models">{copy.nav.models} ↓</a>
+          </div>
         </div>
 
         <div class="gallery-stage wipe-reveal">
@@ -219,8 +219,8 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
         </div>
       </div>
 
-      <!-- SPLIT 02: Real Sign Grammar, Not Word-by-Word Guessing -->
-      <div class="editorial-split editorial-split--flip">
+      <!-- SPLIT 02: Translation API and HKSL grammar example -->
+      <div class="editorial-split editorial-split--flip" id="translation-api">
         <div class="grammar-console wipe-reveal" data-grammar-console>
           <div class="grammar-console-top">
             <span>{copy.capabilities.grammarPromptLabel}</span>
@@ -265,21 +265,25 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
         </div>
 
         <div class="reveal-text">
-          <div class="split-kicker">{copy.capabilities.splitGrammar.kicker}</div>
-          <h3>{copy.capabilities.splitGrammar.title}</h3>
-          <p>{copy.capabilities.splitGrammar.body}</p>
+          <div class="split-kicker">{copy.capabilities.splitApi.kicker}</div>
+          <h3>{copy.capabilities.splitApi.title}</h3>
+          <p>{copy.capabilities.splitApi.body}</p>
           <ul class="editorial-specs">
-            {copy.capabilities.splitGrammar.specs.map((spec) => (
+            {copy.capabilities.splitApi.specs.map((spec) => (
               <li>
                 <span class="k">{spec.k}</span>
                 <span class="v">{spec.v}</span>
               </li>
             ))}
           </ul>
+          <div class="product-links">
+            <a href="/api/">{copy.weights.links.api}</a>
+            <a href="/enterprise/">{copy.weights.links.enterprise}</a>
+          </div>
         </div>
       </div>
 
-      <!-- SPLIT 03: Continuous 55-Bone 3D Motion, Zero SMPL-X Lock-In -->
+      <!-- SPLIT 03: Shared 3D motion engine -->
       <div class="editorial-split">
         <div class="reveal-text">
           <div class="split-kicker">{copy.capabilities.splitMotion.kicker}</div>
@@ -382,10 +386,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
               {copy.weights.copyLabel}
             </button>
           </div>
-          <pre class="quickstart-pre"><code id="quickstart-code"><span class="tok-kw">from</span> opendeaf <span class="tok-kw">import</span> OpenDeafModel
-
-model = OpenDeafModel.from_pretrained(<span class="tok-str">"OpenDeaf/OpenDeaf1-0.8B"</span>)
-motion = model.sign(<span class="tok-str">"我想食豆腐花"</span>)  <span class="tok-com"># 55-bone rot6d + ARKit-52 @ 30 FPS</span></code></pre>
+          <pre class="quickstart-pre"><code id="quickstart-code">{quickstartSnippet}</code></pre>
         </div>
 
         <div class="quickstart-links">

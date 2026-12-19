@@ -3,29 +3,37 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="API Playground & Prepaid Pricing — OpenDeaf1-35B-A3B Pro | opendeaf.ai"
-  description="Transparent self-serve prepaid credit pricing and interactive Spark Bridge playground for OpenDeaf1-35B-A3B Pro: text to 3D .od3m motion and official PDF to verified ClausePlanV2 + SourceLedger."
+  title="3D Sign Translation API — Cloud & On-Prem | OpenDeaf1"
+  description="Stream 3D signing with OpenDeaf1-4B. Translate official PDFs with OpenDeaf1-35B-A3B Pro and V1–V6 verification. Explore cloud pricing and the on-prem playground."
   lang="en"
   currentPath="/api/"
 >
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Layer 2 · Developer API &amp; Interactive Spark Bridge Client</p>
-      <h1>OpenDeaf1-35B-A3B Pro API &amp; Playground</h1>
+      <p class="eyebrow">OpenDeaf1 · Hosted cloud or air-gapped workstation</p>
+      <h1>3D Sign Translation API</h1>
       <p class="lead">
-        Run <code>OpenDeaf1-35B-A3B Pro</code> (<code>360/360</code> Cantonese status, <code>356/360</code> 60-language,
-        <code>0.8059</code> Directed-Event F1) and our 4-step <code>36.5 ms</code> 3D motion stack via prepaid self-serve credits
-        — or point this playground directly at your own local NVIDIA DGX Spark Bridge (<code>http://localhost:8731</code>).
+        Stream 3D signing into apps and live broadcasts with <strong>OpenDeaf1-4B</strong>.
+        Translate complex official PDFs with <strong>OpenDeaf1-35B-A3B Pro</strong> and V1–V6 safety checks.
+        Use the high-throughput cloud API or <a href="/enterprise/">deploy on your own network</a>.
       </p>
+      <p class="muted">
+        Hong Kong Sign Language (HKSL) is our first release. Pro scored <strong>360/360</strong> on Cantonese
+        grammatical status, <strong>356/360</strong> across 60 input languages and <strong>0.8059 F1</strong> on directed events.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#playground">Try the playground</a>
+        <a class="btn btn-secondary" href="#pricing">Cloud pricing</a>
+      </div>
 
       <div class="honest-banner" role="status">
         <div>
           <code>"human_or_deaf_validation": false</code>
           <span style="margin-left: 0.55rem;">
-            API outputs carry explicit provenance and V1–V6 safety flags and remain a research &amp; assistive preview until formally validated by native HKSL Deaf signers.
+            Research preview. Automated checks track sources and flag risks. Deaf HKSL signers have yet to validate the output.
           </span>
         </div>
-        <a href="/eval/" style="font-weight: 680; white-space: nowrap;">Help validate on /eval/ →</a>
+        <a href="/eval/" style="font-weight: 680; white-space: nowrap;">Join the blind evaluation →</a>
       </div>
     </div>
   </section>
@@ -34,9 +42,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   <section class="section section-subtle" id="pricing">
     <div class="container">
       <p class="eyebrow">Self-Serve Prepaid Credits · Zero Subscriptions</p>
-      <h2>Transparent Usage-Based Pricing</h2>
+      <h2>Cloud API pricing</h2>
       <p class="lead">
-        Top up prepaid credits once; credits never expire, zero retention is enabled by default, and open-weight self-hosting remains free forever.
+        Prepaid credits never expire. Zero retention is on by default.
       </p>
 
       <div class="table-wrap" style="margin-bottom: 1.5rem;">
@@ -66,18 +74,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
               <td class="num"><strong>$0.015 / page</strong> · $0.004 / 1k chars</td>
             </tr>
             <tr>
-              <td><strong>Live Companion Bridge (4B)</strong><div class="mono muted" style="font-size:0.76rem;">POST /api/v3/civic/verify · WS stream</div></td>
+              <td><strong>Live broadcast &amp; app streaming</strong><div class="mono muted" style="font-size:0.76rem;">POST /api/v3/civic/verify · WS stream</div></td>
               <td><code>OpenDeaf1-4B</code> + <code>32M CFM</code></td>
               <td>Low-latency streaming <code>.od3m</code> + high-stakes gate receipt</td>
               <td class="num">59 ms ping · 110 ms TTFT</td>
               <td class="num"><strong>$0.003 / 1k chars</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Offline Edge (0.8B)</strong><div class="mono muted" style="font-size:0.76rem;">OpenDeaf1-0.8B-v2-Apple.opendeaf</div></td>
-              <td><code>OpenDeaf1-0.8B</code> (588 MB MLX + CoreML)</td>
-              <td>100% local on-device 3D signing (zero API calls)</td>
-              <td class="num">~85 ms offline</td>
-              <td class="num"><strong>$0 (Free Forever)</strong></td>
             </tr>
           </tbody>
         </table>
@@ -105,6 +106,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <p class="muted" style="margin: 0; font-size: 0.86rem;">Complimentary Pro API credits for verified Deaf community NGOs &amp; HKSL researchers.</p>
         </div>
       </div>
+
+      <p class="muted">
+        <a href="/#edge"><strong>Offline Edge for individuals →</strong></a>
+        OpenDeaf1-0.8B is a free 588 MB package for iPhone and Apple Silicon.
+        It runs entirely on device in airplane mode with no API calls or subscription.
+      </p>
 
       <!-- Interactive Cost Estimator -->
       <div class="card">
@@ -138,11 +145,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   <!-- Interactive Spark Bridge Playground -->
   <section class="section" id="playground">
     <div class="container">
-      <p class="eyebrow">Live Client · Configurable Spark Bridge</p>
+      <p class="eyebrow">Developer tools · Spark Bridge</p>
       <h2>Interactive Playground</h2>
       <p class="lead">
-        Connect directly to your local DGX Spark Bridge (<code>http://localhost:8731</code>) or a custom endpoint to run
-        <code>/api/v3/doc/translate</code>, <code>/api/v3/doc/upload</code>, and <code>/api/v3/civic/verify</code> — or inspect a real verified offline response immediately.
+        Inspect a sample document and its verification receipt in your browser. To run a request, connect your own Spark Bridge or custom endpoint. Use sample text and files without personal information.
       </p>
 
       <div class="card" style="margin-bottom: 1.25rem;">
