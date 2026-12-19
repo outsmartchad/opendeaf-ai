@@ -1,5 +1,6 @@
 ---
 import '@/styles/landing.css';
+import BrandMark from '@/components/BrandMark.astro';
 import type { SiteLang } from '@/data/models';
 import { LANDING_COPY } from '@/data/landing-copy';
 
@@ -22,8 +23,10 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
     <meta name="description" content={copy.pageDesc} />
     <meta name="theme-color" content="#08080a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={copy.pageTitle} />
     <meta property="og:description" content={copy.pageDesc} />
+    <meta property="og:image" content="https://opendeaf.ai/brand/opendeaf-logo-1024.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={`https://opendeaf.ai${currentPath}`} />
 
@@ -44,9 +47,7 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
       <div class="inner">
         <a class="brand" href={homeHref}>
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 15V8.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v5.5a4.5 4.5 0 0 1-9 0V13" />
-            </svg>
+            <BrandMark size={24} />
           </span>
           <span>OpenDeaf</span>
         </a>
@@ -97,9 +98,7 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
           <div>
             <a class="brand" href={homeHref}>
               <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 15V8.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v5.5a4.5 4.5 0 0 1-9 0V13" />
-                </svg>
+                <BrandMark size={24} />
               </span>
               <span>opendeaf.ai</span>
             </a>

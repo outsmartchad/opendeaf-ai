@@ -233,17 +233,17 @@ nav.top .inner {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   border: 1px solid currentColor;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .brand-mark svg {
-  width: 15px;
-  height: 15px;
+  width: 24px;
+  height: 24px;
 }
 
 .nav-links {
