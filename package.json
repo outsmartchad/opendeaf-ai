@@ -1,0 +1,21 @@
+{
+  "name": "opendeaf-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "opendeaf.ai — OpenDeaf1 Open-Weights 3D Sign Language Foundation Model Platform, Deaf Community Blind Evaluation Portal, and Hugging Face Release Pack.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "verify": "node scripts/verify-site.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0"
+  }
+}

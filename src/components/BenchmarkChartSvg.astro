@@ -1,0 +1,107 @@
+---
+import type { SiteLang } from '@/data/models';
+
+interface Props {
+  lang: SiteLang;
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  en: {
+    aria: 'Grouped horizontal bar chart comparing OpenDeaf1 model tiers against base Qwen models on Cantonese status both wordings, 60-language status, and 833-sentence directed event F1',
+    title: 'OpenDeaf1 Full Family — Frozen Zero-Overlap Benchmarks',
+    l1: 'Cantonese Status Both (/360)',
+    l2: '60-Language Status (/360)',
+    l3: 'Directed-Event F1 (833)',
+    caption:
+      'Figure 2. Scaling across identical frozen, zero-overlap suites. Distilled OpenDeaf1-0.8B v2 outperforms unadapted Qwen3.5-4B (5× larger) on Cantonese status consistency and 60-language status, while OpenDeaf1-35B-A3B Pro reaches 359/360 Both (360/360 Cant.), 356/360 60-Lang, and 0.8059 F1.',
+  },
+  'zh-TW': {
+    aria: 'OpenDeaf1 全家族模型與原生 Qwen 基礎模型在粵語雙版一致狀態、60 語種狀態與 833 句有向事件 F1 上的對比長條圖',
+    title: 'OpenDeaf1 全家族模型 — 零重疊凍結基準測試對比',
+    l1: '粵語狀態雙版一致 (/360)',
+    l2: '60 語種語法狀態 (/360)',
+    l3: '有向事件 F1 (833)',
+    caption:
+      '圖 2. 相同零重疊凍結基準的跨尺寸對比。經 35B 教師蒸餾的端側 OpenDeaf1-0.8B v2 在粵語狀態一致性與 60 語種狀態均超越體積大 5 倍的原生 Qwen3.5-4B；旗艦 OpenDeaf1-35B-A3B Pro 則達 359/360 雙版一致（粵語版 360/360）、356/360 60 語種與 0.8059 F1。',
+  },
+  'zh-CN': {
+    aria: 'OpenDeaf1 全家族模型与原生 Qwen 基础模型在粤语双版一致状态、60 语种状态与 833 句有向事件 F1 上的对比条形图',
+    title: 'OpenDeaf1 全家族模型 — 零重叠冻结基准测试对比',
+    l1: '粤语状态双版一致 (/360)',
+    l2: '60 语种语法状态 (/360)',
+    l3: '有向事件 F1 (833)',
+    caption:
+      '图 2. 相同零重叠冻结基准的跨尺寸对比。经 35B 教师蒸馏的端侧 OpenDeaf1-0.8B v2 在粤语状态一致性与 60 语种状态均超越体积大 5 倍的原生 Qwen3.5-4B；旗舰 OpenDeaf1-35B-A3B Pro 达到 359/360 双版一致（粤语版 360/360）、356/360 60 语种与 0.8059 F1。',
+  },
+}[lang];
+
+const rows = [
+  { label: 'Qwen3.5-0.8B (Base)', both: 118, l60: 127, f1: 0, f1Txt: '0.0000', base: true, pro: false },
+  { label: 'OpenDeaf1-0.8B v1 (4B T)', both: 294, l60: 297, f1: 0.7273, f1Txt: '0.7273', base: false, pro: false },
+  { label: 'OpenDeaf1-0.8B v2 (35B T)', both: 314, l60: 306, f1: 0.7383, f1Txt: '0.7383', base: false, pro: false },
+  { label: 'Qwen3.5-4B (Base)', both: 291, l60: 275, f1: 0, f1Txt: '—', base: true, pro: false },
+  { label: 'OpenDeaf1-4B (Live Bridge)', both: 353, l60: 327, f1: 0.7634, f1Txt: '0.7634', base: false, pro: false },
+  { label: 'Qwen4-35B-A3B (Base)', both: 351, l60: 342, f1: 0.3506, f1Txt: '0.3506', base: true, pro: false },
+  { label: 'OpenDeaf1-35B-A3B Pro', both: 359, l60: 356, f1: 0.8059, f1Txt: '0.8059', base: false, pro: true },
+];
+---
+
+<figure style="margin: 1.75rem 0;">
+  <svg
+    viewBox="0 0 720 336"
+    width="100%"
+    role="img"
+    aria-label={t.aria}
+    style="display:block; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface-subtle);"
+  >
+    <text x="18" y="24" fill="var(--ink)" font-size="12" font-weight="680" font-family="var(--sans)">
+      {t.title}
+    </text>
+    <rect x="18" y="34" width="9" height="9" rx="2" fill="var(--teal)" />
+    <text x="32" y="42" fill="var(--muted)" font-size="10" font-family="var(--sans)">{t.l1}</text>
+    <rect x="210" y="34" width="9" height="9" rx="2" fill="#2c8c99" />
+    <text x="224" y="42" fill="var(--muted)" font-size="10" font-family="var(--sans)">{t.l2}</text>
+    <rect x="384" y="34" width="9" height="9" rx="2" fill="var(--accent)" />
+    <text x="398" y="42" fill="var(--muted)" font-size="10" font-family="var(--sans)">{t.l3}</text>
+
+    {rows.map((r, idx) => {
+      const y = 60 + idx * 38;
+      const wBoth = Math.round((r.both / 360) * 432);
+      const w60 = Math.round((r.l60 / 360) * 432);
+      const wF1 = Math.round(r.f1 * 432);
+      const op = r.base ? '0.52' : '1';
+      return (
+        <g>
+          <text
+            x="18"
+            y={y + 16}
+            fill={r.pro ? 'var(--teal)' : r.base ? 'var(--muted)' : 'var(--ink)'}
+            font-size={r.pro ? '11.2' : '10.8'}
+            font-weight={r.pro ? '700' : r.base ? '450' : '600'}
+            font-family="var(--sans)"
+          >
+            {r.label}
+          </text>
+          <rect x="196" y={y} width="432" height="7" rx="3.5" fill="var(--surface-elevated)" />
+          <rect x="196" y={y} width={wBoth} height="7" rx="3.5" fill="var(--teal)" opacity={op} />
+          <text x="638" y={y + 7} fill={r.pro ? 'var(--teal)' : r.base ? 'var(--muted)' : 'var(--ink)'} font-size="9.5" font-weight={r.pro ? '700' : '550'} font-family="var(--mono)">
+            {r.both}/360
+          </text>
+          <rect x="196" y={y + 10} width="432" height="7" rx="3.5" fill="var(--surface-elevated)" />
+          <rect x="196" y={y + 10} width={w60} height="7" rx="3.5" fill="#2c8c99" opacity={op} />
+          <text x="638" y={y + 17} fill={r.pro ? '#2c8c99' : r.base ? 'var(--muted)' : 'var(--ink)'} font-size="9.5" font-weight={r.pro ? '700' : '550'} font-family="var(--mono)">
+            {r.l60}/360
+          </text>
+          <rect x="196" y={y + 20} width="432" height="7" rx="3.5" fill="var(--surface-elevated)" />
+          {wF1 > 0 && <rect x="196" y={y + 20} width={wF1} height="7" rx="3.5" fill="var(--accent)" opacity={op} />}
+          <text x="638" y={y + 27} fill={r.pro ? 'var(--accent)' : r.base ? 'var(--muted)' : 'var(--ink)'} font-size="9.5" font-weight={r.pro ? '700' : '550'} font-family="var(--mono)">
+            {r.f1Txt}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption style="font-size:0.88rem; color:var(--muted); margin-top:0.6rem;">{t.caption}</figcaption>
+</figure>

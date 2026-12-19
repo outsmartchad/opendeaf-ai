@@ -1,0 +1,293 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArchitectureSvg from '@/components/ArchitectureSvg.astro';
+import BenchmarkChartSvg from '@/components/BenchmarkChartSvg.astro';
+import VideoShowcase from '@/components/VideoShowcase.astro';
+import { LANDING_COPY } from '@/data/landing-copy';
+import { MODEL_FAMILY, MOTION_STACK, SEALED_SCOREBOARD, type SiteLang } from '@/data/models';
+
+interface Props {
+  lang: SiteLang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const copy = LANDING_COPY[lang];
+---
+
+<BaseLayout
+  title={copy.pageTitle}
+  description={copy.pageDesc}
+  lang={lang}
+  currentPath={currentPath}
+  showLangSwitcher={true}
+>
+  <!-- Hero Section -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1 style="max-width: 24ch;">{copy.heroTitle}</h1>
+      <p class="lead">{copy.heroLead}</p>
+
+      <div class="btn-row" style="margin-bottom: 1.75rem;">
+        <a class="btn btn-primary" href="/eval/">{copy.heroCtaEval}</a>
+        <a class="btn btn-secondary" href="/api/">{copy.heroCtaApi}</a>
+        <a class="btn btn-secondary" href="#models">{copy.heroCtaModels}</a>
+      </div>
+
+      <div class="honest-banner" role="status">
+        <div>
+          <code>"human_or_deaf_validation": false</code>
+          <span style="margin-left: 0.55rem;">{copy.honestBannerText}</span>
+        </div>
+        <a href="/eval/" style="font-weight: 680; white-space: nowrap;">{copy.honestBannerLink}</a>
+      </div>
+
+      <div class="grid-4" style="margin-top: 1.75rem;">
+        {copy.highlights.map((item) => (
+          <div class="card">
+            <div class="stat-value">{item.value}</div>
+            <div style="font-weight: 680; font-size: 0.94rem; margin-bottom: 0.35rem;">{item.label}</div>
+            <p class="muted" style="margin: 0; font-size: 0.85rem; line-height: 1.55;">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Linguistic Motivation -->
+  <section class="section section-subtle">
+    <div class="container">
+      <h2>{copy.contrastHeading}</h2>
+      <p class="lead" style="margin-bottom: 1.1rem;">{copy.contrastIntro}</p>
+
+      <div class="contrast-pair">
+        <div class="contrast-card">
+          <span class="pill pill-teal">{copy.contrastNotYetLabel}</span>
+          <p class="contrast-quote" lang="yue-Hant-HK">{copy.contrastNotYetQuote}</p>
+          <p class="muted" style="margin: 0; font-size: 0.92rem;">{copy.contrastNotYetMeaning}</p>
+        </div>
+        <div class="contrast-card">
+          <span class="pill pill-accent">{copy.contrastNegatedLabel}</span>
+          <p class="contrast-quote" lang="yue-Hant-HK">{copy.contrastNegatedQuote}</p>
+          <p class="muted" style="margin: 0; font-size: 0.92rem;">{copy.contrastNegatedMeaning}</p>
+        </div>
+      </div>
+
+      <p class="muted" style="margin: 0.75rem 0 0; max-width: 78ch; font-size: 0.95rem;">
+        {copy.contrastFootnote}
+      </p>
+    </div>
+  </section>
+
+  <!-- Live 3D Signing Showcase -->
+  <section class="section" id="demos">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem;">
+        <div>
+          <p class="eyebrow">{copy.videoSectionEyebrow}</p>
+          <h2 style="margin-bottom: 0.45rem;">{copy.videoSectionTitle}</h2>
+          <p class="muted" style="margin: 0; max-width: 72ch;">{copy.videoSectionDesc}</p>
+        </div>
+        <a class="btn btn-primary" href="/eval/">{copy.videoSectionEvalCta}</a>
+      </div>
+
+      <VideoShowcase lang={lang} />
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="section section-subtle" id="architecture">
+    <div class="container">
+      <p class="eyebrow">{copy.archEyebrow}</p>
+      <h2>{copy.archTitle}</h2>
+      <p class="lead">{copy.archLead}</p>
+
+      <ArchitectureSvg lang={lang} />
+
+      <div class="grid-3" style="margin-top: 1.4rem;">
+        {copy.archPoints.map((pt) => (
+          <div class="card">
+            <h3>{pt.title}</h3>
+            <p class="muted" style="margin: 0; font-size: 0.92rem;">{pt.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Model Family Download Matrix -->
+  <section class="section" id="models">
+    <div class="container">
+      <p class="eyebrow">{copy.modelsEyebrow}</p>
+      <h2>{copy.modelsTitle}</h2>
+      <p class="lead">{copy.modelsLead}</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{copy.modelsHeaders.model}</th>
+              <th>{copy.modelsHeaders.role}</th>
+              <th>{copy.modelsHeaders.params}</th>
+              <th>{copy.modelsHeaders.hardware}</th>
+              <th class="num">{copy.modelsHeaders.size}</th>
+              <th>{copy.modelsHeaders.latency}</th>
+              <th>{copy.modelsHeaders.metrics}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MODEL_FAMILY.map((m) => (
+              <tr class:list={[{ 'row-highlight': m.highlight }]}>
+                <td>
+                  <strong>{m.name}</strong>
+                  <div class="mono muted" style="font-size: 0.76rem; margin-top: 0.2rem;">{m.hfRepo}</div>
+                </td>
+                <td>{m.role[lang]}</td>
+                <td class="mono" style="font-size: 0.83rem;">{m.activeParams}</td>
+                <td>{m.hardware[lang]}</td>
+                <td class="num"><strong>{m.packageSize}</strong></td>
+                <td style="font-size: 0.85rem;">{m.latency[lang]}</td>
+                <td style="font-size: 0.84rem;">
+                  <div><strong>{m.cantStatusCant}</strong> Cant · <strong>{m.lang60Status}</strong></div>
+                  <div class="muted">Directed F1: <code>{m.directedEventF1}</code></div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted" style="font-size: 0.86rem; margin: 0.85rem 0 2rem;">{copy.bundleNote}</p>
+
+      <h3 style="margin-bottom: 0.8rem;">{copy.motionSubheading}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{copy.motionHeaders.component}</th>
+              <th>{copy.motionHeaders.params}</th>
+              <th>{copy.motionHeaders.coreml}</th>
+              <th>{copy.motionHeaders.latency}</th>
+              <th>{copy.motionHeaders.metrics}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MOTION_STACK.map((c) => (
+              <tr>
+                <td>
+                  <strong>{c.name}</strong>
+                  <div class="mono muted" style="font-size: 0.76rem; margin-top: 0.2rem;">{c.hfRepo}</div>
+                </td>
+                <td>{c.params}</td>
+                <td class="mono" style="font-size: 0.82rem;">{c.coremlPackage}</td>
+                <td class="mono" style="font-size: 0.82rem;">
+                  {c.sparkLatency}
+                  <div class="muted">{c.coremlLatency}</div>
+                </td>
+                <td style="font-size: 0.86rem;">{c.keyMetric[lang]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sealed Benchmark Scoreboard -->
+  <section class="section section-subtle" id="benchmarks">
+    <div class="container">
+      <p class="eyebrow">{copy.benchEyebrow}</p>
+      <h2>{copy.benchTitle}</h2>
+      <p class="lead">{copy.benchLead}</p>
+
+      <BenchmarkChartSvg lang={lang} />
+
+      <div class="table-wrap" style="margin-top: 1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>{copy.benchHeaders.model}</th>
+              <th class="num">{copy.benchHeaders.cantOrig}</th>
+              <th class="num">{copy.benchHeaders.cantCant}</th>
+              <th class="num">{copy.benchHeaders.cantBoth}</th>
+              <th class="num">{copy.benchHeaders.lang60}</th>
+              <th class="num">{copy.benchHeaders.natural}</th>
+              <th class="num">{copy.benchHeaders.spokenF1}</th>
+              <th class="num">{copy.benchHeaders.directedF1}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SEALED_SCOREBOARD.map((r) => (
+              <tr class:list={[{ 'row-highlight': r.highlight }]}>
+                <td>
+                  {r.isOpenDeaf ? <strong>{r.model}</strong> : <span class="muted">{r.model}</span>}
+                </td>
+                <td class="num">{r.cantOrig}</td>
+                <td class="num">{r.cantCant}</td>
+                <td class="num">{r.isOpenDeaf ? <strong>{r.cantBoth}</strong> : r.cantBoth}</td>
+                <td class="num">{r.lang60}</td>
+                <td class="num">{r.natural}</td>
+                <td class="num">{r.spokenF1}</td>
+                <td class="num">{r.isOpenDeaf ? <strong>{r.directedF1}</strong> : r.directedF1}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Layer Open-Core Strategy -->
+  <section class="section" id="open-core">
+    <div class="container">
+      <p class="eyebrow">{copy.openCoreEyebrow}</p>
+      <h2>{copy.openCoreTitle}</h2>
+      <p class="lead">{copy.openCoreLead}</p>
+
+      <div class="grid-3">
+        {copy.layers.map((layer) => (
+          <article class:list={['card', { 'card-highlight': layer.featured }]} style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div>
+              <span class:list={['pill', layer.featured ? 'pill-teal' : '']}>{layer.badge}</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">{layer.title}</h3>
+              <div class="mono" style="font-size: 1rem; font-weight: 700; color: var(--teal);">{layer.price}</div>
+            </div>
+            <p class="muted" style="margin: 0; font-size: 0.91rem;">{layer.desc}</p>
+            <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.88rem; color: var(--ink-soft); display:flex; flex-direction:column; gap:0.4rem; flex:1;">
+              {layer.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+            <div>
+              <a
+                class:list={['btn', layer.featured ? 'btn-primary' : 'btn-secondary']}
+                href={layer.ctaHref}
+                style="width: 100%;"
+              >
+                {layer.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Honest Limitations & Deaf Co-Design -->
+  <section class="section section-subtle" id="validation">
+    <div class="container-narrow">
+      <p class="eyebrow">{copy.safetyEyebrow}</p>
+      <h2>{copy.safetyTitle}</h2>
+      <pre style="margin-bottom: 1.25rem;"><code>&#123; "human_or_deaf_validation": false &#125;</code></pre>
+      <p style="font-size: 1.02rem; color: var(--ink);">{copy.safetyBody1}</p>
+      <p class="muted" style="font-size: 0.96rem; margin-bottom: 1.5rem;">{copy.safetyBody2}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/eval/">{copy.safetyCtaEval}</a>
+        <a class="btn btn-secondary" href="/enterprise/">{copy.safetyCtaEnterprise}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

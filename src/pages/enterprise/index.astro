@@ -1,0 +1,330 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Institutional & Air-Gapped On-Premise Deployment — OpenDeaf1 | opendeaf.ai"
+  description="Privacy-first air-gapped sign language infrastructure for Hong Kong hospitals, government bureaus, schools, and broadcasters: HK PCPD compliance, zero cloud transfer, V1–V6 fail-closed guardrails, and Deaf community co-design."
+  lang="en"
+  currentPath="/enterprise/"
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Layer 3 · Hospitals · Government Bureaus · Schools · Broadcasters</p>
+      <h1 style="max-width: 22ch;">Air-Gapped Sign Language Infrastructure. Zero Cloud Data Transfer.</h1>
+      <p class="lead">
+        Public hospitals, civic bureaus, banks, and schools cannot send patient discharge summaries or confidential citizen notices to a third-party cloud.
+        OpenDeaf1 deploys completely air-gapped inside your building on a single desktop NVIDIA DGX Spark or on-premise GPU server — with deterministic numeral fidelity and fail-closed <code>V1–V6</code> safety gates.
+      </p>
+
+      <div class="honest-banner" role="status">
+        <div>
+          <code>"human_or_deaf_validation": false</code>
+          <span style="margin-left: 0.55rem;">
+            Every institutional pilot requires formal Deaf community co-design and certified HKSL interpreter sign-off before public rollout. OpenDeaf assists comprehension; it never replaces qualified human interpreters in medical, legal, or emergency consultations.
+          </span>
+        </div>
+        <a href="#pilot-builder" style="font-weight: 680; white-space: nowrap;">Scope a Co-Design Pilot →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Air-Gapped Topology SVG -->
+  <section class="section section-subtle" id="pcpd">
+    <div class="container">
+      <p class="eyebrow">HK PCPD Privacy by Architecture</p>
+      <h2>Nothing Leaves Your Intranet</h2>
+      <p class="lead">
+        Aligned with the Hong Kong Personal Data (Privacy) Ordinance (PCPD) data protection principles: zero external API calls, non-destructive PII span indexing, and SHA-256 immutable audit logs.
+      </p>
+
+      <figure style="margin: 1.5rem 0;">
+        <svg
+          viewBox="0 0 720 210"
+          width="100%"
+          role="img"
+          aria-label="Air-gapped institutional deployment topology showing hospital or government intranet boundary with zero external internet connection, running opendeaf_doc_translator, OpenDeaf1-35B-A3B Pro, 4-step CFM motion stack, and V1-V6 fail-closed verifier locally"
+          style="display:block; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface);"
+        >
+          <rect x="16" y="16" width="530" height="178" rx="10" fill="var(--surface-subtle)" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="6 4" />
+          <text x="30" y="38" fill="var(--teal)" font-size="10.5" font-weight="700" font-family="var(--mono)">INSTITUTIONAL AIR-GAPPED INTRANET (ZERO OUTBOUND INTERNET)</text>
+
+          <rect x="30" y="56" width="136" height="118" rx="8" fill="var(--surface)" stroke="var(--line-strong)" />
+          <text x="98" y="80" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650" font-family="var(--sans)">Internal Records</text>
+          <text x="98" y="102" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--sans)">Hospital PDFs</text>
+          <text x="98" y="119" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--sans)">Civic Notices / DOCX</text>
+          <text x="98" y="136" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--sans)">Kiosk Live Speech</text>
+          <text x="98" y="158" text-anchor="middle" fill="var(--teal)" font-size="9" font-family="var(--mono)">PCPD PII Indexed</text>
+
+          <rect x="188" y="56" width="170" height="118" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4" />
+          <text x="273" y="78" text-anchor="middle" fill="var(--teal)" font-size="9.5" font-weight="700" font-family="var(--mono)">SINGLE DGX SPARK / RACK</text>
+          <text x="273" y="98" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650" font-family="var(--sans)">OpenDeaf1-35B-A3B Pro</text>
+          <text x="273" y="116" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--mono)">+ 32M CFM + 10M VAE</text>
+          <text x="273" y="136" text-anchor="middle" fill="var(--ink-soft)" font-size="10" font-family="var(--sans)">Apache-2.0 Doc Pipeline</text>
+          <text x="273" y="156" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="var(--mono)">Fail-Closed V1–V6 Gate</text>
+
+          <rect x="380" y="56" width="150" height="118" rx="8" fill="var(--surface)" stroke="var(--line-strong)" />
+          <text x="455" y="80" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="650" font-family="var(--sans)">Local Outputs</text>
+          <text x="455" y="102" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--sans)">3D Kiosk / Tablet (.od3m)</text>
+          <text x="455" y="119" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--sans)">[lo, hi) Span Audit Log</text>
+          <text x="455" y="136" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--sans)">Human Interpreter</text>
+          <text x="455" y="152" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="var(--mono)">Escalation Queue (V6)</text>
+
+          <line x1="166" y1="115" x2="186" y2="115" stroke="var(--teal)" stroke-width="1.6" />
+          <line x1="358" y1="115" x2="378" y2="115" stroke="var(--teal)" stroke-width="1.6" />
+
+          <rect x="572" y="56" width="132" height="118" rx="8" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="638" y="92" text-anchor="middle" fill="var(--danger)" font-size="11" font-weight="700" font-family="var(--mono)">PUBLIC CLOUD</text>
+          <text x="638" y="116" text-anchor="middle" fill="var(--ink-soft)" font-size="10" font-family="var(--sans)">Physically Blocked</text>
+          <text x="638" y="134" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="var(--mono)">0 bytes outbound</text>
+          <text x="638" y="152" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="var(--mono)">0 third-party APIs</text>
+        </svg>
+      </figure>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero External Cloud Residency</h3>
+          <p class="muted" style="margin:0; font-size:0.91rem;">
+            Runs 100% locally on a single 128 GB NVIDIA DGX Spark (~20 GB Q4 or 106 GB BF16) or enterprise GPU node. No external LLM calls, no telemetry beacons, no hidden SaaS logs.
+          </p>
+        </div>
+        <div class="card">
+          <h3>PCPD PII Indexing &amp; Provenance</h3>
+          <p class="muted" style="margin:0; font-size:0.91rem;">
+            <code>SourceDocument</code> performs non-destructive HKID / phone / address PII indexing and binds every translated clause to immutable Unicode <code>[lo, hi)</code> offsets in the original PDF or DOCX.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Clean-Room License Firewall</h3>
+          <p class="muted" style="margin:0; font-size:0.91rem;">
+            <code>opendeaf_doc_translator</code> enforces runtime module allowlists (Apache-2.0/MIT clean-room ingestion; audited across <code>155/155</code> Tier-A HK civic datasets with <code>0</code> license violations).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fail-Closed V1-V6 Guardrails -->
+  <section class="section" id="guardrails">
+    <div class="container">
+      <p class="eyebrow">Deterministic Verification</p>
+      <h2>Fail-Closed <code>V1–V6</code> Medical &amp; Legal Guardrails</h2>
+      <p class="lead">
+        Neural fluency is never trusted on numbers, dosages, or negations. Every document passes through six bidirectional verification checks before rendering a single frame of 3D motion.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: 1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Gate</th>
+              <th>Verification Check</th>
+              <th>Mechanism</th>
+              <th>Failure Behavior (Fail-Closed)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>V1</strong></td>
+              <td>Zero-Float Rational Numeral Bijection</td>
+              <td>Decomposes currencies (<code>HK$2,000</code>, <code>HK$12,500</code>), ages, dates, and dosages into exact rational base-10,000 HKSL sign units.</td>
+              <td>Blocks output if any source quantity is dropped, altered, or hallucinated.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>V2</strong></td>
+              <td>6-Way Polarity &amp; Aspect Consistency</td>
+              <td>Cross-checks <code>AFFIRMED</code>, <code>NEGATED (冇)</code>, <code>NOT_YET (仲未)</code>, <code>PROHIBITED (唔准)</code>, <code>UNSPECIFIED</code>, and <code>NOT_REQUIRED (唔使)</code>.</td>
+              <td>Rejects inverted polarity and prevents Western headshake misapplication.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>V3</strong></td>
+              <td>Actor → Recipient Directionality</td>
+              <td>Verifies passive flips (e.g., <code>「病人畀醫生轉介」 → Doctor → Patient</code>) and spatial locus assignment (<code>SIGNER / ADDRESSEE / L1 / R1</code>).</td>
+              <td>Flags ambiguous or reversed spatial role assignments for review.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>V4</strong></td>
+              <td>Conditional &amp; Exception Scope</td>
+              <td>Preserves legal/civic qualifiers (<code>除非…否則…</code>, <code>如屬…</code>, deadline clauses) attached to their governing obligation.</td>
+              <td>Prevents stripping exceptions from conditional obligations.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>V5</strong></td>
+              <td>Immutable Span Provenance</td>
+              <td>Every <code>ClauseNodeV2</code> maps to exact non-overlapping source Unicode <code>[lo, hi)</code> indices in <code>SourceLedger</code>.</td>
+              <td>Rejects ungrounded clauses lacking verifiable source offsets.</td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="mono"><strong>V6</strong></td>
+              <td>High-Stakes Medical / Legal Abstention Gate</td>
+              <td>Detects clinical dosages, informed consent, legal liability, or unresolved pronoun ambiguity.</td>
+              <td><strong>Abstains or raises mandatory warning banner</strong> directing to a certified human HKSL interpreter.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Real Official PDF Proof -->
+      <div class="card card-highlight">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+          <div>
+            <span class="pill pill-ok">Real Government PDF Benchmark</span>
+            <h3 style="margin: 0.45rem 0 0;">Hong Kong Department of Health — Elderly Health Care Voucher PDF</h3>
+          </div>
+          <span class="mono" style="font-size: 1.35rem; font-weight: 750; color: var(--teal);">20.6 ms end-to-end</span>
+        </div>
+        <p class="muted" style="margin: 0 0 1rem;">
+          Uploaded end-to-end to the live DGX Spark bridge (<code>POST /api/v3/doc/upload</code>, real 4-page official PDF, <code>853 KB</code>):
+        </p>
+        <div class="grid-4">
+          <div class="card-subtle">
+            <div class="stat-value">11</div>
+            <div class="stat-label">Structural Document Blocks</div>
+          </div>
+          <div class="card-subtle">
+            <div class="stat-value">190</div>
+            <div class="stat-label">Verified Clauses (ClausePlanV2)</div>
+          </div>
+          <div class="card-subtle">
+            <div class="stat-value">129</div>
+            <div class="stat-label">Exact Rational Quantity Obligations</div>
+          </div>
+          <div class="card-subtle">
+            <div class="stat-value">V1–V6 OK</div>
+            <div class="stat-label">Verified: 2023 年 11 月 13 日 · 65 歲 · 11 個 · 一年</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deaf Community Co-Design Pilot Scoping Builder -->
+  <section class="section section-subtle" id="pilot-builder">
+    <div class="container">
+      <p class="eyebrow">Community-First Institutional Pilots</p>
+      <h2>Scope a Deaf Co-Design Pilot</h2>
+      <p class="lead">
+        We partner with Hong Kong hospitals, government bureaus, Deaf NGOs, schools, and broadcasters on transparent, air-gapped co-design pilots.
+        Configure your institutional requirements below to generate a structured pilot brief (stays 100% in your browser — nothing is sent to a third-party server).
+      </p>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card">
+          <div style="display:flex; flex-direction:column; gap:0.9rem;">
+            <div>
+              <label class="field-label" for="pilot-org">Institution / Organization Name</label>
+              <input type="text" id="pilot-org" placeholder="e.g., Hong Kong Public Hospital Accessibility Unit" />
+            </div>
+            <div>
+              <label class="field-label" for="pilot-sector">Sector</label>
+              <select id="pilot-sector">
+                <option value="public_hospital">Public Hospital / Clinic (Medical — V6 Strict)</option>
+                <option value="hk_government">Government Bureau / Civic Services</option>
+                <option value="deaf_ngo_school">Deaf NGO / Special Education School (Grant Eligible)</option>
+                <option value="broadcaster_media">Public Broadcaster / Newsroom</option>
+                <option value="financial_utility">Banking / Public Utility</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="pilot-deploy">Deployment Topology</label>
+              <select id="pilot-deploy">
+                <option value="single_dgx_spark_airgapped">Single NVIDIA DGX Spark (100% Air-Gapped Intranet)</option>
+                <option value="onprem_gpu_cluster">On-Premise GPU Cluster (Kubernetes / Docker)</option>
+                <option value="apple_silicon_offline_kiosk">Offline Apple Silicon Kiosk / iPad (OpenDeaf1-0.8B 588 MB)</option>
+                <option value="hybrid_deaf_eval">Blind Evaluation Cohort First (/eval/ + Workshop)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="pilot-workflows">Target Workflows &amp; Safety Notes</label>
+              <textarea id="pilot-workflows" rows="3" placeholder="e.g., Outpatient appointment reminders, Elderly Health Care Voucher leaflets, certified HKSL interpreter co-review panel..."></textarea>
+            </div>
+            <label style="display:flex; gap:0.6rem; align-items:flex-start; font-size:0.88rem; cursor:pointer;">
+              <input type="checkbox" id="pilot-codesign" checked style="width:18px; height:18px; margin-top:2px; accent-color: var(--teal);" />
+              <span>We commit to involving native Hong Kong Deaf signers &amp; certified HKSL interpreters in blind evaluation before any public-facing use.</span>
+            </label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="copy-pilot-btn">Copy Pilot Brief JSON</button>
+              <button type="button" class="btn btn-secondary" id="download-pilot-btn">Download .json Brief</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+            <h3 style="margin:0;">Generated Pilot Brief</h3>
+            <span class="pill pill-teal">Zero Server Tracking</span>
+          </div>
+          <pre id="pilot-preview" style="max-height: 410px; overflow: auto;"></pre>
+          <p class="muted" style="margin: 0.75rem 0 0; font-size: 0.84rem;">
+            Share this structured brief with the OpenDeaf engineering &amp; Deaf advisory team, or start immediately by inviting your HKSL interpreters to submit blind receipts on <a href="/eval/">/eval/</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const orgEl = document.getElementById('pilot-org') as HTMLInputElement;
+  const sectorEl = document.getElementById('pilot-sector') as HTMLSelectElement;
+  const deployEl = document.getElementById('pilot-deploy') as HTMLSelectElement;
+  const workflowsEl = document.getElementById('pilot-workflows') as HTMLTextAreaElement;
+  const codesignEl = document.getElementById('pilot-codesign') as HTMLInputElement;
+  const previewEl = document.getElementById('pilot-preview') as HTMLElement;
+
+  function buildBrief() {
+    const sector = sectorEl.value;
+    return {
+      schema: 'opendeaf.institutional_pilot_brief.v1',
+      created_utc: new Date().toISOString(),
+      model_validation_disclosure: {
+        human_or_deaf_validation: false,
+        requires_deaf_community_signoff: true,
+        replaces_human_interpreters: false,
+      },
+      organization: orgEl.value.trim() || '(Enter institution name)',
+      sector,
+      deployment_topology: deployEl.value,
+      compliance_requirements: {
+        hk_pcpd_zero_cloud_egress: true,
+        apache2_clean_room_doc_pipeline: true,
+        fail_closed_v1_v6_guardrails: true,
+        v6_medical_legal_abstention_mandatory: sector === 'public_hospital' || sector === 'hk_government',
+      },
+      deaf_community_codesign_committed: codesignEl.checked,
+      target_workflows: workflowsEl.value.trim() || 'Civic/medical leaflet accessibility + blind HKSL interpreter evaluation',
+    };
+  }
+
+  function renderBrief() {
+    previewEl.textContent = JSON.stringify(buildBrief(), null, 2);
+  }
+
+  [orgEl, sectorEl, deployEl, workflowsEl, codesignEl].forEach((el) => {
+    el.addEventListener('input', renderBrief);
+    el.addEventListener('change', renderBrief);
+  });
+
+  const copyBtn = document.getElementById('copy-pilot-btn') as HTMLButtonElement;
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(buildBrief(), null, 2));
+      copyBtn.textContent = 'Copied Brief!';
+      setTimeout(() => (copyBtn.textContent = 'Copy Pilot Brief JSON'), 1600);
+    } catch {
+      copyBtn.textContent = 'Copy Failed';
+    }
+  });
+
+  document.getElementById('download-pilot-btn')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(buildBrief(), null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'opendeaf-institutional-pilot-brief.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  renderBrief();
+</script>

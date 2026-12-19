@@ -1,0 +1,304 @@
+---
+import { SIGNING_CLIPS, type SiteLang } from '@/data/models';
+
+interface Props {
+  lang: SiteLang;
+}
+
+const { lang } = Astro.props;
+
+const labels = {
+  en: {
+    play: 'Play',
+    pause: 'Pause',
+    replay: 'Replay',
+    loop: 'Loop',
+    openClip: 'Open MP4',
+    inputLabel: 'Cantonese input:',
+    statusLabel: 'Status:',
+    speedAria: 'Playback speed',
+    note: 'Synthesized locally on NVIDIA DGX Spark (30 FPS, 55-bone + 52 ARKit blendshapes). Captions are visible here for demonstration; visit /eval/ for strict caption-hidden blind comprehension testing.',
+  },
+  'zh-TW': {
+    play: '播放',
+    pause: '暫停',
+    replay: '重播',
+    loop: '循環',
+    openClip: '開啟原片',
+    inputLabel: '粵語原文：',
+    statusLabel: '語法狀態：',
+    speedAria: '播放速度',
+    note: '三段影片皆由 NVIDIA DGX Spark 本機合成（30 FPS、55 骨與 52 維 ARKit 臉部表情）。此處顯示原文供快速瀏覽；若要進行無字幕盲測，請前往 /eval/。',
+  },
+  'zh-CN': {
+    play: '播放',
+    pause: '暂停',
+    replay: '重播',
+    loop: '循环',
+    openClip: '打开原片',
+    inputLabel: '粤语原文：',
+    statusLabel: '语法状态：',
+    speedAria: '播放速度',
+    note: '三段视频均由 NVIDIA DGX Spark 本机合成（30 FPS、55 骨与 52 维 ARKit 面部表情）。此处显示原文供快速浏览；如需隐藏字幕盲测，请前往 /eval/。',
+  },
+}[lang];
+---
+
+<div class="showcase-grid" data-video-showcase>
+  {SIGNING_CLIPS.map((clip) => {
+    const captionText =
+      lang === 'zh-CN'
+        ? `“${clip.cantoneseSimplified}”`
+        : lang === 'zh-TW'
+          ? `「${clip.cantoneseVerbatim}」`
+          : `“${clip.cantoneseVerbatim}”`;
+    const translation =
+      lang === 'zh-TW' ? clip.standardTwGloss : lang === 'zh-CN' ? clip.englishGloss : clip.englishGloss;
+    return (
+      <article class="card clip-card" data-clip-card>
+        <div class="clip-video-wrap">
+          <video
+            playsinline
+            muted
+            loop
+            preload="metadata"
+            width="528"
+            height="624"
+            poster={clip.poster}
+            src={clip.src}
+            aria-label={`${clip.tabLabel[lang]} — 3D HKSL video`}
+          >
+            <a href={clip.src}>{clip.tabLabel[lang]}</a>
+          </video>
+        </div>
+
+        <div class="clip-transport">
+          <button
+            type="button"
+            class="clip-btn play-btn"
+            data-play={labels.play}
+            data-pause={labels.pause}
+            data-replay={labels.replay}
+            aria-label={`${labels.play} ${clip.tabLabel[lang]}`}
+          >
+            {labels.play}
+          </button>
+          <input
+            type="range"
+            class="clip-scrub"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0"
+            aria-label={`Seek ${clip.tabLabel[lang]}`}
+          />
+          <div class="speed-group" role="group" aria-label={labels.speedAria}>
+            <button type="button" class="speed-pill" data-speed="0.5" aria-pressed="false">0.5×</button>
+            <button type="button" class="speed-pill" data-speed="0.75" aria-pressed="false">0.75×</button>
+            <button type="button" class="speed-pill active" data-speed="1" aria-pressed="true">1×</button>
+          </div>
+        </div>
+
+        <div class="clip-meta">
+          <div class="clip-header-row">
+            <span class="pill pill-teal">{clip.intendedStatus}</span>
+            <a class="mono clip-raw-link" href={clip.src} target="_blank" rel="noopener">
+              {labels.openClip} ↗
+            </a>
+          </div>
+          <p class="clip-caption">
+            <span class="muted">{labels.inputLabel}</span> <strong>{captionText}</strong>
+          </p>
+          <p class="clip-gloss muted">{translation}</p>
+        </div>
+      </article>
+    );
+  })}
+</div>
+<p class="muted" style="font-size: 0.88rem; margin-top: 0.9rem;">{labels.note}</p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-clip-card]').forEach((card) => {
+    const video = card.querySelector<HTMLVideoElement>('video');
+    const playBtn = card.querySelector<HTMLButtonElement>('.play-btn');
+    const scrub = card.querySelector<HTMLInputElement>('.clip-scrub');
+    const speedBtns = Array.from(card.querySelectorAll<HTMLButtonElement>('.speed-pill'));
+    if (!video || !playBtn || !scrub) return;
+
+    const updateBtn = () => {
+      const label = video.ended
+        ? playBtn.dataset.replay || 'Replay'
+        : video.paused
+          ? playBtn.dataset.play || 'Play'
+          : playBtn.dataset.pause || 'Pause';
+      playBtn.textContent = label;
+    };
+
+    const syncScrub = () => {
+      if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+      scrub.max = String(video.duration);
+      scrub.value = String(video.currentTime);
+    };
+
+    const togglePlay = () => {
+      if (video.paused) {
+        video.muted = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    video.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', togglePlay);
+    video.addEventListener('play', updateBtn);
+    video.addEventListener('pause', updateBtn);
+    video.addEventListener('ended', updateBtn);
+    video.addEventListener('loadedmetadata', syncScrub);
+    video.addEventListener('timeupdate', syncScrub);
+
+    scrub.addEventListener('input', () => {
+      video.currentTime = scrub.valueAsNumber;
+    });
+
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rate = Number(btn.dataset.speed || '1');
+        video.defaultPlaybackRate = rate;
+        video.playbackRate = rate;
+        speedBtns.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
+
+    updateBtn();
+  });
+</script>
+
+<style>
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .clip-card {
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .clip-video-wrap {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+  }
+
+  .clip-video-wrap video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 13;
+    cursor: pointer;
+    object-fit: cover;
+  }
+
+  .clip-transport {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .clip-btn {
+    min-height: 34px;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .clip-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .clip-scrub {
+    flex: 1;
+    min-width: 72px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+
+  .speed-group {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .speed-pill {
+    border: none;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    font-weight: 650;
+    padding: 0.28rem 0.42rem;
+    cursor: pointer;
+  }
+
+  .speed-pill:last-child {
+    border-right: none;
+  }
+
+  .speed-pill.active {
+    background: var(--teal);
+    color: #ffffff;
+  }
+
+  .clip-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .clip-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .clip-raw-link {
+    font-size: 0.76rem;
+    text-decoration: none;
+  }
+
+  .clip-caption {
+    margin: 0.2rem 0 0;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .clip-gloss {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .showcase-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

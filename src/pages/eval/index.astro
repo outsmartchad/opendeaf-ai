@@ -1,0 +1,1390 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SIGNING_CLIPS } from '@/data/models';
+
+function encodeB64(input: string): string {
+  const bytes = new TextEncoder().encode(input);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
+  index: idx,
+  blindCode: c.blindCode,
+  blindLabelTw: c.blindLabelTw,
+  blindLabelEn: c.blindLabelEn,
+  // Encoded as base64 in script bootstrap so raw filenames ("home", "pudding", "sushi")
+  // are never accidentally visible in casual page inspection prior to reveal.
+  srcB64: encodeB64(c.src),
+  posterB64: encodeB64(c.poster),
+  gtCantoneseB64: encodeB64(c.cantoneseVerbatim),
+  gtEnglishB64: encodeB64(c.englishGloss),
+  gtStandardTwB64: encodeB64(c.standardTwGloss),
+  intendedStatus: c.intendedStatus,
+  aspectNoteTw: c.aspectNoteTw,
+  aspectNoteEn: c.aspectNoteEn,
+}));
+---
+
+<BaseLayout
+  title="Deaf Community Caption-Hidden Blind Evaluation Portal (/eval/) | opendeaf.ai"
+  description="Bilingual Traditional Chinese and English caption-hidden blind evaluation studio for Hong Kong Deaf native signers and certified HKSL interpreters. Exports SHA-256 verified JSON receipts (opendeaf.deaf_blind_eval.v1)."
+  lang="zh-TW"
+  currentPath="/eval/"
+>
+  <div class="eval-root" data-display-mode="bilingual">
+    <section class="section" style="padding: 2.2rem 0;">
+      <div class="container">
+        <div class="eval-top-bar">
+          <div>
+            <p class="eyebrow">
+              <span class="t-tw">香港聾人社群與註冊手語傳譯員盲測平台</span>
+              <span class="t-sep"> · </span>
+              <span class="t-en">Hong Kong Deaf Community Blind Evaluation Studio</span>
+            </p>
+            <h1 style="font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin-bottom: 0.6rem;">
+              <span class="t-tw">無字幕 3D 香港手語盲測評分</span>
+              <span class="t-br"><br /></span>
+              <span class="t-en">Caption-Hidden 3D HKSL Blind Evaluation</span>
+            </h1>
+            <p class="muted" style="margin: 0; max-width: 74ch; font-size: 0.96rem;">
+              <span class="t-tw">
+                播放期間字幕與原文將全程鎖定隱藏。請先觀看 3D 手語影片並填寫您看懂的意思與評分，提交後才會揭示粵語原文，並產出含 SHA-256 雜湊校驗的評測收據（<code>opendeaf.deaf_blind_eval.v1</code>）。
+              </span>
+              <span class="t-br"><br /></span>
+              <span class="t-en">
+                Captions and source text remain strictly hidden until after you submit each clip. Watch at 0.5×, 0.75×, or 1.0× speed, type what you understood first, rate clarity &amp; HKSL non-manual grammar, reveal ground truth, and export a SHA-256 hashed receipt.
+              </span>
+            </p>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Interface language display mode">
+            <button type="button" class="mode-btn active" data-mode="bilingual" aria-pressed="true">雙語 / Bi</button>
+            <button type="button" class="mode-btn" data-mode="tw" aria-pressed="false">繁體中文</button>
+            <button type="button" class="mode-btn" data-mode="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+
+        <div class="honest-banner" style="margin-top: 1.2rem;" role="status">
+          <div>
+            <code>"human_or_deaf_validation": false</code>
+            <span style="margin-left: 0.5rem;">
+              <span class="t-tw">目前系統仍屬研究預覽版；您提交的盲測收據將用於正式評估與共同改進，協助邁向 <code>"human_or_deaf_validation": true</code> 認證。</span>
+              <span class="t-sep"> / </span>
+              <span class="t-en">OpenDeaf1 is currently an unvalidated research preview. Your cryptographically hashed blind evaluation receipts directly govern progress toward formal Deaf validation.</span>
+            </span>
+          </div>
+          <span class="pill pill-teal mono" id="progress-pill">0 / 3 Clips Rated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Signer Background Metadata -->
+    <section class="section section-subtle" style="padding: 1.8rem 0;">
+      <div class="container">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <h2 style="font-size: 1.2rem; margin: 0;">
+              <span class="t-tw">步驟 1：評測者背景資料（無須提供真實姓名）</span>
+              <span class="t-sep"> · </span>
+              <span class="t-en">Step 1: Signer Background Metadata (Anonymous)</span>
+            </h2>
+            <span class="pill">Zero PII Required · 免個資</span>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="eval-role">
+                <span class="t-tw">手語身分背景</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Signer Background</span>
+              </label>
+              <select id="eval-role" class="touch-input">
+                <option value="deaf_native_hksl">香港手語母語聾人 · Deaf Native HKSL Signer</option>
+                <option value="certified_hksl_interpreter">註冊香港手語傳譯員 · Certified HKSL Interpreter</option>
+                <option value="coda">聾人家庭成長手語使用者 · CODA</option>
+                <option value="hksl_learner">香港手語學習者 · HKSL Learner</option>
+                <option value="linguist_researcher">手語語言學研究者 · Sign Language Linguist / Researcher</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="eval-years">
+                <span class="t-tw">使用香港手語年資</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Years Using HKSL</span>
+              </label>
+              <select id="eval-years" class="touch-input">
+                <option value="30+">30 年以上 · 30+ years</option>
+                <option value="15-30">15–30 年 · 15–30 years</option>
+                <option value="5-15" selected>5–15 年 · 5–15 years</option>
+                <option value="2-5">2–5 年 · 2–5 years</option>
+                <option value="<2">2 年以下 · Under 2 years</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="eval-alias">
+                <span class="t-tw">匿名代號或機構代碼（選填）</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Optional Alias / Cohort Code</span>
+              </label>
+              <input
+                type="text"
+                id="eval-alias"
+                class="touch-input"
+                placeholder="e.g., HKSL-PANEL-01"
+                maxlength="48"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Blind Evaluation Studio -->
+    <section class="section" style="padding: 2rem 0;" id="studio">
+      <div class="container">
+        <div class="clip-stepper" role="tablist" aria-label="Blind evaluation clips">
+          {SIGNING_CLIPS.map((clip, idx) => (
+            <button
+              type="button"
+              class:list={['step-tab', { active: idx === 0 }]}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-clip-tab={idx}
+            >
+              <span class="mono" style="font-size: 0.78rem;">{clip.blindCode}</span>
+              <strong>
+                <span class="t-tw">{clip.blindLabelTw}</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">{clip.blindLabelEn}</span>
+              </strong>
+              <span class="step-state pill" data-clip-state={idx}>Blind · 待評分</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left: High-Contrast Video Player -->
+          <div class="card studio-player-card">
+            <div class="player-status-bar">
+              <span class="pill pill-warn" id="caption-lock-badge">
+                🔒 <span class="t-tw">字幕已鎖定隱藏（盲測中）</span><span class="t-sep"> · </span><span class="t-en">CAPTIONS HIDDEN (BLIND)</span>
+              </span>
+              <span class="mono muted" style="font-size: 0.8rem;" id="telemetry-readout">
+                Replays: 0 · Speed: 1.0×
+              </span>
+            </div>
+
+            <div class="blind-stage">
+              <video
+                id="eval-video"
+                playsinline
+                muted
+                loop
+                preload="auto"
+                width="528"
+                height="624"
+                aria-label="Blind HKSL 3D signing clip with captions hidden"
+              ></video>
+              <div class="caption-shield" id="caption-shield">
+                <span class="t-tw">原文與字幕於提交盲測後揭示</span>
+                <span class="t-sep"> · </span>
+                <span class="t-en">Ground truth unlocks only after blind submission</span>
+              </div>
+            </div>
+
+            <!-- Large Touch-Friendly Controls -->
+            <div class="studio-controls">
+              <div class="control-row">
+                <button type="button" class="btn btn-primary touch-btn" id="eval-play-btn" style="flex: 1;">
+                  ▶ 播放 / Play
+                </button>
+                <button type="button" class="btn btn-secondary touch-btn" id="eval-replay-btn">
+                  ↺ 重頭播放 / Replay
+                </button>
+                <button type="button" class="btn btn-secondary touch-btn active-toggle" id="eval-loop-btn" aria-pressed="true">
+                  ⟳ 循環：開 / Loop: ON
+                </button>
+              </div>
+
+              <div class="scrub-row">
+                <span class="mono muted" id="eval-time" style="font-size: 0.82rem; min-width: 82px;">0.0 / 0.0 s</span>
+                <input type="range" id="eval-scrub" min="0" max="1" step="0.01" value="0" aria-label="Seek video position" />
+              </div>
+
+              <div class="speed-bar" role="group" aria-label="Playback speed selector">
+                <span class="muted" style="font-size: 0.84rem; font-weight: 600;">
+                  <span class="t-tw">播放速度</span><span class="t-sep"> / </span><span class="t-en">Speed</span>
+                </span>
+                <div class="speed-pills">
+                  <button type="button" class="touch-speed" data-eval-speed="0.5" aria-pressed="false">0.5×</button>
+                  <button type="button" class="touch-speed" data-eval-speed="0.75" aria-pressed="false">0.75×</button>
+                  <button type="button" class="touch-speed active" data-eval-speed="1" aria-pressed="true">1.0×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Structured Blind Evaluation Rubric -->
+          <div class="card studio-rubric-card">
+            <form id="rubric-form" novalidate>
+              <!-- Q1: Free-Form Comprehension -->
+              <div class="rubric-block">
+                <label class="field-label" for="q-comprehension">
+                  <span class="q-num">1</span>
+                  <span class="t-tw">自由理解填寫：請寫下您看懂的手語意思（揭示原文前必填）</span>
+                  <span class="t-br"><br /></span>
+                  <span class="t-en">Free-Form Comprehension: What did the signer say? (Required before reveal)</span>
+                </label>
+                <textarea
+                  id="q-comprehension"
+                  rows="3"
+                  required
+                  placeholder="請以中文、粵語書面詞彙或英文寫下您看懂的內容；若無法辨認請直接說明。 / Type what you understood in Chinese or English; write 'unreadable' if unclear."
+                ></textarea>
+
+                <div class="radio-pills" style="margin-top: 0.65rem;" role="radiogroup" aria-label="Comprehension confidence">
+                  <label class="choice-pill">
+                    <input type="radio" name="confidence" value="confident" />
+                    <span><span class="t-tw">確定看懂</span><span class="t-sep"> / </span><span class="t-en">Confident</span></span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="confidence" value="partial" checked />
+                    <span><span class="t-tw">部分看懂</span><span class="t-sep"> / </span><span class="t-en">Partial</span></span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="confidence" value="unreadable" />
+                    <span><span class="t-tw">無法看懂</span><span class="t-sep"> / </span><span class="t-en">Could not understand</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Q2: Handshape & Finger Clarity -->
+              <div class="rubric-block">
+                <div class="field-label">
+                  <span class="q-num">2</span>
+                  <span class="t-tw">手形與手指清晰度（1 = 模糊難以辨認，5 = 清晰無誤）</span>
+                  <span class="t-br"><br /></span>
+                  <span class="t-en">Handshape &amp; Finger Clarity (1 = Unreadable, 5 = Crisp &amp; unmistakable)</span>
+                </div>
+                <div class="likert-row" data-likert="handshape">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">{n}</button>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Q3: Facial / Non-Manual HKSL Grammar Authenticity -->
+              <div class="rubric-block">
+                <div class="field-label">
+                  <span class="q-num">3</span>
+                  <span class="t-tw">臉部與非手部香港手語語法自然度（1–5）</span>
+                  <span class="t-br"><br /></span>
+                  <span class="t-en">Facial / Non-Manual HKSL Grammar Authenticity (1–5)</span>
+                </div>
+                <p class="muted" style="margin: 0 0 0.55rem; font-size: 0.83rem;">
+                  <span class="t-tw">依 Sze (2022) 香港手語規範檢視眉形、頭部微傾、視線與口型是否自然（非套用美式手語左右搖頭）。</span>
+                  <span class="t-sep"> · </span>
+                  <span class="t-en">Check brow, head-tilt, gaze, and mouthing against authentic HKSL grammar (Sze, 2022 — not Western ASL side-to-side headshake).</span>
+                </p>
+                <div class="likert-row" data-likert="nmm">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">{n}</button>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Q4: Polarity & Aspect Accuracy -->
+              <div class="rubric-block">
+                <div class="field-label">
+                  <span class="q-num">4</span>
+                  <span class="t-tw">極性與體貌準確度（辨別 <code>冇</code> 與 <code>仲未</code>／<code>唔准</code>／<code>唔使</code> 或肯定句）</span>
+                  <span class="t-br"><br /></span>
+                  <span class="t-en">Polarity &amp; Aspect Accuracy (<code>冇</code> vs <code>仲未</code> / <code>唔准</code> / <code>唔使</code> / Affirmative)</span>
+                </div>
+                <div class="radio-pills" role="radiogroup" aria-label="Polarity and aspect accuracy">
+                  <label class="choice-pill">
+                    <input type="radio" name="polarity" value="exact" />
+                    <span><span class="t-tw">完全準確</span><span class="t-sep"> / </span><span class="t-en">Exact</span></span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="polarity" value="partial" />
+                    <span><span class="t-tw">部分準確或模糊</span><span class="t-sep"> / </span><span class="t-en">Partial</span></span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="polarity" value="reversed" />
+                    <span><span class="t-tw">極性反轉或錯誤</span><span class="t-sep"> / </span><span class="t-en">Reversed</span></span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="polarity" value="cannot_determine" />
+                    <span><span class="t-tw">動作不足以判斷</span><span class="t-sep"> / </span><span class="t-en">Cannot determine</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Q5: Naturalness & Cultural Fidelity -->
+              <div class="rubric-block">
+                <div class="field-label">
+                  <span class="q-num">5</span>
+                  <span class="t-tw">自然度與聾人文化貼合度（1 = 機械生硬，5 = 貼近真實香港手語）</span>
+                  <span class="t-br"><br /></span>
+                  <span class="t-en">Naturalness &amp; Cultural Fidelity (1 = Robotic/foreign, 5 = Natural HKSL)</span>
+                </div>
+                <div class="likert-row" data-likert="naturalness">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">{n}</button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="rubric-block">
+                <label class="field-label" for="q-notes">
+                  <span class="t-tw">補充意見（選填：例如錯誤詞彙、空間位置、手指遮擋或臉部缺少語法訊號）</span>
+                  <span class="t-br"><br /></span>
+                  <span class="t-en">Qualitative Feedback Notes (Optional: sign errors, locus, hand occlusion, missing NMM)</span>
+                </label>
+                <textarea id="q-notes" rows="2" placeholder="Optional feedback for OpenDeaf researchers &amp; riggers..."></textarea>
+              </div>
+
+              <div id="form-error" class="form-error" role="alert" hidden></div>
+
+              <div class="btn-row" id="submit-row">
+                <button type="submit" class="btn btn-primary touch-btn" id="submit-clip-btn" style="width: 100%;">
+                  <span class="t-tw">提交盲測評分並揭示粵語原文</span>
+                  <span class="t-sep"> · </span>
+                  <span class="t-en">Submit Blind Rating &amp; Reveal Ground Truth</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Post-Submission Ground Truth Reveal Card -->
+            <div id="reveal-panel" class="reveal-panel" hidden>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+                <span class="pill pill-ok">✓ Blind Entry Locked · 盲測紀錄已鎖定</span>
+                <span class="mono muted" style="font-size: 0.78rem;" id="reveal-timestamp"></span>
+              </div>
+
+              <div class="reveal-gt-box">
+                <div class="muted" style="font-size: 0.82rem;">
+                  <span class="t-tw">揭示的粵語原文（僅於盲測提交後解鎖）</span>
+                  <span class="t-sep"> · </span>
+                  <span class="t-en">Revealed Cantonese Ground Truth</span>
+                </div>
+                <div class="reveal-cantonese" id="reveal-cantonese" lang="yue-Hant-HK"></div>
+                <div class="muted" style="font-size: 0.9rem;" id="reveal-gloss"></div>
+                <div style="margin-top: 0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                  <span class="pill pill-teal mono" id="reveal-status"></span>
+                  <span class="muted" style="font-size: 0.82rem;" id="reveal-aspect-note"></span>
+                </div>
+              </div>
+
+              <div style="margin-top: 0.9rem;">
+                <label class="field-label" for="post-reveal-match">
+                  <span class="t-tw">揭示後對照標記：您剛才的理解與原文相比？</span>
+                  <span class="t-sep"> / </span>
+                  <span class="t-en">Post-Reveal Self-Check vs. Ground Truth</span>
+                </label>
+                <select id="post-reveal-match" class="touch-input">
+                  <option value="unmarked">-- 選擇對照結果 / Select comparison --</option>
+                  <option value="exact_comprehension">完全相符 · Exact comprehension match</option>
+                  <option value="partial_comprehension">部分相符（漏掉細節）· Partial match (missed details)</option>
+                  <option value="missed_key_concept">關鍵詞彙無法辨認 · Missed key sign/concept</option>
+                  <option value="grammar_or_polarity_error">語法或極性有誤 · Grammar or polarity error</option>
+                  <option value="unreadable_handshape">手形模糊導致無法理解 · Unreadable handshape</option>
+                </select>
+              </div>
+
+              <div class="btn-row" style="margin-top: 1rem;">
+                <button type="button" class="btn btn-primary touch-btn" id="next-clip-btn" style="flex:1;">
+                  <span class="t-tw">前往下一段影片</span><span class="t-sep"> / </span><span class="t-en">Next Clip →</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Cryptographic SHA-256 Receipt Export -->
+    <section class="section section-subtle" id="receipt-section" style="padding: 2.2rem 0;">
+      <div class="container">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem;">
+            <div>
+              <p class="eyebrow">Cryptographically Verifiable Evaluation Receipt</p>
+              <h2 style="font-size: 1.35rem; margin-bottom: 0.35rem;">
+                <span class="t-tw">步驟 3：匯出 SHA-256 盲測收據（<code>opendeaf.deaf_blind_eval.v1</code>）</span>
+                <span class="t-br"><br /></span>
+                <span class="t-en">Step 3: Export SHA-256 Hashed JSON Receipt</span>
+              </h2>
+              <p class="muted" style="margin: 0; font-size: 0.9rem;">
+                <span class="t-tw">所有評分皆於您的瀏覽器本機以標準化 JSON 計算 SHA-256 雜湊值，無任何後端偷傳。收集多份獨立盲測收據後，即可彙整審核以邁向正式 <code>"human_or_deaf_validation": true</code>。</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Canonical JSON payload is hashed locally via Web Crypto SHA-256. Aggregate signed receipts from independent Deaf signers &amp; certified interpreters to certify formal human_or_deaf_validation.</span>
+              </p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary touch-btn" id="download-receipt-btn" disabled>
+                ⬇ 下載 JSON 收據 / Download Receipt
+              </button>
+              <button type="button" class="btn btn-secondary touch-btn" id="copy-receipt-btn" disabled>
+                複製 JSON / Copy
+              </button>
+              <button type="button" class="btn btn-secondary" id="reset-eval-btn" style="min-height: 48px;">
+                重設 / Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="hash-banner mono">
+            <span>SHA-256:</span>
+            <strong id="receipt-sha256">Submit at least 1 blind clip evaluation to compute canonical SHA-256 digest</strong>
+          </div>
+
+          <pre id="receipt-preview" style="margin-top: 0.9rem; max-height: 400px; overflow: auto;"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script id="eval-clips-data" type="application/json" set:html={JSON.stringify(blindClipsPayload)} />
+</BaseLayout>
+
+<script>
+  interface BlindClipConfig {
+    index: number;
+    blindCode: string;
+    blindLabelTw: string;
+    blindLabelEn: string;
+    srcB64: string;
+    posterB64: string;
+    gtCantoneseB64: string;
+    gtEnglishB64: string;
+    gtStandardTwB64: string;
+    intendedStatus: string;
+    aspectNoteTw: string;
+    aspectNoteEn: string;
+  }
+
+  interface ClipSubmission {
+    clip_code: string;
+    blind_comprehension_locked: true;
+    blind_submitted_utc: string;
+    blind_comprehension: string;
+    comprehension_confidence: string;
+    handshape_clarity_1_to_5: number;
+    facial_nmm_hksl_authenticity_1_to_5: number;
+    polarity_aspect_accuracy: string;
+    naturalness_cultural_fidelity_1_to_5: number;
+    notes: string;
+    playback_telemetry: {
+      replay_count: number;
+      speeds_used: number[];
+    };
+    revealed_ground_truth: {
+      cantonese_verbatim: string;
+      english_gloss: string;
+      intended_status: string;
+    };
+    post_reveal_self_check: string;
+  }
+
+  function decodeB64(b64: string): string {
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  // Canonical JSON with deterministic recursively sorted keys for reproducible SHA-256 digests
+  function canonicalStringify(value: unknown): string {
+    if (value === null || typeof value !== 'object') {
+      return JSON.stringify(value);
+    }
+    if (Array.isArray(value)) {
+      return `[${value.map((item) => canonicalStringify(item)).join(',')}]`;
+    }
+    const obj = value as Record<string, unknown>;
+    const keys = Object.keys(obj).sort();
+    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalStringify(obj[k])}`).join(',')}}`;
+  }
+
+  // Pure-JS SHA-256 fallback in case page is opened over an insecure non-localhost HTTP origin
+  function sha256Fallback(message: string): string {
+    const K = new Uint32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ]);
+    const bytes = new TextEncoder().encode(message);
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    const rotr = (x: number, n: number) => (x >>> n) | (x << (32 - n));
+
+    for (let i = 0; i < paddedLen; i += 64) {
+      for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+      for (let j = 16; j < 64; j++) {
+        const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+        const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let j = 0; j < 64; j++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((v) => v.toString(16).padStart(8, '0')).join('');
+  }
+
+  async function computeSha256(text: string): Promise<string> {
+    if (typeof crypto !== 'undefined' && crypto.subtle) {
+      try {
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      } catch {}
+    }
+    return sha256Fallback(text);
+  }
+
+  const STORAGE_KEY = 'opendeaf-blind-eval-v1';
+  const rawJson = document.getElementById('eval-clips-data')?.textContent || '[]';
+  const CLIPS: BlindClipConfig[] = JSON.parse(rawJson);
+
+  const evalRoot = document.querySelector<HTMLElement>('.eval-root')!;
+  const videoEl = document.getElementById('eval-video') as HTMLVideoElement;
+  const playBtn = document.getElementById('eval-play-btn') as HTMLButtonElement;
+  const replayBtn = document.getElementById('eval-replay-btn') as HTMLButtonElement;
+  const loopBtn = document.getElementById('eval-loop-btn') as HTMLButtonElement;
+  const scrubEl = document.getElementById('eval-scrub') as HTMLInputElement;
+  const timeEl = document.getElementById('eval-time') as HTMLElement;
+  const telemetryEl = document.getElementById('telemetry-readout') as HTMLElement;
+  const lockBadgeEl = document.getElementById('caption-lock-badge') as HTMLElement;
+  const shieldEl = document.getElementById('caption-shield') as HTMLElement;
+  const progressPillEl = document.getElementById('progress-pill') as HTMLElement;
+
+  const roleEl = document.getElementById('eval-role') as HTMLSelectElement;
+  const yearsEl = document.getElementById('eval-years') as HTMLSelectElement;
+  const aliasEl = document.getElementById('eval-alias') as HTMLInputElement;
+
+  const formEl = document.getElementById('rubric-form') as HTMLFormElement;
+  const compEl = document.getElementById('q-comprehension') as HTMLTextAreaElement;
+  const notesEl = document.getElementById('q-notes') as HTMLTextAreaElement;
+  const errorEl = document.getElementById('form-error') as HTMLElement;
+  const submitRowEl = document.getElementById('submit-row') as HTMLElement;
+  const revealPanelEl = document.getElementById('reveal-panel') as HTMLElement;
+  const revealTimestampEl = document.getElementById('reveal-timestamp') as HTMLElement;
+  const revealCantoneseEl = document.getElementById('reveal-cantonese') as HTMLElement;
+  const revealGlossEl = document.getElementById('reveal-gloss') as HTMLElement;
+  const revealStatusEl = document.getElementById('reveal-status') as HTMLElement;
+  const revealAspectEl = document.getElementById('reveal-aspect-note') as HTMLElement;
+  const postRevealSelectEl = document.getElementById('post-reveal-match') as HTMLSelectElement;
+  const nextClipBtn = document.getElementById('next-clip-btn') as HTMLButtonElement;
+
+  const shaEl = document.getElementById('receipt-sha256') as HTMLElement;
+  const receiptPreEl = document.getElementById('receipt-preview') as HTMLElement;
+  const downloadBtn = document.getElementById('download-receipt-btn') as HTMLButtonElement;
+  const copyBtn = document.getElementById('copy-receipt-btn') as HTMLButtonElement;
+  const resetBtn = document.getElementById('reset-eval-btn') as HTMLButtonElement;
+
+  const blobCache = new Map<number, string>();
+  const telemetry: Array<{ replays: number; speeds: Set<number> }> = CLIPS.map(() => ({
+    replays: 0,
+    speeds: new Set<number>([1]),
+  }));
+
+  let activeIdx = 0;
+  let currentRate = 1;
+  let scores: { handshape: number; nmm: number; naturalness: number } = {
+    handshape: 0,
+    nmm: 0,
+    naturalness: 0,
+  };
+  let submissions: Record<string, ClipSubmission> = {};
+  let latestReceiptJson = '';
+  let latestReceiptHash = '';
+
+  // Restore saved state from localStorage
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.submissions) submissions = parsed.submissions;
+      if (parsed.role) roleEl.value = parsed.role;
+      if (parsed.years) yearsEl.value = parsed.years;
+      if (typeof parsed.alias === 'string') aliasEl.value = parsed.alias;
+    }
+  } catch {}
+
+  function persist() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          role: roleEl.value,
+          years: yearsEl.value,
+          alias: aliasEl.value.trim(),
+          submissions,
+        }),
+      );
+    } catch {}
+  }
+
+  // Bilingual / TW / EN display mode switcher
+  document.querySelectorAll<HTMLButtonElement>('.mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      evalRoot.dataset.displayMode = btn.dataset.mode || 'bilingual';
+      document.querySelectorAll<HTMLButtonElement>('.mode-btn').forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
+  // Load clip as Blob URL so raw filename never leaks in DOM attributes
+  async function loadClipMedia(idx: number) {
+    const clip = CLIPS[idx];
+    const directSrc = decodeB64(clip.srcB64);
+    const directPoster = decodeB64(clip.posterB64);
+    videoEl.poster = directPoster;
+
+    if (blobCache.has(idx)) {
+      videoEl.src = blobCache.get(idx)!;
+    } else {
+      try {
+        const res = await fetch(directSrc);
+        if (res.ok) {
+          const blobUrl = URL.createObjectURL(await res.blob());
+          blobCache.set(idx, blobUrl);
+          if (activeIdx === idx) videoEl.src = blobUrl;
+        } else {
+          videoEl.src = directSrc;
+        }
+      } catch {
+        videoEl.src = directSrc;
+      }
+    }
+    videoEl.defaultPlaybackRate = currentRate;
+    videoEl.playbackRate = currentRate;
+    updatePlayBtn();
+    updateTelemetryDisplay();
+  }
+
+  function updatePlayBtn() {
+    playBtn.textContent = videoEl.paused ? '▶ 播放 / Play' : '⏸ 暫停 / Pause';
+  }
+
+  function updateTelemetryDisplay() {
+    const t = telemetry[activeIdx];
+    telemetryEl.textContent = `Replays: ${t.replays} · Speed: ${currentRate.toFixed(currentRate === 0.75 ? 2 : 1)}×`;
+  }
+
+  function syncLikertUI() {
+    (['handshape', 'nmm', 'naturalness'] as const).forEach((key) => {
+      const row = document.querySelector<HTMLElement>(`[data-likert="${key}"]`);
+      if (!row) return;
+      row.querySelectorAll<HTMLButtonElement>('.likert-btn').forEach((btn) => {
+        const active = Number(btn.dataset.score) === scores[key];
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    });
+  }
+
+  function setFormDisabled(disabled: boolean) {
+    compEl.disabled = disabled;
+    notesEl.disabled = disabled;
+    formEl.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((r) => (r.disabled = disabled));
+    formEl.querySelectorAll<HTMLButtonElement>('.likert-btn').forEach((b) => (b.disabled = disabled));
+    submitRowEl.hidden = disabled;
+  }
+
+  function selectClip(idx: number) {
+    activeIdx = idx;
+    const clip = CLIPS[idx];
+    const existing = submissions[clip.blindCode];
+
+    document.querySelectorAll<HTMLButtonElement>('[data-clip-tab]').forEach((tab) => {
+      const active = Number(tab.dataset.clipTab) === idx;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    errorEl.hidden = true;
+    loadClipMedia(idx);
+
+    if (existing) {
+      // Populate locked blind entry + show revealed ground truth
+      compEl.value = existing.blind_comprehension;
+      notesEl.value = existing.notes;
+      scores = {
+        handshape: existing.handshape_clarity_1_to_5,
+        nmm: existing.facial_nmm_hksl_authenticity_1_to_5,
+        naturalness: existing.naturalness_cultural_fidelity_1_to_5,
+      };
+      const confRadio = formEl.querySelector<HTMLInputElement>(
+        `input[name="confidence"][value="${existing.comprehension_confidence}"]`,
+      );
+      if (confRadio) confRadio.checked = true;
+      const polRadio = formEl.querySelector<HTMLInputElement>(
+        `input[name="polarity"][value="${existing.polarity_aspect_accuracy}"]`,
+      );
+      if (polRadio) polRadio.checked = true;
+      syncLikertUI();
+      setFormDisabled(true);
+
+      // Reveal ground truth panel
+      revealPanelEl.hidden = false;
+      revealTimestampEl.textContent = existing.blind_submitted_utc;
+      revealCantoneseEl.textContent = `「${existing.revealed_ground_truth.cantonese_verbatim}」`;
+      revealGlossEl.textContent = `${decodeB64(clip.gtStandardTwB64)} · ${existing.revealed_ground_truth.english_gloss}`;
+      revealStatusEl.textContent = existing.revealed_ground_truth.intended_status;
+      revealAspectEl.textContent = `${clip.aspectNoteTw} ${clip.aspectNoteEn}`;
+      postRevealSelectEl.value = existing.post_reveal_self_check || 'unmarked';
+
+      lockBadgeEl.className = 'pill pill-ok';
+      lockBadgeEl.textContent = `✓ ${clip.blindCode} Revealed · 已提交盲測並揭示原文`;
+      shieldEl.textContent = `「${existing.revealed_ground_truth.cantonese_verbatim}」 · ${existing.revealed_ground_truth.english_gloss}`;
+      nextClipBtn.hidden = idx >= CLIPS.length - 1;
+    } else {
+      // Fresh blind state
+      compEl.value = '';
+      notesEl.value = '';
+      scores = { handshape: 0, nmm: 0, naturalness: 0 };
+      const partialConf = formEl.querySelector<HTMLInputElement>('input[name="confidence"][value="partial"]');
+      if (partialConf) partialConf.checked = true;
+      formEl.querySelectorAll<HTMLInputElement>('input[name="polarity"]').forEach((r) => (r.checked = false));
+      syncLikertUI();
+      setFormDisabled(false);
+      revealPanelEl.hidden = true;
+
+      lockBadgeEl.className = 'pill pill-warn';
+      lockBadgeEl.textContent = '🔒 字幕已鎖定隱藏（盲測中） · CAPTIONS HIDDEN (BLIND)';
+      shieldEl.textContent = '原文與字幕於提交盲測後揭示 · Ground truth unlocks only after blind submission';
+    }
+  }
+
+  async function refreshReceipt() {
+    const entries = CLIPS.map((c) => submissions[c.blindCode]).filter(Boolean);
+    progressPillEl.textContent = `${entries.length} / ${CLIPS.length} Clips Rated`;
+
+    CLIPS.forEach((c, idx) => {
+      const badge = document.querySelector<HTMLElement>(`[data-clip-state="${idx}"]`);
+      if (!badge) return;
+      if (submissions[c.blindCode]) {
+        badge.className = 'step-state pill pill-ok';
+        badge.textContent = '✓ Rated · 已評分';
+      } else {
+        badge.className = 'step-state pill';
+        badge.textContent = 'Blind · 待評分';
+      }
+    });
+
+    if (entries.length === 0) {
+      latestReceiptJson = '';
+      latestReceiptHash = '';
+      shaEl.textContent = 'Submit at least 1 blind clip evaluation to compute canonical SHA-256 digest';
+      receiptPreEl.textContent = '// Complete clip evaluations above to generate a cryptographically hashed opendeaf.deaf_blind_eval.v1 receipt.';
+      downloadBtn.disabled = true;
+      copyBtn.disabled = true;
+      return;
+    }
+
+    const avg = (arr: number[]) => Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2));
+    const corePayload = {
+      schema: 'opendeaf.deaf_blind_eval.v1',
+      portal_url: 'https://opendeaf.ai/eval/',
+      protocol: 'caption_hidden_blind_comprehension',
+      source_model_human_or_deaf_validation: false,
+      contributes_to_human_or_deaf_validation: true,
+      evaluated_system: {
+        family: 'OpenDeaf1',
+        sign_language: 'HKSL',
+        nmm_reference: 'Sze (2022) HKSL Non-Manual Grammar',
+        motion_codec: 'OpenDeaf1-Motion-32M-Fast + OpenDeaf1-VAE-10M (30 FPS, 55-bone + 52 ARKit)',
+      },
+      evaluator: {
+        background: roleEl.value,
+        hksl_experience_years: yearsEl.value,
+        anonymous_alias: aliasEl.value.trim() || null,
+      },
+      summary: {
+        clips_completed: entries.length,
+        clips_total: CLIPS.length,
+        mean_handshape_clarity: avg(entries.map((e) => e.handshape_clarity_1_to_5)),
+        mean_facial_nmm_authenticity: avg(entries.map((e) => e.facial_nmm_hksl_authenticity_1_to_5)),
+        mean_naturalness_cultural_fidelity: avg(entries.map((e) => e.naturalness_cultural_fidelity_1_to_5)),
+      },
+      evaluations: entries,
+    };
+
+    const canonical = canonicalStringify(corePayload);
+    const digest = await computeSha256(canonical);
+    const fullReceipt = {
+      ...corePayload,
+      integrity: {
+        algorithm: 'SHA-256',
+        canonical_serialization: 'sorted-keys-utf8-json',
+        canonical_payload_sha256: digest,
+      },
+    };
+
+    latestReceiptHash = digest;
+    latestReceiptJson = JSON.stringify(fullReceipt, null, 2);
+    shaEl.textContent = digest;
+    receiptPreEl.textContent = latestReceiptJson;
+    downloadBtn.disabled = false;
+    copyBtn.disabled = false;
+  }
+
+  // Player controls
+  playBtn.addEventListener('click', () => {
+    if (videoEl.paused) {
+      videoEl.muted = true;
+      videoEl.play().catch(() => {});
+    } else {
+      videoEl.pause();
+    }
+  });
+
+  videoEl.addEventListener('click', () => playBtn.click());
+  videoEl.addEventListener('play', updatePlayBtn);
+  videoEl.addEventListener('pause', updatePlayBtn);
+
+  replayBtn.addEventListener('click', () => {
+    telemetry[activeIdx].replays += 1;
+    updateTelemetryDisplay();
+    videoEl.currentTime = 0;
+    videoEl.muted = true;
+    videoEl.play().catch(() => {});
+  });
+
+  loopBtn.addEventListener('click', () => {
+    videoEl.loop = !videoEl.loop;
+    loopBtn.setAttribute('aria-pressed', String(videoEl.loop));
+    loopBtn.classList.toggle('active-toggle', videoEl.loop);
+    loopBtn.textContent = videoEl.loop ? '⟳ 循環：開 / Loop: ON' : '⟳ 循環：關 / Loop: OFF';
+  });
+
+  videoEl.addEventListener('timeupdate', () => {
+    if (!Number.isFinite(videoEl.duration) || videoEl.duration <= 0) return;
+    scrubEl.max = String(videoEl.duration);
+    scrubEl.value = String(videoEl.currentTime);
+    timeEl.textContent = `${videoEl.currentTime.toFixed(1)} / ${videoEl.duration.toFixed(1)} s`;
+  });
+
+  scrubEl.addEventListener('input', () => {
+    videoEl.currentTime = scrubEl.valueAsNumber;
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-eval-speed]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentRate = Number(btn.dataset.evalSpeed || '1');
+      telemetry[activeIdx].speeds.add(currentRate);
+      videoEl.defaultPlaybackRate = currentRate;
+      videoEl.playbackRate = currentRate;
+      document.querySelectorAll<HTMLButtonElement>('[data-eval-speed]').forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      updateTelemetryDisplay();
+    });
+  });
+
+  // Clip tab navigation
+  document.querySelectorAll<HTMLButtonElement>('[data-clip-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => selectClip(Number(tab.dataset.clipTab || '0')));
+  });
+
+  // Likert buttons
+  (['handshape', 'nmm', 'naturalness'] as const).forEach((key) => {
+    const row = document.querySelector<HTMLElement>(`[data-likert="${key}"]`);
+    row?.querySelectorAll<HTMLButtonElement>('.likert-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scores[key] = Number(btn.dataset.score || '0');
+        syncLikertUI();
+      });
+    });
+  });
+
+  // Blind submit -> lock & reveal ground truth
+  formEl.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const comprehension = compEl.value.trim();
+    const confidence =
+      formEl.querySelector<HTMLInputElement>('input[name="confidence"]:checked')?.value || 'partial';
+    const polarity = formEl.querySelector<HTMLInputElement>('input[name="polarity"]:checked')?.value || '';
+
+    const missing: string[] = [];
+    if (!comprehension) missing.push('1. Free-form comprehension / 自由理解填寫');
+    if (scores.handshape < 1) missing.push('2. Handshape clarity (1–5) / 手形清晰度');
+    if (scores.nmm < 1) missing.push('3. Facial/NMM authenticity (1–5) / 臉部非手部語法');
+    if (!polarity) missing.push('4. Polarity & aspect accuracy / 極性與體貌準確度');
+    if (scores.naturalness < 1) missing.push('5. Naturalness & cultural fidelity (1–5) / 自然度');
+
+    if (missing.length > 0) {
+      errorEl.hidden = false;
+      errorEl.textContent = `請完成以下必填項目後再揭示原文 / Please complete before revealing ground truth: ${missing.join(' · ')}`;
+      return;
+    }
+
+    errorEl.hidden = true;
+    const clip = CLIPS[activeIdx];
+    const t = telemetry[activeIdx];
+
+    submissions[clip.blindCode] = {
+      clip_code: clip.blindCode,
+      blind_comprehension_locked: true,
+      blind_submitted_utc: new Date().toISOString(),
+      blind_comprehension: comprehension,
+      comprehension_confidence: confidence,
+      handshape_clarity_1_to_5: scores.handshape,
+      facial_nmm_hksl_authenticity_1_to_5: scores.nmm,
+      polarity_aspect_accuracy: polarity,
+      naturalness_cultural_fidelity_1_to_5: scores.naturalness,
+      notes: notesEl.value.trim(),
+      playback_telemetry: {
+        replay_count: t.replays,
+        speeds_used: Array.from(t.speeds).sort((a, b) => a - b),
+      },
+      revealed_ground_truth: {
+        cantonese_verbatim: decodeB64(clip.gtCantoneseB64),
+        english_gloss: decodeB64(clip.gtEnglishB64),
+        intended_status: clip.intendedStatus,
+      },
+      post_reveal_self_check: 'unmarked',
+    };
+
+    persist();
+    selectClip(activeIdx);
+    await refreshReceipt();
+  });
+
+  postRevealSelectEl.addEventListener('change', async () => {
+    const clip = CLIPS[activeIdx];
+    const entry = submissions[clip.blindCode];
+    if (!entry) return;
+    entry.post_reveal_self_check = postRevealSelectEl.value;
+    persist();
+    await refreshReceipt();
+  });
+
+  nextClipBtn.addEventListener('click', () => {
+    if (activeIdx < CLIPS.length - 1) selectClip(activeIdx + 1);
+  });
+
+  [roleEl, yearsEl, aliasEl].forEach((el) => {
+    el.addEventListener('change', () => {
+      persist();
+      refreshReceipt();
+    });
+    el.addEventListener('input', () => {
+      persist();
+      refreshReceipt();
+    });
+  });
+
+  downloadBtn.addEventListener('click', () => {
+    if (!latestReceiptJson) return;
+    const blob = new Blob([latestReceiptJson + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `opendeaf-blind-eval-${latestReceiptHash.slice(0, 8)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    if (!latestReceiptJson) return;
+    try {
+      await navigator.clipboard.writeText(latestReceiptJson);
+      copyBtn.textContent = '✓ 已複製 / Copied';
+      setTimeout(() => (copyBtn.textContent = '複製 JSON / Copy'), 1600);
+    } catch {}
+  });
+
+  resetBtn.addEventListener('click', async () => {
+    submissions = {};
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+    selectClip(0);
+    await refreshReceipt();
+  });
+
+  selectClip(0);
+  refreshReceipt();
+</script>
+
+<style>
+  .eval-root[data-display-mode='tw'] .t-en,
+  .eval-root[data-display-mode='tw'] .t-sep,
+  .eval-root[data-display-mode='tw'] .t-br {
+    display: none;
+  }
+
+  .eval-root[data-display-mode='en'] .t-tw,
+  .eval-root[data-display-mode='en'] .t-sep,
+  .eval-root[data-display-mode='en'] .t-br {
+    display: none;
+  }
+
+  .eval-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .mode-btn {
+    min-height: 42px;
+    padding: 0.45rem 0.85rem;
+    border: none;
+    border-right: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-weight: 650;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  .mode-btn:last-child {
+    border-right: none;
+  }
+
+  .mode-btn.active {
+    background: var(--teal);
+    color: #ffffff;
+  }
+
+  .touch-input {
+    min-height: 48px;
+    font-size: 0.96rem;
+  }
+
+  .touch-btn {
+    min-height: 48px;
+    font-size: 0.95rem;
+  }
+
+  .clip-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .step-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .step-tab.active {
+    border-color: var(--teal);
+    background: color-mix(in srgb, var(--teal-soft) 55%, var(--surface));
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .studio-player-card {
+    position: sticky;
+    top: 80px;
+  }
+
+  .player-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .blind-stage {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--line-strong);
+    background: #10151a;
+  }
+
+  .blind-stage video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 13;
+    max-height: 540px;
+    margin: 0 auto;
+    cursor: pointer;
+  }
+
+  .caption-shield {
+    padding: 0.72rem 0.95rem;
+    background: var(--surface-subtle);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .studio-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 0.95rem;
+  }
+
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .active-toggle {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .scrub-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .scrub-row input {
+    flex: 1;
+    height: 36px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+
+  .speed-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .speed-pills {
+    display: inline-flex;
+    gap: 0.45rem;
+  }
+
+  .touch-speed {
+    min-width: 64px;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .touch-speed.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+  }
+
+  .rubric-block {
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rubric-block:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0;
+  }
+
+  .q-num {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 0.45rem;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .likert-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .likert-btn {
+    min-height: 50px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .likert-btn:hover:not(:disabled) {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .likert-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+  }
+
+  .likert-btn:disabled {
+    opacity: 0.72;
+    cursor: default;
+  }
+
+  .radio-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .choice-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 46px;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .choice-pill input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--teal);
+  }
+
+  .form-error {
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--danger-bg);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .reveal-panel {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 2px solid var(--ok-border);
+  }
+
+  .reveal-gt-box {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+  }
+
+  .reveal-cantonese {
+    font-size: 1.5rem;
+    font-weight: 760;
+    color: var(--ink);
+    margin: 0.25rem 0;
+  }
+
+  .hash-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--teal-soft);
+    border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
+    font-size: 0.84rem;
+    word-break: break-all;
+    color: var(--teal);
+  }
+
+  @media (max-width: 920px) {
+    .studio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .studio-player-card {
+      position: static;
+    }
+
+    .clip-stepper {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

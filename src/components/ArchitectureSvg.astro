@@ -1,0 +1,280 @@
+---
+import type { SiteLang } from '@/data/models';
+
+interface Props {
+  lang: SiteLang;
+}
+
+const { lang } = Astro.props;
+
+const labels = {
+  en: {
+    aria: 'OpenDeaf1 decoupled architecture diagram from multimodal input through Thinker semantic planner, 4-step Shortcut CFM DiT, and 6-group MotionVAE to 3D 55-bone and 52-blendshape sign language output',
+    kicker: 'OPENDEAF1 ARCHITECTURE · THINKER (SEMANTICS) → TALKER (CONTINUOUS 3D MOTION)',
+    inTitle: 'Input',
+    in1: 'Cantonese Text',
+    in2: 'Live Speech (ASR)',
+    in3: 'Official PDF / HTML',
+    in4: '+ Rational Numerals',
+    s1Tag: '1. SEMANTIC PLANNER',
+    s1Title: 'OpenDeaf Thinker',
+    s1Sub: '0.8B · 4B · 35B-A3B',
+    s1a: '6-Way Status & Polarity',
+    s1b: 'Actor → Recipient Roles',
+    s1c: 'HKSL Non-Manual Grammar',
+    bridge1: 'Layer-24',
+    bridge2: '128-D State',
+    s2Tag: '2. MOTION GENERATOR',
+    s2Title: 'Shortcut CFM DiT',
+    s2Sub: '32M · 4 ODE Steps',
+    s2a: 'Frozen Duration Head',
+    s2b: '112-D Motion Latents',
+    s2c: '36.5 ms · 17.25 ms (Mac)',
+    s3Tag: '3. 3D CODEC',
+    s3Title: '6-Group VAE',
+    s3Sub: '10M · 30 FPS',
+    s3a: '55-Bone Body & Hands',
+    s3b: '52 ARKit Blendshapes',
+    s3c: '6.17 ms · 0.0 mm Clip',
+    foot: 'Shared 248,077-token vocabulary across all tiers · Single SHA-256 verified .opendeaf offline package (588.11 MB).',
+    caption:
+      'Figure 1. Decoupled OpenDeaf1 pipeline. Semantic reasoning and discourse planning run inside a vision-stripped Qwen backbone, feeding continuous Layer-24 hidden states and an explicit 128-D discourse state into a 4-step Shortcut CFM DiT and 6-group 3D MotionVAE.',
+  },
+  'zh-TW': {
+    aria: 'OpenDeaf1 解耦系統架構圖：從多模態輸入經過語義規劃器、4 步流匹配 3D 動作生成器與 6 分組 MotionVAE，輸出 55 骨與 52 臉部表情 3D 手語',
+    kicker: 'OPENDEAF1 架構 · 語義規劃器（THINKER）→ 連續 3D 動作生成（TALKER）',
+    inTitle: '多模態輸入',
+    in1: '粵語／中文文字',
+    in2: '即時語音（ASR）',
+    in3: '官方 PDF / HTML',
+    in4: '＋精確有理數解析',
+    s1Tag: '1. 語義規劃層',
+    s1Title: 'OpenDeaf Thinker',
+    s1Sub: '0.8B · 4B · 35B-A3B',
+    s1a: '6 類語法狀態與極性',
+    s1b: '施事 → 受事方向角色',
+    s1c: '香港手語非手部語法',
+    bridge1: '第 24 層特徵',
+    bridge2: '128 維狀態',
+    s2Tag: '2. 3D 動作生成',
+    s2Title: 'Shortcut CFM DiT',
+    s2Sub: '32M · 僅 4 步 ODE',
+    s2a: '凍結時長預測頭',
+    s2b: '112 維連續動作潛空間',
+    s2c: '36.5 ms · 17.25 ms (Mac)',
+    s3Tag: '3. 3D 解碼器',
+    s3Title: '6 分組 MotionVAE',
+    s3Sub: '10M · 30 FPS',
+    s3a: '55 骨軀幹與手指',
+    s3b: '52 維 ARKit 臉部',
+    s3c: '6.17 ms · 0.0 mm 穿模',
+    foot: '全家族共享一致的 248,077 詞表 · 單一 SHA-256 驗證 .opendeaf 離線封裝檔（588.11 MB）。',
+    caption:
+      '圖 1. OpenDeaf1 解耦管線。語義理解與語篇規劃由移除視覺塔的 Qwen 骨幹負責，同時向 4 步 Shortcut 流匹配 DiT 與 6 分組 MotionVAE 注入第 24 層隱藏表徵與顯式 128 維語篇狀態向量。',
+  },
+  'zh-CN': {
+    aria: 'OpenDeaf1 解耦系统架构图：从多模态输入经过语义规划器、4 步流匹配 3D 动作生成器与 6 分组 MotionVAE，输出 55 骨与 52 面部表情 3D 手语',
+    kicker: 'OPENDEAF1 架构 · 语义规划器（THINKER）→ 连续 3D 动作生成（TALKER）',
+    inTitle: '多模态输入',
+    in1: '粤语／中文文字',
+    in2: '实时语音（ASR）',
+    in3: '官方 PDF / HTML',
+    in4: '＋精确有理数解析',
+    s1Tag: '1. 语义规划层',
+    s1Title: 'OpenDeaf Thinker',
+    s1Sub: '0.8B · 4B · 35B-A3B',
+    s1a: '6 类语法状态与极性',
+    s1b: '施事 → 受事方向角色',
+    s1c: '香港手语非手部语法',
+    bridge1: '第 24 层特征',
+    bridge2: '128 维状态',
+    s2Tag: '2. 3D 动作生成',
+    s2Title: 'Shortcut CFM DiT',
+    s2Sub: '32M · 仅 4 步 ODE',
+    s2a: '冻结时长预测头',
+    s2b: '112 维连续动作潜空间',
+    s2c: '36.5 ms · 17.25 ms (Mac)',
+    s3Tag: '3. 3D 解码器',
+    s3Title: '6 分组 MotionVAE',
+    s3Sub: '10M · 30 FPS',
+    s3a: '55 骨躯干与手指',
+    s3b: '52 维 ARKit 面部',
+    s3c: '6.17 ms · 0.0 mm 穿模',
+    foot: '全家族共享一致的 248,077 词表 · 单一 SHA-256 校验 .opendeaf 离线安装包（588.11 MB）。',
+    caption:
+      '图 1. OpenDeaf1 解耦管线。语义理解与语篇规划由移除视觉塔的 Qwen 主干负责，同时向 4 步 Shortcut 流匹配 DiT 与 6 分组 MotionVAE 注入第 24 层隐藏表征与显式 128 维语篇状态向量。',
+  },
+}[lang];
+
+const markerPrefix = lang === 'zh-TW' ? 'tw' : lang === 'zh-CN' ? 'cn' : 'en';
+---
+
+<figure style="margin: 1.75rem 0;">
+  <svg
+    viewBox="0 0 720 232"
+    width="100%"
+    role="img"
+    aria-label={labels.aria}
+    style="display:block; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface-subtle);"
+  >
+    <defs>
+      <marker
+        id={`od-arr-${markerPrefix}`}
+        viewBox="0 0 10 10"
+        refX="8.5"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)" />
+      </marker>
+      <marker
+        id={`od-arr-teal-${markerPrefix}`}
+        viewBox="0 0 10 10"
+        refX="8.5"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)" />
+      </marker>
+    </defs>
+
+    <text x="20" y="24" fill="var(--muted)" font-size="10.5" font-family="var(--mono)" letter-spacing="0.04em">
+      {labels.kicker}
+    </text>
+
+    <rect x="20" y="54" width="118" height="122" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2" />
+    <text x="79" y="82" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650" font-family="var(--sans)">
+      {labels.inTitle}
+    </text>
+    <text x="79" y="104" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--sans)">
+      {labels.in1}
+    </text>
+    <text x="79" y="121" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--sans)">
+      {labels.in2}
+    </text>
+    <text x="79" y="138" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--sans)">
+      {labels.in3}
+    </text>
+    <text x="79" y="159" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-family="var(--mono)">
+      {labels.in4}
+    </text>
+
+    <line
+      x1="138"
+      y1="115"
+      x2="164"
+      y2="115"
+      stroke="var(--muted)"
+      stroke-width="1.5"
+      marker-end={`url(#od-arr-${markerPrefix})`}
+    />
+
+    <rect x="168" y="42" width="168" height="146" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5" />
+    <text x="252" y="64" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="600" font-family="var(--mono)">
+      {labels.s1Tag}
+    </text>
+    <text x="252" y="84" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="650" font-family="var(--sans)">
+      {labels.s1Title}
+    </text>
+    <text x="252" y="102" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--mono)">
+      {labels.s1Sub}
+    </text>
+    <line x1="184" y1="114" x2="320" y2="114" stroke="var(--line)" stroke-width="1" />
+    <text x="252" y="133" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s1a}
+    </text>
+    <text x="252" y="150" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s1b}
+    </text>
+    <text x="252" y="167" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s1c}
+    </text>
+
+    <line
+      x1="336"
+      y1="88"
+      x2="394"
+      y2="88"
+      stroke="var(--teal)"
+      stroke-width="1.5"
+      marker-end={`url(#od-arr-teal-${markerPrefix})`}
+    />
+    <text x="365" y="79" text-anchor="middle" fill="var(--teal)" font-size="8.5" font-family="var(--mono)">
+      {labels.bridge1}
+    </text>
+
+    <line
+      x1="336"
+      y1="142"
+      x2="394"
+      y2="142"
+      stroke="var(--teal)"
+      stroke-width="1.5"
+      marker-end={`url(#od-arr-teal-${markerPrefix})`}
+    />
+    <text x="365" y="133" text-anchor="middle" fill="var(--teal)" font-size="8.5" font-family="var(--mono)">
+      {labels.bridge2}
+    </text>
+
+    <rect x="398" y="42" width="142" height="146" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2" />
+    <text x="469" y="64" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="600" font-family="var(--mono)">
+      {labels.s2Tag}
+    </text>
+    <text x="469" y="84" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650" font-family="var(--sans)">
+      {labels.s2Title}
+    </text>
+    <text x="469" y="102" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--mono)">
+      {labels.s2Sub}
+    </text>
+    <line x1="412" y1="114" x2="526" y2="114" stroke="var(--line)" stroke-width="1" />
+    <text x="469" y="133" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s2a}
+    </text>
+    <text x="469" y="150" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s2b}
+    </text>
+    <text x="469" y="169" text-anchor="middle" fill="var(--teal)" font-size="9" font-family="var(--mono)">
+      {labels.s2c}
+    </text>
+
+    <line
+      x1="540"
+      y1="115"
+      x2="564"
+      y2="115"
+      stroke="var(--muted)"
+      stroke-width="1.5"
+      marker-end={`url(#od-arr-${markerPrefix})`}
+    />
+
+    <rect x="568" y="42" width="132" height="146" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2" />
+    <text x="634" y="64" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="600" font-family="var(--mono)">
+      {labels.s3Tag}
+    </text>
+    <text x="634" y="84" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="650" font-family="var(--sans)">
+      {labels.s3Title}
+    </text>
+    <text x="634" y="102" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--mono)">
+      {labels.s3Sub}
+    </text>
+    <line x1="582" y1="114" x2="686" y2="114" stroke="var(--line)" stroke-width="1" />
+    <text x="634" y="133" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s3a}
+    </text>
+    <text x="634" y="150" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--sans)">
+      {labels.s3b}
+    </text>
+    <text x="634" y="169" text-anchor="middle" fill="var(--teal)" font-size="9" font-family="var(--mono)">
+      {labels.s3c}
+    </text>
+
+    <text x="20" y="214" fill="var(--muted)" font-size="10" font-family="var(--sans)">
+      {labels.foot}
+    </text>
+  </svg>
+  <figcaption style="font-size:0.88rem; color:var(--muted); margin-top:0.6rem;">{labels.caption}</figcaption>
+</figure>

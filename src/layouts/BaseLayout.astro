@@ -1,0 +1,232 @@
+---
+import '@/styles/global.css';
+import type { SiteLang } from '@/data/models';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: SiteLang;
+  currentPath: string;
+  showLangSwitcher?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang = 'en',
+  currentPath,
+  showLangSwitcher = false,
+} = Astro.props;
+
+const htmlLang = lang === 'zh-TW' ? 'zh-Hant-TW' : lang === 'zh-CN' ? 'zh-Hans-CN' : 'en';
+const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '/';
+
+const navLabels = {
+  en: {
+    overview: 'Models',
+    api: 'API & Playground',
+    enterprise: 'Enterprise',
+    charter: 'Data Charter',
+    eval: 'Deaf Blind Eval',
+    skip: 'Skip to content',
+    footerTagline: 'Open-weights 3D sign language foundation models — private, inspectable, built to be co-designed with Deaf signers.',
+    footerPlatform: 'Platform',
+    footerModels: 'Open Weights',
+    footerGovernance: 'Accountability',
+  },
+  'zh-TW': {
+    overview: '模型總覽',
+    api: 'API 與測試',
+    enterprise: '機構隔離部署',
+    charter: '資料倫理憲章',
+    eval: '聾人盲測平台',
+    skip: '跳至主要內容',
+    footerTagline: '開源權重 3D 手語基礎模型——保護隱私、全程可檢驗，並以與聾人社群共創為核心。',
+    footerPlatform: '平台導覽',
+    footerModels: '開源模型',
+    footerGovernance: '透明與問責',
+  },
+  'zh-CN': {
+    overview: '模型总览',
+    api: 'API 与测试',
+    enterprise: '机构隔离部署',
+    charter: '数据伦理宪章',
+    eval: '聋人盲测平台',
+    skip: '跳至主要内容',
+    footerTagline: '开源权重 3D 手语基础模型——保护隐私、全程可审计，致力于与聋人社区共同设计。',
+    footerPlatform: '平台导航',
+    footerModels: '开源模型',
+    footerGovernance: '透明与问责',
+  },
+}[lang];
+
+const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath === '/zh-cn/';
+---
+
+<!doctype html>
+<html lang={htmlLang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('opendeaf-theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{navLabels.skip}</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={homeHref} aria-label="opendeaf.ai home">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--teal)" />
+            <circle cx="32" cy="32" r="20" stroke="#FAF9F6" stroke-width="3.2" opacity="0.28" />
+            <path
+              d="M22 39V25.5C22 23.5 23.6 22 25.5 22C27.4 22 29 23.5 29 25.5V31M29 24.5V22.5C29 20.6 30.6 19 32.5 19C34.4 19 36 20.6 36 22.5V31M36 25.5C36 23.6 37.6 22 39.5 22C41.4 22 43 23.6 43 25.5V37.5C43 43.3 38.3 48 32.5 48C26.7 48 22 43.3 22 37.5V35"
+              stroke="#FAF9F6"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>opendeaf.ai</span>
+          <span class="brand-badge">OpenDeaf1</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href={homeHref} aria-current={isHome ? 'page' : undefined}>{navLabels.overview}</a>
+          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>{navLabels.api}</a>
+          <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
+            {navLabels.enterprise}
+          </a>
+          <a href="/charter/" aria-current={currentPath === '/charter/' ? 'page' : undefined}>
+            {navLabels.charter}
+          </a>
+          <a
+            class="nav-eval"
+            href="/eval/"
+            aria-current={currentPath === '/eval/' ? 'page' : undefined}
+          >
+            {navLabels.eval}
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          {showLangSwitcher && (
+            <nav class="lang-switcher" aria-label="Language switcher">
+              <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+              <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+              <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+            </nav>
+          )}
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle-btn"
+            aria-label="Toggle light and dark theme"
+          >
+            <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+            <span id="theme-toggle-text">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>opendeaf.ai</h4>
+            <p style="margin: 0 0 0.85rem;">{navLabels.footerTagline}</p>
+            <span class="pill pill-warn">"human_or_deaf_validation": false</span>
+          </div>
+          <div>
+            <h4>{navLabels.footerPlatform}</h4>
+            <ul>
+              <li><a href="/">English (/)</a></li>
+              <li><a href="/zh-tw/">繁體中文 (/zh-tw/)</a></li>
+              <li><a href="/zh-cn/">简体中文 (/zh-cn/)</a></li>
+              <li><a href="/api/">API &amp; Playground (/api/)</a></li>
+              <li><a href="/enterprise/">Enterprise Air-Gapped (/enterprise/)</a></li>
+              <li><a href="/charter/">Deaf Data Charter (/charter/)</a></li>
+              <li><a href="/eval/">Deaf Blind Eval (/eval/)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>{navLabels.footerModels}</h4>
+            <ul>
+              <li><a href="/#models">OpenDeaf1-0.8B (588 MB Offline)</a></li>
+              <li><a href="/#models">OpenDeaf1-4B (Live Bridge)</a></li>
+              <li><a href="/#models">OpenDeaf1-35B-A3B Pro</a></li>
+              <li><a href="/#models">OpenDeaf1-Motion-32M-Fast</a></li>
+              <li><a href="/#models">OpenDeaf1-VAE-10M</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>{navLabels.footerGovernance}</h4>
+            <ul>
+              <li><a href="/#benchmarks">Zero-Overlap Scoreboard</a></li>
+              <li><a href="/enterprise/#guardrails">V1–V6 Fail-Closed Guardrails</a></li>
+              <li><a href="/enterprise/#pcpd">HK PCPD Privacy Architecture</a></li>
+              <li><a href="/charter/">Skeleton-Only Data Charter</a></li>
+              <li><a href="/eval/">SHA-256 Blind Eval Receipts</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            Code &amp; document verifier: Apache-2.0 clean-room · Upstream training datasets carry item-level provenance licenses.
+          </span>
+          <span class="mono">OpenDeaf1 · Dec 2026 · Assistive Research Preview</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle-btn');
+        var icon = document.getElementById('theme-toggle-icon');
+        var text = document.getElementById('theme-toggle-text');
+        if (!btn) return;
+        function sync() {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          if (icon) icon.textContent = current === 'dark' ? '☾' : '☀';
+          if (text) text.textContent = current === 'dark' ? 'Dark' : 'Light';
+          btn.setAttribute('aria-pressed', String(current === 'dark'));
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('opendeaf-theme', next);
+          } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>
