@@ -1,10 +1,7 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import ArchitectureSvg from '@/components/ArchitectureSvg.astro';
-import BenchmarkChartSvg from '@/components/BenchmarkChartSvg.astro';
-import VideoShowcase from '@/components/VideoShowcase.astro';
+import LandingLayout from '@/layouts/LandingLayout.astro';
 import { LANDING_COPY } from '@/data/landing-copy';
-import { MODEL_FAMILY, MOTION_STACK, SEALED_SCOREBOARD, type SiteLang } from '@/data/models';
+import type { SiteLang } from '@/data/models';
 
 interface Props {
   lang: SiteLang;
@@ -13,281 +10,629 @@ interface Props {
 
 const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
+const defaultPhrase = copy.phrases[0];
+const defaultGrammar = copy.grammarCases[0];
+const quickstartSnippet = `from opendeaf import OpenDeafModel
+
+model = OpenDeafModel.from_pretrained("OpenDeaf/OpenDeaf1-0.8B")
+motion = model.sign("我想食豆腐花")  # 55-bone rot6d + ARKit-52 @ 30 FPS`;
 ---
 
-<BaseLayout
-  title={copy.pageTitle}
-  description={copy.pageDesc}
-  lang={lang}
-  currentPath={currentPath}
-  showLangSwitcher={true}
->
-  <!-- Hero Section -->
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h1 style="max-width: 24ch;">{copy.heroTitle}</h1>
-      <p class="lead">{copy.heroLead}</p>
+<LandingLayout lang={lang} currentPath={currentPath}>
+  <!-- ======================================================================
+       CHAPTER 1: CINEMA RUNWAY HERO (OBSIDIAN DARK #08080A)
+       ====================================================================== -->
+  <section class="hero-cinema" id="hero" data-polarity="dark">
+    <canvas id="hero-kinematic-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
-      <div class="btn-row" style="margin-bottom: 1.75rem;">
-        <a class="btn btn-primary" href="/eval/">{copy.heroCtaEval}</a>
-        <a class="btn btn-secondary" href="/api/">{copy.heroCtaApi}</a>
-        <a class="btn btn-secondary" href="#models">{copy.heroCtaModels}</a>
-      </div>
-
-      <div class="honest-banner" role="status">
-        <div>
-          <code>"human_or_deaf_validation": false</code>
-          <span style="margin-left: 0.55rem;">{copy.honestBannerText}</span>
-        </div>
-        <a href="/eval/" style="font-weight: 680; white-space: nowrap;">{copy.honestBannerLink}</a>
-      </div>
-
-      <div class="grid-4" style="margin-top: 1.75rem;">
-        {copy.highlights.map((item) => (
-          <div class="card">
-            <div class="stat-value">{item.value}</div>
-            <div style="font-weight: 680; font-size: 0.94rem; margin-bottom: 0.35rem;">{item.label}</div>
-            <p class="muted" style="margin: 0; font-size: 0.85rem; line-height: 1.55;">{item.detail}</p>
+    <div class="shell">
+      <div class="hero-grid">
+        <!-- Left: Monumental Display Typography & Key Metrics -->
+        <div class="hero-copy">
+          <div class="kicker">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{copy.hero.kicker}</span>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
-  <!-- Linguistic Motivation -->
-  <section class="section section-subtle">
-    <div class="container">
-      <h2>{copy.contrastHeading}</h2>
-      <p class="lead" style="margin-bottom: 1.1rem;">{copy.contrastIntro}</p>
+          <h1 class="hero-title">
+            {copy.hero.titleLine1}<br />{copy.hero.titleLine2}
+          </h1>
 
-      <div class="contrast-pair">
-        <div class="contrast-card">
-          <span class="pill pill-teal">{copy.contrastNotYetLabel}</span>
-          <p class="contrast-quote" lang="yue-Hant-HK">{copy.contrastNotYetQuote}</p>
-          <p class="muted" style="margin: 0; font-size: 0.92rem;">{copy.contrastNotYetMeaning}</p>
-        </div>
-        <div class="contrast-card">
-          <span class="pill pill-accent">{copy.contrastNegatedLabel}</span>
-          <p class="contrast-quote" lang="yue-Hant-HK">{copy.contrastNegatedQuote}</p>
-          <p class="muted" style="margin: 0; font-size: 0.92rem;">{copy.contrastNegatedMeaning}</p>
-        </div>
-      </div>
+          <p class="hero-sub">{copy.hero.subhead}</p>
 
-      <p class="muted" style="margin: 0.75rem 0 0; max-width: 78ch; font-size: 0.95rem;">
-        {copy.contrastFootnote}
-      </p>
-    </div>
-  </section>
-
-  <!-- Live 3D Signing Showcase -->
-  <section class="section" id="demos">
-    <div class="container">
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem;">
-        <div>
-          <p class="eyebrow">{copy.videoSectionEyebrow}</p>
-          <h2 style="margin-bottom: 0.45rem;">{copy.videoSectionTitle}</h2>
-          <p class="muted" style="margin: 0; max-width: 72ch;">{copy.videoSectionDesc}</p>
-        </div>
-        <a class="btn btn-primary" href="/eval/">{copy.videoSectionEvalCta}</a>
-      </div>
-
-      <VideoShowcase lang={lang} />
-    </div>
-  </section>
-
-  <!-- Architecture -->
-  <section class="section section-subtle" id="architecture">
-    <div class="container">
-      <p class="eyebrow">{copy.archEyebrow}</p>
-      <h2>{copy.archTitle}</h2>
-      <p class="lead">{copy.archLead}</p>
-
-      <ArchitectureSvg lang={lang} />
-
-      <div class="grid-3" style="margin-top: 1.4rem;">
-        {copy.archPoints.map((pt) => (
-          <div class="card">
-            <h3>{pt.title}</h3>
-            <p class="muted" style="margin: 0; font-size: 0.92rem;">{pt.body}</p>
+          <div class="hero-actions">
+            <a class="btn-rect btn-rect--solid" href="#models">{copy.hero.ctaPrimary}</a>
+            <a class="btn-rect" href="#mission">{copy.hero.ctaSecondary}</a>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
-  <!-- Model Family Download Matrix -->
-  <section class="section" id="models">
-    <div class="container">
-      <p class="eyebrow">{copy.modelsEyebrow}</p>
-      <h2>{copy.modelsTitle}</h2>
-      <p class="lead">{copy.modelsLead}</p>
+          <a class="hero-eval-link" href="/eval/">{copy.hero.ctaEval}</a>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>{copy.modelsHeaders.model}</th>
-              <th>{copy.modelsHeaders.role}</th>
-              <th>{copy.modelsHeaders.params}</th>
-              <th>{copy.modelsHeaders.hardware}</th>
-              <th class="num">{copy.modelsHeaders.size}</th>
-              <th>{copy.modelsHeaders.latency}</th>
-              <th>{copy.modelsHeaders.metrics}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MODEL_FAMILY.map((m) => (
-              <tr class:list={[{ 'row-highlight': m.highlight }]}>
-                <td>
-                  <strong>{m.name}</strong>
-                  <div class="mono muted" style="font-size: 0.76rem; margin-top: 0.2rem;">{m.hfRepo}</div>
-                </td>
-                <td>{m.role[lang]}</td>
-                <td class="mono" style="font-size: 0.83rem;">{m.activeParams}</td>
-                <td>{m.hardware[lang]}</td>
-                <td class="num"><strong>{m.packageSize}</strong></td>
-                <td style="font-size: 0.85rem;">{m.latency[lang]}</td>
-                <td style="font-size: 0.84rem;">
-                  <div><strong>{m.cantStatusCant}</strong> Cant · <strong>{m.lang60Status}</strong></div>
-                  <div class="muted">Directed F1: <code>{m.directedEventF1}</code></div>
-                </td>
-              </tr>
+          <div class="hero-pills" aria-label="Key technical specifications">
+            {copy.hero.pills.map((pill) => (
+              <span class="hero-pill">{pill}</span>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </div>
 
-      <p class="muted" style="font-size: 0.86rem; margin: 0.85rem 0 2rem;">{copy.bundleNote}</p>
-
-      <h3 style="margin-bottom: 0.8rem;">{copy.motionSubheading}</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>{copy.motionHeaders.component}</th>
-              <th>{copy.motionHeaders.params}</th>
-              <th>{copy.motionHeaders.coreml}</th>
-              <th>{copy.motionHeaders.latency}</th>
-              <th>{copy.motionHeaders.metrics}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MOTION_STACK.map((c) => (
-              <tr>
-                <td>
-                  <strong>{c.name}</strong>
-                  <div class="mono muted" style="font-size: 0.76rem; margin-top: 0.2rem;">{c.hfRepo}</div>
-                </td>
-                <td>{c.params}</td>
-                <td class="mono" style="font-size: 0.82rem;">{c.coremlPackage}</td>
-                <td class="mono" style="font-size: 0.82rem;">
-                  {c.sparkLatency}
-                  <div class="muted">{c.coremlLatency}</div>
-                </td>
-                <td style="font-size: 0.86rem;">{c.keyMetric[lang]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sealed Benchmark Scoreboard -->
-  <section class="section section-subtle" id="benchmarks">
-    <div class="container">
-      <p class="eyebrow">{copy.benchEyebrow}</p>
-      <h2>{copy.benchTitle}</h2>
-      <p class="lead">{copy.benchLead}</p>
-
-      <BenchmarkChartSvg lang={lang} />
-
-      <div class="table-wrap" style="margin-top: 1.5rem;">
-        <table>
-          <thead>
-            <tr>
-              <th>{copy.benchHeaders.model}</th>
-              <th class="num">{copy.benchHeaders.cantOrig}</th>
-              <th class="num">{copy.benchHeaders.cantCant}</th>
-              <th class="num">{copy.benchHeaders.cantBoth}</th>
-              <th class="num">{copy.benchHeaders.lang60}</th>
-              <th class="num">{copy.benchHeaders.natural}</th>
-              <th class="num">{copy.benchHeaders.spokenF1}</th>
-              <th class="num">{copy.benchHeaders.directedF1}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {SEALED_SCOREBOARD.map((r) => (
-              <tr class:list={[{ 'row-highlight': r.highlight }]}>
-                <td>
-                  {r.isOpenDeaf ? <strong>{r.model}</strong> : <span class="muted">{r.model}</span>}
-                </td>
-                <td class="num">{r.cantOrig}</td>
-                <td class="num">{r.cantCant}</td>
-                <td class="num">{r.isOpenDeaf ? <strong>{r.cantBoth}</strong> : r.cantBoth}</td>
-                <td class="num">{r.lang60}</td>
-                <td class="num">{r.natural}</td>
-                <td class="num">{r.spokenF1}</td>
-                <td class="num">{r.isOpenDeaf ? <strong>{r.directedF1}</strong> : r.directedF1}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3-Layer Open-Core Strategy -->
-  <section class="section" id="open-core">
-    <div class="container">
-      <p class="eyebrow">{copy.openCoreEyebrow}</p>
-      <h2>{copy.openCoreTitle}</h2>
-      <p class="lead">{copy.openCoreLead}</p>
-
-      <div class="grid-3">
-        {copy.layers.map((layer) => (
-          <article class:list={['card', { 'card-highlight': layer.featured }]} style="display:flex; flex-direction:column; gap:0.85rem;">
-            <div>
-              <span class:list={['pill', layer.featured ? 'pill-teal' : '']}>{layer.badge}</span>
+        <!-- Right: Front-and-Center Playable Real 3D HKSL Demo Stage -->
+        <div class="demo-stage" data-hero-stage>
+          <div class="stage-hud">
+            <div class="stage-hud-left">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>{copy.hero.stageHud}</span>
             </div>
-            <div>
-              <h3 style="margin-bottom: 0.25rem;">{layer.title}</h3>
-              <div class="mono" style="font-size: 1rem; font-weight: 700; color: var(--teal);">{layer.price}</div>
-            </div>
-            <p class="muted" style="margin: 0; font-size: 0.91rem;">{layer.desc}</p>
-            <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.88rem; color: var(--ink-soft); display:flex; flex-direction:column; gap:0.4rem; flex:1;">
-              {layer.bullets.map((b) => (
-                <li>{b}</li>
-              ))}
-            </ul>
-            <div>
-              <a
-                class:list={['btn', layer.featured ? 'btn-primary' : 'btn-secondary']}
-                href={layer.ctaHref}
-                style="width: 100%;"
+            <div class="stage-controls">
+              <button type="button" class="hud-btn" data-hero-speed="0.5" aria-pressed="false">0.5×</button>
+              <button type="button" class="hud-btn active" data-hero-speed="1" aria-pressed="true">1×</button>
+              <button
+                type="button"
+                class="hud-btn"
+                id="hero-play-toggle"
+                data-play={copy.hero.playLabel}
+                data-pause={copy.hero.pauseLabel}
               >
-                {layer.ctaLabel}
-              </a>
+                {copy.hero.pauseLabel}
+              </button>
             </div>
+          </div>
+
+          <div class="stage-viewport">
+            <video
+              id="hero-demo-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              width="528"
+              height="624"
+              poster={defaultPhrase.poster}
+              src={defaultPhrase.src}
+              aria-label={`${defaultPhrase.cantonese} — 3D HKSL live signing`}
+            ></video>
+            <div class="stage-loci-tag" id="hero-loci-tag">{defaultPhrase.lociTag}</div>
+            <div class="stage-progress-track" aria-hidden="true">
+              <div class="stage-progress-bar" id="hero-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="stage-caption-strip">
+            <span class="cap-gloss" id="hero-active-gloss">
+              {defaultPhrase.cantonese} · {defaultPhrase.gloss}
+            </span>
+            <span class="cap-status">{defaultPhrase.status}</span>
+          </div>
+
+          <div class="stage-dock">
+            <div class="stage-dock-top">
+              <span>{copy.hero.stageHint}</span>
+              <a href="/eval/">{copy.hero.blindEvalLink}</a>
+            </div>
+            <div class="phrase-tabs" role="tablist" aria-label="Select 3D HKSL demo phrase">
+              {copy.phrases.map((phrase, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={['phrase-tab', { active: idx === 0 }]}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-phrase-idx={idx}
+                  data-phrase-src={phrase.src}
+                  data-phrase-poster={phrase.poster}
+                  data-phrase-loci={phrase.lociTag}
+                  data-phrase-caption={`${phrase.cantonese} · ${phrase.gloss}`}
+                  data-phrase-aria={`${phrase.cantonese} — 3D HKSL live signing`}
+                >
+                  <span class="p-num">{phrase.index}</span>
+                  <span class="p-cant">{phrase.cantoneseShort}</span>
+                  <span class="p-gloss">{phrase.gloss}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero-scroll-cue" href="#demos" aria-label="Scroll to demos">
+      <span>SCROLL</span>
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 2: DEMOS & ARCHITECTURE — EDITORIAL SPLITS (GALLERY LIGHT)
+       ====================================================================== -->
+  <section class="section-light" id="demos" data-polarity="light">
+    <div class="shell">
+      <div class="chapter-top reveal-text">
+        <div class="chapter-index">{copy.capabilities.index}</div>
+        <div>
+          <h2 class="chapter-heading">{copy.capabilities.heading}</h2>
+          <p class="chapter-lead">{copy.capabilities.lead}</p>
+        </div>
+      </div>
+
+      <!-- SPLIT 01: True Airplane-Mode iPhone 3D Signing -->
+      <div class="editorial-split">
+        <div class="reveal-text">
+          <div class="split-kicker">{copy.capabilities.splitOffline.kicker}</div>
+          <h3>{copy.capabilities.splitOffline.title}</h3>
+          <p>{copy.capabilities.splitOffline.body}</p>
+          <ul class="editorial-specs">
+            {copy.capabilities.splitOffline.specs.map((spec) => (
+              <li>
+                <span class="k">{spec.k}</span>
+                <span class="v">{spec.v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="gallery-stage wipe-reveal">
+          <div class="iphone-showcase">
+            <div class="iphone-frame" aria-label="iPhone airplane mode offline signing preview">
+              <div class="iphone-screen">
+                <div class="iphone-statusbar">
+                  <span class="iphone-airplane">✈ {copy.capabilities.phoneStatus}</span>
+                  <span>100%</span>
+                </div>
+                <div class="iphone-video-box">
+                  <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    width="528"
+                    height="624"
+                    poster="/videos/opendeaf/home.jpg"
+                    src="/videos/opendeaf/home.mp4"
+                    aria-label="Offline iPhone 3D HKSL signing preview"
+                  ></video>
+                </div>
+                <div class="iphone-footer-bar">
+                  <span>{copy.capabilities.phoneLocation}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bundle-telemetry">
+              <div class="bundle-header">
+                <div class="bundle-title">588 MB</div>
+                <div class="bundle-sub">{copy.capabilities.phoneEngine}</div>
+              </div>
+
+              {copy.capabilities.phoneBreakdown.map((item) => (
+                <div class="bundle-row">
+                  <div class="bundle-row-head">
+                    <span>{item.label}</span>
+                    <span>{item.size}</span>
+                  </div>
+                  <div class="bundle-bar-track">
+                    <div class="bundle-bar-fill" style={`width: ${item.pct}%`}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPLIT 02: Real Sign Grammar, Not Word-by-Word Guessing -->
+      <div class="editorial-split editorial-split--flip">
+        <div class="grammar-console wipe-reveal" data-grammar-console>
+          <div class="grammar-console-top">
+            <span>{copy.capabilities.grammarPromptLabel}</span>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="grammar-tabs" role="tablist" aria-label="Cantonese grammatical polarity selector">
+            {copy.grammarCases.map((gc, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['grammar-tab', { active: idx === 0 }]}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-grammar-idx={idx}
+              >
+                <span class="g-tok">{gc.token}</span>
+                <span class="g-code">{gc.statusCode}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="grammar-display">
+            <div class="grammar-sentence" id="grammar-sentence">{defaultGrammar.sentence}</div>
+            <div class="grammar-translation" id="grammar-translation">{defaultGrammar.translation}</div>
+            <div class="grammar-delta" id="grammar-delta">{defaultGrammar.actionDelta}</div>
+          </div>
+
+          <div class="grammar-telemetry-grid">
+            <div>
+              <div class="grammar-micro-label">{copy.capabilities.grammarNmmLabel}</div>
+              <div class="nmm-tags" id="grammar-nmm-tags">
+                {defaultGrammar.nonManuals.map((tag) => (
+                  <span class="nmm-tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div class="grammar-micro-label">{copy.capabilities.grammarBitsLabel}</div>
+              <div class="status-vector" id="grammar-bits">{defaultGrammar.statusBits}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-text">
+          <div class="split-kicker">{copy.capabilities.splitGrammar.kicker}</div>
+          <h3>{copy.capabilities.splitGrammar.title}</h3>
+          <p>{copy.capabilities.splitGrammar.body}</p>
+          <ul class="editorial-specs">
+            {copy.capabilities.splitGrammar.specs.map((spec) => (
+              <li>
+                <span class="k">{spec.k}</span>
+                <span class="v">{spec.v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- SPLIT 03: Continuous 55-Bone 3D Motion, Zero SMPL-X Lock-In -->
+      <div class="editorial-split">
+        <div class="reveal-text">
+          <div class="split-kicker">{copy.capabilities.splitMotion.kicker}</div>
+          <h3>{copy.capabilities.splitMotion.title}</h3>
+          <p>{copy.capabilities.splitMotion.body}</p>
+          <ul class="editorial-specs">
+            {copy.capabilities.splitMotion.specs.map((spec) => (
+              <li>
+                <span class="k">{spec.k}</span>
+                <span class="v">{spec.v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rig-stage wipe-reveal">
+          <div class="rig-canvas-wrap">
+            <canvas id="rig-inspector-canvas" aria-label="Interactive 3D 55-bone and ARKit-52 signing rig"></canvas>
+            <div class="rig-hud-top">
+              <span class="rig-hud-badge" id="rig-telemetry-count">55 BONES · 52 ARKIT</span>
+              <span class="rig-hud-badge" id="rig-telemetry-pen">0.0 MM PEN · ROT6D</span>
+            </div>
+          </div>
+          <div class="rig-hud-bottom">
+            <div class="rig-mode-group" role="group" aria-label="Highlight skeleton bone group">
+              <button type="button" class="rig-mode-btn active" data-rig-focus="all" aria-pressed="true">
+                {copy.capabilities.rigControls.all}
+              </button>
+              <button type="button" class="rig-mode-btn" data-rig-focus="hands" aria-pressed="false">
+                {copy.capabilities.rigControls.hands}
+              </button>
+              <button type="button" class="rig-mode-btn" data-rig-focus="face" aria-pressed="false">
+                {copy.capabilities.rigControls.face}
+              </button>
+            </div>
+            <span class="rig-drag-hint">{copy.capabilities.rigControls.dragHint}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 3: THE OPEN WEIGHTS LINEUP (OBSIDIAN DARK #08080A)
+       ====================================================================== -->
+  <section class="section-dark" id="models" data-polarity="dark">
+    <div class="shell">
+      <div class="chapter-top reveal-text">
+        <div class="chapter-index">{copy.weights.index}</div>
+        <div>
+          <h2 class="chapter-heading">{copy.weights.heading}</h2>
+          <p class="chapter-lead">{copy.weights.lead}</p>
+          <a class="weights-eval-link" href="/eval/">{copy.weights.evalLinkLabel}</a>
+        </div>
+      </div>
+
+      <div class="weights-grid">
+        {copy.weights.cards.map((model) => (
+          <article class:list={['weight-card', 'reveal-text', { 'weight-card--featured': model.featured }]}>
+            <div class="weight-card-top">
+              <span class="weight-tier">{model.tier}</span>
+              <span class="weight-license">{model.license}</span>
+            </div>
+
+            <h3 class="weight-name">{model.name}</h3>
+            <p class="weight-summary">{model.summary}</p>
+
+            <div class="weight-metrics">
+              <span>{model.size}</span>
+              <span class="muted-m">{model.metricA}</span>
+              <span>{model.metricB}</span>
+            </div>
+
+            <a
+              class="weight-hf-link"
+              href={model.hfUrl}
+              data-hf-repo={model.hfRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{model.hfRepo}</span>
+              <span>HF ↗</span>
+            </a>
           </article>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- Honest Limitations & Deaf Co-Design -->
-  <section class="section section-subtle" id="validation">
-    <div class="container-narrow">
-      <p class="eyebrow">{copy.safetyEyebrow}</p>
-      <h2>{copy.safetyTitle}</h2>
-      <pre style="margin-bottom: 1.25rem;"><code>&#123; "human_or_deaf_validation": false &#125;</code></pre>
-      <p style="font-size: 1.02rem; color: var(--ink);">{copy.safetyBody1}</p>
-      <p class="muted" style="font-size: 0.96rem; margin-bottom: 1.5rem;">{copy.safetyBody2}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/eval/">{copy.safetyCtaEval}</a>
-        <a class="btn btn-secondary" href="/enterprise/">{copy.safetyCtaEnterprise}</a>
+      <!-- Sleek 3-Line Python Quickstart -->
+      <div class="quickstart-box reveal-text">
+        <div class="quickstart-code-pane">
+          <div class="quickstart-head">
+            <span class="quickstart-label">{copy.weights.quickstartLabel}</span>
+            <button
+              type="button"
+              class="copy-btn"
+              id="copy-quickstart-btn"
+              data-copy-label={copy.weights.copyLabel}
+              data-copied-label={copy.weights.copiedLabel}
+            >
+              {copy.weights.copyLabel}
+            </button>
+          </div>
+          <pre class="quickstart-pre"><code id="quickstart-code"><span class="tok-kw">from</span> opendeaf <span class="tok-kw">import</span> OpenDeafModel
+
+model = OpenDeafModel.from_pretrained(<span class="tok-str">"OpenDeaf/OpenDeaf1-0.8B"</span>)
+motion = model.sign(<span class="tok-str">"我想食豆腐花"</span>)  <span class="tok-com"># 55-bone rot6d + ARKit-52 @ 30 FPS</span></code></pre>
+        </div>
+
+        <div class="quickstart-links">
+          <a href="/api/">
+            <span>{copy.weights.links.api}</span>
+          </a>
+          <a href="/enterprise/">
+            <span>{copy.weights.links.enterprise}</span>
+          </a>
+          <a href="/eval/">
+            <span>{copy.weights.links.eval}</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
-</BaseLayout>
+
+  <!-- ======================================================================
+       CHAPTER 4: THE MISSION (GALLERY LIGHT EDITORIAL MANIFESTO)
+       ====================================================================== -->
+  <section class="section-light" id="mission" data-polarity="light">
+    <div class="shell">
+      <div class="chapter-index" style="margin-bottom: 24px;">{copy.mission.index}</div>
+
+      <h2 class="mission-statement reveal-text">{copy.mission.statement}</h2>
+      <p class="mission-body reveal-text">{copy.mission.body}</p>
+
+      <div class="mission-pillars reveal-text">
+        {copy.mission.pillars.map((pillar) => (
+          <div class="mission-pillar">
+            <div class="p-idx">{pillar.index}</div>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="honest-strip reveal-text" role="status">
+        <div class="honest-strip-left">
+          <span class="honest-code">
+            <span class="live-dot live-dot--amber" aria-hidden="true"></span>
+            "human_or_deaf_validation": false
+          </span>
+          <span>{copy.mission.honestNote}</span>
+        </div>
+        <a href="/eval/">{copy.mission.honestCta}</a>
+      </div>
+
+      <div class="mission-actions reveal-text">
+        <a class="btn-rect btn-rect--dark-solid" href="/charter/">{copy.mission.ctaCharter}</a>
+        <a class="btn-rect btn-rect--dark" href="/eval/">{copy.mission.ctaEval}</a>
+        <a class="btn-rect btn-rect--dark" href="/enterprise/">{copy.mission.ctaEnterprise}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured Data Payload for Client Interactivity -->
+  <script
+    id="grammar-cases-data"
+    type="application/json"
+    set:html={JSON.stringify(copy.grammarCases)}
+  />
+  <script
+    id="quickstart-raw-data"
+    type="application/json"
+    set:html={JSON.stringify(quickstartSnippet)}
+  />
+</LandingLayout>
+
+<script>
+  import { initHeroKinematicSpace, initRigInspector } from '@/scripts/kinematic-stage';
+
+  // 1. Initialize Three.js WebGL Hero 55-Bone Kinematic Space
+  const heroCanvas = document.getElementById('hero-kinematic-canvas') as HTMLCanvasElement | null;
+  const heroStage3d = heroCanvas ? initHeroKinematicSpace(heroCanvas) : null;
+
+  // 2. Initialize Hero Live 3D HKSL Video Switcher + Speed/Play Controls
+  const heroVideo = document.getElementById('hero-demo-video') as HTMLVideoElement | null;
+  const heroProgress = document.getElementById('hero-progress-bar') as HTMLElement | null;
+  const heroLociTag = document.getElementById('hero-loci-tag') as HTMLElement | null;
+  const heroActiveGloss = document.getElementById('hero-active-gloss') as HTMLElement | null;
+  const playToggle = document.getElementById('hero-play-toggle') as HTMLButtonElement | null;
+  const phraseTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-phrase-idx]'));
+  const speedBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-speed]'));
+
+  let currentSpeed = 1;
+
+  if (heroVideo) {
+    const syncPlayLabel = () => {
+      if (!playToggle) return;
+      playToggle.textContent = heroVideo.paused
+        ? playToggle.dataset.play || 'Play'
+        : playToggle.dataset.pause || 'Pause';
+    };
+
+    const toggleVideo = () => {
+      if (heroVideo.paused) {
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    };
+
+    heroVideo.addEventListener('click', toggleVideo);
+    playToggle?.addEventListener('click', toggleVideo);
+    heroVideo.addEventListener('play', syncPlayLabel);
+    heroVideo.addEventListener('pause', syncPlayLabel);
+
+    heroVideo.addEventListener('timeupdate', () => {
+      if (!heroProgress || !Number.isFinite(heroVideo.duration) || heroVideo.duration <= 0) return;
+      const pct = (heroVideo.currentTime / heroVideo.duration) * 100;
+      heroProgress.style.width = `${pct.toFixed(1)}%`;
+    });
+
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentSpeed = Number(btn.dataset.heroSpeed || '1');
+        heroVideo.defaultPlaybackRate = currentSpeed;
+        heroVideo.playbackRate = currentSpeed;
+        speedBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      });
+    });
+
+    phraseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.phraseIdx || '0');
+        const src = tab.dataset.phraseSrc || '';
+        const poster = tab.dataset.phrasePoster || '';
+        const loci = tab.dataset.phraseLoci || '';
+        const caption = tab.dataset.phraseCaption || '';
+        const aria = tab.dataset.phraseAria || '';
+
+        phraseTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+
+        if (heroLociTag && loci) heroLociTag.textContent = loci;
+        if (heroActiveGloss && caption) heroActiveGloss.textContent = caption;
+        if (heroProgress) heroProgress.style.width = '0%';
+        if (src && heroVideo.getAttribute('src') !== src) {
+          heroVideo.setAttribute('poster', poster);
+          heroVideo.setAttribute('src', src);
+          heroVideo.setAttribute('aria-label', aria);
+          heroVideo.load();
+          heroVideo.playbackRate = currentSpeed;
+          heroVideo.muted = true;
+          heroVideo.play().catch(() => {});
+        } else {
+          heroVideo.currentTime = 0;
+          heroVideo.play().catch(() => {});
+        }
+
+        heroStage3d?.setPhraseMood(idx);
+      });
+    });
+
+    // Ensure muted autoplay kicks off cleanly on browsers that delay autoplay
+    heroVideo.muted = true;
+    heroVideo.play().catch(() => {});
+    syncPlayLabel();
+  }
+
+  // 3. Interactive 4-Way Cantonese Grammar Polarity Console (Split 02)
+  const grammarDataEl = document.getElementById('grammar-cases-data');
+  const grammarCases = grammarDataEl ? JSON.parse(grammarDataEl.textContent || '[]') : [];
+  const grammarTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-grammar-idx]'));
+  const gSentence = document.getElementById('grammar-sentence');
+  const gTrans = document.getElementById('grammar-translation');
+  const gDelta = document.getElementById('grammar-delta');
+  const gNmm = document.getElementById('grammar-nmm-tags');
+  const gBits = document.getElementById('grammar-bits');
+
+  grammarTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.grammarIdx || '0');
+      const item = grammarCases[idx];
+      if (!item) return;
+
+      grammarTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      if (gSentence) gSentence.textContent = item.sentence;
+      if (gTrans) gTrans.textContent = item.translation;
+      if (gDelta) gDelta.textContent = item.actionDelta;
+      if (gBits) gBits.textContent = item.statusBits;
+      if (gNmm) {
+        gNmm.innerHTML = '';
+        (item.nonManuals as string[]).forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'nmm-tag';
+          span.textContent = tag;
+          gNmm.appendChild(span);
+        });
+      }
+    });
+  });
+
+  // 4. Interactive Three.js 55-Bone Rig Inspector (Split 03)
+  const rigCanvas = document.getElementById('rig-inspector-canvas') as HTMLCanvasElement | null;
+  const rigCountBadge = document.getElementById('rig-telemetry-count');
+  const rigPenBadge = document.getElementById('rig-telemetry-pen');
+  const rigInspector = rigCanvas
+    ? initRigInspector(rigCanvas, ({ rotNorm, activeCount }) => {
+        if (rigCountBadge) rigCountBadge.textContent = activeCount;
+        if (rigPenBadge) rigPenBadge.textContent = `0.0 MM PEN · ‖R6‖ ${rotNorm}`;
+      })
+    : null;
+
+  const rigBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rig-focus]'));
+  rigBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = (btn.dataset.rigFocus || 'all') as 'all' | 'hands' | 'face';
+      rigBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      rigInspector?.setFocus(mode);
+    });
+  });
+
+  // 5. 1-Click Copy Python Quickstart
+  const copyBtn = document.getElementById('copy-quickstart-btn') as HTMLButtonElement | null;
+  const rawSnippetEl = document.getElementById('quickstart-raw-data');
+  const rawSnippet = rawSnippetEl ? JSON.parse(rawSnippetEl.textContent || '""') : '';
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(rawSnippet);
+      const copied = copyBtn.dataset.copiedLabel || 'Copied';
+      const orig = copyBtn.dataset.copyLabel || 'Copy';
+      copyBtn.textContent = `${copied} ✓`;
+      setTimeout(() => {
+        copyBtn.textContent = orig;
+      }, 1800);
+    } catch {
+      // Fallback
+    }
+  });
+</script>

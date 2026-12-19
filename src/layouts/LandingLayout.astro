@@ -1,0 +1,220 @@
+---
+import '@/styles/landing.css';
+import type { SiteLang } from '@/data/models';
+import { LANDING_COPY } from '@/data/landing-copy';
+
+interface Props {
+  lang: SiteLang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const copy = LANDING_COPY[lang];
+const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '/';
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.pageTitle}</title>
+    <meta name="description" content={copy.pageDesc} />
+    <meta name="theme-color" content="#08080a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={copy.pageTitle} />
+    <meta property="og:description" content={copy.pageDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`https://opendeaf.ai${currentPath}`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="scroll-rail" id="scroll-rail" aria-hidden="true"></div>
+
+    <!-- Minimal Adaptive Polarity Header -->
+    <nav class="top" id="site-top-nav" aria-label="Primary navigation">
+      <div class="inner">
+        <a class="brand" href={homeHref}>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 15V8.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v5.5a4.5 4.5 0 0 1-9 0V13" />
+            </svg>
+          </span>
+          <span>OpenDeaf</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#demos">{copy.nav.demos}</a>
+          <a href="#models">{copy.nav.models}</a>
+          <a href="#mission">{copy.nav.mission}</a>
+          <a href="/eval/">{copy.nav.eval}</a>
+          <a href="/api/">{copy.nav.api}</a>
+        </div>
+
+        <div class="nav-right">
+          <div class="lang-picker" role="navigation" aria-label="Language switcher">
+            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          </div>
+          <a class="nav-cta" href="#models">{copy.nav.cta}</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Right-Edge Vertical Chapter Rail -->
+    <aside class="chapter-rail" id="chapter-rail" aria-label="Page sections">
+      <a class="rail-dot active" href="#hero" data-rail-target="hero">
+        <span>01</span><span class="rail-tick"></span>
+      </a>
+      <a class="rail-dot" href="#demos" data-rail-target="demos">
+        <span>02</span><span class="rail-tick"></span>
+      </a>
+      <a class="rail-dot" href="#models" data-rail-target="models">
+        <span>03</span><span class="rail-tick"></span>
+      </a>
+      <a class="rail-dot" href="#mission" data-rail-target="mission">
+        <span>04</span><span class="rail-tick"></span>
+      </a>
+    </aside>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Minimal Pure-Black Footer -->
+    <footer class="site-footer" data-polarity="dark">
+      <div class="shell">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={homeHref}>
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 15V8.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v5.5a4.5 4.5 0 0 1-9 0V13" />
+                </svg>
+              </span>
+              <span>opendeaf.ai</span>
+            </a>
+            <p class="footer-meta">{copy.footer.tagline}</p>
+          </div>
+
+          <div class="footer-cols">
+            <div>
+              <h4>{copy.footer.colPlatform}</h4>
+              <a href="/">English (/)</a>
+              <a href="/zh-tw/">繁體中文 (/zh-tw/)</a>
+              <a href="/zh-cn/">简体中文 (/zh-cn/)</a>
+              <a href="/api/">API &amp; Playground</a>
+              <a href="/enterprise/">Enterprise Air-Gapped</a>
+              <a href="/charter/">Data Charter</a>
+              <a href="/eval/">Deaf Blind Eval</a>
+            </div>
+            <div>
+              <h4>{copy.footer.colWeights}</h4>
+              <a href="#models">OpenDeaf1-0.8B</a>
+              <a href="#models">OpenDeaf1-4B</a>
+              <a href="#models">OpenDeaf1-35B-A3B-Pro</a>
+              <a href="#models">OpenDeaf1-Motion-32M-Fast</a>
+              <a href="#models">OpenDeaf1-VAE-10M</a>
+            </div>
+            <div>
+              <h4>{copy.footer.colEcosystem}</h4>
+              <a href="https://huggingface.co/OpenDeaf" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+              <a href="https://github.com/outsmartchad" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://outsmartchad.com" target="_blank" rel="noopener noreferrer">outsmartchad.com ↗</a>
+              <a href="/charter/">Skeleton-Only Charter</a>
+              <a href="/eval/">SHA-256 Blind Eval</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-legal">{copy.footer.legal}</div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var nav = document.getElementById('site-top-nav');
+        var rail = document.getElementById('scroll-rail');
+        var chapterRail = document.getElementById('chapter-rail');
+        var railDots = Array.prototype.slice.call(document.querySelectorAll('[data-rail-target]'));
+        var polaritySections = Array.prototype.slice.call(document.querySelectorAll('[data-polarity]'));
+
+        function syncScrollChrome() {
+          var y = window.scrollY || 0;
+          var docH = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+          if (rail) rail.style.width = pct.toFixed(2) + '%';
+
+          // Determine active polarity at top bar (48px from viewport top)
+          var navProbe = 48;
+          var activePolarity = 'dark';
+          var midProbe = window.innerHeight * 0.45;
+          var railPolarity = 'dark';
+          var activeSectionId = 'hero';
+
+          for (var i = 0; i < polaritySections.length; i++) {
+            var sec = polaritySections[i];
+            var rect = sec.getBoundingClientRect();
+            if (rect.top <= navProbe && rect.bottom > navProbe) {
+              activePolarity = sec.getAttribute('data-polarity') || 'dark';
+            }
+            if (rect.top <= midProbe && rect.bottom > midProbe) {
+              railPolarity = sec.getAttribute('data-polarity') || 'dark';
+              if (sec.id) activeSectionId = sec.id;
+            }
+          }
+
+          if (nav) {
+            nav.classList.toggle('is-light', activePolarity === 'light');
+            nav.classList.toggle('is-solid', activePolarity === 'dark' && y > 24);
+          }
+          if (chapterRail) {
+            var nearBottom = docH > 0 && y >= docH - 180;
+            chapterRail.classList.toggle('is-light', railPolarity === 'light');
+            chapterRail.classList.toggle('is-hidden', nearBottom);
+          }
+          for (var j = 0; j < railDots.length; j++) {
+            var dot = railDots[j];
+            dot.classList.toggle('active', dot.getAttribute('data-rail-target') === activeSectionId);
+          }
+        }
+
+        window.addEventListener('scroll', syncScrollChrome, { passive: true });
+        window.addEventListener('resize', syncScrollChrome, { passive: true });
+        syncScrollChrome();
+
+        // Scroll reveals (reveal immediately if already in viewport or after short observer trigger)
+        var reveals = document.querySelectorAll('.reveal-text, .wipe-reveal');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+          );
+          reveals.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          reveals.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
