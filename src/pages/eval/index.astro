@@ -421,7 +421,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
               <p class="muted" style="margin: 0; font-size: 0.9rem;">
                 <span class="t-tw">所有評分皆於您的瀏覽器本機以標準化 JSON 計算 SHA-256 雜湊值，無任何後端偷傳。收集多份獨立盲測收據後，即可彙整審核以邁向正式 <code>"human_or_deaf_validation": true</code>。</span>
                 <span class="t-sep"> / </span>
-                <span class="t-en">Canonical JSON payload is hashed locally via Web Crypto SHA-256. Aggregate signed receipts from independent Deaf signers &amp; certified interpreters to certify formal human_or_deaf_validation.</span>
+                <span class="t-en">Canonical JSON payload is hashed locally via Web Crypto SHA-256 (draft ratings are kept only in your browser&apos;s localStorage and never auto-uploaded). Aggregate SHA-256 hashed receipts from independent Deaf signers &amp; certified interpreters to establish formal human_or_deaf_validation.</span>
               </p>
             </div>
             <div class="btn-row">

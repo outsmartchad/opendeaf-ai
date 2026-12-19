@@ -12,10 +12,10 @@ const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
 const defaultPhrase = copy.phrases[0];
 const defaultGrammar = copy.grammarCases[0];
-const quickstartSnippet = `from opendeaf import OpenDeafModel
-
-model = OpenDeafModel.from_pretrained("OpenDeaf/OpenDeaf1-0.8B")
-motion = model.sign("我想食豆腐花")  # 55-bone rot6d + ARKit-52 @ 30 FPS`;
+const quickstartSnippet = `# Download OpenDeaf1-0.8B (Apple Silicon MLX 4-bit + CoreML) from Hugging Face
+from mlx_lm import load
+model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
+# Full 3D motion, PDF translator & iOS source: https://github.com/OpenDeaf/opendeaf`;
 ---
 
 <LandingLayout lang={lang} currentPath={currentPath}>

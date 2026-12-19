@@ -380,29 +380,22 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     );
 
     if (activeTab === 'python') {
-      sdkCodeEl.textContent = `from opendeaf import OpenDeafModel
+      sdkCodeEl.textContent = `# Install from https://github.com/OpenDeaf/opendeaf (Apache-2.0)
+import httpx
+from opendeaf_doc_translator import TwoTierRouter, ingest_txt
 
-# 1) Local open-weights or Spark Bridge Pro API client
-model = OpenDeafModel.from_pretrained(
-    "opendeaf/OpenDeaf1-35B-A3B-Pro",
-    motion_model="opendeaf/OpenDeaf1-Motion-32M-Fast",
-    vae_model="opendeaf/OpenDeaf1-VAE-10M",
-    bridge_url="${url}",  # omit for local MLX / CUDA execution
+# 1) Local deterministic document & HKSL quantity verification (zero cloud required)
+doc = ingest_txt(${JSON.stringify(txt)}, domain="${domain}")
+result = TwoTierRouter().translate(doc)
+print("Verified:", result.verification.passed, "Clauses:", len(result.plan.clauses), "Quantities:", len(result.ledger.quantities))
+
+# 2) Optional live workstation bridge (OpenDeaf1-35B-A3B-Pro + 4-step 3D motion)
+resp = httpx.post(
+    "${url}/api/v3/document/translate",
+    json={"text": ${JSON.stringify(txt)}, "domain": "${domain}", "strict": ${strict ? 'True' : 'False'}},
+    timeout=30.0,
 )
-
-# 2) Synthesize verified 3D HKSL motion (.od3m: 55-bone + 52 ARKit @ 30 FPS)
-motion = model.translate_to_motion(
-    text=${JSON.stringify(txt)},
-    sign_language="hksl",
-    domain="${domain}",
-    civic_strict=${strict ? 'True' : 'False'},
-)
-motion.save_od3m("output.od3m")
-print(motion.clause_plan_v2, motion.verification_v1_v6)
-
-# 3) Parse an official PDF into ClausePlanV2 + SourceLedger (20.6 ms deterministic parse)
-doc_result = model.translate_document("elderly_voucher_hk.pdf", domain="civic", civic_strict=True)
-print("Clauses:", len(doc_result.clauses), "Quantities:", len(doc_result.source_ledger.quantities))`;
+print(resp.json())`;
     } else if (activeTab === 'curl') {
       sdkCodeEl.textContent = `# A. Translate text / Markdown / HTML with V1-V6 verification
 curl -sS -X POST "${url}/api/v3/doc/translate" \\
