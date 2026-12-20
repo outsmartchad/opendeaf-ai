@@ -1,6 +1,6 @@
-# opendeaf.ai — OpenDeaf1 Web Platform, Deaf Blind Evaluation Portal & Hugging Face Release Pack
+# opendeaf.ai — OpenDeaf Web Platform, Deaf Blind Evaluation Portal & Hugging Face Release Pack
 
-Standalone Astro 5 static platform for **OpenDeaf1**, an open-weights 3D sign language foundation model family starting with Hong Kong Sign Language (HKSL) and Cantonese.
+Standalone Astro 5 static platform for **OpenDeaf**, an open-weights real-time 3D sign language generation platform starting with Hong Kong Sign Language (HKSL) and Cantonese.
 
 > **Honest Validation Status:** `"human_or_deaf_validation": false` across all pages and model cards until native Hong Kong Deaf signers and certified HKSL interpreters complete blind evaluation via `/eval/`.
 

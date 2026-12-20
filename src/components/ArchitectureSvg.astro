@@ -9,8 +9,8 @@ const { lang } = Astro.props;
 
 const labels = {
   en: {
-    aria: 'OpenDeaf1 decoupled architecture diagram from multimodal input through semantic planner, 4-step Shortcut CFM DiT, and part-factorized MotionVAE to 3D 55-bone and 52-blendshape sign language output',
-    kicker: 'OPENDEAF1 ARCHITECTURE · THINKER (SEMANTICS) → TALKER (CONTINUOUS 3D MOTION)',
+    aria: 'OpenDeaf decoupled architecture diagram from multimodal input through semantic planner, 4-step Shortcut CFM DiT, and part-factorized MotionVAE to 3D 55-bone and 52-blendshape sign language output',
+    kicker: 'OPENDEAF ARCHITECTURE · THINKER (SEMANTICS) → TALKER (CONTINUOUS 3D MOTION)',
     inTitle: 'Input',
     in1: 'Cantonese Text',
     in2: 'Live Speech (ASR)',
@@ -38,11 +38,11 @@ const labels = {
     s3c: '6.17 ms · 0.0 mm Clip',
     foot: 'Shared 248,077-token vocabulary across all tiers · Single SHA-256 verified .opendeaf offline package (588.11 MB).',
     caption:
-      'Figure 1. Decoupled OpenDeaf1 pipeline. Semantic reasoning and sign planning run inside a vision-stripped Qwen backbone, feeding continuous Layer-24 hidden states and a 128-D discourse state into a 4-step Shortcut CFM DiT and part-factorized 3D MotionVAE.',
+      'Figure 1. Decoupled OpenDeaf pipeline. Semantic reasoning and sign planning run inside a vision-stripped Qwen backbone, feeding continuous Layer-24 hidden states and a 128-D discourse state into a 4-step Shortcut CFM DiT and part-factorized 3D MotionVAE.',
   },
   'zh-TW': {
-    aria: 'OpenDeaf1 解耦系統架構圖：從多模態輸入經過語義規劃器、4 步流匹配 3D 動作生成器與 6 分組 MotionVAE，輸出 55 骨與 52 臉部表情 3D 手語',
-    kicker: 'OPENDEAF1 架構 · 語義規劃器（THINKER）→ 連續 3D 動作生成（TALKER）',
+    aria: 'OpenDeaf 解耦系統架構圖：從多模態輸入經過語義規劃器、4 步流匹配 3D 動作生成器與 6 分組 MotionVAE，輸出 55 骨與 52 臉部表情 3D 手語',
+    kicker: 'OPENDEAF 架構 · 語義規劃器（THINKER）→ 連續 3D 動作生成（TALKER）',
     inTitle: '多模態輸入',
     in1: '粵語／中文文字',
     in2: '即時語音（ASR）',
@@ -70,11 +70,11 @@ const labels = {
     s3c: '6.17 ms · 0.0 mm 穿模',
     foot: '全家族共享一致的 248,077 詞表 · 單一 SHA-256 驗證 .opendeaf 離線封裝檔（588.11 MB）。',
     caption:
-      '圖 1. OpenDeaf1 解耦管線。語義理解與語篇規劃由移除視覺塔的 Qwen 骨幹負責，同時向 4 步 Shortcut 流匹配 DiT 與 6 分組 MotionVAE 注入第 24 層隱藏表徵與顯式 128 維語篇狀態向量。',
+      '圖 1. OpenDeaf 解耦管線。語義理解與語篇規劃由移除視覺塔的 Qwen 骨幹負責，同時向 4 步 Shortcut 流匹配 DiT 與 6 分組 MotionVAE 注入第 24 層隱藏表徵與顯式 128 維語篇狀態向量。',
   },
   'zh-CN': {
-    aria: 'OpenDeaf1 解耦系统架构图：从多模态输入经过语义规划器、4 步流匹配 3D 动作生成器与 6 分组 MotionVAE，输出 55 骨与 52 面部表情 3D 手语',
-    kicker: 'OPENDEAF1 架构 · 语义规划器（THINKER）→ 连续 3D 动作生成（TALKER）',
+    aria: 'OpenDeaf 解耦系统架构图：从多模态输入经过语义规划器、4 步流匹配 3D 动作生成器与 6 分组 MotionVAE，输出 55 骨与 52 面部表情 3D 手语',
+    kicker: 'OPENDEAF 架构 · 语义规划器（THINKER）→ 连续 3D 动作生成（TALKER）',
     inTitle: '多模态输入',
     in1: '粤语／中文文字',
     in2: '实时语音（ASR）',
@@ -102,7 +102,7 @@ const labels = {
     s3c: '6.17 ms · 0.0 mm 穿模',
     foot: '全家族共享一致的 248,077 词表 · 单一 SHA-256 校验 .opendeaf 离线安装包（588.11 MB）。',
     caption:
-      '图 1. OpenDeaf1 解耦管线。语义理解与语篇规划由移除视觉塔的 Qwen 主干负责，同时向 4 步 Shortcut 流匹配 DiT 与 6 分组 MotionVAE 注入第 24 层隐藏表征与显式 128 维语篇状态向量。',
+      '图 1. OpenDeaf 解耦管线。语义理解与语篇规划由移除视觉塔的 Qwen 主干负责，同时向 4 步 Shortcut 流匹配 DiT 与 6 分组 MotionVAE 注入第 24 层隐藏表征与显式 128 维语篇状态向量。',
   },
 }[lang];
 

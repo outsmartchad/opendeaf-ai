@@ -133,7 +133,7 @@ export interface LandingCopy {
 export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
   en: {
     htmlLang: 'en',
-    pageTitle: 'OpenDeaf1 — Open-Weights Foundation Models for Real-Time 3D Sign Language Generation',
+    pageTitle: 'OpenDeaf — Open-Weights Foundation Models for Real-Time 3D Sign Language Generation',
     pageDesc: 'An open-weights foundation model family for real-time 3D sign language generation from text, speech, and documents. Starting with HKSL, built to scale across sign languages.',
     nav: {
       demos: 'Demos',
@@ -195,7 +195,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     capabilities: {
       index: '01 / DEMOS & ARCHITECTURE',
-      heading: 'Two ways to run OpenDeaf1.',
+      heading: 'Two ways to run OpenDeaf.',
       lead: 'A shared semantic backbone handles 60+ input languages. Each sign language needs its own grammar and vocabulary. The same 3D motion engine can extend from HKSL to ASL, CSL, BSL, JSL, LSF, Auslan and beyond.',
       splitOffline: {
         kicker: '01 · OpenDeaf1-0.8B Edge',
@@ -402,13 +402,13 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       colWeights: 'OPEN WEIGHTS',
       colEcosystem: 'ECOSYSTEM',
       legal:
-        'OpenDeaf1 · Code & verifier under Apache-2.0 · Upstream training datasets carry item-level provenance licenses. Assistive research preview — "human_or_deaf_validation": false.',
+        'OpenDeaf · Code & verifier under Apache-2.0 · Upstream training datasets carry item-level provenance licenses. Assistive research preview — "human_or_deaf_validation": false.',
     },
   },
 
   'zh-TW': {
     htmlLang: 'zh-Hant-TW',
-    pageTitle: 'OpenDeaf1 — 即時 3D 手語生成開源基礎模型',
+    pageTitle: 'OpenDeaf — 即時 3D 手語生成開源基礎模型',
     pageDesc: '將文字、語音與文件轉化為連續 3D 手語的即時 3D 手語生成開源基礎模型家族。以香港手語（HKSL）深耕起步，架構可擴展至全球各種手語。',
     nav: {
       demos: '互動示範',
@@ -677,13 +677,13 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       colWeights: '開源模型',
       colEcosystem: '開源生態',
       legal:
-        'OpenDeaf1 · 程式碼與驗證器採 Apache-2.0 授權 · 上游訓練資料集保留逐項來源授權宣告。目前為輔助研究預覽版——"human_or_deaf_validation": false。',
+        'OpenDeaf · 程式碼與驗證器採 Apache-2.0 授權 · 上游訓練資料集保留逐項來源授權宣告。目前為輔助研究預覽版——"human_or_deaf_validation": false。',
     },
   },
 
   'zh-CN': {
     htmlLang: 'zh-Hans-CN',
-    pageTitle: 'OpenDeaf1 — 实时 3D 手语生成开源基础模型',
+    pageTitle: 'OpenDeaf — 实时 3D 手语生成开源基础模型',
     pageDesc: '将文字、语音与文档转化为连续 3D 手语的实时 3D 手语生成开源基础模型家族。从香港手语（HKSL）深耕起步，架构可扩展至全球各种手语。',
     nav: {
       demos: '互动演示',
@@ -952,7 +952,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       colWeights: '开源模型',
       colEcosystem: '开源生态',
       legal:
-        'OpenDeaf1 · 代码与校验器采用 Apache-2.0 协议 · 上游训练数据集保留逐项来源协议声明。当前为辅助研究预览版——"human_or_deaf_validation": false。',
+        'OpenDeaf · 代码与校验器采用 Apache-2.0 协议 · 上游训练数据集保留逐项来源协议声明。当前为辅助研究预览版——"human_or_deaf_validation": false。',
     },
   },
 };
