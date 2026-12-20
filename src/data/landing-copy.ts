@@ -133,8 +133,8 @@ export interface LandingCopy {
 export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
   en: {
     htmlLang: 'en',
-    pageTitle: 'OpenDeaf1 — Open-Weights Foundation Models for 3D Sign-Language Video',
-    pageDesc: 'An open-weights foundation model family that turns text, voice, and documents into continuous 3D sign-language video. Starting with HKSL, built to scale across sign languages.',
+    pageTitle: 'OpenDeaf1 — Open-Weights Foundation Models for Real-Time 3D Sign Language Generation',
+    pageDesc: 'An open-weights foundation model family for real-time 3D sign language generation from text, speech, and documents. Starting with HKSL, built to scale across sign languages.',
     nav: {
       demos: 'Demos',
       models: 'Open Weights',
@@ -146,7 +146,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     railLabels: ['01 HERO', '02 DEMOS', '03 WEIGHTS', '04 MISSION'],
     hero: {
       kicker: 'OPENDEAF · OPEN-WEIGHTS 3D SIGN LANGUAGE',
-      title: 'Open-weights foundation models that turn text, voice, and documents into 3D sign-language video.',
+      title: 'Open-weights foundation models for real-time 3D sign language generation.',
       subhead: 'Starting deeply with Hong Kong Sign Language (HKSL) — designed to scale with Deaf communities to every sign language.',
       ctaPrimary: 'Offline Edge',
       ctaSecondary: '3D Translation API',
@@ -408,8 +408,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
 
   'zh-TW': {
     htmlLang: 'zh-Hant-TW',
-    pageTitle: 'OpenDeaf1 — 將文字、語音與文件轉為 3D 手語影片的開源基礎模型',
-    pageDesc: '將文字、語音與複雜文件轉化為連續 3D 手語影片的開源權重基礎模型家族。以香港手語（HKSL）深耕起步，架構可擴展至全球各種手語。',
+    pageTitle: 'OpenDeaf1 — 即時 3D 手語生成開源基礎模型',
+    pageDesc: '將文字、語音與文件轉化為連續 3D 手語的即時 3D 手語生成開源基礎模型家族。以香港手語（HKSL）深耕起步，架構可擴展至全球各種手語。',
     nav: {
       demos: '互動示範',
       models: '開源權重',
@@ -421,7 +421,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     railLabels: ['01 首頁', '02 示範', '03 權重', '04 使命'],
     hero: {
       kicker: 'OPENDEAF · 開源 3D 手語基礎模型',
-      title: '將文字、語音與文件轉為 3D 手語影片的開源基礎模型。',
+      title: '即時 3D 手語生成開源基礎模型。',
       subhead: '從香港手語（HKSL）深耕起步，架構設計以攜手各地聾人社群擴展至每一種手語為目標。',
       ctaPrimary: '個人離線版',
       ctaSecondary: '3D 手語翻譯 API',
@@ -683,8 +683,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
 
   'zh-CN': {
     htmlLang: 'zh-Hans-CN',
-    pageTitle: 'OpenDeaf1 — 将文字、语音与文档转为 3D 手语视频的开源基础模型',
-    pageDesc: '将文字、语音与复杂文档转化为连续 3D 手语视频的开源权重基础模型家族。从香港手语（HKSL）深耕起步，架构可扩展至全球各种手语。',
+    pageTitle: 'OpenDeaf1 — 实时 3D 手语生成开源基础模型',
+    pageDesc: '将文字、语音与文档转化为连续 3D 手语的实时 3D 手语生成开源基础模型家族。从香港手语（HKSL）深耕起步，架构可扩展至全球各种手语。',
     nav: {
       demos: '互动演示',
       models: '开源权重',
@@ -696,7 +696,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     railLabels: ['01 首页', '02 演示', '03 权重', '04 使命'],
     hero: {
       kicker: 'OPENDEAF · 开源 3D 手语基础模型',
-      title: '将文字、语音与文档转为 3D 手语视频的开源基础模型。',
+      title: '实时 3D 手语生成开源基础模型。',
       subhead: '从香港手语（HKSL）深耕起步，架构设计以携手各地聋人社区扩展至每一种手语为目标。',
       ctaPrimary: '个人离线版',
       ctaSecondary: '3D 手语翻译 API',
