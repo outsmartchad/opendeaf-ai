@@ -21,8 +21,8 @@ const EXPECTED_MEDIA = [
   '/videos/opendeaf/home.jpg',
   '/videos/opendeaf/pudding.mp4',
   '/videos/opendeaf/pudding.jpg',
-  '/videos/opendeaf/sushi.mp4',
-  '/videos/opendeaf/sushi.jpg',
+  '/videos/opendeaf/lunch.mp4',
+  '/videos/opendeaf/lunch.jpg',
   '/favicon.svg',
 ];
 

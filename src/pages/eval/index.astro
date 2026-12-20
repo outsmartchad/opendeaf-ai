@@ -14,7 +14,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
   blindCode: c.blindCode,
   blindLabelTw: c.blindLabelTw,
   blindLabelEn: c.blindLabelEn,
-  // Encoded as base64 in script bootstrap so raw filenames ("home", "pudding", "sushi")
+  // Encoded as base64 in script bootstrap so raw filenames ("home", "pudding", "lunch")
   // are never accidentally visible in casual page inspection prior to reveal.
   srcB64: encodeB64(c.src),
   posterB64: encodeB64(c.poster),
@@ -103,7 +103,6 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
             </div>
 
             <div class="blind-stage">
-              <!-- All three source clips have captions burned into their bottom 10%. -->
               <div class="blind-crop">
                 <video
                   disablepictureinpicture
@@ -113,8 +112,8 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
                   muted
                   loop
                   preload="auto"
-                  width="528"
-                  height="624"
+                  width="1200"
+                  height="1080"
                   aria-label="Blind HKSL 3D signing clip with captions hidden"
                 ></video>
               </div>
@@ -1601,20 +1600,22 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
   }
 
   .blind-crop {
-    width: min(100%, 46svh, 450px);
-    aspect-ratio: 528/558;
+    width: min(100%, 48svh, 500px);
+    aspect-ratio: 10 / 9;
     overflow: hidden;
     margin: auto;
   }
   .blind-crop video {
-    clip-path: inset(0 0 10.5%);
-    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #77797c;
   }
   .blind-stage {
-    background: #f5fbfa;
+    background: #77797c;
   }
   :global([data-theme='dark']) .blind-stage {
-    background: #f5fbfa;
+    background: #77797c;
   }
   .step-tab .step-state:not(.pill-ok) {
     display: none;

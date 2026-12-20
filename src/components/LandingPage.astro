@@ -82,8 +82,8 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
               loop
               playsinline
               preload="auto"
-              width="528"
-              height="624"
+              width="1200"
+              height="1080"
               poster={defaultPhrase.poster}
               src={defaultPhrase.src}
               aria-label={`${defaultPhrase.cantonese} — 3D HKSL demo`}
@@ -98,7 +98,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
             <span class="cap-gloss" id="hero-active-gloss">
               {defaultPhrase.cantonese} · {defaultPhrase.gloss}
             </span>
-            <span class="cap-status">{defaultPhrase.status}</span>
+            <span class="cap-status" id="hero-active-status">{defaultPhrase.status}</span>
           </div>
 
           <div class="stage-dock">
@@ -118,6 +118,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
                   data-phrase-poster={phrase.poster}
                   data-phrase-loci={phrase.lociTag}
                   data-phrase-caption={`${phrase.cantonese} · ${phrase.gloss}`}
+                  data-phrase-status={phrase.status}
                   data-phrase-aria={`${phrase.cantonese} — 3D HKSL demo`}
                 >
                   <span class="p-num">{phrase.index}</span>
@@ -184,10 +185,10 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
                     loop
                     playsinline
                     preload="metadata"
-                    width="528"
-                    height="624"
-                    poster="/videos/opendeaf/home.jpg"
-                    src="/videos/opendeaf/home.mp4"
+                    width="1200"
+                    height="1080"
+                    poster="/videos/opendeaf/pudding.jpg"
+                    src="/videos/opendeaf/pudding.mp4"
                     aria-label="Offline iPhone 3D HKSL signing preview"
                   ></video>
                 </div>
@@ -468,6 +469,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
   const heroProgress = document.getElementById('hero-progress-bar') as HTMLElement | null;
   const heroLociTag = document.getElementById('hero-loci-tag') as HTMLElement | null;
   const heroActiveGloss = document.getElementById('hero-active-gloss') as HTMLElement | null;
+  const heroActiveStatus = document.getElementById('hero-active-status') as HTMLElement | null;
   const playToggle = document.getElementById('hero-play-toggle') as HTMLButtonElement | null;
   const phraseTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-phrase-idx]'));
   const speedBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-speed]'));
@@ -522,6 +524,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
         const poster = tab.dataset.phrasePoster || '';
         const loci = tab.dataset.phraseLoci || '';
         const caption = tab.dataset.phraseCaption || '';
+        const status = tab.dataset.phraseStatus || '';
         const aria = tab.dataset.phraseAria || '';
 
         phraseTabs.forEach((t) => {
@@ -532,6 +535,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
 
         if (heroLociTag && loci) heroLociTag.textContent = loci;
         if (heroActiveGloss && caption) heroActiveGloss.textContent = caption;
+        if (heroActiveStatus && status) heroActiveStatus.textContent = status;
         if (heroProgress) heroProgress.style.width = '0%';
         if (src && heroVideo.getAttribute('src') !== src) {
           heroVideo.setAttribute('poster', poster);

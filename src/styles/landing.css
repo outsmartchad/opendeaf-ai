@@ -649,10 +649,10 @@ html[lang^='zh'] .hero-title {
 .stage-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 528 / 624;
-  max-height: 454px;
+  aspect-ratio: 10 / 9;
+  max-height: 460px;
   overflow: hidden;
-  background: #f6fcf9;
+  background: #77797c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -661,10 +661,10 @@ html[lang^='zh'] .hero-title {
 .stage-viewport video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
   cursor: pointer;
-  background: #f6fcf9;
+  background: #77797c;
 }
 
 .stage-loci-tag {
@@ -1075,17 +1075,18 @@ html[lang^='zh'] .editorial-split h3 {
 }
 
 .iphone-video-box {
-  aspect-ratio: 528 / 604;
-  background: #f6fcf9;
-  padding-top: 6px;
+  aspect-ratio: 10 / 10;
+  background: #77797c;
+  padding-top: 0;
   overflow: hidden;
 }
 
 .iphone-video-box video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: #f6fcf9;
+  object-fit: cover;
+  object-position: center 20%;
+  background: #77797c;
 }
 
 .iphone-footer-bar {
