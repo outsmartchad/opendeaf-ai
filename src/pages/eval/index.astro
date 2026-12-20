@@ -1601,7 +1601,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
   }
 
   .blind-crop {
-    width: min(100%, 42svh, 410px);
+    width: min(100%, 46svh, 450px);
     aspect-ratio: 528/558;
     overflow: hidden;
     margin: auto;
@@ -1611,7 +1611,10 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     object-fit: cover;
   }
   .blind-stage {
-    background: #0c1116;
+    background: #f5fbfa;
+  }
+  :global([data-theme='dark']) .blind-stage {
+    background: #f5fbfa;
   }
   .step-tab .step-state:not(.pill-ok) {
     display: none;

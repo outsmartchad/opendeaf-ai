@@ -73,7 +73,7 @@ model-index:
 
 **OpenDeaf1-35B-A3B-Pro** is the flagship Mixture-of-Experts semantic discourse engine in the **OpenDeaf1** family (**3B active / 35B total parameters** across 256 routed experts + 40 shared experts, sharing the exact **248,077-token vocabulary** with `OpenDeaf1-4B` and `OpenDeaf1-0.8B`).
 
-Post-trained in **pure unquantized BF16** on a single desktop **NVIDIA DGX Spark** (128 GB unified memory) in **77 minutes** with **0 NaNs**, it reaches **360/360 (100%)** on Hong Kong Cantonese grammatical status, **356/360 (98.9%)** across 60 languages, **170/178 (95.5%)** on natural Cantonese, **344/360 (95.6%)** on 60-language actor direction, and **0.8059 F1** on 833-sentence directed event extraction — while pairing with our Apache-2.0 clean-room document pipeline to parse real 4-page official Hong Kong government PDFs in **20.6 ms**.
+Post-trained in **pure unquantized BF16** on a single desktop **NVIDIA DGX Spark** (128 GB unified memory) in **77 minutes** with **0 NaNs**, it reaches **360/360 (100%)** on Hong Kong Cantonese grammatical status, **356/360 (98.9%)** across 60 languages, **170/178 (95.5%)** on natural Cantonese, **344/360 (95.6%)** on 60-language actor direction, and **0.8059 F1** on 833-sentence directed event extraction — while pairing with our Apache-2.0 license-audited document pipeline to parse real 4-page official Hong Kong government PDFs in **20.6 ms**.
 
 > **Honest Validation Notice:** `"human_or_deaf_validation": false`. Automated semantic, numeral, and document safety checks are sealed; formal blind Deaf signer & certified HKSL interpreter comprehension validation is actively open at [https://opendeaf.ai/eval/](https://opendeaf.ai/eval/).
 
@@ -86,17 +86,17 @@ Official PDF / DOCX / HTML / Cantonese Discourse
         │
         ▼
 ┌────────────────────────────────────────────────────────┐
-│ Clean-Room opendeaf_doc_translator (Apache-2.0 · 20.6ms)
+│ License-Audited opendeaf_doc_translator (Apache-2.0 · 20.6ms)
 │  • PCPD Non-Destructive PII Span Indexing              │
 │  • Zero-Float Base-10,000 Exact Rational Numerals      │
-│  • Immutable [lo, hi) Unicode SourceLedger Provenance  │
+│  • Character-Level [lo, hi) Source-Span Traceability  │
 └───────────────────────────┬────────────────────────────┘
                             │
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │ OpenDeaf1-35B-A3B-Pro (3B active / 35B MoE · ~20GB Q4) │
 │  • 360/360 Cant Status · 356/360 60-Lang · 0.8059 F1   │
-│  • Bidirectional Verifier (V1–V6) + Abstention Gate    │
+│  • 6-Point Deterministic Verifier + Human Escalation    │
 └───────────────────────────┬────────────────────────────┘
                             │ ClausePlanV2 + 128-D State
                             ▼
@@ -107,7 +107,7 @@ Official PDF / DOCX / HTML / Cantonese Discourse
 
 ## Sealed Zero-Overlap Benchmark Results
 
-| Model | Cant. Status Orig `/360` | Cant. Status Cant `/360` | Cant. Status Both `/360` | 60-Lang Status `/360` (`NOT_YET`) | Natural `/178` | Spoken F1 (`107`) | Directed-Event F1 (`833`) |
+| Model | Cantonese Polarity Orig `/360` | Cantonese Polarity Spoken `/360` | Cantonese Polarity Both `/360` | 60-Lang Polarity `/360` (`NOT_YET`) | Natural `/178` | Spoken F1 (`107`) | Directed-Event F1 (`833`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen4-35B-A3B` *(Base)* | 357 | 353 | 351 | 342 (`57`) | 169 | 0.2083 | 0.3506 |
 | **`OpenDeaf1-35B-A3B-Pro`** | **359** | **360** | **359** | **356** (`58`) | **170** | **0.7470** | **0.8059** |
@@ -166,8 +166,8 @@ vllm serve opendeaf/OpenDeaf1-35B-A3B-Pro \
 
 ## Licensing, On-Premise Privacy & Limitations
 
-- **License:** Apache-2.0 code, clean-room `opendeaf_doc_translator`, and adapted checkpoints (audited `155/155` Tier-A HK civic datasets: `42/42` bilingual `info.gov.hk` press releases, `75` `DATA.GOV.HK` datasets / `620` resources, `40` LegCo records; `0` license violations).
-- **HK PCPD Architecture:** Designed for private on-premise deployment in hospitals and government agencies with zero external cloud transfer and fail-closed `V6` abstention on clinical dosages and legal liability.
+- **License:** Apache-2.0 code, license-audited `opendeaf_doc_translator`, and adapted checkpoints (audited `155/155` Tier-A HK civic datasets: `42/42` bilingual `info.gov.hk` press releases, `75` `DATA.GOV.HK` datasets / `620` resources, `40` LegCo records; `0` license violations).
+- **Hong Kong PDPO (Cap. 486) Privacy Architecture:** Designed for private on-premise deployment in hospitals and government agencies with zero external cloud transfer and 6-point deterministic verification with human-in-the-loop escalation on clinical dosages and legal liability.
 - **Honest limitations:** `"human_or_deaf_validation": false`. Always pair institutional pilots with certified HKSL interpreters and Deaf community co-design ([https://opendeaf.ai/enterprise/](https://opendeaf.ai/enterprise/)).
 
 ---

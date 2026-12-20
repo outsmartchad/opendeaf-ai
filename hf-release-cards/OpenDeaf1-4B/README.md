@@ -87,7 +87,7 @@ Live Speech (ASR) / Mobile Chat Text
 
 ## Sealed Zero-Overlap Benchmark Results
 
-| Model | Cant. Status Orig `/360` | Cant. Status Cant `/360` | Cant. Status Both `/360` | 60-Lang Status `/360` (`NOT_YET`) | Natural `/178` | Spoken F1 (`107`) | Directed-Event F1 (`833`) |
+| Model | Cantonese Polarity Orig `/360` | Cantonese Polarity Spoken `/360` | Cantonese Polarity Both `/360` | 60-Lang Polarity `/360` (`NOT_YET`) | Natural `/178` | Spoken F1 (`107`) | Directed-Event F1 (`833`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen3-4B` *(Base)* | 308 | 284 | 260 | 310 (`57`) | 148 | 0.0000 | — |
 | `Qwen3.5-4B` *(Base)* | 323 | 327 | 291 | 275 (`15`) | 161 | 0.0000 | — |

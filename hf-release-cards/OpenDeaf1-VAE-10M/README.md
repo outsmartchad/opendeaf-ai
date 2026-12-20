@@ -44,7 +44,7 @@ model-index:
 
 # OpenDeaf1-VAE-10M
 
-**OpenDeaf1-VAE-10M** is a **10M-parameter 6-Group 3D Motion Variational Autoencoder (MotionVAE)** that compresses and decodes full expressive sign language kinematics between a continuous **112-D latent space** and **30 FPS 3D character animation**: **55-bone 6D rotations (`rot6d`)** (torso, arms, and full articulated finger chains) plus **52 ARKit facial blendshapes** (`face_weights`) and root trajectory (`root_xyz`).
+**OpenDeaf1-VAE-10M** is a **10M-parameter Part-Factorized 3D Motion Variational Autoencoder (MotionVAE)** that compresses and decodes full expressive sign language kinematics between a continuous **112-D latent space** and **30 FPS 3D character animation**: **55-bone 6D rotations (`rot6d`)** (torso, arms, and full articulated finger chains) plus **52 ARKit facial blendshapes** (`face_weights`) and root trajectory (`root_xyz`).
 
 Exported as `MotionVAEDecode.mlpackage` (**20.5 MB**, CoreML `FLOAT32` exact geometry), it decodes **90 frames (3.0 seconds @ 30 FPS)** in **6.17 ms** on Apple Silicon with **0 NaNs** and exact `(1, 90, 52)` blendshape output.
 
@@ -52,14 +52,14 @@ Exported as `MotionVAEDecode.mlpackage` (**20.5 MB**, CoreML `FLOAT32` exact geo
 
 ---
 
-## Architecture: 6-Group Kinematic Codec
+## Architecture: Part-Factorized 3D Motion VAE
 
 ```text
 112-D Continuous Motion Latents (from OpenDeaf1-Motion-32M-Fast)
         │
         ▼
 ┌────────────────────────────────────────────────────────────────┐
-│ OpenDeaf1-VAE-10M Decoder (6-Group Disentangled Kinematics)    │
+│ OpenDeaf1-VAE-10M Decoder (Part-Factorized Kinematics)    │
 │  Group 1: Root Trajectory (root_xyz)                           │
 │  Group 2: Spine / Torso / Head Orientation                     │
 │  Group 3: Left Arm + Wrist (rot6d)                             │
@@ -78,7 +78,7 @@ Exported as `MotionVAEDecode.mlpackage` (**20.5 MB**, CoreML `FLOAT32` exact geo
 
 | Property | Specification / Measured Value |
 | --- | --- |
-| Total Parameters | **10M** (`6-Group MotionVAE`) |
+| Total Parameters | **10M** (`Part-Factorized MotionVAE`) |
 | Latent Dimension | **112-D** continuous per temporal frame |
 | Output Skeleton | **55-bone** 6D rotations (`rot6d`) + root trajectory (`root_xyz`) |
 | Facial Grammar Channels | **52 ARKit blendshapes** (`exact shape (1, T, 52)`) |
@@ -88,7 +88,7 @@ Exported as `MotionVAEDecode.mlpackage` (**20.5 MB**, CoreML `FLOAT32` exact geo
 | PyTorch ↔ CoreML Parity (`root_xyz`) | Max abs diff **`5.8e-5`** |
 | PyTorch ↔ CoreML Parity (`rot6d`) | Max abs diff **`0.0080`** |
 | PyTorch ↔ CoreML Parity (`face_weights`) | Max abs diff **`3.9e-4`** (exact 52 channels) |
-| End-to-End Self-Penetration (with 32M CFM) | **0.0 mm** |
+| End-to-End Self-Collision (with 32M CFM) | **0.0 mm** |
 
 ### Critical Apple CoreML Engineering Fixes Shipped
 1. **FP32 Compute Precision for `rot6d`:** While `MotionCFMStep.mlpackage` runs in `FLOAT16`, `MotionVAEDecode.mlpackage` explicitly enforces `FLOAT32` compute so Gram-Schmidt / Rodrigues `rot6d` hand-joint orthonormalization never underflows to `NaN`.
@@ -138,7 +138,7 @@ print(out["face_weights"].shape)  # (1, 90, 52)
 
 ```bibtex
 @misc{opendeaf1_vae10m_2026,
-  title        = {OpenDeaf1-VAE-10M: 6-Group Continuous 3D Motion Codec for 55-Bone Hand/Body and 52-Blendshape Sign Language},
+  title        = {OpenDeaf1-VAE-10M: Part-Factorized Continuous 3D Motion VAE for 55-Bone Hand/Body and 52-Blendshape Sign Language},
   author       = {OpenDeaf Contributors},
   year         = {2026},
   month        = dec,

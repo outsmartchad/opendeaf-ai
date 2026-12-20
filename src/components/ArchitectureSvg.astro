@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 
 const labels = {
   en: {
-    aria: 'OpenDeaf1 decoupled architecture diagram from multimodal input through Thinker semantic planner, 4-step Shortcut CFM DiT, and 6-group MotionVAE to 3D 55-bone and 52-blendshape sign language output',
+    aria: 'OpenDeaf1 decoupled architecture diagram from multimodal input through semantic planner, 4-step Shortcut CFM DiT, and part-factorized MotionVAE to 3D 55-bone and 52-blendshape sign language output',
     kicker: 'OPENDEAF1 ARCHITECTURE · THINKER (SEMANTICS) → TALKER (CONTINUOUS 3D MOTION)',
     inTitle: 'Input',
     in1: 'Cantonese Text',
@@ -31,14 +31,14 @@ const labels = {
     s2b: '112-D Motion Latents',
     s2c: '36.5 ms · 17.25 ms (Mac)',
     s3Tag: '3. 3D CODEC',
-    s3Title: '6-Group VAE',
+    s3Title: 'Motion VAE',
     s3Sub: '10M · 30 FPS',
     s3a: '55-Bone Body & Hands',
     s3b: '52 ARKit Blendshapes',
     s3c: '6.17 ms · 0.0 mm Clip',
     foot: 'Shared 248,077-token vocabulary across all tiers · Single SHA-256 verified .opendeaf offline package (588.11 MB).',
     caption:
-      'Figure 1. Decoupled OpenDeaf1 pipeline. Semantic reasoning and discourse planning run inside a vision-stripped Qwen backbone, feeding continuous Layer-24 hidden states and an explicit 128-D discourse state into a 4-step Shortcut CFM DiT and 6-group 3D MotionVAE.',
+      'Figure 1. Decoupled OpenDeaf1 pipeline. Semantic reasoning and sign planning run inside a vision-stripped Qwen backbone, feeding continuous Layer-24 hidden states and a 128-D discourse state into a 4-step Shortcut CFM DiT and part-factorized 3D MotionVAE.',
   },
   'zh-TW': {
     aria: 'OpenDeaf1 解耦系統架構圖：從多模態輸入經過語義規劃器、4 步流匹配 3D 動作生成器與 6 分組 MotionVAE，輸出 55 骨與 52 臉部表情 3D 手語',

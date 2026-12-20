@@ -21,15 +21,15 @@ const scenarios = [
 const controls = [
   [
     'Protect personal information',
-    'In private mode, disable outbound traffic. If you separately enable remote routing, the PCPD-aligned filter masks detected IDs, phone numbers, bank details and emails first. Review residual risk with your privacy officer.',
+    'In private mode, disable outbound traffic for Zero Data Retention (ZDR) inside your network. If you separately enable remote routing, automated PII redaction aligned with Hong Kong PDPO (Cap. 486) masks detected IDs, phone numbers, bank details and emails first. Review residual risk with your privacy officer.',
   ],
   [
     'Escalate uncertainty',
-    'V1–V6 deterministic checks compare quantities and negation with the source. Block failed high-stakes output and route it to a qualified human interpreter for review.',
+    '6-point deterministic verification compares quantities, dates and negation with the source. High-stakes passages that fail verification are held back for human-in-the-loop review by a qualified interpreter.',
   ],
   [
     'Keep an audit trail',
-    'Retain the source hash, clause plan, verification results and reviewer decision as a full audit receipt under your retention policy. Restrict access to the original text.',
+    'Retain the source hash, structured sign plan, verification results and reviewer decision as a full audit receipt under your retention policy. Restrict access to the original text.',
   ],
   [
     'Inspect the implementation',
@@ -42,10 +42,10 @@ const sections = [
 ];
 const steps = [
   ['Source document', 'PDF, DOCX or text'],
-  ['opendeaf_doc_translator', 'Parse and index'],
-  ['OpenDeaf1-35B-A3B-Pro', 'Plan clauses'],
-  ['V1–V6 verifier', 'Stop on failure'],
-  ['4-step 3D motion', 'Human review'],
+  ['Document parser', 'Span-level extraction'],
+  ['OpenDeaf1-35B-A3B-Pro', 'Structured sign plan'],
+  ['6-point verifier', 'Escalate if uncertain'],
+  ['3D sign output', 'Human-in-the-loop'],
 ];
 ---
 

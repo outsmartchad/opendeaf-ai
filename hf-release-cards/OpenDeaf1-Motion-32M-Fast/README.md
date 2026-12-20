@@ -43,7 +43,7 @@ model-index:
           - name: Isolated Sign Retrieval R@1
             type: recall_at_1
             value: 0.423
-          - name: Body Self-Penetration (mm)
+          - name: Body Self-Collision (mm)
             type: penetration_mm
             value: 0.0
 ---
@@ -79,7 +79,7 @@ OpenDeaf Thinker (0.8B / 4B / 35B-A3B)
 └───────────────────────────────┬────────────────────────────────┘
                                 │ 112-D Continuous Motion Latents (36.5 ms Spark / 17.25 ms CoreML)
                                 ▼
-                   OpenDeaf1-VAE-10M (6-Group Codec)
+                   OpenDeaf1-VAE-10M (Part-Factorized MotionVAE)
 ```
 
 ---
@@ -95,7 +95,7 @@ Evaluated blind across **96 held-out 3D validation clips** using **predicted dur
 | Fingertips Error MPJPE *(mm)* | 114.09 | 109.10 | **107.59** *(-5.7%)* |
 | Continuous Sentence Body MPJPE *(mm)* | 92.77 | 84.12 | **82.85** *(-10.7%)* |
 | Isolated Sign Retrieval R@1 *(higher is better)* | 34.6% | 38.5% | **42.3%** *(+7.7 pt)* |
-| Body Self-Penetration *(mm)* | 0.0 | 0.0 | **0.0** |
+| Body Self-Collision *(mm)* | 0.0 | 0.0 | **0.0** |
 | Native `冇` vs `仲未` Facial L2 Contrast *(no overlay)* | — | 0.3180 | **0.2981** *(94% retained)* |
 | Generation Latency per Clip *(DGX Spark)* | 131.8 ms | 131.8 ms | **36.5 ms** *(3.61× faster)* |
 | Apple Silicon CoreML Latency *(90 frames / 3.0 s)* | — | — | **17.25 ms** (`59.0 MB` FP16) |

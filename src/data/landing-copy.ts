@@ -168,7 +168,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '我想食豆腐花',
         gloss: 'Tofu pudding',
         status: 'AFFIRMED',
-        lociTag: 'LOCUS 01 · SELF → DESIRE',
+        lociTag: 'SPATIAL REF 01 · SELF → DESIRE',
       },
       {
         id: 'sushi',
@@ -179,7 +179,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '星期日食壽司',
         gloss: 'Sunday sushi',
         status: 'AFFIRMED',
-        lociTag: 'LOCUS 03 · TIME ANCHOR',
+        lociTag: 'SPATIAL REF 03 · TIME ANCHOR',
       },
       {
         id: 'home',
@@ -190,7 +190,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '屋企食飯',
         gloss: 'Home dinner',
         status: 'AFFIRMED',
-        lociTag: 'LOCUS 02 · DOMESTIC',
+        lociTag: 'SPATIAL REF 02 · DOMESTIC',
       },
     ],
     capabilities: {
@@ -210,21 +210,21 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       splitApi: {
         kicker: '02 · CLOUD & PRIVATE ON-PREMISE',
         title: '3D Sign Translation API',
-        body: 'OpenDeaf1-4B streams 3D signing into live broadcasts and apps. Use OpenDeaf1-35B-A3B Pro for complex official PDFs with V1–V6 safety checks. Enterprises and hospitals can choose hosted cloud or private on-premise deployment, where data stays inside their network.',
+        body: 'OpenDeaf1-4B streams 3D signing into live broadcasts and apps. Use OpenDeaf1-35B-A3B Pro for complex official PDFs with 6-point deterministic verification. Enterprises and hospitals can choose hosted cloud or private on-premise deployment, where data stays inside their network.',
         specs: [
-          { k: 'PRO · STATUS', v: '360/360 Cantonese · 356/360 across 60 languages' },
-          { k: 'DIRECTED EVENT', v: '0.8059 F1 (Pro) · 0.7906 F1 (4B)' },
+          { k: 'PRO · POLARITY', v: '360/360 Cantonese · 356/360 across 60 languages' },
+          { k: 'EVENT & POLARITY', v: '0.8059 F1 (Pro) · 0.7906 F1 (4B)' },
           { k: 'PDF PARSE', v: '20.6 ms · 4 pages · deterministic' },
         ],
       },
       splitMotion: {
         kicker: '03 · 3D KINEMATIC ENGINE',
         title: 'Meaning moves from brows to fingertips.',
-        body: 'A raised eyebrow can change a sentence. Our shared 3D representation uses rot6d for 55 bones and ARKit-52 for facial movement. A 4-step flow model and MotionVAE generate continuous motion at 30 FPS.',
+        body: 'A raised eyebrow can change a sentence. Our shared 3D representation uses continuous 3D joint rotations (rot6d) for 55 bones and ARKit-52 for facial movement. A 4-step flow model and MotionVAE generate continuous motion at 30 FPS.',
         specs: [
           { k: 'GENERATOR', v: '4-Step CFM (36.5 ms · 3.61× Faster)' },
           { k: 'RIG SPEC', v: '55-Bone rot6d + ARKit-52 @ 30 FPS' },
-          { k: 'GEOMETRY', v: '0.0 mm Penetration · VRM / MHR' },
+          { k: 'GEOMETRY', v: 'Zero Self-Collision · VRM / MHR' },
         ],
       },
       phoneStatus: 'AIRPLANE MODE',
@@ -237,8 +237,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         { label: 'CoreML MotionVAE', size: '20.5 MB', pct: 7 },
       ],
       grammarPromptLabel: 'CANTONESE INPUT → SEMANTIC PLAN',
-      grammarNmmLabel: 'SZE (2022) HKSL NON-MANUALS',
-      grammarBitsLabel: '6-WAY DISCOURSE VECTOR',
+      grammarNmmLabel: 'FACIAL & HEAD GRAMMAR (SZE 2022)',
+      grammarBitsLabel: '6-CLASS POLARITY & MODALITY',
       rigControls: {
         all: 'All 55 Bones',
         hands: 'Hands (30)',
@@ -341,7 +341,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           tier: '4-STEP CFM DIT',
           size: '59 MB CoreML',
           metricA: '17.25 ms / 3s',
-          metricB: '0.0 mm Pen.',
+          metricB: 'Zero Collision',
           summary: '4-step Shortcut Flow Matching DiT — 3.61× faster continuous motion.',
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-Motion-32M-Fast',
@@ -350,11 +350,11 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           id: 'vae',
           name: 'OpenDeaf1-VAE-10M',
-          tier: '3D MOTION CODEC',
+          tier: '3D MOTION VAE',
           size: '20.5 MB CoreML',
           metricA: '6.17 ms Decode',
           metricB: '55-Bone + ARKit-52',
-          summary: '6-Group continuous 3D motion codec outputting rot6d and facial cues.',
+          summary: 'Part-factorized 3D Motion VAE outputting continuous joint rotations (rot6d) and facial cues.',
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
@@ -443,7 +443,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '「想食豆腐花」',
         gloss: '我想吃豆花',
         status: 'AFFIRMED',
-        lociTag: '空間點位 01 · 第一人稱意願',
+        lociTag: '空間指代 01 · 第一人稱意願',
       },
       {
         id: 'sushi',
@@ -454,7 +454,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '「星期日壽司」',
         gloss: '星期日吃壽司',
         status: 'AFFIRMED',
-        lociTag: '空間點位 03 · 未來時間軸',
+        lociTag: '空間指代 03 · 未來時間軸',
       },
       {
         id: 'home',
@@ -465,7 +465,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '「屋企食飯」',
         gloss: '在家裡吃飯',
         status: 'AFFIRMED',
-        lociTag: '空間點位 02 · 日常地點動作',
+        lociTag: '空間指代 02 · 日常地點動作',
       },
     ],
     capabilities: {
@@ -485,7 +485,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       splitApi: {
         kicker: '02 · 雲端服務與機構內網部署',
         title: '3D 手語翻譯 API',
-        body: 'OpenDeaf1-4B 為直播與應用程式提供即時串流。OpenDeaf1-35B-A3B Pro 處理複雜的 PDF 公文，並執行 V1–V6 安全檢查。企業與醫院可選用雲端服務，或使用機構內部離線伺服器（資料不離開內部網路）。',
+        body: 'OpenDeaf1-4B 為直播與應用程式提供即時串流。OpenDeaf1-35B-A3B Pro 處理複雜的 PDF 公文，並執行 6 項確定性核對。企業與醫院可選用雲端服務，或使用機構內部離線伺服器（資料不離開內部網路）。',
         specs: [
           { k: 'Pro 語法狀態', v: '粵語 360/360 · 60 種語言 356/360' },
           { k: '有向事件', v: '0.8059 F1（Pro）· 0.7906 F1（4B）' },
@@ -499,7 +499,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         specs: [
           { k: '動作生成', v: '4 步 CFM（36.5 ms · 提速 3.61 倍）' },
           { k: '骨架規格', v: '55 骨 rot6d + ARKit-52 @ 30 FPS' },
-          { k: '幾何品質', v: '0.0 mm 穿模 · VRM / MHR' },
+          { k: '幾何品質', v: '零穿模（0.0 mm）· VRM / MHR' },
         ],
       },
       phoneStatus: '飛航模式',
@@ -616,7 +616,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           tier: '4 步 CFM DIT',
           size: '59 MB CoreML',
           metricA: '17.25 ms / 3 秒',
-          metricB: '0.0 mm 穿模',
+          metricB: '零穿模',
           summary: '4 步 Shortcut 流匹配動作模型，較教師模型提速 3.61 倍。',
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-Motion-32M-Fast',
@@ -625,11 +625,11 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           id: 'vae',
           name: 'OpenDeaf1-VAE-10M',
-          tier: '3D 動作編解碼',
+          tier: '3D 動作自編碼器',
           size: '20.5 MB CoreML',
           metricA: '6.17 ms 解碼',
           metricB: '55 骨 + ARKit-52',
-          summary: '6 分組連續動作編解碼器，精準輸出骨骼旋轉與臉部權重。',
+          summary: '分區解耦 3D 動作自編碼器（MotionVAE），精準輸出連續骨骼旋轉與臉部權重。',
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
@@ -718,7 +718,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '“想食豆腐花”',
         gloss: '我想吃豆腐花',
         status: 'AFFIRMED',
-        lociTag: '空间点位 01 · 第一人称意愿',
+        lociTag: '空间指代 01 · 第一人称意愿',
       },
       {
         id: 'sushi',
@@ -729,7 +729,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '“星期日寿司”',
         gloss: '星期日吃寿司',
         status: 'AFFIRMED',
-        lociTag: '空间点位 03 · 未来时间轴',
+        lociTag: '空间指代 03 · 未来时间轴',
       },
       {
         id: 'home',
@@ -740,7 +740,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         cantoneseShort: '“屋企食饭”',
         gloss: '在家里吃饭',
         status: 'AFFIRMED',
-        lociTag: '空间点位 02 · 日常地点动作',
+        lociTag: '空间指代 02 · 日常地点动作',
       },
     ],
     capabilities: {
@@ -760,7 +760,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       splitApi: {
         kicker: '02 · 云端服务与机构内网部署',
         title: '3D 手语翻译 API',
-        body: 'OpenDeaf1-4B 为直播和应用提供实时流式翻译。OpenDeaf1-35B-A3B Pro 处理复杂的 PDF 公文，并执行 V1–V6 安全检查。企业和医院可选择云端服务，也可使用机构内部离线服务器（数据不离开内网）。',
+        body: 'OpenDeaf1-4B 为直播和应用提供实时流式翻译。OpenDeaf1-35B-A3B Pro 处理复杂的 PDF 公文，并执行 6 项确定性校验。企业和医院可选择云端服务，也可使用机构内部离线服务器（数据不离开内网）。',
         specs: [
           { k: 'Pro 语法状态', v: '粤语 360/360 · 60 种语言 356/360' },
           { k: '有向事件', v: '0.8059 F1（Pro）· 0.7906 F1（4B）' },
@@ -774,7 +774,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         specs: [
           { k: '动作生成', v: '4 步 CFM（36.5 ms · 提速 3.61 倍）' },
           { k: '骨架规格', v: '55 骨 rot6d + ARKit-52 @ 30 FPS' },
-          { k: '几何质量', v: '0.0 mm 穿模 · VRM / MHR' },
+          { k: '几何质量', v: '零穿模（0.0 mm）· VRM / MHR' },
         ],
       },
       phoneStatus: '飞行模式',
@@ -891,7 +891,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           tier: '4 步 CFM DIT',
           size: '59 MB CoreML',
           metricA: '17.25 ms / 3 秒',
-          metricB: '0.0 mm 穿模',
+          metricB: '零穿模',
           summary: '4 步 Shortcut 流匹配动作模型，较教师模型提速 3.61 倍。',
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-Motion-32M-Fast',
@@ -900,11 +900,11 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           id: 'vae',
           name: 'OpenDeaf1-VAE-10M',
-          tier: '3D 动作编解码',
+          tier: '3D 动作自编码器',
           size: '20.5 MB CoreML',
           metricA: '6.17 ms 解码',
           metricB: '55 骨 + ARKit-52',
-          summary: '6 分组连续动作编解码器，精准输出骨骼旋转与面部权重。',
+          summary: '分区解耦 3D 动作自编码器（MotionVAE），精准输出连续骨骼旋转与面部权重。',
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',

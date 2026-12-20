@@ -94,7 +94,7 @@ Cantonese / Text Input (100% Offline · Airplane Mode)
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │ MotionVAEDecode.mlpackage (CoreML FP32 · 20.5 MB · 6.17ms)
-│ 6-Group MotionVAE (10M) → 55-Bone rot6d + 52 ARKit     │
+│ Part-Factorized MotionVAE (10M) → 55-Bone rot6d + 52 ARKit     │
 └────────────────────────────────────────────────────────┘
 + 4,234-Sign HKSL Civic Lexicon (63.2 MB) = 588.11 MB SHA-256 verified .opendeaf bundle
 ```
@@ -105,7 +105,7 @@ Cantonese / Text Input (100% Offline · Airplane Mode)
 
 Evaluated on identical frozen, **0%-overlap** evaluation suites (verified zero string and template overlap against training data):
 
-| Model | Cant. Status Orig `/360` | Cant. Status Cant `/360` | Cant. Status Both `/360` | 60-Lang Status `/360` (`NOT_YET`) | Natural `/178` | Spoken F1 (`107`) | Directed-Event F1 (`833`) |
+| Model | Cantonese Polarity Orig `/360` | Cantonese Polarity Spoken `/360` | Cantonese Polarity Both `/360` | 60-Lang Polarity `/360` (`NOT_YET`) | Natural `/178` | Spoken F1 (`107`) | Directed-Event F1 (`833`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Qwen3.5-0.8B` *(Base)* | 137 | 133 | 118 | 127 (`11`) | 123 | 0.0000 | 0.0000 |
 | **`OpenDeaf1-0.8B` v1** *(4B Teacher)* | 316 | 306 | 294 | 297 (`50`) | 136 | **0.6575** | 0.7273 |
@@ -122,7 +122,7 @@ Evaluated on identical frozen, **0%-overlap** evaluation suites (verified zero s
 
 ## Training Summary
 
-- **Objective:** Teacher-Aligned On-Policy Distillation (`0.25 CE + 0.25 FwdKL + 0.50 RevKL`) over sparse **Top-32 teacher logits** (`5.58 MB` across `16,514` target token positions) combined with `0.20` **Counterfactual SimPO** on **744** zero-overlap Cantonese trap pairs (false-negation idioms, double negation, conditionals, passive flips, numeral minimal pairs).
+- **Objective:** On-Policy Distillation (OPD) (`0.25 CE + 0.25 FwdKL + 0.50 RevKL`) over sparse **Top-32 teacher logits** (`5.58 MB` across `16,514` target token positions) combined with `0.20` **Counterfactual SimPO** on **744** zero-overlap Cantonese trap pairs (false-negation idioms, double negation, conditionals, passive flips, numeral minimal pairs).
 - **Cross-Template Alignment:** Because `0.8B`, `4B`, and `35B-A3B` share an identical `248,077`-token vocabulary, teacher and student each run on their native chat template with 1-to-1 logit alignment over the exact `answer + EOS` span.
 - **LoRA Configuration:** `5.31M` LoRA parameters, `976` steps, `0` NaNs (`v1` loss `3.9161 → 0.00945`; `v2` loss `3.9385 → 0.0755`, SHA-256 `ca5bdc1f…`), merged into BF16 and exported to MLX 4-bit.
 
@@ -166,9 +166,9 @@ print(generate(model, tokenizer, prompt=prompt, max_tokens=32))
 
 ## Licensing & Provenance
 
-- **Code, runtime packaging (`OfflineBundleManager.swift`), and clean-room verifier:** Apache-2.0.
+- **Code, runtime packaging (`OfflineBundleManager.swift`), and license-audited verifier:** Apache-2.0.
 - **Base model provenance:** Adapted from `Qwen/Qwen3.5-0.8B` (Apache-2.0).
-- **Civic & linguistic data firewall:** Clean-room HK civic datasets audited `155/155` Tier-A (`0` license violations). Consult the repository provenance manifest before redistributing bundled third-party motion assets.
+- **Civic & linguistic data firewall:** License-audited HK civic datasets audited `155/155` Tier-A (`0` license violations). Consult the repository provenance manifest before redistributing bundled third-party motion assets.
 
 ---
 
@@ -176,7 +176,7 @@ print(generate(model, tokenizer, prompt=prompt, max_tokens=32))
 
 - `"human_or_deaf_validation": false` — formal blind comprehension testing by Hong Kong Deaf native signers and certified HKSL interpreters is in progress at [https://opendeaf.ai/eval/](https://opendeaf.ai/eval/).
 - Do **not** deploy as an unsupervised replacement for certified human interpreters in hospitals, courts, financial contracts, or emergency dispatch.
-- Edge `0.8B` models are intended for everyday offline communication; high-stakes civic/official PDFs should route to `OpenDeaf1-35B-A3B-Pro` with fail-closed `V1–V6` verification.
+- Edge `0.8B` models are intended for everyday offline communication; high-stakes civic/official PDFs should route to `OpenDeaf1-35B-A3B-Pro` with 6-point deterministic verification verification.
 
 ---
 

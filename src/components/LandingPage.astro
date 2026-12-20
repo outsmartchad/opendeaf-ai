@@ -304,7 +304,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
             <canvas id="rig-inspector-canvas" aria-label="Interactive 3D 55-bone and ARKit-52 signing rig"></canvas>
             <div class="rig-hud-top">
               <span class="rig-hud-badge" id="rig-telemetry-count">55 BONES · 52 ARKIT</span>
-              <span class="rig-hud-badge" id="rig-telemetry-pen">0.0 MM PEN · ROT6D</span>
+              <span class="rig-hud-badge" id="rig-telemetry-pen">COLLISION-FREE · ROT6D</span>
             </div>
           </div>
           <div class="rig-hud-bottom">
@@ -601,7 +601,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
   const rigInspector = rigCanvas
     ? initRigInspector(rigCanvas, ({ rotNorm, activeCount }) => {
         if (rigCountBadge) rigCountBadge.textContent = activeCount;
-        if (rigPenBadge) rigPenBadge.textContent = `0.0 MM PEN · ‖R6‖ ${rotNorm}`;
+        if (rigPenBadge) rigPenBadge.textContent = `COLLISION-FREE · ‖R6‖ ${rotNorm}`;
       })
     : null;
 

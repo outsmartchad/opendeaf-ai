@@ -55,10 +55,10 @@ prompt = tokenizer.apply_chat_template(
 print(generate(model, tokenizer, prompt=prompt, max_tokens=32))`,
   },
   {
-    title: 'Wire Format',
+    title: '3D Motion Format',
     label: '.od3m',
     language: 'Python · opendeaf.motion.v3',
-    note: 'Decode a diagnostic clip from the running bridge. A binary chunk carries a header and 800 bytes per frame, at 30 frames per second.',
+    note: 'Decode a diagnostic clip from the running bridge. This compact binary motion format carries a header and 800 bytes per frame at 30 frames per second.',
     code: `from urllib.request import urlopen
 from opendeaf_pose import motion_v3 as wire
 
@@ -136,8 +136,8 @@ print(len(chunk.frames), chunk.final)`,
               <th>OpenDeaf1-35B-A3B-Pro</th>
               <td>Official documents and PDFs</td>
               <td>
-                20.6 ms to parse a four-page HKSAR PDF. Grammatical status accuracy of 360/360 in
-                Cantonese and 356/360 across 60 languages. Directed-event F1 of 0.8059.
+                20.6 ms to parse a four-page HKSAR PDF. Polarity and aspect accuracy of 360/360 in
+                Cantonese and 356/360 across 60 languages. Event and polarity extraction F1 of 0.8059.
               </td>
             </tr>
             <tr>
