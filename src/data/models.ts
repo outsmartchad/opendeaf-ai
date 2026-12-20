@@ -125,9 +125,9 @@ export const MODEL_FAMILY: ModelTierSpec[] = [
       'zh-CN': '旗舰语篇翻译引擎',
     },
     useCase: {
-      en: 'Official PDFs, hospitals, newsrooms, air-gapped servers & teacher distillation',
-      'zh-TW': '官方 PDF、醫院、新聞室、隔離地端伺服器與蒸餾教師模型',
-      'zh-CN': '官方 PDF、医院、新闻室、离线隔离服务器与蒸馏教师模型',
+      en: 'Official PDFs, hospitals, newsrooms, on-premise servers & teacher distillation',
+      'zh-TW': '官方 PDF、醫院、新聞室、私有內部部署與蒸餾教師模型',
+      'zh-CN': '官方 PDF、医院、新闻室、私有本地部署与蒸馏教师模型',
     },
   },
 ];

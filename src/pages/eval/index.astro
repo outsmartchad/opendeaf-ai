@@ -28,234 +28,217 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
 ---
 
 <BaseLayout
-  title="Deaf Community Caption-Hidden Blind Evaluation Portal (/eval/) | opendeaf.ai"
-  description="Bilingual Traditional Chinese and English caption-hidden blind evaluation studio for Hong Kong Deaf native signers and certified HKSL interpreters. Exports SHA-256 verified JSON receipts (opendeaf.deaf_blind_eval.v1)."
+  title="HKSL Blind Evaluation | OpenDeaf"
+  description="Bilingual Traditional Chinese and English caption-hidden blind evaluation studio for Hong Kong Deaf native signers and certified HKSL interpreters. Exports SHA-256 hashed JSON receipts (opendeaf.deaf_blind_eval.v1)."
   lang="zh-TW"
   currentPath="/eval/"
 >
   <div class="eval-root" data-display-mode="bilingual">
-    <section class="section" style="padding: 2.2rem 0;">
-      <div class="container">
-        <div class="eval-top-bar">
-          <div>
-            <p class="eyebrow">
-              <span class="t-tw">香港聾人社群與註冊手語傳譯員盲測平台</span>
-              <span class="t-sep"> · </span>
-              <span class="t-en">Hong Kong Deaf Community Blind Evaluation Studio</span>
-            </p>
-            <h1 style="font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin-bottom: 0.6rem;">
-              <span class="t-tw">無字幕 3D 香港手語盲測評分</span>
-              <span class="t-br"><br /></span>
-              <span class="t-en">Caption-Hidden 3D HKSL Blind Evaluation</span>
-            </h1>
-            <p class="muted" style="margin: 0; max-width: 74ch; font-size: 0.96rem;">
-              <span class="t-tw">
-                播放期間字幕與原文將全程鎖定隱藏。請先觀看 3D 手語影片並填寫您看懂的意思與評分，提交後才會揭示粵語原文，並產出含 SHA-256 雜湊校驗的評測收據（<code>opendeaf.deaf_blind_eval.v1</code>）。
-              </span>
-              <span class="t-br"><br /></span>
-              <span class="t-en">
-                Captions and source text remain strictly hidden until after you submit each clip. Watch at 0.5×, 0.75×, or 1.0× speed, type what you understood first, rate clarity &amp; HKSL non-manual grammar, reveal ground truth, and export a SHA-256 hashed receipt.
-              </span>
-            </p>
-          </div>
-
-          <div class="mode-switch" role="group" aria-label="Interface language display mode">
-            <button type="button" class="mode-btn active" data-mode="bilingual" aria-pressed="true">雙語 / Bi</button>
-            <button type="button" class="mode-btn" data-mode="tw" aria-pressed="false">繁體中文</button>
-            <button type="button" class="mode-btn" data-mode="en" aria-pressed="false">English</button>
-          </div>
+    <div class="container">
+      <div class="eval-top-bar">
+        <div>
+          <p class="kicker">HKSL &nbsp; / &nbsp; Research preview</p>
+          <h1>
+            <span class="t-tw">香港手語盲測</span>
+            <span class="t-sep"> · </span>
+            <span class="t-en">Blind evaluation</span>
+          </h1>
         </div>
-
-        <div class="honest-banner" style="margin-top: 1.2rem;" role="status">
-          <div>
-            <code>"human_or_deaf_validation": false</code>
-            <span style="margin-left: 0.5rem;">
-              <span class="t-tw">目前系統仍屬研究預覽版；您提交的盲測收據將用於正式評估與共同改進，協助邁向 <code>"human_or_deaf_validation": true</code> 認證。</span>
-              <span class="t-sep"> / </span>
-              <span class="t-en">OpenDeaf1 is currently an unvalidated research preview. Your cryptographically hashed blind evaluation receipts directly govern progress toward formal Deaf validation.</span>
-            </span>
-          </div>
-          <span class="pill pill-teal mono" id="progress-pill">0 / 3 Clips Rated</span>
+        <div class="mode-switch" role="group" aria-label="Interface language display mode">
+          <button type="button" class="mode-btn active" data-mode="bilingual" aria-pressed="true">
+            雙語 / Bi
+          </button>
+          <button type="button" class="mode-btn" data-mode="tw" aria-pressed="false">
+            繁體中文
+          </button>
+          <button type="button" class="mode-btn" data-mode="en" aria-pressed="false">
+            English
+          </button>
         </div>
+        <div class="muted intro">
+          <span class="t-tw">請先寫下您看懂的內容。評分後才會顯示原文。</span>
+          <span class="t-br">
+            <br />
+          </span>
+          <span class="t-en">Rate the clip to reveal the source.</span>
+        </div>
+        <span id="progress-pill" class="mono"></span>
       </div>
-    </section>
-
-    <!-- Step 1: Signer Background Metadata -->
-    <section class="section section-subtle" style="padding: 1.8rem 0;">
+    </div>
+    <section class="section" id="studio">
       <div class="container">
-        <div class="card">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
-            <h2 style="font-size: 1.2rem; margin: 0;">
-              <span class="t-tw">步驟 1：評測者背景資料（無須提供真實姓名）</span>
-              <span class="t-sep"> · </span>
-              <span class="t-en">Step 1: Signer Background Metadata (Anonymous)</span>
-            </h2>
-            <span class="pill">Zero PII Required · 免個資</span>
-          </div>
-
-          <div class="grid-3">
-            <div>
-              <label class="field-label" for="eval-role">
-                <span class="t-tw">手語身分背景</span>
-                <span class="t-sep"> / </span>
-                <span class="t-en">Signer Background</span>
-              </label>
-              <select id="eval-role" class="touch-input">
-                <option value="deaf_native_hksl">香港手語母語聾人 · Deaf Native HKSL Signer</option>
-                <option value="certified_hksl_interpreter">註冊香港手語傳譯員 · Certified HKSL Interpreter</option>
-                <option value="coda">聾人家庭成長手語使用者 · CODA</option>
-                <option value="hksl_learner">香港手語學習者 · HKSL Learner</option>
-                <option value="linguist_researcher">手語語言學研究者 · Sign Language Linguist / Researcher</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="eval-years">
-                <span class="t-tw">使用香港手語年資</span>
-                <span class="t-sep"> / </span>
-                <span class="t-en">Years Using HKSL</span>
-              </label>
-              <select id="eval-years" class="touch-input">
-                <option value="30+">30 年以上 · 30+ years</option>
-                <option value="15-30">15–30 年 · 15–30 years</option>
-                <option value="5-15" selected>5–15 年 · 5–15 years</option>
-                <option value="2-5">2–5 年 · 2–5 years</option>
-                <option value="<2">2 年以下 · Under 2 years</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="eval-alias">
-                <span class="t-tw">匿名代號或機構代碼（選填）</span>
-                <span class="t-sep"> / </span>
-                <span class="t-en">Optional Alias / Cohort Code</span>
-              </label>
-              <input
-                type="text"
-                id="eval-alias"
-                class="touch-input"
-                placeholder="e.g., HKSL-PANEL-01"
-                maxlength="48"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 2: Blind Evaluation Studio -->
-    <section class="section" style="padding: 2rem 0;" id="studio">
-      <div class="container">
-        <div class="clip-stepper" role="tablist" aria-label="Blind evaluation clips">
+        <div class="clip-stepper" role="group" aria-label="Blind evaluation clips">
           {SIGNING_CLIPS.map((clip, idx) => (
             <button
               type="button"
               class:list={['step-tab', { active: idx === 0 }]}
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
+
+              aria-pressed={idx === 0 ? 'true' : 'false'}
               data-clip-tab={idx}
             >
-              <span class="mono" style="font-size: 0.78rem;">{clip.blindCode}</span>
               <strong>
                 <span class="t-tw">{clip.blindLabelTw}</span>
                 <span class="t-sep"> / </span>
                 <span class="t-en">{clip.blindLabelEn}</span>
               </strong>
-              <span class="step-state pill" data-clip-state={idx}>Blind · 待評分</span>
+              <span class="step-state pill" data-clip-state={idx}>
+                待評分
+              </span>
             </button>
           ))}
         </div>
 
         <div class="studio-grid">
           <!-- Left: High-Contrast Video Player -->
-          <div class="card studio-player-card">
+          <div class="studio-player-card">
             <div class="player-status-bar">
               <span class="pill pill-warn" id="caption-lock-badge">
-                🔒 <span class="t-tw">字幕已鎖定隱藏（盲測中）</span><span class="t-sep"> · </span><span class="t-en">CAPTIONS HIDDEN (BLIND)</span>
+                <span class="t-tw">字幕隱藏</span>
+                <span class="t-sep"> · </span>
+                <span class="t-en">Captions hidden</span>
               </span>
               <span class="mono muted" style="font-size: 0.8rem;" id="telemetry-readout">
-                Replays: 0 · Speed: 1.0×
+                Replays: 0 · Speed: 1×
               </span>
             </div>
 
             <div class="blind-stage">
-              <video
-                id="eval-video"
-                playsinline
-                muted
-                loop
-                preload="auto"
-                width="528"
-                height="624"
-                aria-label="Blind HKSL 3D signing clip with captions hidden"
-              ></video>
+              <!-- All three source clips have captions burned into their bottom 10%. -->
+              <div class="blind-crop">
+                <video
+                  disablepictureinpicture
+                  disableRemotePlayback
+                  id="eval-video"
+                  playsinline
+                  muted
+                  loop
+                  preload="auto"
+                  width="528"
+                  height="624"
+                  aria-label="Blind HKSL 3D signing clip with captions hidden"
+                ></video>
+              </div>
               <div class="caption-shield" id="caption-shield">
                 <span class="t-tw">原文與字幕於提交盲測後揭示</span>
                 <span class="t-sep"> · </span>
-                <span class="t-en">Ground truth unlocks only after blind submission</span>
+                <span class="t-en">Source hidden until rated</span>
               </div>
             </div>
 
             <!-- Large Touch-Friendly Controls -->
             <div class="studio-controls">
               <div class="control-row">
-                <button type="button" class="btn btn-primary touch-btn" id="eval-play-btn" style="flex: 1;">
+                <button
+                  type="button"
+                  class="btn btn-primary touch-btn"
+                  id="eval-play-btn"
+                  style="flex: 1;"
+                >
                   ▶ 播放 / Play
                 </button>
                 <button type="button" class="btn btn-secondary touch-btn" id="eval-replay-btn">
-                  ↺ 重頭播放 / Replay
+                  ↺ 重播 / Replay
                 </button>
-                <button type="button" class="btn btn-secondary touch-btn active-toggle" id="eval-loop-btn" aria-pressed="true">
-                  ⟳ 循環：開 / Loop: ON
+                <button
+                  type="button"
+                  class="btn btn-secondary touch-btn active-toggle"
+                  id="eval-loop-btn"
+                  aria-pressed="true"
+                >
+                  ⟳ 循環 / Loop
                 </button>
               </div>
 
               <div class="scrub-row">
-                <span class="mono muted" id="eval-time" style="font-size: 0.82rem; min-width: 82px;">0.0 / 0.0 s</span>
-                <input type="range" id="eval-scrub" min="0" max="1" step="0.01" value="0" aria-label="Seek video position" />
+                <span class="mono muted" id="eval-time" style="font-size: 0.82rem; min-width: 82px;">
+                  0.0 / 0.0 s
+                </span>
+                <input
+                  type="range"
+                  id="eval-scrub"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0"
+                  aria-label="Seek video position"
+                />
               </div>
 
               <div class="speed-bar" role="group" aria-label="Playback speed selector">
                 <span class="muted" style="font-size: 0.84rem; font-weight: 600;">
-                  <span class="t-tw">播放速度</span><span class="t-sep"> / </span><span class="t-en">Speed</span>
+                  <span class="t-tw">播放速度</span>
+                  <span class="t-sep"> / </span>
+                  <span class="t-en">Speed</span>
                 </span>
                 <div class="speed-pills">
-                  <button type="button" class="touch-speed" data-eval-speed="0.5" aria-pressed="false">0.5×</button>
-                  <button type="button" class="touch-speed" data-eval-speed="0.75" aria-pressed="false">0.75×</button>
-                  <button type="button" class="touch-speed active" data-eval-speed="1" aria-pressed="true">1.0×</button>
+                  <button type="button" class="touch-speed" data-eval-speed="0.5" aria-pressed="false">
+                    0.5×
+                  </button>
+                  <button type="button" class="touch-speed" data-eval-speed="0.75" aria-pressed="false">
+                    0.75×
+                  </button>
+                  <button
+                    type="button"
+                    class="touch-speed active"
+                    data-eval-speed="1"
+                    aria-pressed="true"
+                  >
+                    1×
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Right: Structured Blind Evaluation Rubric -->
-          <div class="card studio-rubric-card">
+          <div class="studio-rubric-card">
             <form id="rubric-form" novalidate>
               <!-- Q1: Free-Form Comprehension -->
               <div class="rubric-block">
                 <label class="field-label" for="q-comprehension">
                   <span class="q-num">1</span>
-                  <span class="t-tw">自由理解填寫：請寫下您看懂的手語意思（揭示原文前必填）</span>
-                  <span class="t-br"><br /></span>
-                  <span class="t-en">Free-Form Comprehension: What did the signer say? (Required before reveal)</span>
+                  <span class="t-tw">您看懂了什麼？</span>
+                  <span class="t-br">
+                    <br />
+                  </span>
+                  <span class="t-en">What did the signer say?</span>
                 </label>
                 <textarea
                   id="q-comprehension"
                   rows="3"
                   required
-                  placeholder="請以中文、粵語書面詞彙或英文寫下您看懂的內容；若無法辨認請直接說明。 / Type what you understood in Chinese or English; write 'unreadable' if unclear."
+                  placeholder="中文或英文 / Chinese or English"
                 ></textarea>
 
-                <div class="radio-pills" style="margin-top: 0.65rem;" role="radiogroup" aria-label="Comprehension confidence">
+                <div
+                  class="radio-pills"
+                  style="margin-top: 0.65rem;"
+                  role="radiogroup"
+                  aria-label="Comprehension confidence"
+                >
                   <label class="choice-pill">
                     <input type="radio" name="confidence" value="confident" />
-                    <span><span class="t-tw">確定看懂</span><span class="t-sep"> / </span><span class="t-en">Confident</span></span>
+                    <span>
+                      <span class="t-tw">確定看懂</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Confident</span>
+                    </span>
                   </label>
                   <label class="choice-pill">
                     <input type="radio" name="confidence" value="partial" checked />
-                    <span><span class="t-tw">部分看懂</span><span class="t-sep"> / </span><span class="t-en">Partial</span></span>
+                    <span>
+                      <span class="t-tw">部分看懂</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Partial</span>
+                    </span>
                   </label>
                   <label class="choice-pill">
                     <input type="radio" name="confidence" value="unreadable" />
-                    <span><span class="t-tw">無法看懂</span><span class="t-sep"> / </span><span class="t-en">Could not understand</span></span>
+                    <span>
+                      <span class="t-tw">無法看懂</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Unclear</span>
+                    </span>
                   </label>
                 </div>
               </div>
@@ -265,12 +248,16 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
                 <div class="field-label">
                   <span class="q-num">2</span>
                   <span class="t-tw">手形與手指清晰度（1 = 模糊難以辨認，5 = 清晰無誤）</span>
-                  <span class="t-br"><br /></span>
-                  <span class="t-en">Handshape &amp; Finger Clarity (1 = Unreadable, 5 = Crisp &amp; unmistakable)</span>
+                  <span class="t-br">
+                    <br />
+                  </span>
+                  <span class="t-en">Handshape clarity · 1 unclear to 5 clear</span>
                 </div>
                 <div class="likert-row" data-likert="handshape">
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">{n}</button>
+                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">
+                      {n}
+                    </button>
                   ))}
                 </div>
               </div>
@@ -280,17 +267,23 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
                 <div class="field-label">
                   <span class="q-num">3</span>
                   <span class="t-tw">臉部與非手部香港手語語法自然度（1–5）</span>
-                  <span class="t-br"><br /></span>
-                  <span class="t-en">Facial / Non-Manual HKSL Grammar Authenticity (1–5)</span>
+                  <span class="t-br">
+                    <br />
+                  </span>
+                  <span class="t-en">Facial expression and non-manual markers</span>
                 </div>
                 <p class="muted" style="margin: 0 0 0.55rem; font-size: 0.83rem;">
-                  <span class="t-tw">依 Sze (2022) 香港手語規範檢視眉形、頭部微傾、視線與口型是否自然（非套用美式手語左右搖頭）。</span>
+                  <span class="t-tw">請留意眉形、視線、頭部動作與口型。</span>
                   <span class="t-sep"> · </span>
-                  <span class="t-en">Check brow, head-tilt, gaze, and mouthing against authentic HKSL grammar (Sze, 2022 — not Western ASL side-to-side headshake).</span>
+                  <span class="t-en">
+                    Rate brows, gaze, head movement and mouthing from 1 (unnatural) to 5 (natural).
+                  </span>
                 </p>
                 <div class="likert-row" data-likert="nmm">
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">{n}</button>
+                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">
+                      {n}
+                    </button>
                   ))}
                 </div>
               </div>
@@ -299,26 +292,44 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
               <div class="rubric-block">
                 <div class="field-label">
                   <span class="q-num">4</span>
-                  <span class="t-tw">極性與體貌準確度（辨別 <code>冇</code> 與 <code>仲未</code>／<code>唔准</code>／<code>唔使</code> 或肯定句）</span>
-                  <span class="t-br"><br /></span>
-                  <span class="t-en">Polarity &amp; Aspect Accuracy (<code>冇</code> vs <code>仲未</code> / <code>唔准</code> / <code>唔使</code> / Affirmative)</span>
+                  <span class="t-tw">肯定、否定與體貌是否清楚？</span>
+                  <span class="t-br">
+                    <br />
+                  </span>
+                  <span class="t-en">Were polarity and aspect clear?</span>
                 </div>
                 <div class="radio-pills" role="radiogroup" aria-label="Polarity and aspect accuracy">
                   <label class="choice-pill">
                     <input type="radio" name="polarity" value="exact" />
-                    <span><span class="t-tw">完全準確</span><span class="t-sep"> / </span><span class="t-en">Exact</span></span>
+                    <span>
+                      <span class="t-tw">完全準確</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Exact</span>
+                    </span>
                   </label>
                   <label class="choice-pill">
                     <input type="radio" name="polarity" value="partial" />
-                    <span><span class="t-tw">部分準確或模糊</span><span class="t-sep"> / </span><span class="t-en">Partial</span></span>
+                    <span>
+                      <span class="t-tw">部分準確或模糊</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Partial</span>
+                    </span>
                   </label>
                   <label class="choice-pill">
                     <input type="radio" name="polarity" value="reversed" />
-                    <span><span class="t-tw">極性反轉或錯誤</span><span class="t-sep"> / </span><span class="t-en">Reversed</span></span>
+                    <span>
+                      <span class="t-tw">極性反轉或錯誤</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Reversed</span>
+                    </span>
                   </label>
                   <label class="choice-pill">
                     <input type="radio" name="polarity" value="cannot_determine" />
-                    <span><span class="t-tw">動作不足以判斷</span><span class="t-sep"> / </span><span class="t-en">Cannot determine</span></span>
+                    <span>
+                      <span class="t-tw">動作不足以判斷</span>
+                      <span class="t-sep"> / </span>
+                      <span class="t-en">Cannot determine</span>
+                    </span>
                   </label>
                 </div>
               </div>
@@ -328,32 +339,60 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
                 <div class="field-label">
                   <span class="q-num">5</span>
                   <span class="t-tw">自然度與聾人文化貼合度（1 = 機械生硬，5 = 貼近真實香港手語）</span>
-                  <span class="t-br"><br /></span>
-                  <span class="t-en">Naturalness &amp; Cultural Fidelity (1 = Robotic/foreign, 5 = Natural HKSL)</span>
+                  <span class="t-br">
+                    <br />
+                  </span>
+                  <span class="t-en">Natural HKSL · 1 robotic to 5 natural</span>
                 </div>
                 <div class="likert-row" data-likert="naturalness">
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">{n}</button>
+                    <button type="button" class="likert-btn" data-score={n} aria-pressed="false">
+                      {n}
+                    </button>
                   ))}
                 </div>
               </div>
 
               <div class="rubric-block">
                 <label class="field-label" for="q-notes">
-                  <span class="t-tw">補充意見（選填：例如錯誤詞彙、空間位置、手指遮擋或臉部缺少語法訊號）</span>
-                  <span class="t-br"><br /></span>
-                  <span class="t-en">Qualitative Feedback Notes (Optional: sign errors, locus, hand occlusion, missing NMM)</span>
+                  <span class="t-tw">補充意見（選填）</span>
+                  <span class="t-br">
+                    <br />
+                  </span>
+                  <span class="t-en">Notes (optional)</span>
                 </label>
-                <textarea id="q-notes" rows="2" placeholder="Optional feedback for OpenDeaf researchers &amp; riggers..."></textarea>
+                <textarea
+                  id="q-notes"
+                  rows="2"
+                  placeholder="動作或表情 / Movement or expression"
+                ></textarea>
               </div>
 
               <div id="form-error" class="form-error" role="alert" hidden></div>
 
+              <p class="muted intro">
+                <span class="t-tw">
+                  背景資料與已提交的評分會保留在此瀏覽器的
+                  localStorage，直到您重設或清除網站資料。系統不會自動上傳。
+                </span>
+                <span class="t-br">
+                  <br />
+                </span>
+                <span class="t-en">
+                  Your profile and completed ratings stay in this browser’s localStorage until you reset
+                  or clear site data. Nothing uploads automatically.
+                </span>
+              </p>
               <div class="btn-row" id="submit-row">
-                <button type="submit" class="btn btn-primary touch-btn" id="submit-clip-btn" style="width: 100%;">
+                <button
+                  type="submit"
+                  class="btn btn-primary touch-btn"
+                  id="submit-clip-btn"
+                  style="width: 100%;"
+                >
                   <span class="t-tw">提交盲測評分並揭示粵語原文</span>
                   <span class="t-sep"> · </span>
-                  <span class="t-en">Submit Blind Rating &amp; Reveal Ground Truth</span>
+                  <span class="t-en">Save &amp; reveal source</span>
                 </button>
               </div>
             </form>
@@ -388,16 +427,29 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
                 <select id="post-reveal-match" class="touch-input">
                   <option value="unmarked">-- 選擇對照結果 / Select comparison --</option>
                   <option value="exact_comprehension">完全相符 · Exact comprehension match</option>
-                  <option value="partial_comprehension">部分相符（漏掉細節）· Partial match (missed details)</option>
+                  <option value="partial_comprehension">
+                    部分相符（漏掉細節）· Partial match (missed details)
+                  </option>
                   <option value="missed_key_concept">關鍵詞彙無法辨認 · Missed key sign/concept</option>
-                  <option value="grammar_or_polarity_error">語法或極性有誤 · Grammar or polarity error</option>
-                  <option value="unreadable_handshape">手形模糊導致無法理解 · Unreadable handshape</option>
+                  <option value="grammar_or_polarity_error">
+                    語法或極性有誤 · Grammar or polarity error
+                  </option>
+                  <option value="unreadable_handshape">
+                    手形模糊導致無法理解 · Unreadable handshape
+                  </option>
                 </select>
               </div>
 
               <div class="btn-row" style="margin-top: 1rem;">
-                <button type="button" class="btn btn-primary touch-btn" id="next-clip-btn" style="flex:1;">
-                  <span class="t-tw">前往下一段影片</span><span class="t-sep"> / </span><span class="t-en">Next Clip →</span>
+                <button
+                  type="button"
+                  class="btn btn-primary touch-btn"
+                  id="next-clip-btn"
+                  style="flex:1;"
+                >
+                  <span class="t-tw">前往下一段影片</span>
+                  <span class="t-sep"> / </span>
+                  <span class="t-en">Next Clip →</span>
                 </button>
               </div>
             </div>
@@ -406,22 +458,94 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
       </div>
     </section>
 
-    <!-- Step 3: Cryptographic SHA-256 Receipt Export -->
+    <section class="section section-subtle" style="padding: 1.8rem 0;">
+      <div class="container">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <h2 style="font-size: 1.2rem; margin: 0;">
+              <span class="t-tw">評測者背景（選填）</span>
+              <span class="t-sep"> · </span>
+              <span class="t-en">About you (optional)</span>
+            </h2>
+            <span class="pill">Zero PII Required · 免個資</span>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="eval-role">
+                <span class="t-tw">手語身分背景</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Signer Background</span>
+              </label>
+              <select id="eval-role" class="touch-input">
+                <option value="">不提供 · Prefer not to say</option>
+                <option value="deaf_native_hksl">香港手語母語聾人 · Deaf Native HKSL Signer</option>
+                <option value="certified_hksl_interpreter">
+                  註冊香港手語傳譯員 · Certified HKSL Interpreter
+                </option>
+                <option value="coda">聾人家庭成長手語使用者 · CODA</option>
+                <option value="hksl_learner">香港手語學習者 · HKSL Learner</option>
+                <option value="linguist_researcher">
+                  手語語言學研究者 · Sign Language Linguist / Researcher
+                </option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="eval-years">
+                <span class="t-tw">使用香港手語年資</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Years Using HKSL</span>
+              </label>
+              <select id="eval-years" class="touch-input">
+                <option value="">不提供 · Prefer not to say</option>
+                <option value="30+">30 年以上 · 30+ years</option>
+                <option value="15-30">15–30 年 · 15–30 years</option>
+                <option value="5-15" selected>
+                  5–15 年 · 5–15 years
+                </option>
+                <option value="2-5">2–5 年 · 2–5 years</option>
+                <option value="<2">2 年以下 · Under 2 years</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="eval-alias">
+                <span class="t-tw">匿名代號或機構代碼（選填）</span>
+                <span class="t-sep"> / </span>
+                <span class="t-en">Optional Alias / Cohort Code</span>
+              </label>
+              <input
+                type="text"
+                id="eval-alias"
+                class="touch-input"
+                placeholder="e.g., HKSL-PANEL-01"
+                maxlength="48"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Step 3: Local receipt export -->
     <section class="section section-subtle" id="receipt-section" style="padding: 2.2rem 0;">
       <div class="container">
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem;">
             <div>
-              <p class="eyebrow">Cryptographically Verifiable Evaluation Receipt</p>
+              <p class="eyebrow">Local export</p>
               <h2 style="font-size: 1.35rem; margin-bottom: 0.35rem;">
-                <span class="t-tw">步驟 3：匯出 SHA-256 盲測收據（<code>opendeaf.deaf_blind_eval.v1</code>）</span>
-                <span class="t-br"><br /></span>
-                <span class="t-en">Step 3: Export SHA-256 Hashed JSON Receipt</span>
+                <span class="t-tw">匯出盲測收據</span>
+                <span class="t-br">
+                  <br />
+                </span>
+                <span class="t-en">Export a SHA-256 hashed JSON receipt</span>
               </h2>
               <p class="muted" style="margin: 0; font-size: 0.9rem;">
-                <span class="t-tw">所有評分皆於您的瀏覽器本機以標準化 JSON 計算 SHA-256 雜湊值，無任何後端偷傳。收集多份獨立盲測收據後，即可彙整審核以邁向正式 <code>"human_or_deaf_validation": true</code>。</span>
+                <span class="t-tw">收據包含背景資料、文字與評分，僅在本機計算雜湊值。</span>
                 <span class="t-sep"> / </span>
-                <span class="t-en">Canonical JSON payload is hashed locally via Web Crypto SHA-256 (draft ratings are kept only in your browser&apos;s localStorage and never auto-uploaded). Aggregate SHA-256 hashed receipts from independent Deaf signers &amp; certified interpreters to establish formal human_or_deaf_validation.</span>
+                <span class="t-en">
+                  The hash lets you check the receipt for changes. The receipt includes your profile,
+                  notes and ratings.
+                </span>
               </p>
             </div>
             <div class="btn-row">
@@ -431,7 +555,12 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
               <button type="button" class="btn btn-secondary touch-btn" id="copy-receipt-btn" disabled>
                 複製 JSON / Copy
               </button>
-              <button type="button" class="btn btn-secondary" id="reset-eval-btn" style="min-height: 48px;">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="reset-eval-btn"
+                style="min-height: 48px;"
+              >
                 重設 / Reset
               </button>
             </div>
@@ -439,7 +568,9 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
 
           <div class="hash-banner mono">
             <span>SHA-256:</span>
-            <strong id="receipt-sha256">Submit at least 1 blind clip evaluation to compute canonical SHA-256 digest</strong>
+            <strong id="receipt-sha256">
+              Submit at least 1 blind clip evaluation to compute canonical SHA-256 digest
+            </strong>
           </div>
 
           <pre id="receipt-preview" style="margin-top: 0.9rem; max-height: 400px; overflow: auto;"></pre>
@@ -530,8 +661,14 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
     view.setUint32(paddedLen - 4, bitLen >>> 0, false);
 
-    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
-    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    let h0 = 0x6a09e667,
+      h1 = 0xbb67ae85,
+      h2 = 0x3c6ef372,
+      h3 = 0xa54ff53a;
+    let h4 = 0x510e527f,
+      h5 = 0x9b05688c,
+      h6 = 0x1f83d9ab,
+      h7 = 0x5be0cd19;
     const w = new Uint32Array(64);
     const rotr = (x: number, n: number) => (x >>> n) | (x << (32 - n));
 
@@ -542,7 +679,14 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
         const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
         w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
       }
-      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      let a = h0,
+        b = h1,
+        c = h2,
+        d = h3,
+        e = h4,
+        f = h5,
+        g = h6,
+        h = h7;
       for (let j = 0; j < 64; j++) {
         const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
         const ch = (e & f) ^ (~e & g);
@@ -550,11 +694,23 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
         const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
         const maj = (a & b) ^ (a & c) ^ (b & c);
         const t2 = (S0 + maj) >>> 0;
-        h = g; g = f; f = e; e = (d + t1) >>> 0;
-        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        h = g;
+        g = f;
+        f = e;
+        e = (d + t1) >>> 0;
+        d = c;
+        c = b;
+        b = a;
+        a = (t1 + t2) >>> 0;
       }
-      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
-      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      h0 = (h0 + a) >>> 0;
+      h1 = (h1 + b) >>> 0;
+      h2 = (h2 + c) >>> 0;
+      h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0;
+      h5 = (h5 + f) >>> 0;
+      h6 = (h6 + g) >>> 0;
+      h7 = (h7 + h) >>> 0;
     }
     return [h0, h1, h2, h3, h4, h5, h6, h7].map((v) => v.toString(16).padStart(8, '0')).join('');
   }
@@ -666,11 +822,14 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     });
   });
 
-  // Load clip as Blob URL so raw filename never leaks in DOM attributes
+  // Use a blob URL for playback and ignore late responses after switching clips.
   async function loadClipMedia(idx: number) {
     const clip = CLIPS[idx];
     const directSrc = decodeB64(clip.srcB64);
     const directPoster = decodeB64(clip.posterB64);
+    videoEl.pause();
+    videoEl.removeAttribute('src');
+    videoEl.load();
     videoEl.poster = directPoster;
 
     if (blobCache.has(idx)) {
@@ -683,10 +842,10 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
           blobCache.set(idx, blobUrl);
           if (activeIdx === idx) videoEl.src = blobUrl;
         } else {
-          videoEl.src = directSrc;
+          if (activeIdx === idx) videoEl.src = directSrc;
         }
       } catch {
-        videoEl.src = directSrc;
+        if (activeIdx === idx) videoEl.src = directSrc;
       }
     }
     videoEl.defaultPlaybackRate = currentRate;
@@ -701,7 +860,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
 
   function updateTelemetryDisplay() {
     const t = telemetry[activeIdx];
-    telemetryEl.textContent = `Replays: ${t.replays} · Speed: ${currentRate.toFixed(currentRate === 0.75 ? 2 : 1)}×`;
+    telemetryEl.textContent = `↺ ${t.replays} · ${currentRate.toFixed(currentRate === 0.75 ? 2 : 1)}×`;
   }
 
   function syncLikertUI() {
@@ -719,7 +878,9 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
   function setFormDisabled(disabled: boolean) {
     compEl.disabled = disabled;
     notesEl.disabled = disabled;
-    formEl.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((r) => (r.disabled = disabled));
+    formEl
+      .querySelectorAll<HTMLInputElement>('input[type="radio"]')
+      .forEach((r) => (r.disabled = disabled));
     formEl.querySelectorAll<HTMLButtonElement>('.likert-btn').forEach((b) => (b.disabled = disabled));
     submitRowEl.hidden = disabled;
   }
@@ -732,7 +893,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     document.querySelectorAll<HTMLButtonElement>('[data-clip-tab]').forEach((tab) => {
       const active = Number(tab.dataset.clipTab) === idx;
       tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('aria-pressed', String(active));
     });
 
     errorEl.hidden = true;
@@ -776,22 +937,26 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
       compEl.value = '';
       notesEl.value = '';
       scores = { handshape: 0, nmm: 0, naturalness: 0 };
-      const partialConf = formEl.querySelector<HTMLInputElement>('input[name="confidence"][value="partial"]');
+      const partialConf = formEl.querySelector<HTMLInputElement>(
+        'input[name="confidence"][value="partial"]',
+      );
       if (partialConf) partialConf.checked = true;
-      formEl.querySelectorAll<HTMLInputElement>('input[name="polarity"]').forEach((r) => (r.checked = false));
+      formEl
+        .querySelectorAll<HTMLInputElement>('input[name="polarity"]')
+        .forEach((r) => (r.checked = false));
       syncLikertUI();
       setFormDisabled(false);
       revealPanelEl.hidden = true;
 
       lockBadgeEl.className = 'pill pill-warn';
-      lockBadgeEl.textContent = '🔒 字幕已鎖定隱藏（盲測中） · CAPTIONS HIDDEN (BLIND)';
-      shieldEl.textContent = '原文與字幕於提交盲測後揭示 · Ground truth unlocks only after blind submission';
+      lockBadgeEl.textContent = '字幕隱藏 · Captions hidden';
+      shieldEl.textContent = '評分後顯示原文 · Source hidden until rated';
     }
   }
 
   async function refreshReceipt() {
     const entries = CLIPS.map((c) => submissions[c.blindCode]).filter(Boolean);
-    progressPillEl.textContent = `${entries.length} / ${CLIPS.length} Clips Rated`;
+    progressPillEl.textContent = `${entries.length} / ${CLIPS.length} rated`;
 
     CLIPS.forEach((c, idx) => {
       const badge = document.querySelector<HTMLElement>(`[data-clip-state="${idx}"]`);
@@ -801,7 +966,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
         badge.textContent = '✓ Rated · 已評分';
       } else {
         badge.className = 'step-state pill';
-        badge.textContent = 'Blind · 待評分';
+        badge.textContent = '待評分';
       }
     });
 
@@ -809,7 +974,8 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
       latestReceiptJson = '';
       latestReceiptHash = '';
       shaEl.textContent = 'Submit at least 1 blind clip evaluation to compute canonical SHA-256 digest';
-      receiptPreEl.textContent = '// Complete clip evaluations above to generate a cryptographically hashed opendeaf.deaf_blind_eval.v1 receipt.';
+      receiptPreEl.textContent =
+        '// Complete clip evaluations above to generate a cryptographically hashed opendeaf.deaf_blind_eval.v1 receipt.';
       downloadBtn.disabled = true;
       copyBtn.disabled = true;
       return;
@@ -820,6 +986,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
       schema: 'opendeaf.deaf_blind_eval.v1',
       portal_url: 'https://opendeaf.ai/eval/',
       protocol: 'caption_hidden_blind_comprehension',
+      human_or_deaf_validation: false,
       source_model_human_or_deaf_validation: false,
       contributes_to_human_or_deaf_validation: true,
       evaluated_system: {
@@ -838,7 +1005,9 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
         clips_total: CLIPS.length,
         mean_handshape_clarity: avg(entries.map((e) => e.handshape_clarity_1_to_5)),
         mean_facial_nmm_authenticity: avg(entries.map((e) => e.facial_nmm_hksl_authenticity_1_to_5)),
-        mean_naturalness_cultural_fidelity: avg(entries.map((e) => e.naturalness_cultural_fidelity_1_to_5)),
+        mean_naturalness_cultural_fidelity: avg(
+          entries.map((e) => e.naturalness_cultural_fidelity_1_to_5),
+        ),
       },
       evaluations: entries,
     };
@@ -888,15 +1057,16 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     videoEl.loop = !videoEl.loop;
     loopBtn.setAttribute('aria-pressed', String(videoEl.loop));
     loopBtn.classList.toggle('active-toggle', videoEl.loop);
-    loopBtn.textContent = videoEl.loop ? '⟳ 循環：開 / Loop: ON' : '⟳ 循環：關 / Loop: OFF';
   });
 
-  videoEl.addEventListener('timeupdate', () => {
+  function syncTime() {
     if (!Number.isFinite(videoEl.duration) || videoEl.duration <= 0) return;
     scrubEl.max = String(videoEl.duration);
     scrubEl.value = String(videoEl.currentTime);
     timeEl.textContent = `${videoEl.currentTime.toFixed(1)} / ${videoEl.duration.toFixed(1)} s`;
-  });
+  }
+  videoEl.addEventListener('loadedmetadata', syncTime);
+  videoEl.addEventListener('timeupdate', syncTime);
 
   scrubEl.addEventListener('input', () => {
     videoEl.currentTime = scrubEl.valueAsNumber;
@@ -939,7 +1109,8 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     const comprehension = compEl.value.trim();
     const confidence =
       formEl.querySelector<HTMLInputElement>('input[name="confidence"]:checked')?.value || 'partial';
-    const polarity = formEl.querySelector<HTMLInputElement>('input[name="polarity"]:checked')?.value || '';
+    const polarity =
+      formEl.querySelector<HTMLInputElement>('input[name="polarity"]:checked')?.value || '';
 
     const missing: string[] = [];
     if (!comprehension) missing.push('1. Free-form comprehension / 自由理解填寫');
@@ -1031,6 +1202,8 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
   });
 
   resetBtn.addEventListener('click', async () => {
+    roleEl.selectedIndex = yearsEl.selectedIndex = 0;
+    aliasEl.value = '';
     submissions = {};
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -1090,7 +1263,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
 
   .mode-btn.active {
     background: var(--teal);
-    color: #ffffff;
+    color: var(--bg);
   }
 
   .touch-input {
@@ -1131,14 +1304,14 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
 
   .studio-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 1.25rem;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4vw;
     align-items: start;
   }
 
   .studio-player-card {
     position: sticky;
-    top: 80px;
+    top: 85px;
   }
 
   .player-status-bar {
@@ -1162,7 +1335,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     width: 100%;
     height: auto;
     aspect-ratio: 11 / 13;
-    max-height: 540px;
+
     margin: 0 auto;
     cursor: pointer;
   }
@@ -1172,7 +1345,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     background: var(--surface-subtle);
     border-top: 1px solid var(--line);
     color: var(--ink);
-    font-size: 0.88rem;
+    font-size: 12px;
     font-weight: 600;
     text-align: center;
   }
@@ -1262,7 +1435,7 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     margin-right: 0.45rem;
     border-radius: 999px;
     background: var(--teal);
-    color: #ffffff;
+    color: var(--bg);
     font-family: var(--mono);
     font-size: 0.78rem;
     font-weight: 700;
@@ -1382,9 +1555,194 @@ const blindClipsPayload = SIGNING_CLIPS.map((c, idx) => ({
     .studio-player-card {
       position: static;
     }
+  }
 
+  .eval-top-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-top: 29px;
+    gap: 10px;
+  }
+  .eval-top-bar h1 {
+    font-size: clamp(26px, 3vw, 40px);
+    margin: 0;
+  }
+  .intro,
+  #progress-pill {
+    font-size: 14px;
+  }
+  #studio {
+    padding: 24px 0;
+  }
+  .step-tab {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    gap: 14px;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 2px solid var(--line);
+    background: none;
+    font-size: 15px;
+  }
+  .step-tab.active {
+    background: none;
+    color: var(--teal);
+  }
+
+  .step-state {
+    font-size: 11px;
+  }
+
+  .studio-grid > * {
+    min-width: 0;
+  }
+
+  .blind-crop {
+    width: min(100%, 42svh, 410px);
+    aspect-ratio: 528/558;
+    overflow: hidden;
+    margin: auto;
+  }
+  .blind-crop video {
+    clip-path: inset(0 0 10.5%);
+    object-fit: cover;
+  }
+  .blind-stage {
+    background: #0c1116;
+  }
+  .step-tab .step-state:not(.pill-ok) {
+    display: none;
+  }
+  .choice-pill {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  .q-num {
+    border-radius: 4px;
+  }
+  .studio-rubric-card .field-label {
+    font-size: 15px;
+  }
+
+  .caption-shield {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .control-row button {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .studio-controls {
+    gap: 5px;
+  }
+  @media (min-width: 921px) {
+    .studio-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .speed-bar > span {
+      display: none;
+    }
+    .scrub-row {
+      grid-column: 1/-1;
+      grid-row: 2;
+    }
+    .control-row {
+      gap: 5px;
+    }
+    .control-row button {
+      font-size: 12px;
+      padding: 5px;
+    }
+    .touch-speed {
+      min-width: 46px;
+      padding: 4px;
+    }
+  }
+  @media (min-width: 921px) and (max-width: 1110px) {
+    .studio-controls {
+      display: flex;
+    }
+  }
+
+  #caption-lock-badge {
+    color: var(--teal);
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  @media (max-width: 920px) {
     .clip-stepper {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .step-tab {
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+      padding: 8px 0;
+    }
+    .eval-top-bar {
       grid-template-columns: 1fr;
+      padding-top: 20px;
+    }
+    .mode-switch {
+      width: fit-content;
+    }
+    #progress-pill {
+      font-size: 12px;
+    }
+
+    .blind-crop {
+      width: min(100%, 33svh);
+    }
+    .eval-top-bar {
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .eval-top-bar > div:first-child,
+    .intro {
+      grid-column: 1/-1;
+    }
+    .eval-top-bar .intro {
+      grid-row: 3;
+    }
+    .eval-top-bar .kicker {
+      display: none;
+    }
+    .mode-btn {
+      font-size: 12px;
+      min-height: 38px;
+      padding: 4px 9px;
+    }
+    #studio {
+      padding-top: 8px;
+    }
+    .step-tab {
+      min-height: 44px;
+    }
+    .clip-stepper {
+      margin-bottom: 10px;
+    }
+    .player-status-bar {
+      margin-bottom: 6px;
+    }
+    #telemetry-readout {
+      font-size: 11px !important;
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .control-row button {
+      font-size: 12px;
+      white-space: normal;
+      line-height: 1.3;
     }
   }
 </style>

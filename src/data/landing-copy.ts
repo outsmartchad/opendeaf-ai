@@ -208,9 +208,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         ],
       },
       splitApi: {
-        kicker: '02 · CLOUD & AIR-GAPPED ON-PREM',
+        kicker: '02 · CLOUD & PRIVATE ON-PREMISE',
         title: '3D Sign Translation API',
-        body: 'OpenDeaf1-4B streams 3D signing into live broadcasts and apps. Use OpenDeaf1-35B-A3B Pro for complex official PDFs with V1–V6 safety checks. Enterprises and hospitals can choose hosted cloud or an air-gapped workstation.',
+        body: 'OpenDeaf1-4B streams 3D signing into live broadcasts and apps. Use OpenDeaf1-35B-A3B Pro for complex official PDFs with V1–V6 safety checks. Enterprises and hospitals can choose hosted cloud or private on-premise deployment, where data stays inside their network.',
         specs: [
           { k: 'PRO · STATUS', v: '360/360 Cantonese · 356/360 across 60 languages' },
           { k: 'DIRECTED EVENT', v: '0.8059 F1 (Pro) · 0.7906 F1 (4B)' },
@@ -329,7 +329,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           size: '3B Active / 35B',
           metricA: '360/360 Cant.',
           metricB: 'F1 0.8059',
-          summary: 'Air-gapped civic PDF, hospital, and newsroom flagship trained in BF16.',
+          summary: 'On-premise model for official PDFs, hospitals and newsrooms, trained in BF16.',
           license: 'Apache-2.0',
           hfRepo: 'OpenDeaf/OpenDeaf1-35B-A3B-Pro',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -364,8 +364,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       copyLabel: 'Copy',
       copiedLabel: 'Copied',
       links: {
-        api: 'API Playground ↗',
-        enterprise: 'Air-Gapped On-Prem ↗',
+        api: 'API Quickstart ↗',
+        enterprise: 'Private On-Premise ↗',
         eval: 'Full Benchmarks & Blind Eval (/eval/) ↗',
       },
     },
@@ -485,7 +485,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       splitApi: {
         kicker: '02 · 雲端服務與機構內網部署',
         title: '3D 手語翻譯 API',
-        body: 'OpenDeaf1-4B 為直播與應用程式提供即時串流。OpenDeaf1-35B-A3B Pro 處理複雜的 PDF 公文，並執行 V1–V6 安全檢查。企業與醫院可選用雲端服務，或在與外網隔離的工作站上執行。',
+        body: 'OpenDeaf1-4B 為直播與應用程式提供即時串流。OpenDeaf1-35B-A3B Pro 處理複雜的 PDF 公文，並執行 V1–V6 安全檢查。企業與醫院可選用雲端服務，或使用機構內部離線伺服器（資料不離開內部網路）。',
         specs: [
           { k: 'Pro 語法狀態', v: '粵語 360/360 · 60 種語言 356/360' },
           { k: '有向事件', v: '0.8059 F1（Pro）· 0.7906 F1（4B）' },
@@ -604,7 +604,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           size: '3B 活躍 / 35B',
           metricA: '粵語 360/360',
           metricB: 'F1 0.8059',
-          summary: '可部署於單一工作站，供醫院與新聞編輯室翻譯 PDF 公文。',
+          summary: '可部署於機構內部離線伺服器，供醫院與新聞編輯室翻譯 PDF 公文。',
           license: 'Apache-2.0',
           hfRepo: 'OpenDeaf/OpenDeaf1-35B-A3B-Pro',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -639,8 +639,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       copyLabel: '複製',
       copiedLabel: '已複製',
       links: {
-        api: 'API 互動測試 ↗',
-        enterprise: '機構隔離部署 ↗',
+        api: 'API 快速入門 ↗',
+        enterprise: '私有內部部署 ↗',
         eval: '完整基準與盲測（/eval/）↗',
       },
     },
@@ -760,7 +760,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       splitApi: {
         kicker: '02 · 云端服务与机构内网部署',
         title: '3D 手语翻译 API',
-        body: 'OpenDeaf1-4B 为直播和应用提供实时流式翻译。OpenDeaf1-35B-A3B Pro 处理复杂的 PDF 公文，并执行 V1–V6 安全检查。企业和医院可选择云端服务，也可部署在与外网隔离的工作站上。',
+        body: 'OpenDeaf1-4B 为直播和应用提供实时流式翻译。OpenDeaf1-35B-A3B Pro 处理复杂的 PDF 公文，并执行 V1–V6 安全检查。企业和医院可选择云端服务，也可使用机构内部离线服务器（数据不离开内网）。',
         specs: [
           { k: 'Pro 语法状态', v: '粤语 360/360 · 60 种语言 356/360' },
           { k: '有向事件', v: '0.8059 F1（Pro）· 0.7906 F1（4B）' },
@@ -879,7 +879,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           size: '3B 活跃 / 35B',
           metricA: '粤语 360/360',
           metricB: 'F1 0.8059',
-          summary: '可部署在单台工作站上，供医院和新闻编辑部翻译 PDF 公文。',
+          summary: '可部署在机构内部离线服务器上，供医院和新闻编辑部翻译 PDF 公文。',
           license: 'Apache-2.0',
           hfRepo: 'OpenDeaf/OpenDeaf1-35B-A3B-Pro',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -914,8 +914,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       copyLabel: '复制',
       copiedLabel: '已复制',
       links: {
-        api: 'API 交互测试 ↗',
-        enterprise: '机构离线部署 ↗',
+        api: 'API 快速入门 ↗',
+        enterprise: '私有本地部署 ↗',
         eval: '完整基准与盲测（/eval/）↗',
       },
     },

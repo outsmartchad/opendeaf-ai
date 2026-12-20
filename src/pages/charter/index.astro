@@ -1,311 +1,297 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+const ids = ['commitments', 'licenses', 'provenance', 'governance'];
+const editions = [
+  {
+    lang: 'en',
+    title: 'Data & Ethics Charter',
+    intro: 'How we use signing data and how Deaf communities can challenge our decisions.',
+    sections: [
+      'Core commitments',
+      'Four-tier license firewall',
+      'v1 preview provenance',
+      'Community governance & takedown',
+    ],
+    promises: [
+      [
+        'Share skeletons only',
+        'We never redistribute raw signing videos or faces. We release only permitted skeletal motion data.',
+      ],
+      [
+        'Ask first. Respect withdrawal.',
+        'We require written consent for contributed recordings. Signers can withdraw permission for future use.',
+      ],
+      [
+        'Block unclear licenses',
+        'Our open-source checks reject data when permission for the intended use is missing or unclear.',
+      ],
+      [
+        'Keep offline access free',
+        'OpenDeaf Edge will remain free for Deaf individuals to use on their own devices, without a connection.',
+      ],
+      [
+        'Keep interpreters in charge',
+        'Qualified human interpreters lead communication in high-stakes care, consent and legal proceedings. Generated signing is a review aid.',
+      ],
+    ],
+    columns: ['Tier', 'Source', 'Permitted use'],
+    tiers: [
+      [
+        'Permissive and civic sources',
+        'Eligible for commercial builds subject to each source’s terms and attribution.',
+      ],
+      [
+        'Share-alike · CC BY-SA',
+        'Separate releases under compatible terms. Excluded from Apache-2.0 builds.',
+      ],
+      [
+        'Research or non-commercial',
+        'Research and evaluation within granted rights. Pending permissions stay on hold.',
+      ],
+      ['Unlicensed recordings or scrapes', 'Blocked in all builds.'],
+    ],
+    audit: 'Inspect the license checks',
+    source:
+      'The Apache-2.0 license covers the source code. Tier A civic texts, including eligible HKSAR publications, retain their own terms.',
+    motion:
+      'The v1 motion weights draw on SignVerse-2M (CC BY-NC 4.0). Treat them as a research preview. Check upstream permissions before any commercial use or redistribution.',
+    status: 'Human and Deaf validation remains incomplete.',
+    contact:
+      'Deaf signers, NGOs and research partners can propose a review or request permission, correction or removal. Include the public asset ID and the action requested. Keep names, recordings and personal details out of public issues.',
+    links: [
+      'Contact maintainers publicly',
+      'Report a privacy concern privately',
+      'Plan a community review',
+    ],
+  },
+  {
+    lang: 'zh-TW',
+    title: '資料與倫理憲章',
+    intro: '我們如何使用手語資料、公開哪些內容，以及聾人社群如何提出異議。',
+    sections: ['核心承諾', '四級授權管理', '第一版預覽模型的資料來源', '社群治理與下架申請'],
+    promises: [
+      ['僅分享骨架資料', '我們僅發布取得授權的骨架動作資料，絕不散布原始手語影片或臉部影像。'],
+      ['書面同意與撤回', '提供錄影前須取得書面同意。手語使用者可撤回授權，停止後續使用。'],
+      ['授權不明即停用', '公開的程式碼會檢查授權，若無法確認使用權限，便會阻擋資料。'],
+      ['永久免費離線使用', '聾人個人使用者可永久免費在自己的裝置上離線使用 OpenDeaf Edge。'],
+      ['專業傳譯員主導', '醫療、知情同意與法律等重大決策須由合格傳譯員主導溝通，模型僅供輔助。'],
+    ],
+    columns: ['分級', '資料來源', '使用範圍'],
+    tiers: [
+      ['寬鬆授權與公共資料', '依各來源條款及姓名標示要求，可用於商業版本。'],
+      ['相同方式分享 · CC BY-SA', '須依相容條款另行發布，排除於 Apache-2.0 版本之外。'],
+      ['研究或非商業用途', '僅限已取得授權的研究與評估。待授權資料暫停使用。'],
+      ['未授權錄影或擷取內容', '所有版本均禁止使用。'],
+    ],
+    audit: '檢視授權檢查程式碼',
+    source: '原始碼採用 Apache-2.0 授權。A 級公共資料（包括符合資格的香港政府出版品）仍適用各自的條款。',
+    motion:
+      '第一版動作模型使用 SignVerse-2M（CC BY-NC 4.0）資料，僅供研究預覽。商業使用或再散布前須確認上游授權。',
+    status: '尚未完成人工及聾人社群驗證。',
+    contact:
+      '聾人、社福機構與研究夥伴可提出審查、授權、更正或下架申請。請提供公開資料編號與申請事項。請勿在公開討論中提供姓名、錄影或個人資料。',
+    links: ['公開聯絡維護團隊', '私下回報隱私問題', '規劃社群審查'],
+  },
+];
 ---
 
 <BaseLayout
-  title="Deaf Community Data Charter & Skeleton-Only Privacy Guarantee · opendeaf.ai"
-  description="OpenDeaf1 public commitments to Hong Kong Deaf communities, NGOs, educators, and civic institutions: de-identified 3D skeleton-only extraction, zero raw-video redistribution, human-interpreter primacy, and fail-closed licensing."
-  lang="en"
+  title="Data & Ethics Charter | OpenDeaf"
+  description={editions[0].intro}
   currentPath="/charter/"
 >
-  <section class="hero" style="padding-bottom: 2.5rem;">
-    <div class="container">
-      <div class="eyebrow">DATA ETHICS · 資料倫理與去識別化憲章</div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
-        <h1 style="margin-bottom: 0.65rem; max-width: 24ch;">
-          Deaf Community Data Charter
-        </h1>
-        <div class="lang-switcher" role="tablist" aria-label="Charter language">
-          <button type="button" class="btn btn-secondary" id="charter-tab-zh" style="padding: 0.4rem 0.9rem; font-size: 0.88rem;">
-            繁體中文
-          </button>
-          <button type="button" class="btn btn-primary" id="charter-tab-en" style="padding: 0.4rem 0.9rem; font-size: 0.88rem;">
-            English
-          </button>
-        </div>
-      </div>
-
-      <p class="hero-lead" data-lang-block="en">
-        Sign language belongs to Deaf communities. Before asking any Hong Kong Deaf organization,
-        creator, university, or public broadcaster for permission to learn from HKSL footage, we put
-        four binding engineering and governance commitments on the public record.
-      </p>
-      <p class="hero-lead" data-lang-block="zh" hidden>
-        手語屬於聾人社群。在向任何香港聾人機構、原生手語創作者、大專院校或公營廣播機構洽談香港手語（HKSL）影片授權之前，我們先以白紙黑字公開四項具約束力的工程與治理承諾。
-      </p>
-
-      <div class="status-banner" style="margin-top: 1.4rem;">
-        <span class="pill pill-warn">"human_or_deaf_validation": false</span>
-        <span data-lang-block="en">
-          We openly state that our current weights have not yet completed formal Deaf community blind
-          evaluation. Every partner organization receives veto and critique access through
-          <a href="/eval/">/eval/</a>.
-        </span>
-        <span data-lang-block="zh" hidden>
-          我們誠實披露：現行模型權重尚未完成正式的聾人社群盲測驗證。所有合作機構與原生手語教師均可透過
-          <a href="/eval/">/eval/</a> 進行無字幕評審與直接指正。
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="four-commitments">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow" data-lang-block="en">FOUR IRONCLAD COMMITMENTS</div>
-        <div class="eyebrow" data-lang-block="zh" hidden>四項核心承諾</div>
-        <h2 data-lang-block="en">How OpenDeaf protects signers, privacy, and Deaf agency</h2>
-        <h2 data-lang-block="zh" hidden>OpenDeaf 如何保障手語者隱私、版權與聾人主體性</h2>
-      </div>
-
-      <div class="grid-2" data-lang-block="en">
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">01 · SKELETON-ONLY EXTRACTION</div>
-          <h3>No raw video, no faces, no biometric redistribution</h3>
-          <p>
-            When a partner grants permission for HKSL footage, OpenDeaf extracts only
-            <strong>de-identified 3D kinematic coordinates</strong>: 55-bone upper-body/hand rotation
-            vectors (<code class="mono">rot6d</code>, <code class="mono">opensign.vrm55.v1</code>)
-            plus 52 numeric facial grammar scalars (<code class="mono">ARKit-52</code>).
-          </p>
-          <p style="margin-bottom: 0;">
-            Original RGB video, audio tracks, background environments, and recognizable facial likenesses
-            are <strong>never published, redistributed, or memorized in model releases</strong>. Extraction
-            runs locally in alignment with Hong Kong PCPD Data Protection Principles, and raw footage
-            remains 100% the copyright of the originating organization or signer.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">02 · HUMAN INTERPRETER PRIMACY</div>
-          <h3>Assistive everyday bridge — never replacing human interpreters</h3>
-          <p>
-            OpenDeaf is built to close everyday communication gaps (family conversations, transit,
-            offline emergency prompts, first-pass document reading), <strong>never</strong> to replace
-            qualified human HKSL interpreters in hospitals, courts, police stations, or critical welfare
-            interviews.
-          </p>
-          <p style="margin-bottom: 0;">
-            Our deterministic <code class="mono">HighStakesAbstentionGate</code> and V1–V6 verifier
-            deliberately halt neural synthesis on ambiguous high-stakes medical, legal, or financial
-            clauses and direct users to verify with a qualified human interpreter in writing.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">03 · FREE FOREVER FOR COMMUNITIES</div>
-          <h3>Open weights, offline iPhone access, and transparent attribution</h3>
-          <p>
-            Our edge model (<code class="mono">OpenDeaf1-0.8B</code>, 588 MB airplane-mode bundle) and
-            core inference code are released openly so Deaf individuals, families, schools, and NGOs can
-            run 3D HKSL translation <strong>100% free and offline</strong> with zero subscription fees
-            and zero cloud telemetry.
-          </p>
-          <p style="margin-bottom: 0;">
-            Every consenting data partner and Deaf linguistic reviewer is credited clearly (or kept
-            anonymous by request) in our Hugging Face model cards, release notes, and public provenance
-            manifests.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">04 · FAIL-CLOSED GOVERNANCE</div>
-          <h3>Zero unconsented scraping &amp; revocable partnership terms</h3>
-          <p>
-            Our training pipeline enforces a fail-closed <code class="mono">LicenseFirewall</code> in
-            code: every HKSL broadcast, NGO, church, or university archive is hardcoded as
-            <code class="mono">PERMISSION-OUTREACH-PENDING</code> and blocked from commercial open-weight
-            builds unless explicit written consent is recorded.
-          </p>
-          <p style="margin-bottom: 0;">
-            Partners retain full sovereignty: if any organization requests removal of its extracted
-            kinematic clips prior to a future training run, we delete those indices and certify exclusion
-            via SHA-256 manifest receipts.
-          </p>
-        </article>
-      </div>
-
-      <div class="grid-2" data-lang-block="zh" hidden>
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">01 · 僅提取去識別化 3D 骨架</div>
-          <h3>絕不公開原片、絕不保留人臉或生物辨識特徵</h3>
-          <p>
-            當合作機構同意授權香港手語影片用於模型訓練時，OpenDeaf 僅會從影片中提取<strong>不可還原真人容貌的純數學 3D 骨架參數</strong>：包含 55 根上半身與手指關節旋轉向量（<code class="mono">rot6d</code>，<code class="mono">opensign.vrm55.v1</code>）及 52 維非手部語法數值係數（<code class="mono">ARKit-52</code>）。
-          </p>
-          <p style="margin-bottom: 0;">
-            原始 RGB 影片、音訊、拍攝背景與手語者的真實面貌<strong>永遠不會公開、轉載或包含於模型檔案中</strong>。整個處理流程遵循香港《個人資料（私隱）條例》（PCPD）保障資料原則，原片版權 100% 歸屬原機構或手語者本人。
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">02 · 絕不取代真人手語傳譯員</div>
-          <h3>定位為日常輔助橋樑，高風險情境強制交回真人專業傳譯</h3>
-          <p>
-            OpenDeaf 致力於填補日常生活中的即時溝通缺口（家庭對話、交通查詢、離線應急提示、公開文件初讀），<strong>絕非</strong>用來取代醫院、法庭、警署或重要福利面談中的註冊真人手語傳譯員。
-          </p>
-          <p style="margin-bottom: 0;">
-            系統內建確定性 V1–V6 雙向核驗器與 <code class="mono">HighStakesAbstentionGate</code> 安全護欄：凡遇高風險醫療、法律或財務爭議條款，系統會主動停止神經生成並提示使用者尋求合資格真人傳譯員書面確認。
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">03 · 社群永久免費與透明署名</div>
-          <h3>開源權重、手機離線免費使用與完整貢獻致謝</h3>
-          <p>
-            我們的端側模型（<code class="mono">OpenDeaf1-0.8B</code>，588 MB 飛航模式離線套件）與核心推理程式碼以開源形式發布，讓聾人家庭、學校與非政府組織能<strong>永久免費、完全離線</strong>使用 3D 香港手語翻譯，無需雲端上傳、無需月費。
-          </p>
-          <p style="margin-bottom: 0;">
-            所有授權合作機構及參與評測的聾人老師，均會依意願在 Hugging Face 模型卡、版本說明與公開資料溯源清單中獲得正式署名致謝（亦可依要求保持匿名）。
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="pill pill-teal" style="margin-bottom: 0.75rem;">04 · 程式碼級授權防火牆與撤回權</div>
-          <h3>嚴禁未經授權抓取，機構保有完全主權與隨時撤回權</h3>
-          <p>
-            我們的訓練資料管線在程式碼層級強制執行 fail-closed <code class="mono">LicenseFirewall</code>：所有未取得書面授權的香港廣播節目、NGO 影片、教會手語或大學語料，一律標記為 <code class="mono">PERMISSION-OUTREACH-PENDING</code> 並自動攔截，絕不偷偷混入商業開源權重。
-          </p>
-          <p style="margin-bottom: 0;">
-            合作夥伴享有完整主權：若日後要求於下一代訓練中移除其骨架索引，我們將立即刪除並簽發 SHA-256 清除審計憑證。
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="scope-summary">
-    <div class="container">
-      <div class="card">
-        <div data-lang-block="en">
-          <div class="eyebrow">PLAIN-LANGUAGE CONSENT SUMMARY</div>
-          <h2 style="margin-top: 0.4rem;">What a Skeleton-Only Data Permission Covers (and Never Covers)</h2>
-          <div class="table-wrap" style="margin-top: 1.2rem;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Question</th>
-                  <th>OpenDeaf Commitment</th>
-                  <th>Enforced In Code / Artifact</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Will our raw videos or signers' faces be uploaded to Hugging Face or GitHub?</td>
-                  <td><strong>Never.</strong> Only abstract 3D joint angles &amp; trained neural weights are used.</td>
-                  <td><code class="mono">opensign.vrm55.v1</code> (55-bone <code class="mono">rot6d</code> + 52 scalars)</td>
-                </tr>
-                <tr>
-                  <td>Can our organization review and critique the avatar before public release?</td>
-                  <td><strong>Yes.</strong> Caption-hidden blind evaluation with cryptographic receipts.</td>
-                  <td><a href="/eval/"><code class="mono">/eval/</code> Blind Portal</a></td>
-                </tr>
-                <tr>
-                  <td>Are non-commercial 3D meshes (SMPL-X / MANO) or scraped broadcasts mixed in?</td>
-                  <td><strong>No.</strong> Fail-closed commercial rig &amp; license blocklist.</td>
-                  <td><code class="mono">LicenseFirewall</code> + <code class="mono">MotionSourceRegistry</code></td>
-                </tr>
-                <tr>
-                  <td>Will Deaf families or our NGO ever be charged for the offline edge model?</td>
-                  <td><strong>Never.</strong> <code class="mono">OpenDeaf1-0.8B</code> stays open-weights &amp; offline forever.</td>
-                  <td>Apache-2.0 open release + 588 MB <code class="mono">.opendeaf</code> bundle</td>
-                </tr>
-                <tr>
-                  <td>Do we keep 100% ownership of our original video archive?</td>
-                  <td><strong>Yes.</strong> Permission is non-exclusive and revocable for future training runs.</td>
-                  <td>Written partner consent &amp; SHA-256 provenance manifest</td>
-                </tr>
-              </tbody>
-            </table>
+  <div class="container">
+    {editions.map((edition, i) => {
+      const anchor = (n: number) => ids[n] + (i ? '-tw' : '');
+      return (
+        <article lang={edition.lang} hidden={i === 1}>
+          <header class="hero">
+            <button class="btn btn-secondary" lang={i ? 'en' : 'zh-TW'}>
+              {i ? 'English' : '繁體中文'}
+            </button>
+            <p class="kicker">OpenDeaf &nbsp; / &nbsp; {i ? '治理' : 'Governance'}</p>
+            <h1>{edition.title}</h1>
+            <p>{edition.intro}</p>
+          </header>
+          <div class="split chapter">
+            <nav aria-label={edition.title}>
+              {edition.sections.map((title, n) => (
+                <a href={'#' + anchor(n)}>
+                  <span>0{n + 1}</span>
+                  {title}
+                </a>
+              ))}
+            </nav>
+            <div>
+              <section id={anchor(0)}>
+                <h2>{edition.sections[0]}</h2>
+                <ol>
+                  {edition.promises.map(([title, detail], j) => (
+                    <li>
+                      <span>0{j + 1}</span>
+                      <div>
+                        <h3>{title}</h3>
+                        <p>{detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+              <section class="chapter" id={anchor(1)}>
+                <h2>{edition.sections[1]}</h2>
+                <div class="sheet">
+                  <table>
+                    <thead>
+                      <tr>
+                        {edition.columns.map((col) => (
+                          <th>{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {edition.tiers.map(([source, use], j) => (
+                        <tr>
+                          <th>
+                            {i ? '' : 'Tier '}
+                            {'ABCD'[j]}
+                          </th>
+                          <td>{source}</td>
+                          <td>{use}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <a href="https://github.com/OpenDeaf/opendeaf/blob/main/scripts/data_engine/license_guard.py">
+                  {edition.audit} ↗
+                </a>
+              </section>
+              <section class="chapter" id={anchor(2)}>
+                <h2>{edition.sections[2]}</h2>
+                <p>{edition.source}</p>
+                <p>{edition.motion}</p>
+                <p>{edition.status}</p>
+                <code>"human_or_deaf_validation": false</code>
+                <a href="/eval/">{i ? '參與香港手語盲測' : 'Join the HKSL blind evaluation'} →</a>
+              </section>
+              <section class="chapter" id={anchor(3)}>
+                <h2>{edition.sections[3]}</h2>
+                <p>{edition.contact}</p>
+                {[
+                  'https://github.com/OpenDeaf/opendeaf/issues/new',
+                  'https://github.com/OpenDeaf/opendeaf/security/advisories/new',
+                  '/enterprise/#pilot-builder',
+                ].map((url, n) => (
+                  <a href={url}>{edition.links[n]} ↗</a>
+                ))}
+              </section>
+            </div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
-            <a class="btn btn-primary" href="/eval/">Try Caption-Hidden Blind Eval</a>
-            <a class="btn btn-secondary" href="/enterprise/">Inspect Institutional Privacy &amp; PCPD Architecture</a>
-            <a class="btn btn-secondary" href="/">Back to OpenDeaf1 Overview</a>
-          </div>
-        </div>
-
-        <div data-lang-block="zh" hidden>
-          <div class="eyebrow">白話授權範圍對照表</div>
-          <h2 style="margin-top: 0.4rem;">「僅提取骨架」合作授權包含什麼、絕不包含什麼？</h2>
-          <div class="table-wrap" style="margin-top: 1.2rem;">
-            <table>
-              <thead>
-                <tr>
-                  <th>合作機構最關心的問題</th>
-                  <th>OpenDeaf 公開承諾</th>
-                  <th>對應工程與稽核機制</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>原始影片或手語老師的面貌會被上傳到 Hugging Face 或 GitHub 嗎？</td>
-                  <td><strong>絕對不會。</strong>僅使用抽象的 3D 關節旋轉角度與訓練後神經權重。</td>
-                  <td><code class="mono">opensign.vrm55.v1</code>（55 骨 <code class="mono">rot6d</code>＋52 維表情數值）</td>
-                </tr>
-                <tr>
-                  <td>機構與原生手語教師能否在發布前檢視並指正虛擬人動作？</td>
-                  <td><strong>可以。</strong>提供無字幕盲測站與可稽核之加密評測收據。</td>
-                  <td><a href="/eval/"><code class="mono">/eval/</code> 聾人盲測平台</a></td>
-                </tr>
-                <tr>
-                  <td>是否會混入禁止商用的 3D 網格（SMPL-X / MANO）或未授權爬取影片？</td>
-                  <td><strong>不會。</strong>程式碼層級採 fail-closed 授權與骨架白名單攔截。</td>
-                  <td><code class="mono">LicenseFirewall</code>＋<code class="mono">MotionSourceRegistry</code></td>
-                </tr>
-                <tr>
-                  <td>聾人家庭或非政府組織使用手機離線版需要付費嗎？</td>
-                  <td><strong>永遠免費。</strong><code class="mono">OpenDeaf1-0.8B</code> 維持開源權重與完全離線免費使用。</td>
-                  <td>Apache-2.0 開源釋出＋588 MB <code class="mono">.opendeaf</code> 離線包</td>
-                </tr>
-                <tr>
-                  <td>原機構是否繼續擁有原始影片的 100% 版權？</td>
-                  <td><strong>完全保留。</strong>授權屬非獨家性質，並可於未來訓練版本隨時申請撤回。</td>
-                  <td>書面合作確認書與 SHA-256 資料溯源清單</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
-            <a class="btn btn-primary" href="/eval/">前往無字幕盲測平台</a>
-            <a class="btn btn-secondary" href="/enterprise/">檢視機構內網與 PCPD 隱私架構</a>
-            <a class="btn btn-secondary" href="/zh-tw/">返回 OpenDeaf1 繁體總覽</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script is:inline>
-    (function () {
-      var btnEn = document.getElementById('charter-tab-en');
-      var btnZh = document.getElementById('charter-tab-zh');
-      var enBlocks = document.querySelectorAll('[data-lang-block="en"]');
-      var zhBlocks = document.querySelectorAll('[data-lang-block="zh"]');
-
-      function setLang(lang) {
-        var isZh = lang === 'zh';
-        enBlocks.forEach(function (el) { el.hidden = isZh; });
-        zhBlocks.forEach(function (el) { el.hidden = !isZh; });
-        if (btnEn && btnZh) {
-          btnEn.className = isZh ? 'btn btn-secondary' : 'btn btn-primary';
-          btnZh.className = isZh ? 'btn btn-primary' : 'btn btn-secondary';
-        }
-        try {
-          var url = new URL(window.location.href);
-          url.searchParams.set('lang', isZh ? 'zh-tw' : 'en');
-          window.history.replaceState({}, '', url.toString());
-        } catch (e) {}
-      }
-
-      if (btnEn) btnEn.addEventListener('click', function () { setLang('en'); });
-      if (btnZh) btnZh.addEventListener('click', function () { setLang('zh'); });
-
-      try {
-        var params = new URLSearchParams(window.location.search);
-        if ((params.get('lang') || '').toLowerCase().indexOf('zh') === 0) {
-          setLang('zh');
-        }
-      } catch (e) {}
-    })();
-  </script>
+        </article>
+      );
+    })}
+  </div>
 </BaseLayout>
+<script>
+  const editions = document.querySelectorAll('article');
+  function showEdition(tw: boolean) {
+    editions.forEach((el, i) => (el.hidden = tw !== (i === 1)));
+  }
+  function sync() {
+    showEdition(location.hash.endsWith('-tw'));
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  editions.forEach(
+    (el, i) =>
+      (el.querySelector('button')!.onclick = () => {
+        history.replaceState(null, '', location.pathname + (i ? '' : '#charter-tw'));
+        showEdition(!i);
+      }),
+  );
+  window.addEventListener('hashchange', sync);
+  sync();
+</script>
+<style>
+  button {
+    float: right;
+    font-size: 14px;
+    padding: 7px 14px;
+  }
+  nav {
+    position: sticky;
+    top: 112px;
+  }
+  nav a,
+  li {
+    display: flex;
+    gap: 20px;
+    padding: 12px 0;
+  }
+  nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  nav a:hover,
+  span {
+    color: var(--teal);
+  }
+  span {
+    flex: none;
+    white-space: nowrap;
+    font: 13px/1.8 var(--mono);
+  }
+  ol {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+  }
+  li {
+    padding: 22px 0;
+    gap: 28px;
+    border-top: 1px solid var(--line);
+  }
+  li:first-child {
+    border: 0;
+  }
+  li p {
+    margin: 0;
+    font-size: 15px;
+  }
+  li h3 {
+    margin: 0 0 5px;
+    letter-spacing: -0.025em;
+    font-size: 20px;
+  }
+  section > a {
+    display: block;
+    margin-top: 12px;
+  }
+  section {
+    overflow-wrap: anywhere;
+  }
+  th {
+    white-space: nowrap;
+  }
+  @media (max-width: 800px) {
+    nav {
+      position: static;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    nav a {
+      padding: 7px 0;
+    }
+    button {
+      margin-top: -8px;
+    }
+    .hero h1 {
+      clear: both;
+      padding-top: 10px;
+    }
+    li {
+      gap: 14px;
+    }
+  }
+</style>

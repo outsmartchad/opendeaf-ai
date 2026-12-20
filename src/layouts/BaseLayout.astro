@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-tc';
+import '@fontsource-variable/jetbrains-mono';
 import '@/styles/global.css';
 import BrandMark from '@/components/BrandMark.astro';
 import type { SiteLang } from '@/data/models';
@@ -25,10 +28,10 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
 const navLabels = {
   en: {
     overview: 'Models',
-    api: 'API & Playground',
+    api: 'API',
     enterprise: 'Enterprise',
     charter: 'Data Charter',
-    eval: 'Deaf Blind Eval',
+    eval: 'Blind Eval',
     skip: 'Skip to content',
     footerTagline: 'Open-weights 3D sign language foundation models — private, inspectable, built to be co-designed with Deaf signers.',
     footerPlatform: 'Platform',
@@ -36,11 +39,11 @@ const navLabels = {
     footerGovernance: 'Accountability',
   },
   'zh-TW': {
-    overview: '模型總覽',
-    api: 'API 與測試',
-    enterprise: '機構隔離部署',
-    charter: '資料倫理憲章',
-    eval: '聾人盲測平台',
+    overview: '模型',
+    api: 'API',
+    enterprise: '內部部署',
+    charter: '資料憲章',
+    eval: '手語盲測',
     skip: '跳至主要內容',
     footerTagline: '開源權重 3D 手語基礎模型——保護隱私、全程可檢驗，並以與聾人社群共創為核心。',
     footerPlatform: '平台導覽',
@@ -50,7 +53,7 @@ const navLabels = {
   'zh-CN': {
     overview: '模型总览',
     api: 'API 与测试',
-    enterprise: '机构隔离部署',
+    enterprise: '私有本地部署',
     charter: '数据伦理宪章',
     eval: '聋人盲测平台',
     skip: '跳至主要内容',
@@ -102,12 +105,11 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
           >
             <BrandMark size={24} />
           </span>
-          <span>opendeaf.ai</span>
-          <span class="brand-badge">OpenDeaf1</span>
+          <span>OpenDeaf</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href={homeHref} aria-current={isHome ? 'page' : undefined}>{navLabels.overview}</a>
+          <a href={homeHref + "#models"} aria-current={isHome ? 'page' : undefined}>{navLabels.overview}</a>
           <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>{navLabels.api}</a>
           <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
             {navLabels.enterprise}
@@ -116,7 +118,6 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
             {navLabels.charter}
           </a>
           <a
-            class="nav-eval"
             href="/eval/"
             aria-current={currentPath === '/eval/' ? 'page' : undefined}
           >
@@ -155,18 +156,18 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
           <div>
             <h4>opendeaf.ai</h4>
             <p style="margin: 0 0 0.85rem;">{navLabels.footerTagline}</p>
-            <span class="pill pill-warn">"human_or_deaf_validation": false</span>
+            <span class="mono">"human_or_deaf_validation": false</span>
           </div>
           <div>
             <h4>{navLabels.footerPlatform}</h4>
             <ul>
-              <li><a href="/">English (/)</a></li>
-              <li><a href="/zh-tw/">繁體中文 (/zh-tw/)</a></li>
-              <li><a href="/zh-cn/">简体中文 (/zh-cn/)</a></li>
-              <li><a href="/api/">API &amp; Playground (/api/)</a></li>
-              <li><a href="/enterprise/">Enterprise Air-Gapped (/enterprise/)</a></li>
-              <li><a href="/charter/">Deaf Data Charter (/charter/)</a></li>
-              <li><a href="/eval/">Deaf Blind Eval (/eval/)</a></li>
+              <li><a href="/">English</a></li>
+              <li><a href="/zh-tw/">繁體中文</a></li>
+              <li><a href="/zh-cn/">简体中文</a></li>
+              <li><a href="/api/">API</a></li>
+              <li><a href="/enterprise/">Private On-Premise</a></li>
+              <li><a href="/charter/">Deaf Data Charter</a></li>
+              <li><a href="/eval/">Blind Eval</a></li>
             </ul>
           </div>
           <div>
@@ -182,7 +183,7 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
           <div>
             <h4>{navLabels.footerGovernance}</h4>
             <ul>
-              <li><a href="/eval/">Deaf Blind Eval &amp; Benchmarks</a></li>
+              <li><a href="/eval/">Blind Eval &amp; Benchmarks</a></li>
               <li><a href="/enterprise/#guardrails">V1–V6 Fail-Closed Guardrails</a></li>
               <li><a href="/enterprise/#pcpd">HK PCPD Privacy Architecture</a></li>
               <li><a href="/charter/">Skeleton-Only Data Charter</a></li>
@@ -193,9 +194,9 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
 
         <div class="footer-bottom">
           <span>
-            Code &amp; document verifier: Apache-2.0 clean-room · Upstream training datasets carry item-level provenance licenses.
+            Apache-2.0 source code · Dataset licenses vary by source.
           </span>
-          <span class="mono">OpenDeaf1 · Dec 2026 · Assistive Research Preview</span>
+          <span class="mono">OpenDeaf1 · Research preview</span>
         </div>
       </div>
     </footer>

@@ -17,7 +17,7 @@ tags:
   - moe
   - simpo
   - civic-pdf
-  - air-gapped
+  - on-premise
 model-index:
   - name: OpenDeaf1-35B-A3B-Pro
     results:
@@ -153,7 +153,7 @@ doc = model.translate_document(
 print(len(doc.clauses), len(doc.source_ledger.quantities), doc.verification_v1_v6)
 ```
 
-### Self-Hosted vLLM OpenAI-Compatible Server (Air-Gapped)
+### Self-Hosted vLLM OpenAI-Compatible Server (Private On-Premise)
 
 ```bash
 vllm serve opendeaf/OpenDeaf1-35B-A3B-Pro \
@@ -164,10 +164,10 @@ vllm serve opendeaf/OpenDeaf1-35B-A3B-Pro \
 
 ---
 
-## Licensing, Air-Gapped Privacy & Limitations
+## Licensing, On-Premise Privacy & Limitations
 
 - **License:** Apache-2.0 code, clean-room `opendeaf_doc_translator`, and adapted checkpoints (audited `155/155` Tier-A HK civic datasets: `42/42` bilingual `info.gov.hk` press releases, `75` `DATA.GOV.HK` datasets / `620` resources, `40` LegCo records; `0` license violations).
-- **HK PCPD Architecture:** Designed for 100% air-gapped hospital/government intranet deployment with zero external cloud transfer and fail-closed `V6` abstention on clinical dosages and legal liability.
+- **HK PCPD Architecture:** Designed for private on-premise deployment in hospitals and government agencies with zero external cloud transfer and fail-closed `V6` abstention on clinical dosages and legal liability.
 - **Honest limitations:** `"human_or_deaf_validation": false`. Always pair institutional pilots with certified HKSL interpreters and Deaf community co-design ([https://opendeaf.ai/enterprise/](https://opendeaf.ai/enterprise/)).
 
 ---

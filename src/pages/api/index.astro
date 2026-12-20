@@ -1,702 +1,298 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+const examples = [
+  {
+    title: 'Document / PDF Translation',
+    label: 'POST',
+    language: 'Shell',
+    note: 'Use Python 3.11+ in a virtual environment. POST /api/v3/doc/translate accepts text. For PDFs, use /upload. Both run opendeaf_doc_translator.',
+    code: String.raw`git clone https://github.com/OpenDeaf/opendeaf
+cd opendeaf
+python -m pip install -e '.[bridge]'
+python -m uvicorn opendeaf_bridge.main:app \
+  --port 8731
+
+# Second terminal
+base=http://127.0.0.1:8731/api/v3/doc
+curl -X POST "$base/translate" \
+  -H 'Content-Type: application/json' \
+  -d '{"format":"txt","text":"申請費為港幣 50 元。"}'
+
+# Supply a local file named notice.pdf
+curl -F file=@notice.pdf "$base/upload"`,
+  },
+  {
+    title: '3D Motion Stream',
+    label: 'WS',
+    language: 'JavaScript · WebSocket',
+    note: 'Run from the local bridge origin using WS /api/v3/motion/stream. This diagnostic sample needs no weights. With synthesis configured, send a synthesize request instead.',
+    code: `const ws = new WebSocket(
+  "ws://127.0.0.1:8731/api/v3/motion/stream"
+)
+ws.binaryType = "arraybuffer"
+ws.onopen = () => ws.send(JSON.stringify({
+  mode: "sample", name: "diag_thumb_index_pinch", chunk_size: 6
+}))
+ws.onmessage = ({ data }) => {
+  if (typeof data === "string") console.log(JSON.parse(data))
+  else console.log("OD3M bytes", data.byteLength)
+}`,
+  },
+  {
+    title: 'Offline Apple Silicon',
+    label: 'MLX',
+    language: 'Python · mlx_lm',
+    note: 'Install mlx-lm on Apple Silicon and cache the weights before going offline. This example runs the language planner. The device app handles Core ML motion separately.',
+    code: `from mlx_lm import load, generate
+
+model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")
+prompt = tokenizer.apply_chat_template(
+    [{"role": "user", "content": "只回答事件狀態（已發生、尚未發生、否定）：醫生仲未打電話嚟。"}],
+    tokenize=False,
+    add_generation_prompt=True,
+    enable_thinking=False,
+)
+print(generate(model, tokenizer, prompt=prompt, max_tokens=32))`,
+  },
+  {
+    title: 'Wire Format',
+    label: '.od3m',
+    language: 'Python · opendeaf.motion.v3',
+    note: 'Decode a diagnostic clip from the running bridge. A binary chunk carries a header and 800 bytes per frame, at 30 frames per second.',
+    code: `from urllib.request import urlopen
+from opendeaf_pose import motion_v3 as wire
+
+url = "http://127.0.0.1:8731/api/v3/samples/diag_thumb_index_pinch"
+with urlopen(url) as response:
+    payload = response.read()
+
+chunk = wire.unpack_chunk(payload)
+print(chunk.stream_id, chunk.first_frame_index)
+print(len(chunk.frames), chunk.final)`,
+  },
+];
 ---
 
 <BaseLayout
-  title="3D Sign Translation API — Cloud & On-Prem | OpenDeaf1"
-  description="Stream 3D signing with OpenDeaf1-4B. Translate official PDFs with OpenDeaf1-35B-A3B Pro and V1–V6 verification. Explore cloud pricing and the on-prem playground."
-  lang="en"
+  title="3D Sign Translation API | OpenDeaf"
+  description="Run the OpenDeaf bridge for documents and 3D sign motion, or load the offline language planner."
   currentPath="/api/"
 >
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">OpenDeaf1 · Hosted cloud or air-gapped workstation</p>
+  <div class="container">
+    <header class="hero">
+      <p class="kicker">Developer guide &nbsp; / &nbsp; v3</p>
       <h1>3D Sign Translation API</h1>
-      <p class="lead">
-        Stream 3D signing into apps and live broadcasts with <strong>OpenDeaf1-4B</strong>.
-        Translate complex official PDFs with <strong>OpenDeaf1-35B-A3B Pro</strong> and V1–V6 safety checks.
-        Use the high-throughput cloud API or <a href="/enterprise/">deploy on your own network</a>.
-      </p>
-      <p class="muted">
-        Hong Kong Sign Language (HKSL) is our first release. Pro scored <strong>360/360</strong> on Cantonese
-        grammatical status, <strong>356/360</strong> across 60 input languages and <strong>0.8059 F1</strong> on directed events.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="#playground">Try the playground</a>
-        <a class="btn btn-secondary" href="#pricing">Cloud pricing</a>
-      </div>
-
-      <div class="honest-banner" role="status">
-        <div>
-          <code>"human_or_deaf_validation": false</code>
-          <span style="margin-left: 0.55rem;">
-            Research preview. Automated checks track sources and flag risks. Deaf HKSL signers have yet to validate the output.
-          </span>
+      <p>Translate PDFs, stream 3D signing, or run the planner on your Mac.</p>
+    </header>
+    <section class="split explorer" aria-label="Quickstart">
+      <div>
+        <h2>Quickstart</h2>
+        <div class="options" role="group" aria-label="Code examples">
+          {examples.map((item, i) => (
+            <button aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={'example-' + i}>
+              <span>{item.title}</span>
+              <small>{item.label}</small>
+            </button>
+          ))}
         </div>
-        <a href="/eval/" style="font-weight: 680; white-space: nowrap;">Join the blind evaluation →</a>
+        <a href="https://github.com/OpenDeaf/opendeaf">View source on GitHub ↗</a>
       </div>
+      <div>
+        {examples.map((item, i) => (
+          <article id={'example-' + i} hidden={i !== 0}>
+            <div class="editor">
+              <div class="toolbar">
+                <span>{item.language}</span>
+                <button class="copy">Copy code</button>
+              </div>
+              <pre tabindex="0"><code>{item.code}</code></pre>
+            </div>
+            <p>{item.note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <div class="notice">
+      Research preview · No human or Deaf validation yet. <code>"human_or_deaf_validation": false</code>
     </div>
-  </section>
-
-  <!-- Prepaid Pricing -->
-  <section class="section section-subtle" id="pricing">
-    <div class="container">
-      <p class="eyebrow">Self-Serve Prepaid Credits · Zero Subscriptions</p>
-      <h2>Cloud API pricing</h2>
-      <p class="lead">
-        Prepaid credits never expire. Zero retention is on by default.
-      </p>
-
-      <div class="table-wrap" style="margin-bottom: 1.5rem;">
+    <section class="chapter">
+      <h2>Choose a model</h2>
+      <div class="sheet">
         <table>
           <thead>
             <tr>
-              <th>Endpoint / Pipeline</th>
-              <th>Model Stack</th>
-              <th>Output Artifact</th>
-              <th class="num">Measured Latency</th>
-              <th class="num">Unit Price (Prepaid)</th>
+              <th>Model</th>
+              <th>Use case</th>
+              <th>Reported results</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="row-highlight">
-              <td><strong>Text / Speech → 3D Motion</strong><div class="mono muted" style="font-size:0.76rem;">WS /api/v3/motion/stream</div></td>
-              <td><code>OpenDeaf1-35B-A3B Pro</code> + <code>32M CFM</code> + <code>10M VAE</code></td>
-              <td>30 FPS <code>.od3m</code> (55-bone + 52 ARKit) + <code>ClausePlanV2</code></td>
-              <td class="num">36.5 ms motion</td>
-              <td class="num"><strong>$0.008 / 1k chars</strong></td>
+            <tr>
+              <th>OpenDeaf1-4B</th>
+              <td>Live streams and apps</td>
+              <td>Streaming planner for the 3D motion pipeline</td>
             </tr>
             <tr>
-              <td><strong>Document → Verified ClausePlanV2</strong><div class="mono muted" style="font-size:0.76rem;">POST /api/v3/doc/translate · /upload</div></td>
-              <td>Clean-Room <code>opendeaf_doc_translator</code> + <code>Tier 0/1/2 Pro</code></td>
-              <td><code>ClausePlanV2</code> + <code>SourceLedger</code> + <code>V1–V6</code> + PCPD PII index</td>
-              <td class="num">20.6 ms PDF parse</td>
-              <td class="num"><strong>$0.015 / page</strong> · $0.004 / 1k chars</td>
+              <th>OpenDeaf1-35B-A3B-Pro</th>
+              <td>Official documents and PDFs</td>
+              <td>
+                20.6 ms to parse a four-page HKSAR PDF. Grammatical status accuracy of 360/360 in
+                Cantonese and 356/360 across 60 languages. Directed-event F1 of 0.8059.
+              </td>
             </tr>
             <tr>
-              <td><strong>Live broadcast &amp; app streaming</strong><div class="mono muted" style="font-size:0.76rem;">POST /api/v3/civic/verify · WS stream</div></td>
-              <td><code>OpenDeaf1-4B</code> + <code>32M CFM</code></td>
-              <td>Low-latency streaming <code>.od3m</code> + high-stakes gate receipt</td>
-              <td class="num">59 ms ping · 110 ms TTFT</td>
-              <td class="num"><strong>$0.003 / 1k chars</strong></td>
+              <th>OpenDeaf1-0.8B</th>
+              <td>Offline devices</td>
+              <td>~85 ms end to end with MLX and Core ML · 588 MB bundle</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <div class="grid-4" style="margin-bottom: 1.5rem;">
-        <div class="card">
-          <span class="pill">Starter Pack</span>
-          <div class="stat-value" style="margin-top: 0.5rem;">$10</div>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">~1.25M motion chars (~5,000 utterances) or ~660 verified PDF pages. Never expires.</p>
-        </div>
-        <div class="card card-highlight">
-          <span class="pill pill-teal">Developer Pack</span>
-          <div class="stat-value" style="margin-top: 0.5rem;">$50</div>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">~6.25M motion chars or ~3,330 verified PDF pages. Priority WebSocket queue.</p>
-        </div>
-        <div class="card">
-          <span class="pill">Studio / Media</span>
-          <div class="stat-value" style="margin-top: 0.5rem;">$250</div>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">Batch newsroom captions, multi-stream `.od3m` rendering, dedicated concurrency.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-ok">Deaf NGO / Research</span>
-          <div class="stat-value" style="margin-top: 0.5rem;">$0 Grant</div>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">Complimentary Pro API credits for verified Deaf community NGOs &amp; HKSL researchers.</p>
-        </div>
-      </div>
-
-      <p class="muted">
-        <a href="/#edge"><strong>Offline Edge for individuals →</strong></a>
-        OpenDeaf1-0.8B is a free 588 MB package for iPhone and Apple Silicon.
-        It runs entirely on device in airplane mode with no API calls or subscription.
+      <p>
+        These are <a href="https://github.com/OpenDeaf/opendeaf#readme">project benchmarks</a>. For
+        sensitive workloads, review <a href="/enterprise/">private on-premise deployment</a> and the{' '}
+        <a href="/charter/#provenance">motion license</a>.
       </p>
-
-      <!-- Interactive Cost Estimator -->
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom: 1rem;">
-          <div>
-            <h3 style="margin-bottom: 0.2rem;">Prepaid Credit Estimator</h3>
-            <p class="muted" style="margin: 0; font-size: 0.88rem;">Estimate monthly usage across 3D motion utterances and official PDF pages.</p>
-          </div>
-          <div class="mono" style="font-size: 1.45rem; font-weight: 750; color: var(--teal);" id="est-total">$2.35</div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="est-utterances">
-              3D Motion Utterances (~250 chars each): <span class="mono" id="est-utterances-val">500</span>
-            </label>
-            <input type="range" id="est-utterances" min="0" max="50000" step="250" value="500" style="width:100%; accent-color: var(--teal);" />
-            <div class="muted mono" style="font-size:0.78rem;" id="est-utterances-cost">$1.00 (125,000 chars @ $0.008/1k)</div>
-          </div>
-          <div>
-            <label class="field-label" for="est-pages">
-              Verified Official PDF Pages: <span class="mono" id="est-pages-val">90</span>
-            </label>
-            <input type="range" id="est-pages" min="0" max="5000" step="10" value="90" style="width:100%; accent-color: var(--teal);" />
-            <div class="muted mono" style="font-size:0.78rem;" id="est-pages-cost">$1.35 (90 pages @ $0.015/page)</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Spark Bridge Playground -->
-  <section class="section" id="playground">
-    <div class="container">
-      <p class="eyebrow">Developer tools · Spark Bridge</p>
-      <h2>Interactive Playground</h2>
-      <p class="lead">
-        Inspect a sample document and its verification receipt in your browser. To run a request, connect your own Spark Bridge or custom endpoint. Use sample text and files without personal information.
-      </p>
-
-      <div class="card" style="margin-bottom: 1.25rem;">
-        <div class="bridge-bar">
-          <div style="flex: 1; min-width: 240px;">
-            <label class="field-label" for="bridge-url">Spark Bridge Base URL</label>
-            <input type="url" id="bridge-url" value="http://localhost:8731" placeholder="http://localhost:8731" />
-          </div>
-          <div style="display:flex; gap:0.55rem; align-items:flex-end; flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary" id="check-health-btn">Check Bridge Health</button>
-            <button type="button" class="btn btn-secondary" id="load-demo-btn">Load Verified Demo Receipt</button>
-          </div>
-        </div>
-        <div id="bridge-status" class="status-strip muted mono" style="margin-top: 0.75rem;">
-          Status: Ready — click “Check Bridge Health” to probe /api/health &amp; /api/v3/doc/health, or use the offline demo receipt.
-        </div>
-      </div>
-
-      <div class="grid-2" style="align-items: start;">
-        <!-- Request Panel -->
-        <div class="card">
-          <h3 style="margin-bottom: 0.75rem;">1. Request Input</h3>
-
-          <div style="margin-bottom: 0.9rem;">
-            <span class="field-label">Quick Test Presets (Hong Kong Cantonese &amp; Civic Guardrails)</span>
-            <div class="preset-row">
-              <button type="button" class="preset-btn" data-preset="not-yet">冇 vs 仲未 Medical</button>
-              <button type="button" class="preset-btn" data-preset="voucher">HK$2,000 Voucher</button>
-              <button type="button" class="preset-btn" data-preset="idiom">False-Negation Idiom</button>
-              <button type="button" class="preset-btn" data-preset="dosage">V6 Dosage Abstention</button>
-            </div>
-          </div>
-
-          <div style="margin-bottom: 0.9rem;">
-            <label class="field-label" for="pg-text">Document or Utterance Text</label>
-            <textarea id="pg-text" rows="4">醫生仲未打電話嚟。年滿 65 歲合資格長者每年獲發 HK$2,000 長者醫療券，2023 年 11 月 13 日起適用。</textarea>
-          </div>
-
-          <div class="grid-2" style="gap: 0.75rem; margin-bottom: 0.9rem;">
-            <div>
-              <label class="field-label" for="pg-domain">Domain Risk Profile</label>
-              <select id="pg-domain">
-                <option value="civic">civic (civic_gov)</option>
-                <option value="general">general</option>
-                <option value="medical">medical (high-stakes)</option>
-                <option value="legal">legal (high-stakes)</option>
-                <option value="news">news</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="pg-tier">Planner Tier Hint</label>
-              <select id="pg-tier">
-                <option value="auto">auto (TwoTierRouter)</option>
-                <option value="tier2">tier2 (OpenDeaf1-35B-A3B Pro)</option>
-                <option value="tier1">tier1 (OpenDeaf1-4B)</option>
-                <option value="tier0">tier0 (Deterministic)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom: 1rem;">
-            <input type="checkbox" id="pg-strict" checked style="width:18px; height:18px; accent-color: var(--teal);" />
-            <label for="pg-strict" style="font-size: 0.88rem; cursor: pointer;">
-              <code>civic_strict: true</code> (Fail-closed V1–V6, lock Tier-2 Pro minimum)
-            </label>
-          </div>
-
-          <div class="btn-row" style="margin-bottom: 1.15rem;">
-            <button type="button" class="btn btn-primary" id="run-translate-btn">POST /api/v3/doc/translate</button>
-            <button type="button" class="btn btn-secondary" id="run-verify-btn">POST /api/v3/civic/verify</button>
-          </div>
-
-          <hr style="border:0; border-top:1px solid var(--line); margin: 1rem 0;" />
-
-          <div>
-            <label class="field-label" for="pg-file">Or Upload Official PDF / DOCX / MD / HTML / TXT (≤ 10 MB)</label>
-            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
-              <input type="file" id="pg-file" accept=".pdf,.docx,.md,.html,.txt" style="flex:1; font-size:0.86rem;" />
-              <button type="button" class="btn btn-secondary" id="run-upload-btn">POST /api/v3/doc/upload</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Response Panel -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
-            <h3 style="margin:0;">2. Response &amp; Verification Receipt</h3>
-            <span class="pill" id="pg-meta-pill">Idle</span>
-          </div>
-          <pre id="pg-output" style="min-height: 360px; max-height: 520px; overflow: auto;"><code>// Click "POST /api/v3/doc/translate" with a local Spark Bridge running on :8731,
-// or click "Load Verified Demo Receipt" to inspect a real ClausePlanV2 + SourceLedger payload.</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Live SDK & cURL Snippets -->
-  <section class="section section-subtle" id="sdk">
-    <div class="container">
-      <p class="eyebrow">Developer Quickstart</p>
-      <h2>Python SDK, cURL &amp; WebSocket <code>.od3m</code> Snippets</h2>
-      <p class="lead">
-        Snippets below update dynamically with your configured Spark Bridge URL, input text, and domain profile.
-      </p>
-
-      <div class="card">
-        <div class="sdk-header">
-          <div class="sdk-tabs" role="tablist" aria-label="Code snippet language">
-            <button type="button" class="sdk-tab active" role="tab" aria-selected="true" data-tab="python">Python SDK</button>
-            <button type="button" class="sdk-tab" role="tab" aria-selected="false" data-tab="curl">cURL (REST)</button>
-            <button type="button" class="sdk-tab" role="tab" aria-selected="false" data-tab="ws">WebSocket (.od3m)</button>
-          </div>
-          <button type="button" class="btn btn-secondary" id="copy-sdk-btn" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.82rem;">
-            Copy Snippet
-          </button>
-        </div>
-
-        <pre id="sdk-code-box"><code id="sdk-code"></code></pre>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
-
 <script>
-  const bridgeUrlEl = document.getElementById('bridge-url') as HTMLInputElement;
-  const statusEl = document.getElementById('bridge-status') as HTMLElement;
-  const textEl = document.getElementById('pg-text') as HTMLTextAreaElement;
-  const domainEl = document.getElementById('pg-domain') as HTMLSelectElement;
-  const tierEl = document.getElementById('pg-tier') as HTMLSelectElement;
-  const strictEl = document.getElementById('pg-strict') as HTMLInputElement;
-  const fileEl = document.getElementById('pg-file') as HTMLInputElement;
-  const outputEl = document.getElementById('pg-output') as HTMLElement;
-  const metaPillEl = document.getElementById('pg-meta-pill') as HTMLElement;
-  const sdkCodeEl = document.getElementById('sdk-code') as HTMLElement;
-
-  const PRESETS: Record<string, { text: string; domain: string; strict: boolean }> = {
-    'not-yet': {
-      text: '醫生仲未打電話嚟，唔好走開住；昨日醫生冇打電話嚟。',
-      domain: 'civic',
-      strict: true,
-    },
-    voucher: {
-      text: '年滿 65 歲合資格長者每年獲發 HK$2,000 長者醫療券，累積上限為 HK$8,000，2023 年 11 月 13 日起適用。',
-      domain: 'civic',
-      strict: true,
-    },
-    idiom: {
-      text: '公司不斷進步，新系統無問題，唔該晒各位配合。',
-      domain: 'general',
-      strict: false,
-    },
-    dosage: {
-      text: '每日服藥 2 次，每次 500 毫克，除非主診醫生另行書面指示。',
-      domain: 'medical',
-      strict: true,
-    },
-  };
-
-  const VERIFIED_DEMO_RECEIPT = {
-    schema: 'opendeaf.doc_translation.v2',
-    human_or_deaf_validation: false,
-    license_firewall: 'apache-2.0-clean-room',
-    source_benchmark_reference: 'HK Dept of Health Elderly Health Care Voucher PDF (4 pages, 853 KB, 20.6 ms)',
-    planner_tier: 'tier2_pro_doc',
-    model: 'OpenDeaf1-35B-A3B-Pro',
-    source_ledger: {
-      doc_id: 'doc_voucher_demo_hksl',
-      language: 'yue-Hant-HK',
-      pcpd_pii_spans_indexed: 0,
-      quantity_obligations: [
-        { raw: '65 歲', rational_exact: '65/1', unit: 'age_years', base10000_hksl: ['60', '5', 'YEARS_OLD'], span: [12, 16] },
-        { raw: 'HK$2,000', rational_exact: '2000/1', unit: 'HKD', base10000_hksl: ['2', 'THOUSAND', 'HKD'], span: [25, 33] },
-        { raw: '2023 年 11 月 13 日', rational_exact: '2023-11-13', unit: 'calendar_date', span: [40, 55] },
-      ],
-    },
-    clause_plan_v2: [
-      {
-        clause_id: 'c_001',
-        source_span: [0, 9],
-        text: '醫生仲未打電話嚟。',
-        status_6way: 'NOT_YET',
-        actor: '醫生',
-        recipient: 'SIGNER',
-        hksl_nmm_sze2022: {
-          brow_furrow: true,
-          head_tilt_back: true,
-          asl_side_headshake: false,
-          mouthing: 'zung6_mei6',
-        },
-        locus_slots: { actor: 'R1', recipient: 'SIGNER' },
-      },
-      {
-        clause_id: 'c_002',
-        source_span: [9, 58],
-        text: '年滿 65 歲合資格長者每年獲發 HK$2,000 長者醫療券，2023 年 11 月 13 日起適用。',
-        status_6way: 'AFFIRMED',
-        verified_quantities: ['65/1 age_years', '2000/1 HKD', '2023-11-13'],
-      },
-    ],
-    verification_v1_v6: {
-      V1_numeral_bijection: 'PASS',
-      V2_polarity_status_6way: 'PASS',
-      V3_actor_recipient_direction: 'PASS',
-      V4_condition_exception_scope: 'PASS',
-      V5_character_span_provenance: 'PASS',
-      V6_high_stakes_abstention_gate: 'PASS_WITH_ADVISORY_BANNER',
-      requires_human_interpreter_for_medical_legal: true,
-    },
-  };
-
-  let activeTab: 'python' | 'curl' | 'ws' = 'python';
-
-  function baseUrl(): string {
-    return (bridgeUrlEl.value || 'http://localhost:8731').trim().replace(/\/+$/, '');
-  }
-
-  function renderSdk() {
-    const url = baseUrl();
-    const txt = textEl.value.trim() || '醫生仲未打電話嚟。';
-    const domain = domainEl.value;
-    const tier = tierEl.value;
-    const strict = strictEl.checked;
-    const escapedJson = JSON.stringify(
-      {
-        text: txt,
-        format: 'auto',
-        sign_language: 'hksl',
-        domain,
-        civic_strict: strict,
-        tier_hint: tier,
-        language: 'yue-Hant-HK',
-      },
-      null,
-      2,
-    );
-
-    if (activeTab === 'python') {
-      sdkCodeEl.textContent = `# Install from https://github.com/OpenDeaf/opendeaf (Apache-2.0)
-import httpx
-from opendeaf_doc_translator import TwoTierRouter, ingest_txt
-
-# 1) Local deterministic document & HKSL quantity verification (zero cloud required)
-doc = ingest_txt(${JSON.stringify(txt)}, domain="${domain}")
-result = TwoTierRouter().translate(doc)
-print("Verified:", result.verification.passed, "Clauses:", len(result.plan.clauses), "Quantities:", len(result.ledger.quantities))
-
-# 2) Optional live workstation bridge (OpenDeaf1-35B-A3B-Pro + 4-step 3D motion)
-resp = httpx.post(
-    "${url}/api/v3/document/translate",
-    json={"text": ${JSON.stringify(txt)}, "domain": "${domain}", "strict": ${strict ? 'True' : 'False'}},
-    timeout=30.0,
-)
-print(resp.json())`;
-    } else if (activeTab === 'curl') {
-      sdkCodeEl.textContent = `# A. Translate text / Markdown / HTML with V1-V6 verification
-curl -sS -X POST "${url}/api/v3/doc/translate" \\
-  -H "Content-Type: application/json" \\
-  -d '${escapedJson}' | jq .
-
-# B. Upload an official PDF / DOCX (<= 10 MB)
-curl -sS -X POST "${url}/api/v3/doc/upload" \\
-  -F "file=@elderly_voucher_hk.pdf" \\
-  -F "sign_language=hksl" \\
-  -F "domain=${domain}" \\
-  -F "civic_strict=${strict}" \\
-  -F "tier_hint=${tier}" | jq .`;
-    } else {
-      const wsUrl = url.replace(/^http/i, 'ws');
-      sdkCodeEl.textContent = `// Stream 30 FPS 55-bone + 52-blendshape .od3m binary frames over WebSocket
-const ws = new WebSocket("${wsUrl}/api/v3/motion/stream");
-ws.binaryType = "arraybuffer";
-
-ws.addEventListener("open", () => {
-  ws.send(JSON.stringify({
-    type: "synthesize",
-    text: ${JSON.stringify(txt)},
-    sign_language: "hksl",
-    is_high_stakes: ${domain === 'medical' || domain === 'legal' ? 'true' : 'false'}
-  }));
-});
-
-ws.addEventListener("message", (event) => {
-  if (typeof event.data === "string") {
-    console.log("JSON frame metadata / civic receipt:", JSON.parse(event.data));
-  } else {
-    console.log("Binary .od3m chunk bytes:", event.data.byteLength);
-  }
-});`;
-    }
-  }
-
-  // Restore saved bridge URL
-  try {
-    const saved = localStorage.getItem('opendeaf-bridge-url');
-    if (saved) bridgeUrlEl.value = saved;
-  } catch {}
-
-  bridgeUrlEl.addEventListener('input', () => {
-    try {
-      localStorage.setItem('opendeaf-bridge-url', bridgeUrlEl.value.trim());
-    } catch {}
-    renderSdk();
-  });
-
-  [textEl, domainEl, tierEl, strictEl].forEach((el) => el.addEventListener('input', renderSdk));
-  [domainEl, tierEl, strictEl].forEach((el) => el.addEventListener('change', renderSdk));
-
-  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const preset = PRESETS[btn.dataset.preset || ''];
-      if (!preset) return;
-      textEl.value = preset.text;
-      domainEl.value = preset.domain;
-      strictEl.checked = preset.strict;
-      renderSdk();
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('.sdk-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      activeTab = (tab.dataset.tab as 'python' | 'curl' | 'ws') || 'python';
-      document.querySelectorAll<HTMLButtonElement>('.sdk-tab').forEach((other) => {
-        const active = other === tab;
-        other.classList.toggle('active', active);
-        other.setAttribute('aria-selected', String(active));
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.options button');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((option) => {
+        option.setAttribute('aria-pressed', String(option === button));
+        document.getElementById(option.getAttribute('aria-controls')!)!.hidden = option !== button;
       });
-      renderSdk();
-    });
-  });
-
-  const copySdkBtn = document.getElementById('copy-sdk-btn') as HTMLButtonElement;
-  copySdkBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(sdkCodeEl.textContent || '');
-      copySdkBtn.textContent = 'Copied!';
-      setTimeout(() => (copySdkBtn.textContent = 'Copy Snippet'), 1500);
-    } catch {
-      copySdkBtn.textContent = 'Copy failed';
-    }
-  });
-
-  function showOutput(pillText: string, pillClass: string, payload: unknown) {
-    metaPillEl.textContent = pillText;
-    metaPillEl.className = `pill ${pillClass}`;
-    outputEl.textContent = typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2);
-  }
-
-  document.getElementById('load-demo-btn')?.addEventListener('click', () => {
-    showOutput('Verified Offline Demo', 'pill-teal', VERIFIED_DEMO_RECEIPT);
-    statusEl.textContent = 'Loaded verified offline ClausePlanV2 + SourceLedger + V1–V6 demo payload.';
-  });
-
-  document.getElementById('check-health-btn')?.addEventListener('click', async () => {
-    const url = baseUrl();
-    statusEl.textContent = `Probing ${url}/api/health and /api/v3/doc/health ...`;
-    const started = performance.now();
-    try {
-      const [hRes, dRes] = await Promise.all([
-        fetch(`${url}/api/health`),
-        fetch(`${url}/api/v3/doc/health`),
-      ]);
-      const ms = (performance.now() - started).toFixed(1);
-      const health = await hRes.json();
-      const docHealth = await dRes.json();
-      statusEl.textContent = `Connected to ${url} in ${ms} ms · license_firewall=${docHealth.license_firewall || 'ok'}`;
-      showOutput(`Bridge OK · ${ms} ms`, 'pill-ok', { health, doc_health: docHealth });
-    } catch (err) {
-      statusEl.textContent = `Could not reach ${url} (bridge offline or CORS blocked). Start local bridge with: uvicorn opendeaf_bridge.main:app --port 8731`;
-      showOutput('Bridge Unreachable', 'pill-warn', {
-        error: String(err),
-        hint: 'Run the local Spark Bridge on port 8731 or click "Load Verified Demo Receipt" to inspect the exact schema offline.',
-      });
-    }
-  });
-
-  document.getElementById('run-translate-btn')?.addEventListener('click', async () => {
-    const url = baseUrl();
-    const started = performance.now();
-    showOutput('Sending...', 'pill', '// Calling POST /api/v3/doc/translate ...');
-    try {
-      const res = await fetch(`${url}/api/v3/doc/translate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: textEl.value,
-          format: 'auto',
-          sign_language: 'hksl',
-          domain: domainEl.value,
-          civic_strict: strictEl.checked,
-          tier_hint: tierEl.value,
-          language: 'yue-Hant-HK',
-        }),
-      });
-      const ms = (performance.now() - started).toFixed(1);
-      const data = await res.json();
-      showOutput(res.ok ? `200 OK · ${ms} ms` : `HTTP ${res.status}`, res.ok ? 'pill-ok' : 'pill-warn', data);
-    } catch (err) {
-      showOutput('Bridge Offline', 'pill-warn', {
-        error: String(err),
-        endpoint: `${url}/api/v3/doc/translate`,
-        hint: 'Click "Load Verified Demo Receipt" to inspect a real ClausePlanV2 + SourceLedger response.',
-      });
-    }
-  });
-
-  document.getElementById('run-verify-btn')?.addEventListener('click', async () => {
-    const url = baseUrl();
-    const started = performance.now();
-    showOutput('Sending...', 'pill', '// Calling POST /api/v3/civic/verify ...');
-    try {
-      const res = await fetch(`${url}/api/v3/civic/verify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: textEl.value,
-          sign_language: 'hksl',
-          is_high_stakes: domainEl.value === 'medical' || domainEl.value === 'legal' || strictEl.checked,
-        }),
-      });
-      const ms = (performance.now() - started).toFixed(1);
-      const data = await res.json();
-      showOutput(res.ok ? `200 OK · ${ms} ms` : `HTTP ${res.status}`, res.ok ? 'pill-ok' : 'pill-warn', data);
-    } catch (err) {
-      showOutput('Bridge Offline', 'pill-warn', { error: String(err), endpoint: `${url}/api/v3/civic/verify` });
-    }
-  });
-
-  document.getElementById('run-upload-btn')?.addEventListener('click', async () => {
-    const file = fileEl.files?.[0];
-    if (!file) {
-      showOutput('No File Selected', 'pill-warn', { error: 'Choose a .pdf, .docx, .md, .html, or .txt file first.' });
-      return;
-    }
-    const url = baseUrl();
-    const form = new FormData();
-    form.append('file', file);
-    form.append('sign_language', 'hksl');
-    form.append('domain', domainEl.value);
-    form.append('civic_strict', String(strictEl.checked));
-    form.append('tier_hint', tierEl.value);
-    form.append('language', 'yue-Hant-HK');
-    const started = performance.now();
-    showOutput('Uploading...', 'pill', `// Uploading ${file.name} (${file.size} bytes) to POST /api/v3/doc/upload ...`);
-    try {
-      const res = await fetch(`${url}/api/v3/doc/upload`, { method: 'POST', body: form });
-      const ms = (performance.now() - started).toFixed(1);
-      const data = await res.json();
-      showOutput(res.ok ? `200 OK · ${ms} ms` : `HTTP ${res.status}`, res.ok ? 'pill-ok' : 'pill-warn', data);
-    } catch (err) {
-      showOutput('Bridge Offline', 'pill-warn', { error: String(err), endpoint: `${url}/api/v3/doc/upload` });
-    }
-  });
-
-  // Cost estimator
-  const uttSlider = document.getElementById('est-utterances') as HTMLInputElement;
-  const pageSlider = document.getElementById('est-pages') as HTMLInputElement;
-  function updateEstimate() {
-    const utt = Number(uttSlider.value);
-    const pages = Number(pageSlider.value);
-    const chars = utt * 250;
-    const motionCost = (chars / 1000) * 0.008;
-    const docCost = pages * 0.015;
-    const total = motionCost + docCost;
-    (document.getElementById('est-utterances-val') as HTMLElement).textContent = utt.toLocaleString();
-    (document.getElementById('est-pages-val') as HTMLElement).textContent = pages.toLocaleString();
-    (document.getElementById('est-utterances-cost') as HTMLElement).textContent =
-      `$${motionCost.toFixed(2)} (${chars.toLocaleString()} chars @ $0.008/1k)`;
-    (document.getElementById('est-pages-cost') as HTMLElement).textContent =
-      `$${docCost.toFixed(2)} (${pages.toLocaleString()} pages @ $0.015/page)`;
-    (document.getElementById('est-total') as HTMLElement).textContent = `$${total.toFixed(2)}`;
-  }
-  uttSlider?.addEventListener('input', updateEstimate);
-  pageSlider?.addEventListener('input', updateEstimate);
-  updateEstimate();
-  renderSdk();
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((button) =>
+    button.addEventListener('click', async () => {
+      const code = button.closest('article')!.querySelector('code')!;
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        button.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        button.textContent = 'Select and copy';
+      }
+      setTimeout(() => (button.textContent = 'Copy code'), 2000);
+    }),
+  );
 </script>
-
 <style>
-  .bridge-bar {
+  .explorer {
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .explorer h2 {
+    font-size: 23px;
+  }
+  .options {
+    margin-bottom: 24px;
+  }
+  button,
+  .toolbar,
+  .notice {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
-
-  .status-strip {
-    font-size: 0.82rem;
-    padding: 0.55rem 0.75rem;
-    background: var(--surface-subtle);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-  }
-
-  .preset-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .preset-btn {
-    padding: 0.34rem 0.65rem;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-subtle);
-    color: var(--ink-soft);
-    font-size: 0.78rem;
-    font-weight: 600;
+  button {
     cursor: pointer;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 15px;
   }
-
-  .preset-btn:hover {
-    border-color: var(--teal);
+  .options button {
+    width: 100%;
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .options button:hover {
     color: var(--teal);
   }
-
-  .sdk-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .sdk-tabs {
-    display: inline-flex;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .sdk-tab {
-    border: none;
-    border-right: 1px solid var(--line);
+  .options button[aria-pressed='true'] {
     background: var(--surface-subtle);
+    color: var(--teal);
+    box-shadow: inset 2px 0 currentColor;
+  }
+  small,
+  .toolbar {
+    font: 12px var(--mono);
+  }
+  .explorer a,
+  article p,
+  .notice {
+    font-size: 14px;
+  }
+  article p {
+    overflow-wrap: anywhere;
     color: var(--muted);
-    padding: 0.45rem 0.85rem;
-    font-size: 0.85rem;
-    font-weight: 650;
-    cursor: pointer;
+    margin-bottom: 0;
   }
-
-  .sdk-tab:last-child {
-    border-right: none;
+  .editor {
+    background: #11161d;
+    border-radius: 9px;
+    color: #eef3f9;
   }
+  .toolbar {
+    padding: 12px 22px;
+    color: #aab8c8;
+    border-bottom: 1px solid #313942;
+  }
+  .copy {
+    color: white;
+    font: inherit;
+    padding: 7px 10px;
+    border: 1px solid #475260;
+    border-radius: 5px;
+  }
+  pre {
+    background: none;
+    border: 0;
+    color: inherit;
+    padding: 22px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .notice {
+    flex-wrap: wrap;
+    padding: 18px 0;
+    color: var(--teal);
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 800px) {
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 10px;
+    }
+    .options button {
+      font-size: 14px;
+      padding: 10px;
+    }
 
-  .sdk-tab.active {
-    background: var(--teal);
-    color: #ffffff;
+    .editor {
+      margin-top: 18px;
+    }
+    pre {
+      padding: 14px;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .options button {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+    }
+    .options small {
+      margin-top: auto;
+    }
   }
 </style>
