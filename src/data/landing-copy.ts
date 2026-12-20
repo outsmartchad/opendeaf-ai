@@ -133,8 +133,8 @@ export interface LandingCopy {
 export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
   en: {
     htmlLang: 'en',
-    pageTitle: 'OpenDeaf1 — The World\'s First Open-Weights Foundation Model Family for 3D Sign Language',
-    pageDesc: 'Built to scale to every sign language on Earth. Hong Kong Sign Language is our flagship release. Explore offline Edge or the 3D sign translation API.',
+    pageTitle: 'OpenDeaf1 — Open-Weights Foundation Models for 3D Sign-Language Video',
+    pageDesc: 'An open-weights foundation model family that turns text, voice, and documents into continuous 3D sign-language video. Starting with HKSL, built to scale across sign languages.',
     nav: {
       demos: 'Demos',
       models: 'Open Weights',
@@ -145,9 +145,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     },
     railLabels: ['01 HERO', '02 DEMOS', '03 WEIGHTS', '04 MISSION'],
     hero: {
-      kicker: 'OPENDEAF · FRONTIER AI LAB',
-      title: 'The World\'s First Open-Weights Foundation Model Family for 3D Sign Language.',
-      subhead: 'OpenDeaf1 is built to scale to every sign language on Earth. Hong Kong Sign Language (HKSL) is our flagship release and first benchmark.',
+      kicker: 'OPENDEAF · OPEN-WEIGHTS 3D SIGN LANGUAGE',
+      title: 'Open-weights foundation models that turn text, voice, and documents into 3D sign-language video.',
+      subhead: 'Starting deeply with Hong Kong Sign Language (HKSL) — designed to scale with Deaf communities to every sign language.',
       ctaPrimary: 'Offline Edge',
       ctaSecondary: '3D Translation API',
       ctaEval: 'Join the HKSL blind evaluation ↗',
@@ -372,7 +372,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     mission: {
       index: '03 / MISSION',
       statement: 'Deaf communities should shape the AI that signs their languages.',
-      body: 'OpenDeaf is an AI research lab building 3D signing with Deaf communities. We publish weights so people can inspect and adapt the models. Native signers decide whether a message comes through.',
+      body: 'OpenDeaf is an open-weights research and engineering effort built on the shoulders of the AI, 3D, and sign-linguistics communities. We publish weights so people can inspect, critique, and adapt the models. Native signers decide whether a message comes through.',
       pillars: [
         {
           index: '01 · SKELETON-ONLY DATA',
@@ -408,8 +408,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
 
   'zh-TW': {
     htmlLang: 'zh-Hant-TW',
-    pageTitle: 'OpenDeaf1 — 全球首個開源權重 3D 手語基礎模型',
-    pageDesc: 'OpenDeaf1 的架構以支援全球每一種手語為目標，首波推出香港手語（HKSL）。探索個人離線版與機構用 3D 手語翻譯 API。',
+    pageTitle: 'OpenDeaf1 — 將文字、語音與文件轉為 3D 手語影片的開源基礎模型',
+    pageDesc: '將文字、語音與複雜文件轉化為連續 3D 手語影片的開源權重基礎模型家族。以香港手語（HKSL）深耕起步，架構可擴展至全球各種手語。',
     nav: {
       demos: '互動示範',
       models: '開源權重',
@@ -420,9 +420,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     },
     railLabels: ['01 首頁', '02 示範', '03 權重', '04 使命'],
     hero: {
-      kicker: 'OPENDEAF · 前沿人工智慧研究室',
-      title: '全球首個開源權重 3D 手語基礎模型。',
-      subhead: 'OpenDeaf1 系列以支援全球每一種手語為目標。香港手語（HKSL）是首波推出的旗艦版本，也是第一個評測基準。',
+      kicker: 'OPENDEAF · 開源 3D 手語基礎模型',
+      title: '將文字、語音與文件轉為 3D 手語影片的開源基礎模型。',
+      subhead: '從香港手語（HKSL）深耕起步，架構設計以攜手各地聾人社群擴展至每一種手語為目標。',
       ctaPrimary: '個人離線版',
       ctaSecondary: '3D 手語翻譯 API',
       ctaEval: '參與香港手語無字幕盲測 ↗',
@@ -647,7 +647,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     mission: {
       index: '03 / 核心使命',
       statement: '讓每一種手語都能在 AI 時代保有自己的語法與表達方式。',
-      body: 'OpenDeaf 是專注於 3D 手語的人工智慧研究室。我們公開模型權重，讓各地聾人社群能檢視與調整模型。手語是否自然、意思是否清楚，由手語使用者判斷。',
+      body: 'OpenDeaf 建立在開源人工智慧、3D 圖學與手語語言學社群的累積之上。我們公開模型權重，讓各地聾人社群能檢視、批評並調整模型。手語是否自然、意思是否清楚，由手語使用者判斷。',
       pillars: [
         {
           index: '01 · 僅提取去識別化骨架',
@@ -683,8 +683,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
 
   'zh-CN': {
     htmlLang: 'zh-Hans-CN',
-    pageTitle: 'OpenDeaf1 — 全球首个开源权重 3D 手语基础模型',
-    pageDesc: 'OpenDeaf1 的架构旨在支持全球每一种手语，首发香港手语（HKSL）。探索个人离线版与面向机构的 3D 手语翻译 API。',
+    pageTitle: 'OpenDeaf1 — 将文字、语音与文档转为 3D 手语视频的开源基础模型',
+    pageDesc: '将文字、语音与复杂文档转化为连续 3D 手语视频的开源权重基础模型家族。从香港手语（HKSL）深耕起步，架构可扩展至全球各种手语。',
     nav: {
       demos: '互动演示',
       models: '开源权重',
@@ -695,9 +695,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     },
     railLabels: ['01 首页', '02 演示', '03 权重', '04 使命'],
     hero: {
-      kicker: 'OPENDEAF · 前沿人工智能实验室',
-      title: '全球首个开源权重 3D 手语基础模型。',
-      subhead: 'OpenDeaf1 系列旨在支持全球每一种手语。香港手语（HKSL）是首发旗舰版本，也是我们的首个评测基准。',
+      kicker: 'OPENDEAF · 开源 3D 手语基础模型',
+      title: '将文字、语音与文档转为 3D 手语视频的开源基础模型。',
+      subhead: '从香港手语（HKSL）深耕起步，架构设计以携手各地聋人社区扩展至每一种手语为目标。',
       ctaPrimary: '个人离线版',
       ctaSecondary: '3D 手语翻译 API',
       ctaEval: '参与香港手语无字幕盲测 ↗',
@@ -922,7 +922,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     mission: {
       index: '03 / 核心使命',
       statement: '让每一种手语都能在 AI 时代保留自己的语法和表达方式。',
-      body: 'OpenDeaf 是专注于 3D 手语的人工智能实验室。我们开放模型权重，方便各地聋人社区查看和调整模型。手语是否自然、意思是否清楚，由手语使用者判断。',
+      body: 'OpenDeaf 建立在开源人工智能、3D 图形学与手语语言学社区的积累之上。我们开放模型权重，让各地聋人社区能够检视、批评并调整模型。手语是否自然、意思是否清楚，由手语使用者判断。',
       pillars: [
         {
           index: '01 · 仅提取去识别化骨架',
