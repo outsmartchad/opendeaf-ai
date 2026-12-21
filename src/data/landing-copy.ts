@@ -300,7 +300,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       cards: [
         {
           id: '0.8b',
-          name: 'OpenDeaf1-0.8B',
+          name: 'OpenDeaf 0.8B',
           tier: 'EDGE · OFFLINE',
           size: '588 MB',
           metricA: '~85 ms iPhone',
@@ -312,7 +312,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: '4b',
-          name: 'OpenDeaf1-4B',
+          name: 'OpenDeaf 4B',
           tier: 'LIVE BRIDGE',
           size: '~2.5 GB Q4',
           metricA: '110 ms TTFT',
@@ -324,7 +324,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: '35b',
-          name: 'OpenDeaf1-35B-A3B-Pro',
+          name: 'OpenDeaf 35B-A3B Pro',
           tier: 'FLAGSHIP MOE',
           size: '3B Active / 35B',
           metricA: '360/360 Cant.',
@@ -337,7 +337,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: 'cfm',
-          name: 'OpenDeaf1-Motion-32M-Fast',
+          name: 'OpenDeaf Motion 32M Fast',
           tier: '4-STEP CFM DIT',
           size: '59 MB CoreML',
           metricA: '17.25 ms / 3s',
@@ -349,7 +349,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: 'vae',
-          name: 'OpenDeaf1-VAE-10M',
+          name: 'OpenDeaf VAE 10M',
           tier: '3D MOTION VAE',
           size: '20.5 MB CoreML',
           metricA: '6.17 ms Decode',
@@ -575,7 +575,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       cards: [
         {
           id: '0.8b',
-          name: 'OpenDeaf1-0.8B',
+          name: 'OpenDeaf 0.8B',
           tier: '裝置端離線',
           size: '588 MB',
           metricA: 'iPhone 約 85 ms',
@@ -587,7 +587,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: '4b',
-          name: 'OpenDeaf1-4B',
+          name: 'OpenDeaf 4B',
           tier: '即時串流橋接',
           size: '約 2.5 GB Q4',
           metricA: '首個詞元 110 ms',
@@ -599,7 +599,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: '35b',
-          name: 'OpenDeaf1-35B-A3B-Pro',
+          name: 'OpenDeaf 35B-A3B Pro',
           tier: '旗艦 MOE',
           size: '3B 活躍 / 35B',
           metricA: '粵語 360/360',
@@ -612,7 +612,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: 'cfm',
-          name: 'OpenDeaf1-Motion-32M-Fast',
+          name: 'OpenDeaf Motion 32M Fast',
           tier: '4 步 CFM DIT',
           size: '59 MB CoreML',
           metricA: '17.25 ms / 3 秒',
@@ -624,7 +624,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: 'vae',
-          name: 'OpenDeaf1-VAE-10M',
+          name: 'OpenDeaf VAE 10M',
           tier: '3D 動作自編碼器',
           size: '20.5 MB CoreML',
           metricA: '6.17 ms 解碼',
@@ -850,7 +850,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       cards: [
         {
           id: '0.8b',
-          name: 'OpenDeaf1-0.8B',
+          name: 'OpenDeaf 0.8B',
           tier: '端侧全离线',
           size: '588 MB',
           metricA: 'iPhone 约 85 ms',
@@ -862,7 +862,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: '4b',
-          name: 'OpenDeaf1-4B',
+          name: 'OpenDeaf 4B',
           tier: '实时流桥接',
           size: '约 2.5 GB Q4',
           metricA: '首个词元 110 ms',
@@ -874,7 +874,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: '35b',
-          name: 'OpenDeaf1-35B-A3B-Pro',
+          name: 'OpenDeaf 35B-A3B Pro',
           tier: '旗舰 MOE',
           size: '3B 活跃 / 35B',
           metricA: '粤语 360/360',
@@ -887,7 +887,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: 'cfm',
-          name: 'OpenDeaf1-Motion-32M-Fast',
+          name: 'OpenDeaf Motion 32M Fast',
           tier: '4 步 CFM DIT',
           size: '59 MB CoreML',
           metricA: '17.25 ms / 3 秒',
@@ -899,7 +899,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         },
         {
           id: 'vae',
-          name: 'OpenDeaf1-VAE-10M',
+          name: 'OpenDeaf VAE 10M',
           tier: '3D 动作自编码器',
           size: '20.5 MB CoreML',
           metricA: '6.17 ms 解码',
