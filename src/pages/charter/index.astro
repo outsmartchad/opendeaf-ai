@@ -59,6 +59,7 @@ const editions = [
     contact:
       'Deaf signers, NGOs and research partners can propose a review or request permission, correction or removal. Include the public asset ID and the action requested. Keep names, recordings and personal details out of public issues.',
     links: [
+      'Email vincent@opendeaf.ai privately',
       'Contact maintainers publicly',
       'Report a privacy concern privately',
       'Plan a community review',
@@ -90,7 +91,7 @@ const editions = [
     status: '尚未完成人工及聾人社群驗證。',
     contact:
       '聾人、社福機構與研究夥伴可提出審查、授權、更正或下架申請。請提供公開資料編號與申請事項。請勿在公開討論中提供姓名、錄影或個人資料。',
-    links: ['公開聯絡維護團隊', '私下回報隱私問題', '規劃社群審查'],
+    links: ['私下電郵 vincent@opendeaf.ai', '公開聯絡維護團隊', '私下回報隱私問題', '規劃社群審查'],
   },
 ];
 ---
@@ -178,6 +179,7 @@ const editions = [
                 <h2>{edition.sections[3]}</h2>
                 <p>{edition.contact}</p>
                 {[
+                  'mailto:vincent@opendeaf.ai?subject=OpenDeaf%20Data%20Charter%20%2F%20Community%20Review%20Enquiry',
                   'https://github.com/OpenDeaf/opendeaf/issues/new',
                   'https://github.com/OpenDeaf/opendeaf/security/advisories/new',
                   '/enterprise/#pilot-builder',

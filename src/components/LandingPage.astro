@@ -1,6 +1,7 @@
 ---
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import { LANDING_COPY } from '@/data/landing-copy';
+import { OPENDEAF_CONTACT } from '@/data/contact';
 import type { SiteLang } from '@/data/models';
 
 interface Props {
@@ -440,6 +441,35 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
         <a class="btn-rect btn-rect--dark-solid" href="/charter/">{copy.mission.ctaCharter}</a>
         <a class="btn-rect btn-rect--dark" href="/eval/">{copy.mission.ctaEval}</a>
         <a class="btn-rect btn-rect--dark" href="/enterprise/">{copy.mission.ctaEnterprise}</a>
+      </div>
+
+      <div class="enquiries-card reveal-text" id="enquiries">
+        <div>
+          <div class="enquiries-kicker">{copy.enquiries.kicker}</div>
+          <h3 class="enquiries-title">{copy.enquiries.title}</h3>
+          <p class="enquiries-body">{copy.enquiries.body}</p>
+        </div>
+        <div class="enquiries-actions">
+          <a
+            class="btn-rect btn-rect--dark-solid"
+            href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
+          >
+            <span>{copy.enquiries.emailCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="btn-rect btn-rect--dark"
+            href={OPENDEAF_CONTACT.whatsappUrl(copy.enquiries.whatsappText)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{copy.enquiries.whatsappCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="enquiries-brief-link" href="/enterprise/#pilot-builder">
+            {copy.enquiries.briefCta}
+          </a>
+        </div>
       </div>
     </div>
   </section>

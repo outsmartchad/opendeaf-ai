@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { OPENDEAF_CONTACT } from '@/data/contact';
 const scenarios = [
   [
     'Healthcare & clinics',
@@ -66,6 +67,17 @@ const steps = [
         <a class="btn btn-primary" href="#pilot-builder">
           Plan a pilot ↓
         </a>
+        <a class="btn" href={OPENDEAF_CONTACT.mailto('OpenDeaf Institutional Pilot Enquiry')}>
+          Email {OPENDEAF_CONTACT.email}
+        </a>
+        <a
+          class="btn"
+          href={OPENDEAF_CONTACT.whatsappUrl('Hi Vincent, I am reaching out regarding an OpenDeaf institutional pilot.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp {OPENDEAF_CONTACT.whatsappDisplay} ↗
+        </a>
         <a href="/charter/#provenance">Review data rights ↗</a>
       </div>
     </header>
@@ -128,8 +140,15 @@ const steps = [
       <p class="kicker">Research preview</p>
       <h2>Pilot & community co-design brief</h2>
       <p>
-        Draft a message locally. Leave out personal or patient data. Copy the brief into your email when
-        ready. This page sends nothing.
+        Draft a message locally, then open it directly in Email (
+        <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Institutional Pilot Enquiry')}>{OPENDEAF_CONTACT.email}</a>
+        ) or WhatsApp (
+        <a
+          href={OPENDEAF_CONTACT.whatsappUrl('Hi Vincent, I am reaching out regarding an OpenDeaf institutional pilot.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >{OPENDEAF_CONTACT.whatsappDisplay}</a>
+        ) — or copy the brief. Leave out personal or patient data; this page stores nothing.
       </p>
       <div class="grid-2">
         <div id="fields">
@@ -165,9 +184,27 @@ const steps = [
           <label>
             Draft email<textarea id="brief" readonly rows="13"></textarea>
           </label>
-          <button class="btn btn-primary" id="copy" aria-live="polite">
-            Copy brief
-          </button>
+          <div class="brief-actions">
+            <a
+              class="btn btn-primary"
+              id="send-email"
+              href={OPENDEAF_CONTACT.mailto('Institutional pilot — Healthcare & clinics')}
+            >
+              Send via Email ↗
+            </a>
+            <a
+              class="btn"
+              id="send-whatsapp"
+              href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to plan an institutional pilot.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Send via WhatsApp ↗
+            </a>
+            <button class="btn" id="copy" type="button" aria-live="polite">
+              Copy brief
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -176,12 +213,13 @@ const steps = [
 <script>
   const brief = document.querySelector<HTMLTextAreaElement>('#brief')!;
   const copy = document.querySelector<HTMLButtonElement>('#copy')!;
+  const sendEmail = document.querySelector<HTMLAnchorElement>('#send-email')!;
+  const sendWhatsApp = document.querySelector<HTMLAnchorElement>('#send-whatsapp')!;
   const value = (id: string) => document.querySelector<HTMLInputElement>('#' + id)!.value.trim();
   function update() {
     copy.textContent = 'Copy brief';
-    brief.value = `Subject: ${value('purpose')} — ${value('sector')}
-
-Hello OpenDeaf team,
+    const subject = `${value('purpose')} — ${value('sector')}`;
+    const body = `Hello OpenDeaf team,
 
 We would like to plan a ${value('purpose').toLowerCase()} project${value('org') ? ' with ' + value('org') : ''}.
 
@@ -189,6 +227,9 @@ Setting: ${value('sector')}
 Scope: ${value('workflow') || 'To be agreed with local Deaf reviewers.'}
 
 Could we discuss on-premise processing, data permissions, interpreter review and criteria for stopping the pilot?`;
+    brief.value = `Subject: ${subject}\n\n${body}`;
+    sendEmail.href = `mailto:vincent@opendeaf.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    sendWhatsApp.href = `https://wa.me/85256171671?text=${encodeURIComponent(`${subject}\n\n${body}`)}`;
   }
   document.querySelector('#fields')!.addEventListener('input', update);
   update();
@@ -292,6 +333,12 @@ Could we discuss on-premise processing, data permissions, interpreter review and
   }
   #brief {
     background: var(--surface-subtle);
+  }
+  .brief-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
   }
   @media (max-width: 1050px) {
     figure {

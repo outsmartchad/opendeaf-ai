@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '@/styles/global.css';
 import BrandMark from '@/components/BrandMark.astro';
 import type { SiteLang } from '@/data/models';
+import { OPENDEAF_CONTACT } from '@/data/contact';
 
 interface Props {
   title: string;
@@ -157,6 +158,17 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
             <h4>opendeaf.ai</h4>
             <p style="margin: 0 0 0.85rem;">{navLabels.footerTagline}</p>
             <span class="mono">"human_or_deaf_validation": false</span>
+            <p style="margin: 0.9rem 0 0; font-size: 0.9rem; line-height: 1.7;">
+              <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Institutional / Partnership Enquiry')}>{OPENDEAF_CONTACT.email}</a>
+              <br />
+              <a
+                href={OPENDEAF_CONTACT.whatsappUrl('Hi Vincent, I am reaching out regarding an OpenDeaf pilot or partnership.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp {OPENDEAF_CONTACT.whatsappDisplay} ↗
+              </a>
+            </p>
           </div>
           <div>
             <h4>{navLabels.footerPlatform}</h4>

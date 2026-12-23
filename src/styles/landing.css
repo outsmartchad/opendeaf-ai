@@ -1767,6 +1767,101 @@ html[lang^='zh'] .mission-statement {
   align-items: center;
 }
 
+.enquiries-card {
+  margin-top: 48px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--paper-card);
+  border: 1px solid var(--line-light-strong);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px 36px;
+  align-items: center;
+}
+
+.enquiries-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal-light);
+  margin-bottom: 10px;
+}
+
+.enquiries-title {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.3vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink-light);
+  margin-bottom: 10px;
+}
+
+.enquiries-body {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-light-soft);
+  max-width: 54ch;
+}
+
+.enquiries-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.enquiries-actions .btn-rect {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.enquiries-brief-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-light-soft);
+  text-decoration: none;
+  margin-top: 4px;
+  align-self: flex-start;
+  border-bottom: 1px solid var(--line-light-strong);
+  padding-bottom: 2px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.enquiries-brief-link:hover {
+  color: var(--signal-light);
+  border-bottom-color: var(--signal-light);
+}
+
+.footer-contact {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-contact-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+}
+
+.footer-contact a {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-dark-soft);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.footer-contact a:hover {
+  color: var(--signal);
+}
+
 /* ==========================================================================
    CHAPTER 5: MINIMAL FOOTER (PURE BLACK #000000)
    ========================================================================== */
@@ -1865,7 +1960,8 @@ footer.site-footer {
   .chapter-top,
   .editorial-split,
   .editorial-split--flip,
-  .mission-pillars {
+  .mission-pillars,
+  .enquiries-card {
     grid-template-columns: minmax(0, 1fr);
   }
   .editorial-split--flip > :first-child {

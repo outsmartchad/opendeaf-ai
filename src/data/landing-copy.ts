@@ -55,6 +55,7 @@ export interface LandingCopy {
     mission: string;
     eval: string;
     api: string;
+    enquiries: string;
     cta: string;
   };
   railLabels: [string, string, string, string];
@@ -121,11 +122,22 @@ export interface LandingCopy {
     ctaEval: string;
     ctaEnterprise: string;
   };
+  enquiries: {
+    kicker: string;
+    title: string;
+    body: string;
+    emailCta: string;
+    whatsappCta: string;
+    briefCta: string;
+    emailSubject: string;
+    whatsappText: string;
+  };
   footer: {
     tagline: string;
     colPlatform: string;
     colWeights: string;
     colEcosystem: string;
+    directEnquiries: string;
     legal: string;
   };
 }
@@ -141,6 +153,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       mission: 'Mission',
       eval: 'Blind Eval',
       api: 'API',
+      enquiries: 'Enquiries',
       cta: 'Weights ↓',
     },
     railLabels: ['01 HERO', '02 DEMOS', '03 WEIGHTS', '04 MISSION'],
@@ -396,11 +409,22 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaEval: 'Join Blind Evaluation',
       ctaEnterprise: 'Partner / Contribute',
     },
+    enquiries: {
+      kicker: 'INSTITUTIONAL, NGO & RESEARCH ENQUIRIES',
+      title: 'Pilot OpenDeaf with your organization.',
+      body: 'Hospitals, banks, museums, public agencies, Deaf NGOs, and universities can reach our founder directly to schedule a live offline 3D demo, Deaf community evaluation, or private on-premise pilot.',
+      emailCta: 'Email vincent@opendeaf.ai',
+      whatsappCta: 'WhatsApp +852 5617 1671',
+      briefCta: 'Draft a Pilot Brief ↗',
+      emailSubject: 'OpenDeaf Institutional / Partnership Enquiry',
+      whatsappText: 'Hi Vincent, I am reaching out regarding an OpenDeaf 3D sign language pilot or partnership.',
+    },
     footer: {
       tagline: 'OPENDEAF · 3D SIGN LANGUAGE RESEARCH',
       colPlatform: 'PLATFORM',
       colWeights: 'OPEN WEIGHTS',
       colEcosystem: 'ECOSYSTEM',
+      directEnquiries: 'DIRECT ENQUIRIES',
       legal:
         'OpenDeaf · Code & verifier under Apache-2.0 · Upstream training datasets carry item-level provenance licenses. Assistive research preview — "human_or_deaf_validation": false.',
     },
@@ -416,6 +440,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       mission: '核心使命',
       eval: '聾人盲測',
       api: 'API',
+      enquiries: '合作洽詢',
       cta: '下載權重 ↓',
     },
     railLabels: ['01 首頁', '02 示範', '03 權重', '04 使命'],
@@ -671,11 +696,22 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaEval: '參與聾人盲測',
       ctaEnterprise: '機構合作與貢獻',
     },
+    enquiries: {
+      kicker: '機構、聾人團體與研究合作洽詢',
+      title: '與您的機構共同推動離線 3D 手語試點。',
+      body: '歡迎醫院、銀行、博物館、公部門、聾人社福機構及大專院校直接聯絡創辦人，預約離線 3D 手語原型示範、聾人社群評測或內網部署合作。',
+      emailCta: '電郵 vincent@opendeaf.ai',
+      whatsappCta: 'WhatsApp +852 5617 1671',
+      briefCta: '填寫試點合作簡報 ↗',
+      emailSubject: 'OpenDeaf 機構試點／合作洽詢',
+      whatsappText: '您好 Vincent，我們希望了解 OpenDeaf 離線 3D 手語試點及合作機會。',
+    },
     footer: {
       tagline: 'OPENDEAF · 3D 手語研究',
       colPlatform: '平台導覽',
       colWeights: '開源模型',
       colEcosystem: '開源生態',
+      directEnquiries: '直接聯絡',
       legal:
         'OpenDeaf · 程式碼與驗證器採 Apache-2.0 授權 · 上游訓練資料集保留逐項來源授權宣告。目前為輔助研究預覽版——"human_or_deaf_validation": false。',
     },
@@ -691,6 +727,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       mission: '核心使命',
       eval: '聋人盲测',
       api: 'API',
+      enquiries: '合作咨询',
       cta: '获取权重 ↓',
     },
     railLabels: ['01 首页', '02 演示', '03 权重', '04 使命'],
@@ -946,11 +983,22 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaEval: '参与聋人盲测',
       ctaEnterprise: '机构合作与贡献',
     },
+    enquiries: {
+      kicker: '机构、聋人组织与研究合作咨询',
+      title: '与您的机构共同推进离线 3D 手语试点。',
+      body: '欢迎医院、银行、博物馆、公共部门、聋人公益组织及高校科研团队直接联系创始人，预约离线 3D 手语原型演示、聋人社区盲测或机构内网部署合作。',
+      emailCta: '邮件 vincent@opendeaf.ai',
+      whatsappCta: 'WhatsApp +852 5617 1671',
+      briefCta: '填写试点合作简报 ↗',
+      emailSubject: 'OpenDeaf 机构试点与合作咨询',
+      whatsappText: '您好 Vincent，我们希望了解 OpenDeaf 离线 3D 手语试点及合作机会。',
+    },
     footer: {
       tagline: 'OPENDEAF · 3D 手语研究',
       colPlatform: '平台导航',
       colWeights: '开源模型',
       colEcosystem: '开源生态',
+      directEnquiries: '直接联系',
       legal:
         'OpenDeaf · 代码与校验器采用 Apache-2.0 协议 · 上游训练数据集保留逐项来源协议声明。当前为辅助研究预览版——"human_or_deaf_validation": false。',
     },

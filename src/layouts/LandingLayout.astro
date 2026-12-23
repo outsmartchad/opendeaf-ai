@@ -3,6 +3,7 @@ import '@/styles/landing.css';
 import BrandMark from '@/components/BrandMark.astro';
 import type { SiteLang } from '@/data/models';
 import { LANDING_COPY } from '@/data/landing-copy';
+import { OPENDEAF_CONTACT } from '@/data/contact';
 
 interface Props {
   lang: SiteLang;
@@ -56,6 +57,7 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
           <a href="#demos">{copy.nav.demos}</a>
           <a href="#models">{copy.nav.models}</a>
           <a href="#mission">{copy.nav.mission}</a>
+          <a href="#enquiries">{copy.nav.enquiries}</a>
           <a href="/eval/">{copy.nav.eval}</a>
           <a href="/api/">{copy.nav.api}</a>
         </div>
@@ -103,6 +105,17 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
               <span>opendeaf.ai</span>
             </a>
             <p class="footer-meta">{copy.footer.tagline}</p>
+            <div class="footer-contact">
+              <span class="footer-contact-label">{copy.footer.directEnquiries}</span>
+              <a href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}>{OPENDEAF_CONTACT.email}</a>
+              <a
+                href={OPENDEAF_CONTACT.whatsappUrl(copy.enquiries.whatsappText)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp {OPENDEAF_CONTACT.whatsappDisplay} ↗
+              </a>
+            </div>
           </div>
 
           <div class="footer-cols">
