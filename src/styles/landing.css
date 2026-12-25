@@ -1401,6 +1401,116 @@ html[lang^='zh'] .editorial-split h3 {
   color: var(--ink-dark-muted);
 }
 
+/* Split 04 Visual: Kongish V3 PRO Long-Video 3D Sign Stage + Dual Capability Cards */
+.kongish-stage {
+  background: var(--obsidian);
+  color: var(--ink-dark);
+  border: 1px solid var(--line-light-strong);
+  box-shadow: 0 24px 56px rgba(10, 10, 12, 0.14);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kongish-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0a0f18;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kongish-viewport video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+  background: #0a0f18;
+}
+
+.kongish-notice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  background: rgba(245, 158, 11, 0.08);
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.kongish-notice-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fde68a;
+  font-weight: 500;
+}
+
+.kongish-notice-sub {
+  color: var(--ink-dark-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 9.5px;
+}
+
+.kongish-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kongish-tab {
+  padding: 10px 11px;
+}
+
+.long-capability-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.long-capability-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line-light);
+  padding: 15px 16px;
+}
+
+.long-cap-endpoint {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--signal-light);
+  margin-bottom: 6px;
+}
+
+.long-capability-card h4 {
+  font-family: var(--display);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+
+.long-capability-card p {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-light-soft);
+  margin-bottom: 0;
+  max-width: none;
+}
+
 /* ==========================================================================
    CHAPTER 3: OPEN WEIGHTS LINEUP (OBSIDIAN DARK #08080A POLARITY SHIFT)
    ========================================================================== */
@@ -1432,7 +1542,7 @@ html[lang^='zh'] .editorial-split h3 {
   gap: 16px;
 }
 
-/* Top row: 3 semantic planners (2 cols each); Bottom row: 2 motion models (3 cols each) */
+/* Top row: 3 semantic planners (2 cols each); Bottom rows: 4 motion models (3 cols each) */
 .weight-card {
   grid-column: span 2;
   position: relative;
@@ -1458,7 +1568,9 @@ html[lang^='zh'] .editorial-split h3 {
 }
 
 .weight-card:nth-child(4),
-.weight-card:nth-child(5) {
+.weight-card:nth-child(5),
+.weight-card:nth-child(6),
+.weight-card:nth-child(7) {
   grid-column: span 3;
 }
 
@@ -1944,7 +2056,9 @@ footer.site-footer {
   }
   .weight-card,
   .weight-card:nth-child(4),
-  .weight-card:nth-child(5) {
+  .weight-card:nth-child(5),
+  .weight-card:nth-child(6),
+  .weight-card:nth-child(7) {
     grid-column: span 1;
   }
   .quickstart-box {
@@ -2032,7 +2146,8 @@ footer.site-footer {
   .weights-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .phrase-tabs {
+  .phrase-tabs,
+  .kongish-tabs {
     grid-template-columns: minmax(0, 1fr);
   }
   .nav-cta { display: none; }

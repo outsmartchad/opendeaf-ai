@@ -369,3 +369,83 @@ export const SIGNING_CLIPS: SigningClip[] = [
     aspectNoteTw: '雙子句日常時態與豁免句（尚未完成＋無須等待）。',
   },
 ];
+
+export interface Isolated6FoundationSpec {
+  id: '100m' | 'pro';
+  name: string;
+  versionTag?: string;
+  track: 'research_nc';
+  humanOrDeafValidation: false;
+  corpusClips: number;
+  languages: readonly string[];
+  backbone?: string;
+  clauseStitchFrames?: number;
+  fullParamsM: number;
+  slicedParamsM: number;
+  slicedFp16Mb: number;
+  slicedInt8Mb: number;
+  deltaFp16Mb: number;
+  deltaInt8Mb: number;
+  unseenAll55Deg: number;
+  unseenHkslDeg: number;
+  unseenHkslV22LiveDeg?: number;
+  unseenBslDeg?: number;
+  unseenAslDeg?: number;
+  unseenFaceMae: number;
+  deadFacePct?: number;
+  vaeFloorDeg: number;
+  sparkB1MsF96: number;
+  edgeParityFp32MaxDiff: 0.0;
+  sharedZ0HkslDiversityDeg?: number;
+}
+
+export const ISOLATED6_MOTION_FOUNDATION: Isolated6FoundationSpec[] = [
+  {
+    id: '100m',
+    name: 'SignFamily-MoE-DiT 100m (isolated_6)',
+    track: 'research_nc',
+    humanOrDeafValidation: false,
+    corpusClips: 757148,
+    languages: ['HKSL', 'ASL', 'BSL', 'CSL', 'TSL', 'IS'],
+    fullParamsM: 305.19,
+    slicedParamsM: 163.54,
+    slicedFp16Mb: 327.12,
+    slicedInt8Mb: 221.04,
+    deltaFp16Mb: 56.67,
+    deltaInt8Mb: 28.44,
+    unseenAll55Deg: 26.723,
+    unseenHkslDeg: 29.703,
+    unseenFaceMae: 0.2066,
+    vaeFloorDeg: 8.481,
+    sparkB1MsF96: 53.74,
+    edgeParityFp32MaxDiff: 0.0,
+    sharedZ0HkslDiversityDeg: 5.769,
+  },
+  {
+    id: 'pro',
+    name: 'SignFamily-MoE-DiT Pro (isolated_6 · V3 PRO)',
+    versionTag: 'V3 PRO',
+    track: 'research_nc',
+    humanOrDeafValidation: false,
+    corpusClips: 757148,
+    languages: ['HKSL', 'ASL', 'BSL', 'CSL', 'TSL', 'IS'],
+    backbone: 'Qwen3.5-4B',
+    clauseStitchFrames: 10,
+    fullParamsM: 696,
+    slicedParamsM: 360,
+    slicedFp16Mb: 717.48,
+    slicedInt8Mb: 494.18,
+    deltaFp16Mb: 134.29,
+    deltaInt8Mb: 67.32,
+    unseenAll55Deg: 20.37,
+    unseenHkslDeg: 20.37,
+    unseenHkslV22LiveDeg: 21.67,
+    unseenBslDeg: 22.87,
+    unseenAslDeg: 20.41,
+    unseenFaceMae: 0.075,
+    deadFacePct: 0,
+    vaeFloorDeg: 8.449,
+    sparkB1MsF96: 106.91,
+    edgeParityFp32MaxDiff: 0.0,
+  },
+];

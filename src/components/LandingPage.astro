@@ -13,6 +13,8 @@ const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
 const defaultPhrase = copy.phrases[0];
 const defaultGrammar = copy.grammarCases[0];
+const longMedia = copy.capabilities.splitLongMedia;
+const defaultLongDemo = longMedia.demos[0];
 const quickstartSnippet = `from mlx_lm import load
 
 model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
@@ -325,6 +327,126 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
           </div>
         </div>
       </div>
+
+      <!-- SPLIT 04: Deaf-First Long PDF Brief + Synchronized Long-Video 3D Sign -->
+      <div class="editorial-split editorial-split--flip" id="pdf-and-video">
+        <div class="kongish-stage wipe-reveal" data-long-stage>
+          <div class="stage-hud">
+            <div class="stage-hud-left">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>{longMedia.stageHud}</span>
+            </div>
+            <div class="stage-controls">
+              <button type="button" class="hud-btn" data-long-speed="0.5" aria-pressed="false">0.5×</button>
+              <button type="button" class="hud-btn" data-long-speed="0.75" aria-pressed="false">0.75×</button>
+              <button type="button" class="hud-btn active" data-long-speed="1" aria-pressed="true">1×</button>
+              <button
+                type="button"
+                class="hud-btn"
+                id="long-play-toggle"
+                data-play={copy.hero.playLabel}
+                data-pause={copy.hero.pauseLabel}
+              >
+                {copy.hero.pauseLabel}
+              </button>
+            </div>
+          </div>
+
+          <div class="kongish-viewport">
+            <video
+              id="long-demo-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              width="1280"
+              height="720"
+              poster={defaultLongDemo.poster}
+              src={defaultLongDemo.src}
+              aria-label={defaultLongDemo.ariaLabel}
+            ></video>
+            <div class="stage-loci-tag" id="long-mode-tag">{defaultLongDemo.modeTag}</div>
+            <div class="stage-progress-track" aria-hidden="true">
+              <div class="stage-progress-bar" id="long-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="stage-caption-strip">
+            <span class="cap-gloss" id="long-active-caption">{defaultLongDemo.caption}</span>
+            <span class="cap-status" id="long-active-status">{defaultLongDemo.status}</span>
+          </div>
+
+          <div class="kongish-notice-bar" role="status">
+            <span class="kongish-notice-code">
+              <span class="live-dot live-dot--amber" aria-hidden="true"></span>
+              AI Draft · human_or_deaf_validation: false
+            </span>
+            <span class="kongish-notice-sub">{longMedia.draftNoticeLabel}</span>
+          </div>
+
+          <div class="stage-dock">
+            <div class="stage-dock-top">
+              <span>{longMedia.stageHint}</span>
+              <span>{longMedia.stageModelBadge}</span>
+            </div>
+            <div class="kongish-tabs" role="tablist" aria-label="Select Kongish 3D Sign video sync layout">
+              {longMedia.demos.map((demo, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={['phrase-tab', 'kongish-tab', { active: idx === 0 }]}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-long-idx={idx}
+                  data-long-src={demo.src}
+                  data-long-poster={demo.poster}
+                  data-long-mode={demo.modeTag}
+                  data-long-caption={demo.caption}
+                  data-long-status={demo.status}
+                  data-long-aria={demo.ariaLabel}
+                >
+                  <span class="p-num">{demo.index} · {demo.tabTag}</span>
+                  <span class="p-cant">{demo.tabTitle}</span>
+                  <span class="p-gloss">{demo.tabMeta}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-text">
+          <div class="split-kicker">{longMedia.kicker}</div>
+          <h3>{longMedia.title}</h3>
+          <p>{longMedia.body}</p>
+
+          <div class="long-capability-cards">
+            <div class="long-capability-card">
+              <div class="long-cap-endpoint">{longMedia.pdfCard.endpoint}</div>
+              <h4>{longMedia.pdfCard.title}</h4>
+              <p>{longMedia.pdfCard.body}</p>
+            </div>
+            <div class="long-capability-card">
+              <div class="long-cap-endpoint">{longMedia.videoCard.endpoint}</div>
+              <h4>{longMedia.videoCard.title}</h4>
+              <p>{longMedia.videoCard.body}</p>
+            </div>
+          </div>
+
+          <ul class="editorial-specs">
+            {longMedia.specs.map((spec) => (
+              <li>
+                <span class="k">{spec.k}</span>
+                <span class="v">{spec.v}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="product-links">
+            <a href="/api/">{copy.weights.links.api}</a>
+            <a href="/eval/">{copy.hero.blindEvalLink}</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -363,11 +485,11 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
               class="weight-hf-link"
               href={model.hfUrl}
               data-hf-repo={model.hfRepo}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={model.hfUrl.startsWith('http') ? '_blank' : undefined}
+              rel={model.hfUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
             >
               <span>{model.hfRepo}</span>
-              <span>HF ↗</span>
+              <span>{model.hfUrl.startsWith('http') ? 'HF ↗' : 'Eval →'}</span>
             </a>
           </article>
         ))}
@@ -651,6 +773,101 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
       rigInspector?.setFocus(mode);
     });
   });
+
+  // 4b. Interactive Kongish V3 PRO Long-Video 3D Sign Switcher (Split 04)
+  const longVideo = document.getElementById('long-demo-video') as HTMLVideoElement | null;
+  const longProgress = document.getElementById('long-progress-bar') as HTMLElement | null;
+  const longModeTag = document.getElementById('long-mode-tag') as HTMLElement | null;
+  const longCaption = document.getElementById('long-active-caption') as HTMLElement | null;
+  const longStatus = document.getElementById('long-active-status') as HTMLElement | null;
+  const longPlayToggle = document.getElementById('long-play-toggle') as HTMLButtonElement | null;
+  const longTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-long-idx]'));
+  const longSpeedBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-long-speed]'));
+
+  let longSpeed = 1;
+
+  if (longVideo) {
+    const syncLongPlayLabel = () => {
+      if (!longPlayToggle) return;
+      longPlayToggle.textContent = longVideo.paused
+        ? longPlayToggle.dataset.play || 'Play'
+        : longPlayToggle.dataset.pause || 'Pause';
+    };
+
+    const toggleLongVideo = () => {
+      if (longVideo.paused) {
+        longVideo.muted = true;
+        longVideo.play().catch(() => {});
+      } else {
+        longVideo.pause();
+      }
+    };
+
+    longVideo.addEventListener('click', toggleLongVideo);
+    longPlayToggle?.addEventListener('click', toggleLongVideo);
+    longVideo.addEventListener('play', syncLongPlayLabel);
+    longVideo.addEventListener('pause', syncLongPlayLabel);
+
+    longVideo.addEventListener('timeupdate', () => {
+      if (!longProgress || !Number.isFinite(longVideo.duration) || longVideo.duration <= 0) return;
+      const pct = (longVideo.currentTime / longVideo.duration) * 100;
+      longProgress.style.width = `${pct.toFixed(1)}%`;
+    });
+
+    longSpeedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        longSpeed = Number(btn.dataset.longSpeed || '1');
+        longVideo.defaultPlaybackRate = longSpeed;
+        longVideo.playbackRate = longSpeed;
+        longSpeedBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      });
+    });
+
+    longTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const src = tab.dataset.longSrc || '';
+        const poster = tab.dataset.longPoster || '';
+        const mode = tab.dataset.longMode || '';
+        const caption = tab.dataset.longCaption || '';
+        const status = tab.dataset.longStatus || '';
+        const aria = tab.dataset.longAria || '';
+
+        longTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+
+        if (longModeTag && mode) longModeTag.textContent = mode;
+        if (longCaption && caption) longCaption.textContent = caption;
+        if (longStatus && status) longStatus.textContent = status;
+        if (longProgress) longProgress.style.width = '0%';
+
+        if (src && longVideo.getAttribute('src') !== src) {
+          longVideo.setAttribute('poster', poster);
+          longVideo.setAttribute('src', src);
+          longVideo.setAttribute('aria-label', aria);
+          longVideo.load();
+          longVideo.defaultPlaybackRate = longSpeed;
+          longVideo.playbackRate = longSpeed;
+          longVideo.muted = true;
+          longVideo.play().catch(() => {});
+        } else {
+          longVideo.currentTime = 0;
+          longVideo.playbackRate = longSpeed;
+          longVideo.play().catch(() => {});
+        }
+      });
+    });
+
+    longVideo.muted = true;
+    longVideo.play().catch(() => {});
+    syncLongPlayLabel();
+  }
 
   // 5. 1-Click Copy Python Quickstart
   const copyBtn = document.getElementById('copy-quickstart-btn') as HTMLButtonElement | null;

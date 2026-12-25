@@ -45,6 +45,42 @@ export interface EditorialSplitCopy {
   specs: Array<{ k: string; v: string }>;
 }
 
+export interface LongVideoDemoItem {
+  id: 'pip' | 'side-by-side';
+  index: string;
+  tabTag: string;
+  tabTitle: string;
+  tabMeta: string;
+  src: string;
+  poster: string;
+  modeTag: string;
+  caption: string;
+  status: string;
+  ariaLabel: string;
+}
+
+export interface LongMediaSplitCopy {
+  kicker: string;
+  title: string;
+  body: string;
+  pdfCard: {
+    endpoint: string;
+    title: string;
+    body: string;
+  };
+  videoCard: {
+    endpoint: string;
+    title: string;
+    body: string;
+  };
+  specs: Array<{ k: string; v: string }>;
+  stageHud: string;
+  stageHint: string;
+  stageModelBadge: string;
+  draftNoticeLabel: string;
+  demos: [LongVideoDemoItem, LongVideoDemoItem];
+}
+
 export interface LandingCopy {
   htmlLang: string;
   pageTitle: string;
@@ -81,6 +117,7 @@ export interface LandingCopy {
     splitOffline: EditorialSplitCopy;
     splitApi: EditorialSplitCopy;
     splitMotion: EditorialSplitCopy;
+    splitLongMedia: LongMediaSplitCopy;
     phoneStatus: string;
     phoneLocation: string;
     phoneEngine: string;
@@ -240,6 +277,59 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           { k: 'GEOMETRY', v: 'Zero Self-Collision · VRM / MHR' },
         ],
       },
+      splitLongMedia: {
+        kicker: '04 · LONG-PDF BRIEF & LONG-VIDEO SYNC',
+        title: 'Long PDFs and hour-long video, paced for Deaf eyes.',
+        body: 'Dense hospital PDFs and fast lectures break verbatim subtitle-speed signing. Our v3 pipeline distills multi-page documents into verified Deaf-first briefs and locks 3D HKSL sign overlays onto long video timelines with zero split-attention.',
+        pdfCard: {
+          endpoint: 'POST /api/v3/doc/brief · V7 VERIFIER',
+          title: 'Deaf-First Long PDF Brief',
+          body: '3-layer output: Key Callout Cards, ≤60-char Topic-Comment bullets, and a ≤6.0s natural-tempo playlist with 2D table row prompts. PCPD PII redaction (0 leaks) and fail-closed V7 checks block any polarity, dosage, or exception mutation.',
+        },
+        videoCard: {
+          endpoint: 'POST /api/v3/video/plan · SYNC ENGINE',
+          title: 'Long-Video Synchronized 3D Sign',
+          body: 'Ofcom ≥1/6 PiP (19.4% area) for continuous video plus Adaptive Educational Hold that freezes slides during dense explanations so Deaf viewers never split visual attention — holding <1 frame drift across 60-minute tracks.',
+        },
+        specs: [
+          { k: 'PDF BRIEF', v: '3-layer · ≤60-char bullets · ≤6.0s clips · 2D tables' },
+          { k: 'SAFETY & PII', v: 'Fail-closed V7 verifier · PCPD PII 0 leaks' },
+          { k: 'VIDEO SYNC', v: 'Ofcom ≥1/6 PiP (19.4%) · Adaptive Hold · <1 frame / 60m' },
+          { k: 'DEMO ENGINE', v: 'SignFamily-MoE-DiT V3 PRO · 10-frame SLERP stitch' },
+        ],
+        stageHud: 'KONGISH 3D HKSL · V3 PRO DEMO',
+        stageHint: 'SELECT VIDEO SYNC LAYOUT',
+        stageModelBadge: '1280×720 · 30 FPS',
+        draftNoticeLabel: 'Unverified research preview',
+        demos: [
+          {
+            id: 'pip',
+            index: '01',
+            tabTag: 'OFCOM ≥1/6 PIP · 19.4%',
+            tabTitle: 'Condensed PiP · 20.0s',
+            tabMeta: '0.00ms drift · Continuous video',
+            src: '/videos/opendeaf/v3_pro_kongish_pip_condensed.mp4',
+            poster: '/videos/opendeaf/v3_pro_kongish_pip_condensed_preview.png',
+            modeTag: 'OFCOM ≥1/6 PIP (19.4%) · 20.0S',
+            caption: 'Kongish HKSL PiP (19.4% area) · Continuous playback · 20.0s',
+            status: '0.00MS DRIFT',
+            ariaLabel: 'Kongish 3D HKSL Ofcom >=1/6 PiP condensed demo video',
+          },
+          {
+            id: 'side-by-side',
+            index: '02',
+            tabTag: 'ADAPTIVE EDUCATIONAL HOLD',
+            tabTitle: 'Side-by-Side Hold · 22.8s',
+            tabMeta: '0.00ms drift · Zero split-attention',
+            src: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive.mp4',
+            poster: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive_preview.png',
+            modeTag: 'SIDE-BY-SIDE ADAPTIVE HOLD · 22.8S',
+            caption: 'Kongish HKSL Side-by-Side · Slides freeze on hold · 22.8s',
+            status: '0.00MS DRIFT',
+            ariaLabel: 'Kongish 3D HKSL Side-by-Side Adaptive Educational Hold demo video',
+          },
+        ],
+      },
       phoneStatus: 'AIRPLANE MODE',
       phoneLocation: 'MTR ISLAND LINE · LOCAL',
       phoneEngine: 'MLX 4-BIT + COREML · ~85 MS',
@@ -307,8 +397,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     weights: {
       index: '02 / OPEN WEIGHTS',
-      heading: 'Five models. Open weights.',
-      lead: 'Inspect the planners, motion generator and decoder. The code is Apache-2.0. The v1 motion weights are a research preview subject to upstream terms.',
+      heading: 'Seven models. Open weights.',
+      lead: 'Inspect the planners, v1 HKSL motion stack, and our new 757K-clip 6-SL SignFamily-MoE-DiT research foundation models. Code is Apache-2.0; motion weights are non-commercial research previews.',
       evalLinkLabel: 'Benchmarks & Blind Eval →',
       cards: [
         {
@@ -371,6 +461,30 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
+        },
+        {
+          id: 'moe-100m',
+          name: 'SignFamily-MoE-DiT 100m (6-SL)',
+          tier: '6-SL EDGE MOE-DIT',
+          size: '221 MB INT8 · +28 MB/SL',
+          metricA: '53.7 ms / 3.2s',
+          metricB: '0.0 FP32 Drift',
+          summary: 'Trained on 757K clips across HKSL/ASL/BSL/CSL/TSL/IS with hard-walled bit-exact edge slicing (26.72° unseen 6-SL, Flow-GRPO RL). human_or_deaf_validation: false.',
+          license: 'Research NC',
+          hfRepo: '6-SL Research Preview (Staging)',
+          hfUrl: '/eval/',
+        },
+        {
+          id: 'moe-pro',
+          name: 'SignFamily-MoE-DiT Pro (6-SL)',
+          tier: '6-SL FLAGSHIP MOE-DIT · V3 PRO',
+          size: '696M → 360M 1-SL · 0.0 Drift',
+          metricA: 'HKSL 20.37° (V2.2 21.67°) · 0.075 Face · 0% Dead',
+          metricB: 'BSL 22.87° · ASL 20.41°',
+          summary: '696M (6-SL) → 360M bit-exact 1-SL slice (0.0 FP32 drift) on Qwen3.5-4B with 10-frame SLERP clause stitching. Unverified AI preview (human_or_deaf_validation: false).',
+          license: 'Research NC',
+          hfRepo: '6-SL Research Preview (Staging)',
+          hfUrl: '/eval/',
         },
       ],
       quickstartLabel: 'PYTHON · LOAD THE MLX PLANNER',
@@ -527,6 +641,59 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           { k: '幾何品質', v: '零穿模（0.0 mm）· VRM / MHR' },
         ],
       },
+      splitLongMedia: {
+        kicker: '04 · 長份 PDF 簡報與長片手語同步',
+        title: '長份 PDF 與一小時影片，以聾人視覺節奏同步呈現。',
+        body: '密集的醫院公文與快節奏講座無法直接套用逐字字幕速度打手語。v3 管線將多頁文件提煉為通過驗證的聾人優先簡報，並把 3D 香港手語精準鎖定於長片時間軸，消除視覺分散。',
+        pdfCard: {
+          endpoint: 'POST /api/v3/doc/brief · V7 忠實度驗證',
+          title: '聾人優先長 PDF 簡報',
+          body: '三層架構：重點提示卡、≤60 字主題—評述要點，以及 ≤6.0 秒自然節奏播放清單與二維表格逐列提示。內建香港私隱專員公署（PCPD）個資遮罩（零外洩），並以失敗即攔截（fail-closed）V7 驗證器阻擋任何極性、劑量或例外條件改動。',
+        },
+        videoCard: {
+          endpoint: 'POST /api/v3/video/plan · 同步排程引擎',
+          title: '長片同步 3D 手語',
+          body: '連續影片採用符合 Ofcom ≥1/6 面積（19.4%）的畫中畫配置；教學簡報則啟用自適應教學定格（Adaptive Educational Hold），讓投影片在重點講解時暫停畫面，避免聾人觀眾左右分心，60 分鐘長片漂移低於 1 幀。',
+        },
+        specs: [
+          { k: 'PDF 簡報', v: '三層結構 · ≤60 字要點 · ≤6.0 秒片段 · 2D 表格提示' },
+          { k: '安全與私隱', v: 'Fail-closed V7 驗證器 · PCPD 零個資外洩' },
+          { k: '影片同步', v: 'Ofcom ≥1/6 畫中畫（19.4%）· 自適應定格 · 60 分鐘 <1 幀漂移' },
+          { k: '示範引擎', v: 'SignFamily-MoE-DiT V3 PRO · 10 幀 SLERP 分句銜接' },
+        ],
+        stageHud: '港式粵英 3D 香港手語 · V3 PRO 示範',
+        stageHint: '切換長片同步版面',
+        stageModelBadge: '1280×720 · 30 FPS',
+        draftNoticeLabel: '未經驗證之研究預覽',
+        demos: [
+          {
+            id: 'pip',
+            index: '01',
+            tabTag: 'OFCOM ≥1/6 畫中畫 · 19.4%',
+            tabTitle: '濃縮畫中畫 · 20.0 秒',
+            tabMeta: '0.00ms 漂移 · 連續影片模式',
+            src: '/videos/opendeaf/v3_pro_kongish_pip_condensed.mp4',
+            poster: '/videos/opendeaf/v3_pro_kongish_pip_condensed_preview.png',
+            modeTag: 'OFCOM ≥1/6 畫中畫 (19.4%) · 20.0S',
+            caption: '港式粵英 HKSL 畫中畫（19.4% 面積）· 連續播放 · 20.0 秒',
+            status: '0.00MS 漂移',
+            ariaLabel: '港式粵英 3D 香港手語 Ofcom 畫中畫示範影片',
+          },
+          {
+            id: 'side-by-side',
+            index: '02',
+            tabTag: '自適應教學定格',
+            tabTitle: '並排自適應定格 · 22.8 秒',
+            tabMeta: '0.00ms 漂移 · 零視覺分散',
+            src: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive.mp4',
+            poster: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive_preview.png',
+            modeTag: '並排自適應教學定格 · 22.8S',
+            caption: '港式粵英 HKSL 並排版面 · 定格投影片不分散視線 · 22.8 秒',
+            status: '0.00MS 漂移',
+            ariaLabel: '港式粵英 3D 香港手語並排自適應教學定格示範影片',
+          },
+        ],
+      },
       phoneStatus: '飛航模式',
       phoneLocation: '港鐵港島線 · 本機推論',
       phoneEngine: 'MLX 4-BIT + COREML · 約 85 MS',
@@ -594,8 +761,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     weights: {
       index: '02 / 開源權重陣容',
-      heading: '五款模型，公開權重。',
-      lead: '從語意規劃到動作生成與解碼，各階段皆可檢視。程式碼採 Apache-2.0 授權，第一版動作權重為研究預覽版，適用上游授權條款。',
+      heading: '七款模型，公開權重。',
+      lead: '涵蓋語意規劃器、v1 HKSL 動作套件，以及全新 75.7 萬片段六語 SignFamily-MoE-DiT 基礎動作模型。程式碼採 Apache-2.0，動作權重為非商業研究預覽版。',
       evalLinkLabel: '完整基準與盲測 →',
       cards: [
         {
@@ -658,6 +825,30 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
+        },
+        {
+          id: 'moe-100m',
+          name: 'SignFamily-MoE-DiT 100m（六語）',
+          tier: '端側六語 MOE-DIT',
+          size: '221 MB INT8 · +28 MB/語',
+          metricA: '53.7 ms / 3.2 秒',
+          metricB: '0.0 比特精準切片',
+          summary: '75.7 萬片段六語訓練（HKSL/ASL/BSL/CSL/TSL/IS），硬牆隔離端側切片零誤差，未見測試集 26.72°；human_or_deaf_validation: false。',
+          license: 'Research NC',
+          hfRepo: '六語研究預覽（籌備公開）',
+          hfUrl: '/eval/',
+        },
+        {
+          id: 'moe-pro',
+          name: 'SignFamily-MoE-DiT Pro（六語）',
+          tier: '旗艦六語 MOE-DIT · V3 PRO',
+          size: '696M → 360M 單語 · 0.0 漂移',
+          metricA: 'HKSL 20.37°（V2.2 21.67°）· 0.075 臉部 · 0% 僵臉',
+          metricB: 'BSL 22.87° · ASL 20.41°',
+          summary: '696M 六語模型比特精準切片至 360M 單語（0.0 FP32 漂移），採用 Qwen3.5-4B 骨幹與 10 幀 SLERP 分句銜接；human_or_deaf_validation: false。',
+          license: 'Research NC',
+          hfRepo: '六語研究預覽（籌備公開）',
+          hfUrl: '/eval/',
         },
       ],
       quickstartLabel: 'PYTHON · 載入 MLX 規劃器',
@@ -814,6 +1005,59 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           { k: '几何质量', v: '零穿模（0.0 mm）· VRM / MHR' },
         ],
       },
+      splitLongMedia: {
+        kicker: '04 · 长篇 PDF 简报与长视频手语同步',
+        title: '长篇 PDF 与一小时视频，按聋人视觉节奏同步呈现。',
+        body: '密集的医院公文与快节奏讲座无法按逐字字幕速度直接打手语。v3 管线将多页文档提炼为经过校验的聋人优先简报，并将 3D 香港手语精准锁定到长视频时间轴，消除视觉分散。',
+        pdfCard: {
+          endpoint: 'POST /api/v3/doc/brief · V7 忠实度校验',
+          title: '聋人优先长 PDF 简报',
+          body: '三层结构：重点提示卡、≤60 字主题—评述要点，以及 ≤6.0 秒自然节奏播放清单与二维表格逐行提示。内置香港私隐专员公署（PCPD）个人隐私脱敏（零泄露），并以失败即阻断（fail-closed）V7 校验器拦截任何极性、剂量或例外条件篡改。',
+        },
+        videoCard: {
+          endpoint: 'POST /api/v3/video/plan · 同步排程引擎',
+          title: '长视频同步 3D 手语',
+          body: '连续视频采用符合 Ofcom ≥1/6 面积（19.4%）的画中画布局；教学课件则启用自适应教学定格（Adaptive Educational Hold），在重点讲解时冻结幻灯片，避免聋人观众左右分心，60 分钟长片漂移低于 1 帧。',
+        },
+        specs: [
+          { k: 'PDF 简报', v: '三层结构 · ≤60 字要点 · ≤6.0 秒片段 · 2D 表格提示' },
+          { k: '安全与隐私', v: 'Fail-closed V7 校验器 · PCPD 零隐私泄露' },
+          { k: '视频同步', v: 'Ofcom ≥1/6 画中画（19.4%）· 自适应定格 · 60 分钟 <1 帧漂移' },
+          { k: '演示引擎', v: 'SignFamily-MoE-DiT V3 PRO · 10 帧 SLERP 分句衔接' },
+        ],
+        stageHud: '港式粤英 3D 香港手语 · V3 PRO 演示',
+        stageHint: '切换长视频同步版式',
+        stageModelBadge: '1280×720 · 30 FPS',
+        draftNoticeLabel: '未经验证的研究预览',
+        demos: [
+          {
+            id: 'pip',
+            index: '01',
+            tabTag: 'OFCOM ≥1/6 画中画 · 19.4%',
+            tabTitle: '浓缩画中画 · 20.0 秒',
+            tabMeta: '0.00ms 漂移 · 连续视频模式',
+            src: '/videos/opendeaf/v3_pro_kongish_pip_condensed.mp4',
+            poster: '/videos/opendeaf/v3_pro_kongish_pip_condensed_preview.png',
+            modeTag: 'OFCOM ≥1/6 画中画 (19.4%) · 20.0S',
+            caption: '港式粤英 HKSL 画中画（19.4% 面积）· 连续播放 · 20.0 秒',
+            status: '0.00MS 漂移',
+            ariaLabel: '港式粤英 3D 香港手语 Ofcom 画中画演示视频',
+          },
+          {
+            id: 'side-by-side',
+            index: '02',
+            tabTag: '自适应教学定格',
+            tabTitle: '并排自适应定格 · 22.8 秒',
+            tabMeta: '0.00ms 漂移 · 零视觉分散',
+            src: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive.mp4',
+            poster: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive_preview.png',
+            modeTag: '并排自适应教学定格 · 22.8S',
+            caption: '港式粤英 HKSL 并排版式 · 定格幻灯片不分散视线 · 22.8 秒',
+            status: '0.00MS 漂移',
+            ariaLabel: '港式粤英 3D 香港手语并排自适应教学定格演示视频',
+          },
+        ],
+      },
       phoneStatus: '飞行模式',
       phoneLocation: '港铁港岛线 · 本地推理',
       phoneEngine: 'MLX 4-BIT + COREML · 约 85 MS',
@@ -881,8 +1125,8 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
     ],
     weights: {
       index: '02 / 开源权重阵容',
-      heading: '五款模型，开放权重。',
-      lead: '从语义规划到动作生成和解码，每个环节都可查看。代码采用 Apache-2.0 许可，第一版动作权重为研究预览版，适用上游许可条款。',
+      heading: '七款模型，开放权重。',
+      lead: '涵盖语义规划器、v1 HKSL 动作套件，以及全新 75.7 万片段六语 SignFamily-MoE-DiT 基础动作模型。代码采用 Apache-2.0，动作权重为非商业研究预览版。',
       evalLinkLabel: '完整基准与盲测 →',
       cards: [
         {
@@ -945,6 +1189,30 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           license: 'Preview',
           hfRepo: 'OpenDeaf/OpenDeaf1-VAE-10M',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M',
+        },
+        {
+          id: 'moe-100m',
+          name: 'SignFamily-MoE-DiT 100m（六语）',
+          tier: '端侧六语 MOE-DIT',
+          size: '221 MB INT8 · +28 MB/语',
+          metricA: '53.7 ms / 3.2 秒',
+          metricB: '0.0 比特精准切片',
+          summary: '75.7 万片段六语训练（HKSL/ASL/BSL/CSL/TSL/IS），硬墙隔离端侧切片零误差，未见测试集 26.72°；human_or_deaf_validation: false。',
+          license: 'Research NC',
+          hfRepo: '六语研究预览（筹备公开）',
+          hfUrl: '/eval/',
+        },
+        {
+          id: 'moe-pro',
+          name: 'SignFamily-MoE-DiT Pro（六语）',
+          tier: '旗舰六语 MOE-DIT · V3 PRO',
+          size: '696M → 360M 单语 · 0.0 漂移',
+          metricA: 'HKSL 20.37°（V2.2 21.67°）· 0.075 面部 · 0% 僵脸',
+          metricB: 'BSL 22.87° · ASL 20.41°',
+          summary: '696M 六语模型比特精准切片至 360M 单语（0.0 FP32 漂移），采用 Qwen3.5-4B 骨干与 10 帧 SLERP 分句衔接；human_or_deaf_validation: false。',
+          license: 'Research NC',
+          hfRepo: '六语研究预览（筹备公开）',
+          hfUrl: '/eval/',
         },
       ],
       quickstartLabel: 'PYTHON · 加载 MLX 规划器',

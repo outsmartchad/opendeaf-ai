@@ -22,6 +22,74 @@ curl -X POST "$base/translate" \
 curl -F file=@notice.pdf "$base/upload"`,
   },
   {
+    title: 'Deaf-First PDF Brief',
+    label: 'POST',
+    language: 'Shell · /api/v3/doc/brief',
+    note: 'Generates a 3-layer Deaf-first brief (Key Callout Cards, <=60-char Topic-Comment bullets, <=6.0s natural-tempo playlist & 2D table row prompts) with PCPD PII redaction (0 leaks) and fail-closed V7 verification blocking polarity, dosage, or exception mutations.',
+    code: String.raw`curl -X POST "http://127.0.0.1:8731/api/v3/doc/brief" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "text": "覆診前唔使空肚，但必須帶返 HKID 同預約紙；如服用抗凝血藥，切勿自行停藥。",
+    "sign_language": "hksl",
+    "domain": "medical",
+    "civic_strict": true
+  }'
+
+# Example response (opendeaf.doc_brief.v1)
+# {
+#   "schema": "opendeaf.doc_brief.v1",
+#   "human_or_deaf_validation": false,
+#   "pii_redaction": { "policy": "hk_pcpd", "leaks": 0 },
+#   "callout_cards": [
+#     { "kind": "exemption", "text": "覆診唔使空肚 (NOT_REQUIRED)" },
+#     { "kind": "requirement", "text": "必須帶返 HKID 同預約紙" },
+#     { "kind": "prohibition", "text": "抗凝血藥切勿自行停藥 (PROHIBITED)" }
+#   ],
+#   "topic_comment_bullets": [ "覆診：唔使空肚，帶 HKID 同預約紙" ],
+#   "playlist": [ { "clip_sec": 4.8, "table_row_prompt": null } ],
+#   "v7_brief_verification": {
+#     "passed": true,
+#     "fail_closed": true,
+#     "mutations_blocked": ["polarity", "dosage", "exception"]
+#   }
+# }`,
+  },
+  {
+    title: 'Long-Video Sign Sync',
+    label: 'POST',
+    language: 'Shell · /api/v3/video/plan',
+    note: 'Plans frame-accurate (<1 frame drift on 60-min tracks) 3D sign timelines. Use layout "pip" for Ofcom >=1/6 (19.4%) continuous video or "side_by_side" with "adaptive_educational_hold" to freeze slides so Deaf viewers never split visual attention.',
+    code: String.raw`curl -X POST "http://127.0.0.1:8731/api/v3/video/plan" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "video_duration_sec": 120.0,
+    "fps": 30,
+    "sign_language": "hksl",
+    "sync_strategy": "adaptive_educational_hold",
+    "layout": "side_by_side",
+    "subtitles": [
+      { "start_sec": 0.0, "end_sec": 5.2, "text": "聽日朝早九點要去 hospital 做 check-up，但係 blood test report 仲未 ready。" },
+      { "start_sec": 5.2, "end_sec": 10.4, "text": "唔使擔心，今次覆診唔使空肚，不過記得帶返張 HKID 同 appointment slip。" }
+    ]
+  }'
+
+# Example response (opendeaf.video_timeline.v1)
+# {
+#   "schema": "opendeaf.video_timeline.v1",
+#   "human_or_deaf_validation": false,
+#   "layout": "side_by_side",
+#   "sync_strategy": "adaptive_educational_hold",
+#   "max_drift_ms": 0.0,
+#   "holds": [
+#     { "at_frame": 156, "hold_frames": 84, "reason": "prevent_split_attention" }
+#   ],
+#   "segments": [
+#     { "id": 0, "start_frame": 0, "end_frame": 156, "stitch_slerp_frames": 10 },
+#     { "id": 1, "start_frame": 240, "end_frame": 420, "stitch_slerp_frames": 10 }
+#   ]
+# }`,
+  },
+  {
     title: '3D Motion Stream',
     label: 'WS',
     language: 'JavaScript · WebSocket',
@@ -144,6 +212,15 @@ print(len(chunk.frames), chunk.final)`,
               <th>OpenDeaf1-0.8B</th>
               <td>Offline devices</td>
               <td>~85 ms end to end with MLX and Core ML · 588 MB bundle</td>
+            </tr>
+            <tr>
+              <th>SignFamily-MoE-DiT Pro (6-SL)</th>
+              <td>3D sign motion (Research NC)</td>
+              <td>
+                696M (6-SL) → 360M bit-exact 1-SL slice (0.0 FP32 drift, Qwen3.5-4B, 10-frame SLERP
+                stitching). Unseen HKSL 20.37° all-55 / 0.075 face MAE / 0% dead face on V3 PRO
+                (21.67° V2.2 live); BSL 22.87°; ASL 20.41°.
+              </td>
             </tr>
           </tbody>
         </table>
