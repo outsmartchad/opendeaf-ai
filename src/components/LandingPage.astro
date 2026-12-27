@@ -42,8 +42,8 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
           <p class="hero-sub">{copy.hero.subhead}</p>
 
           <div class="hero-actions">
-            <a class="btn-rect btn-rect--solid" href="#edge">{copy.hero.ctaPrimary}</a>
-            <a class="btn-rect" href="#translation-api">{copy.hero.ctaSecondary}</a>
+            <a class="btn-rect btn-rect--solid" href="/enterprise/#pricing">{copy.hero.ctaPrimary}</a>
+            <a class="btn-rect" href="#editions">{copy.hero.ctaSecondary}</a>
           </div>
 
           <a class="hero-eval-link" href="/eval/">{copy.hero.ctaEval}</a>
@@ -135,10 +135,170 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
       </div>
     </div>
 
-    <a class="hero-scroll-cue" href="#demos" aria-label="Scroll to demos">
+    <a class="hero-scroll-cue" href="#editions" aria-label="Scroll to editions">
       <span>SCROLL</span>
       <span class="hero-scroll-line" aria-hidden="true"></span>
     </a>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 2: OPEN-CORE PLATFORM — CE VS EE (GALLERY LIGHT)
+       ====================================================================== -->
+  <section class="section-light section-editions" id="editions" data-polarity="light">
+    <div class="shell">
+      <div class="chapter-top reveal-text">
+        <div class="chapter-index">{copy.editions.index}</div>
+        <div>
+          <h2 class="chapter-heading">{copy.editions.heading}</h2>
+          <p class="chapter-lead">{copy.editions.lead}</p>
+        </div>
+      </div>
+
+      <!-- 2-Column Crisp Contrast Cards: Free CE (B2C) vs Closed-Source Paid EE (B2G/B2B) -->
+      <div class="editions-compare">
+        <article class="edition-card edition-card--ce reveal-text">
+          <div class="edition-card-top">
+            <span class="edition-badge">{copy.editions.ce.badge}</span>
+            <span class="edition-price-pill edition-price-pill--ce">{copy.editions.ce.price}</span>
+          </div>
+          <h3 class="edition-title">{copy.editions.ce.title}</h3>
+          <p class="edition-sub">{copy.editions.ce.subtitle}</p>
+          <ul class="edition-list">
+            {copy.editions.ce.bullets.map((item) => (
+              <li>
+                <span class="edition-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>{item.detail}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="edition-actions">
+            <a class="btn-rect btn-rect--dark" href="#models">{copy.editions.ce.ctaPrimary}</a>
+            <a class="edition-secondary-link" href="/charter/">{copy.editions.ce.ctaSecondary}</a>
+          </div>
+        </article>
+
+        <article class="edition-card edition-card--ee reveal-text">
+          <div class="edition-card-top">
+            <span class="edition-badge edition-badge--ee">{copy.editions.ee.badge}</span>
+            <span class="edition-price-pill edition-price-pill--ee">{copy.editions.ee.price}</span>
+          </div>
+          <h3 class="edition-title">{copy.editions.ee.title}</h3>
+          <p class="edition-sub">{copy.editions.ee.subtitle}</p>
+          <div class="edition-sectors">{copy.editions.ee.sectors}</div>
+          <ul class="edition-list">
+            {copy.editions.ee.bullets.map((item) => (
+              <li>
+                <span class="edition-dot edition-dot--ee" aria-hidden="true"></span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>{item.detail}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="edition-actions">
+            <a class="btn-rect btn-rect--solid" href="/enterprise/#pricing">
+              {copy.editions.ee.ctaPrimary}
+            </a>
+            <a
+              class="btn-rect"
+              href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
+            >
+              {copy.editions.ee.ctaSecondary}
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Embedded 20-Second Working Platform Showcase Reel -->
+      <div class="showcase-theater wipe-reveal">
+        <div class="stage-hud">
+          <div class="stage-hud-left">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{copy.editions.showcase.hudLeft}</span>
+          </div>
+          <div class="showcase-hud-badges">
+            <span class="showcase-pill showcase-pill--ee">EE · B2G</span>
+            <span class="showcase-pill showcase-pill--ee">EE · B2B</span>
+            <span class="showcase-pill showcase-pill--ce">CE · B2C</span>
+          </div>
+        </div>
+
+        <div class="showcase-viewport">
+          <video
+            id="showcase-reel-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            width="1280"
+            height="720"
+            src="/videos/opendeaf/opendeaf_showcase_reel.mp4"
+            aria-label={copy.editions.showcase.videoAria}
+          ></video>
+        </div>
+
+        <div class="showcase-disclaimer" role="status">
+          <span class="live-dot live-dot--amber" aria-hidden="true"></span>
+          <span>{copy.editions.showcase.note}</span>
+        </div>
+
+        <div class="showcase-track-strip">
+          {copy.editions.showcase.tracks.map((track, idx) => (
+            <div class="showcase-track-item">
+              <span class:list={['showcase-track-tag', { 'is-ce': idx === 2 }]}>{track.tag}</span>
+              <span class="showcase-track-label">{track.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Why Institutions Pay for EE Even When 35B-A3B Weights Are Open -->
+      <div class="ee-why-block">
+        <div class="ee-why-head reveal-text">
+          <h3>{copy.editions.whyTitle}</h3>
+          <p>{copy.editions.whyLead}</p>
+        </div>
+
+        <div class="ee-why-grid">
+          {copy.editions.whyItems.map((item) => (
+            <article class="ee-why-card reveal-text">
+              <div class="ee-why-card-top">
+                <span class="ee-why-idx">{item.index}</span>
+                <span class="ee-why-tag">{item.tag}</span>
+              </div>
+              <h4>{item.title}</h4>
+              <p>{item.body}</p>
+            </article>
+          ))}
+
+          <article class="ee-why-card ee-why-card--cta reveal-text">
+            <div class="ee-why-card-top">
+              <span class="ee-why-idx">{copy.editions.whyCtaCard.index}</span>
+              <span class="ee-why-tag">{copy.editions.whyCtaCard.tag}</span>
+            </div>
+            <h4>{copy.editions.whyCtaCard.title}</h4>
+            <p>{copy.editions.whyCtaCard.body}</p>
+            <div class="ee-why-cta-actions">
+              <a class="btn-rect btn-rect--solid" href="/enterprise/#pricing">
+                {copy.editions.whyCtaCard.ctaPrimary}
+              </a>
+              <a
+                class="ee-why-mail-link"
+                href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
+              >
+                {copy.editions.whyCtaCard.ctaSecondary}
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ======================================================================
@@ -572,8 +732,11 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
           <p class="enquiries-body">{copy.enquiries.body}</p>
         </div>
         <div class="enquiries-actions">
+          <a class="btn-rect btn-rect--dark-solid" href="/enterprise/#pilot-builder">
+            <span>{copy.enquiries.pilotCta}</span>
+          </a>
           <a
-            class="btn-rect btn-rect--dark-solid"
+            class="btn-rect btn-rect--dark"
             href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
           >
             <span>{copy.enquiries.emailCta}</span>
@@ -588,8 +751,8 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
             <span>{copy.enquiries.whatsappCta}</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a class="enquiries-brief-link" href="/enterprise/#pilot-builder">
-            {copy.enquiries.briefCta}
+          <a class="enquiries-brief-link" href="/enterprise/#pricing">
+            {copy.enquiries.pricingCta}
           </a>
         </div>
       </div>
@@ -710,6 +873,13 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
     heroVideo.muted = true;
     heroVideo.play().catch(() => {});
     syncPlayLabel();
+  }
+
+  // 2b. Ensure Showcase Reel starts cleanly muted on autoplay-capable browsers
+  const showcaseVideo = document.getElementById('showcase-reel-video') as HTMLVideoElement | null;
+  if (showcaseVideo) {
+    showcaseVideo.muted = true;
+    showcaseVideo.play().catch(() => {});
   }
 
   // 3. Interactive 4-Way Cantonese Grammar Polarity Console (Split 02)

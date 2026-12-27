@@ -54,12 +54,12 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
         </a>
 
         <div class="nav-links">
+          <a href="#editions">{copy.nav.editions}</a>
           <a href="#demos">{copy.nav.demos}</a>
           <a href="#models">{copy.nav.models}</a>
-          <a href="#mission">{copy.nav.mission}</a>
-          <a href="#enquiries">{copy.nav.enquiries}</a>
-          <a href="/eval/">{copy.nav.eval}</a>
+          <a href="/enterprise/">{copy.nav.enterprise}</a>
           <a href="/api/">{copy.nav.api}</a>
+          <a href="/eval/">{copy.nav.eval}</a>
         </div>
 
         <div class="nav-right">
@@ -68,7 +68,7 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
             <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
             <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
           </div>
-          <a class="nav-cta" href="#models">{copy.nav.cta}</a>
+          <a class="nav-cta" href="/enterprise/#pricing">{copy.nav.cta}</a>
         </div>
       </div>
     </nav>
@@ -78,14 +78,17 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
       <a class="rail-dot active" href="#hero" data-rail-target="hero">
         <span>01</span><span class="rail-tick"></span>
       </a>
-      <a class="rail-dot" href="#demos" data-rail-target="demos">
+      <a class="rail-dot" href="#editions" data-rail-target="editions">
         <span>02</span><span class="rail-tick"></span>
       </a>
-      <a class="rail-dot" href="#models" data-rail-target="models">
+      <a class="rail-dot" href="#demos" data-rail-target="demos">
         <span>03</span><span class="rail-tick"></span>
       </a>
-      <a class="rail-dot" href="#mission" data-rail-target="mission">
+      <a class="rail-dot" href="#models" data-rail-target="models">
         <span>04</span><span class="rail-tick"></span>
+      </a>
+      <a class="rail-dot" href="#mission" data-rail-target="mission">
+        <span>05</span><span class="rail-tick"></span>
       </a>
     </aside>
 
@@ -121,13 +124,12 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
           <div class="footer-cols">
             <div>
               <h4>{copy.footer.colPlatform}</h4>
-              <a href="/">English (/)</a>
-              <a href="/zh-tw/">繁體中文 (/zh-tw/)</a>
-              <a href="/zh-cn/">简体中文 (/zh-cn/)</a>
+              <a href="/enterprise/#pricing">{copy.footer.linkPricing}</a>
+              <a href="/enterprise/#pilot-builder">{copy.footer.linkPilot}</a>
+              <a href="/enterprise/">{copy.footer.linkEnterprise}</a>
               <a href="/api/">API</a>
-              <a href="/enterprise/">Private On-Premise</a>
-              <a href="/charter/">Data Charter</a>
-              <a href="/eval/">Blind Eval</a>
+              <a href="/charter/">{copy.footer.linkCharter}</a>
+              <a href="/eval/">{copy.footer.linkEval}</a>
             </div>
             <div>
               <h4>{copy.footer.colWeights}</h4>
@@ -141,11 +143,12 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
             </div>
             <div>
               <h4>{copy.footer.colEcosystem}</h4>
+              <a href="/">English (/)</a>
+              <a href="/zh-tw/">繁體中文 (/zh-tw/)</a>
+              <a href="/zh-cn/">简体中文 (/zh-cn/)</a>
               <a href="https://huggingface.co/OpenDeaf" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
               <a href="https://github.com/OpenDeaf" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://outsmartchad.com" target="_blank" rel="noopener noreferrer">outsmartchad.com ↗</a>
-              <a href="/charter/">Skeleton-Only Charter</a>
-              <a href="/eval/">SHA-256 Blind Eval</a>
+              <a href="/charter/#provenance">Data Rights &amp; Provenance</a>
             </div>
           </div>
         </div>

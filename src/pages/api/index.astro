@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { OPENDEAF_CONTACT } from '@/data/contact';
 const examples = [
   {
     title: 'Document / PDF Translation',
@@ -148,10 +149,41 @@ print(len(chunk.frames), chunk.final)`,
 >
   <div class="container">
     <header class="hero">
-      <p class="kicker">Developer guide &nbsp; / &nbsp; v3</p>
+      <p class="kicker">Developer guide &nbsp; / &nbsp; v3 · CE Open Weights &amp; EE Managed API</p>
       <h1>3D Sign Translation API</h1>
-      <p>Translate PDFs, stream 3D signing, or run the planner on your Mac.</p>
+      <p>
+        Run the open-source local bridge for CE research preview and offline Apple Silicon planning,
+        or license closed-source Enterprise Edition (EE) for managed SLA, sovereign on-premise GPU
+        appliances, 1-line certified web widgets, and Deaf Certification Studio workflows.
+      </p>
     </header>
+    <div class="grid-2 api-tier-strip">
+      <div class="card-subtle">
+        <p class="eyebrow">Community Edition (CE) · Open-Weights Preview</p>
+        <h3>Local Self-Hosted Bridge &amp; Open Weights</h3>
+        <p class="muted" style="margin: 0 0 0.75rem; font-size: 0.92rem;">
+          Free Apache-2.0 local bridge code + open-weight planners (<code>0.8B</code>, <code>4B</code>,
+          <code>35B-A3B-Pro</code>) and non-commercial research motion previews for developers,
+          researchers, and Deaf community evaluation. No SLA; outputs are unverified AI drafts.
+        </p>
+        <a href="/charter/#provenance">Check research license bounds ↗</a>
+      </div>
+      <div class="card card-highlight">
+        <p class="eyebrow">Enterprise Edition (EE) · Commercial SLA</p>
+        <h3>Managed Cloud or Sovereign On-Premise Commercial API</h3>
+        <p class="muted" style="margin: 0 0 0.75rem; font-size: 0.92rem;">
+          Dedicated production API keys, air-gapped GPU appliances, <code>@opendeaf/web-widget</code>
+          domain registry, Deaf Certification Studio with <code>/verify</code> QR receipts, PDPO
+          (Cap. 486) audit trails, and commercial SLA.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/enterprise/#pricing">View EE Licensing &amp; Pricing →</a>
+          <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Enterprise Edition (EE) Commercial API Enquiry')}>
+            Email {OPENDEAF_CONTACT.email} ↗
+          </a>
+        </div>
+      </div>
+    </div>
     <section class="split explorer" aria-label="Quickstart">
       <div>
         <h2>Quickstart</h2>
@@ -227,8 +259,10 @@ print(len(chunk.frames), chunk.final)`,
       </div>
       <p>
         These are <a href="https://github.com/OpenDeaf/opendeaf#readme">project benchmarks</a>. For
-        sensitive workloads, review <a href="/enterprise/">private on-premise deployment</a> and the{' '}
-        <a href="/charter/#provenance">motion license</a>.
+        commercial production SLA, 1-line certified web widgets, or sovereign on-premise deployment,
+        review <a href="/enterprise/#pricing">Enterprise Edition (EE) licensing &amp; pricing</a>,
+        contact <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Commercial API Enquiry')}>{OPENDEAF_CONTACT.email}</a>,
+        and inspect the <a href="/charter/#provenance">motion license</a>.
       </p>
     </section>
   </div>
@@ -258,6 +292,9 @@ print(len(chunk.frames), chunk.final)`,
   );
 </script>
 <style>
+  .api-tier-strip {
+    margin-bottom: 32px;
+  }
   .explorer {
     padding: 32px 0;
     border-top: 1px solid var(--line);

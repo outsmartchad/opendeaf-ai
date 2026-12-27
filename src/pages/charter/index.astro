@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { OPENDEAF_CONTACT } from '@/data/contact';
 const ids = ['commitments', 'licenses', 'provenance', 'governance'];
 const editions = [
   {
@@ -27,7 +28,11 @@ const editions = [
       ],
       [
         'Keep offline access free',
-        'OpenDeaf Edge will remain free for Deaf individuals to use on their own devices, without a connection.',
+        'OpenDeaf Community Edition (CE) Edge remains free forever for Deaf individuals on their own devices, without a network connection.',
+      ],
+      [
+        'Strictly opt-in mobile telemetry (default OFF)',
+        'Mobile model-improvement telemetry is strictly opt-in and OFF by default. When enabled, it excludes audio, camera, OCR, and high-stakes medical, legal, or financial inputs, scrubs PII before submission, and can be switched off anytime in Settings.',
       ],
       [
         'Keep interpreters in charge',
@@ -59,10 +64,10 @@ const editions = [
     contact:
       'Deaf signers, NGOs and research partners can propose a review or request permission, correction or removal. Include the public asset ID and the action requested. Keep names, recordings and personal details out of public issues.',
     links: [
-      'Email vincent@opendeaf.ai privately',
+      `Email ${OPENDEAF_CONTACT.email} privately`,
       'Contact maintainers publicly',
       'Report a privacy concern privately',
-      'Plan a community review',
+      'Explore Enterprise Edition (EE) & pilots',
     ],
   },
   {
@@ -74,7 +79,11 @@ const editions = [
       ['僅分享骨架資料', '我們僅發布取得授權的骨架動作資料，絕不散布原始手語影片或臉部影像。'],
       ['書面同意與撤回', '提供錄影前須取得書面同意。手語使用者可撤回授權，停止後續使用。'],
       ['授權不明即停用', '公開的程式碼會檢查授權，若無法確認使用權限，便會阻擋資料。'],
-      ['永久免費離線使用', '聾人個人使用者可永久免費在自己的裝置上離線使用 OpenDeaf Edge。'],
+      ['永久免費離線使用', '聾人個人使用者可永久免費在自己的裝置上離線使用 OpenDeaf 社群版（CE）Edge。'],
+      [
+        '行動裝置模型改進遙測預設關閉（嚴格選擇加入）',
+        '行動版模型改進遙測採嚴格選擇加入機制且預設關閉；僅限去識別化文字與詞彙，排除音訊、鏡頭、OCR 與高風險醫療、法律、金融輸入，並可隨時於設定中關閉。',
+      ],
       ['專業傳譯員主導', '醫療、知情同意與法律等重大決策須由合格傳譯員主導溝通，模型僅供輔助。'],
     ],
     columns: ['分級', '資料來源', '使用範圍'],
@@ -91,7 +100,7 @@ const editions = [
     status: '尚未完成人工及聾人社群驗證。',
     contact:
       '聾人、社福機構與研究夥伴可提出審查、授權、更正或下架申請。請提供公開資料編號與申請事項。請勿在公開討論中提供姓名、錄影或個人資料。',
-    links: ['私下電郵 vincent@opendeaf.ai', '公開聯絡維護團隊', '私下回報隱私問題', '規劃社群審查'],
+    links: [`私下電郵 ${OPENDEAF_CONTACT.email}`, '公開聯絡維護團隊', '私下回報隱私問題', '了解企業版（EE）與試點'],
   },
 ];
 ---
@@ -179,7 +188,7 @@ const editions = [
                 <h2>{edition.sections[3]}</h2>
                 <p>{edition.contact}</p>
                 {[
-                  'mailto:vincent@opendeaf.ai?subject=OpenDeaf%20Data%20Charter%20%2F%20Community%20Review%20Enquiry',
+                  OPENDEAF_CONTACT.mailto('OpenDeaf Data Charter / Community Review Enquiry'),
                   'https://github.com/OpenDeaf/opendeaf/issues/new',
                   'https://github.com/OpenDeaf/opendeaf/security/advisories/new',
                   '/enterprise/#pilot-builder',

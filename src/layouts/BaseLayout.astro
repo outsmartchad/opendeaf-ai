@@ -28,40 +28,46 @@ const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '
 
 const navLabels = {
   en: {
-    overview: 'Models',
+    editions: 'Editions',
+    models: 'Open Weights',
+    enterprise: 'Enterprise & Pricing',
     api: 'API',
-    enterprise: 'Enterprise',
     charter: 'Data Charter',
     eval: 'Blind Eval',
+    buyCta: 'Buy EE / Pilot →',
     skip: 'Skip to content',
-    footerTagline: 'Open-weights 3D sign language foundation models — private, inspectable, built to be co-designed with Deaf signers.',
-    footerPlatform: 'Platform',
+    footerTagline: 'Open-core 3D sign language platform — free Community Edition (CE) and open weights for people, closed-source Enterprise Edition (EE) for institutions.',
+    footerPlatform: 'Editions & Procurement',
     footerModels: 'Open Weights',
-    footerGovernance: 'Accountability',
+    footerGovernance: 'Compliance & Trust',
   },
   'zh-TW': {
-    overview: '模型',
+    editions: '版本比較',
+    models: '開源權重',
+    enterprise: '企業版與定價',
     api: 'API',
-    enterprise: '內部部署',
     charter: '資料憲章',
-    eval: '手語盲測',
+    eval: '聾人盲測',
+    buyCta: '購買企業版 / 試點 →',
     skip: '跳至主要內容',
-    footerTagline: '開源權重 3D 手語基礎模型——保護隱私、全程可檢驗，並以與聾人社群共創為核心。',
-    footerPlatform: '平台導覽',
-    footerModels: '開源模型',
-    footerGovernance: '透明與問責',
+    footerTagline: '開放核心 3D 手語平台——個人免費社群版（CE）與開源權重建立信任，閉源付費企業版（EE）提供機構級合規與認證。',
+    footerPlatform: '版本與機構採購',
+    footerModels: '開源權重',
+    footerGovernance: '合規與透明問責',
   },
   'zh-CN': {
-    overview: '模型总览',
-    api: 'API 与测试',
-    enterprise: '私有本地部署',
+    editions: '版本对比',
+    models: '开源权重',
+    enterprise: '企业版与定价',
+    api: 'API',
     charter: '数据伦理宪章',
-    eval: '聋人盲测平台',
+    eval: '聋人盲测',
+    buyCta: '购买企业版 / 试点 →',
     skip: '跳至主要内容',
-    footerTagline: '开源权重 3D 手语基础模型——保护隐私、全程可审计，致力于与聋人社区共同设计。',
-    footerPlatform: '平台导航',
-    footerModels: '开源模型',
-    footerGovernance: '透明与问责',
+    footerTagline: '开放核心 3D 手语平台——个人免费社区版（CE）与开源权重建立信任，闭源付费企业版（EE）提供机构级合规与认证。',
+    footerPlatform: '版本与机构采购',
+    footerModels: '开源权重',
+    footerGovernance: '合规与透明问责',
   },
 }[lang];
 
@@ -110,11 +116,12 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href={homeHref + "#models"} aria-current={isHome ? 'page' : undefined}>{navLabels.overview}</a>
-          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>{navLabels.api}</a>
+          <a href={homeHref + "#editions"} aria-current={isHome ? 'page' : undefined}>{navLabels.editions}</a>
+          <a href={homeHref + "#models"}>{navLabels.models}</a>
           <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
             {navLabels.enterprise}
           </a>
+          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>{navLabels.api}</a>
           <a href="/charter/" aria-current={currentPath === '/charter/' ? 'page' : undefined}>
             {navLabels.charter}
           </a>
@@ -134,6 +141,7 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
               <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
             </nav>
           )}
+          <a class="header-buy-cta" href="/enterprise/#pricing">{navLabels.buyCta}</a>
           <button
             type="button"
             class="theme-toggle"
@@ -159,10 +167,12 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
             <p style="margin: 0 0 0.85rem;">{navLabels.footerTagline}</p>
             <span class="mono">"human_or_deaf_validation": false</span>
             <p style="margin: 0.9rem 0 0; font-size: 0.9rem; line-height: 1.7;">
-              <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Institutional / Partnership Enquiry')}>{OPENDEAF_CONTACT.email}</a>
+              <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Enterprise Edition (EE) Pilot & Licensing Enquiry')}>
+                {OPENDEAF_CONTACT.email}
+              </a>
               <br />
               <a
-                href={OPENDEAF_CONTACT.whatsappUrl('Hi Vincent, I am reaching out regarding an OpenDeaf pilot or partnership.')}
+                href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss an Enterprise Edition (EE) pilot or institutional license.')}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -173,11 +183,10 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
           <div>
             <h4>{navLabels.footerPlatform}</h4>
             <ul>
-              <li><a href="/">English</a></li>
-              <li><a href="/zh-tw/">繁體中文</a></li>
-              <li><a href="/zh-cn/">简体中文</a></li>
-              <li><a href="/api/">API</a></li>
-              <li><a href="/enterprise/">Private On-Premise</a></li>
+              <li><a href="/enterprise/#pricing">Enterprise Edition &amp; Pricing</a></li>
+              <li><a href="/enterprise/#pilot-builder">Request a Paid Pilot</a></li>
+              <li><a href="/#editions">CE vs EE Overview</a></li>
+              <li><a href="/api/">3D Sign Translation API</a></li>
               <li><a href="/charter/">Deaf Data Charter</a></li>
               <li><a href="/eval/">Blind Eval</a></li>
             </ul>
@@ -195,20 +204,20 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
           <div>
             <h4>{navLabels.footerGovernance}</h4>
             <ul>
-              <li><a href="/eval/">Blind Eval &amp; Benchmarks</a></li>
-              <li><a href="/enterprise/#guardrails">6-Point Verification &amp; Human Review</a></li>
               <li><a href="/enterprise/#pcpd">Hong Kong PDPO Privacy (Cap. 486)</a></li>
-              <li><a href="/charter/">Skeleton-Only Data Charter</a></li>
+              <li><a href="/enterprise/#guardrails">6-Point Verification &amp; Human Review</a></li>
+              <li><a href="/charter/#provenance">License Firewall &amp; Provenance</a></li>
               <li><a href="/eval/">SHA-256 Blind Eval Receipts</a></li>
+              <li><a href="/">English</a> · <a href="/zh-tw/">繁體</a> · <a href="/zh-cn/">简体</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
           <span>
-            Apache-2.0 source code · Dataset licenses vary by source.
+            Open-Core · Apache-2.0 source code · Closed-source Enterprise Edition (EE) commercial licensing.
           </span>
-          <span class="mono">OpenDeaf · Research preview</span>
+          <span class="mono">OpenDeaf · CE Free Forever · EE Paid B2G/B2B</span>
         </div>
       </div>
     </footer>

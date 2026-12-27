@@ -81,20 +81,63 @@ export interface LongMediaSplitCopy {
   demos: [LongVideoDemoItem, LongVideoDemoItem];
 }
 
+export interface EditionCopy {
+  index: string;
+  heading: string;
+  lead: string;
+  ce: {
+    badge: string;
+    price: string;
+    title: string;
+    subtitle: string;
+    bullets: Array<{ title: string; detail: string }>;
+    ctaPrimary: string;
+    ctaSecondary: string;
+  };
+  ee: {
+    badge: string;
+    price: string;
+    title: string;
+    subtitle: string;
+    sectors: string;
+    bullets: Array<{ title: string; detail: string }>;
+    ctaPrimary: string;
+    ctaSecondary: string;
+  };
+  showcase: {
+    hudLeft: string;
+    hudRight: string;
+    videoAria: string;
+    tracks: Array<{ tag: string; label: string }>;
+    note: string;
+  };
+  whyTitle: string;
+  whyLead: string;
+  whyItems: Array<{ index: string; tag: string; title: string; body: string }>;
+  whyCtaCard: {
+    index: string;
+    tag: string;
+    title: string;
+    body: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+  };
+}
+
 export interface LandingCopy {
   htmlLang: string;
   pageTitle: string;
   pageDesc: string;
   nav: {
+    editions: string;
     demos: string;
     models: string;
-    mission: string;
-    eval: string;
+    enterprise: string;
     api: string;
-    enquiries: string;
+    eval: string;
     cta: string;
   };
-  railLabels: [string, string, string, string];
+  railLabels: [string, string, string, string, string];
   hero: {
     kicker: string;
     title: string;
@@ -109,6 +152,7 @@ export interface LandingCopy {
     playLabel: string;
     pauseLabel: string;
   };
+  editions: EditionCopy;
   phrases: DemoPhrase[];
   capabilities: {
     index: string;
@@ -163,9 +207,10 @@ export interface LandingCopy {
     kicker: string;
     title: string;
     body: string;
+    pilotCta: string;
     emailCta: string;
     whatsappCta: string;
-    briefCta: string;
+    pricingCta: string;
     emailSubject: string;
     whatsappText: string;
   };
@@ -175,6 +220,11 @@ export interface LandingCopy {
     colWeights: string;
     colEcosystem: string;
     directEnquiries: string;
+    linkPricing: string;
+    linkPilot: string;
+    linkEnterprise: string;
+    linkCharter: string;
+    linkEval: string;
     legal: string;
   };
 }
@@ -182,31 +232,134 @@ export interface LandingCopy {
 export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
   en: {
     htmlLang: 'en',
-    pageTitle: 'OpenDeaf — Open-Weights Foundation Models for Real-Time 3D Sign Language Generation',
-    pageDesc: 'An open-weights foundation model family for real-time 3D sign language generation from text, speech, and documents. Starting with HKSL, built to scale across sign languages.',
+    pageTitle: 'OpenDeaf — Open-Core 3D Sign Language Platform (Free CE & Paid Enterprise EE)',
+    pageDesc: 'Open-core 3D sign language platform: Free Community Edition (CE) and open weights (0.6B/0.8B, 4B, 35B-A3B-Pro) for people; closed-source Enterprise Edition (EE) for governments, hospitals, banks, and broadcasters.',
     nav: {
+      editions: 'Editions',
       demos: 'Demos',
       models: 'Open Weights',
-      mission: 'Mission',
-      eval: 'Blind Eval',
+      enterprise: 'Enterprise & Pricing',
       api: 'API',
-      enquiries: 'Enquiries',
-      cta: 'Weights ↓',
+      eval: 'Blind Eval',
+      cta: 'Buy EE / Pilot →',
     },
-    railLabels: ['01 HERO', '02 DEMOS', '03 WEIGHTS', '04 MISSION'],
+    railLabels: ['01 HERO', '02 EDITIONS', '03 DEMOS', '04 WEIGHTS', '05 MISSION'],
     hero: {
-      kicker: 'OPENDEAF · OPEN-WEIGHTS 3D SIGN LANGUAGE',
-      title: 'Open-weights foundation models for real-time 3D sign language generation.',
-      subhead: 'Starting deeply with Hong Kong Sign Language (HKSL) — designed to scale with Deaf communities to every sign language.',
-      ctaPrimary: 'Offline Edge',
-      ctaSecondary: '3D Translation API',
+      kicker: 'OPENDEAF · OPEN-CORE 3D SIGN LANGUAGE PLATFORM',
+      title: 'Open-core 3D sign language — free CE for people, closed-source EE for institutions.',
+      subhead: 'Open weights (0.6B/0.8B, 4B, 35B-A3B-Pro) and our free Community Edition build public trust. Paid closed-source Enterprise Edition delivers certified web signing, Deaf linguist sign-off, broadcast MP4/SCAIL-2, and sovereign SLA for governments, hospitals, and banks.',
+      ctaPrimary: 'Explore Enterprise (EE) →',
+      ctaSecondary: 'Try Free CE / Open Weights',
       ctaEval: 'Join the HKSL blind evaluation ↗',
-      pills: ['60+ input languages', '55-Bone + ARKit-52', 'Research preview'],
+      pills: ['CE Free Forever (B2C)', 'EE Managed / On-Prem (B2G · B2B)', 'Open Weights 0.8B · 4B · 35B-A3B'],
       stageHud: '3D HKSL DEMO · 60 FPS',
       stageHint: 'SELECT PHRASE',
       blindEvalLink: 'Blind Eval (/eval/) ↗',
       playLabel: 'Play',
       pauseLabel: 'Pause',
+    },
+    editions: {
+      index: '01 / OPEN-CORE PLATFORM',
+      heading: 'Community Edition vs Enterprise Edition.',
+      lead: 'Open weights let Deaf communities, auditors, and engineers inspect how OpenDeaf works. Enterprise Edition turns that engine into a Deaf-review & certification workflow platform (per-publication sign-off) built for public agencies and regulated enterprises.',
+      ce: {
+        badge: 'COMMUNITY EDITION · CE · B2C',
+        price: 'FREE FOREVER · $0',
+        title: 'For Deaf individuals, families & open researchers',
+        subtitle: 'Personal offline tools and inspectable open weights that keep everyday conversations private on your own device.',
+        bullets: [
+          {
+            title: 'iOS & Android Offline App (0.6B Edge)',
+            detail: '100% private on-device default. Optional default-OFF de-identified text/gloss model improvement — never audio, camera, or OCR.',
+          },
+          {
+            title: 'Personal Chrome Extension (CE · AI Draft)',
+            detail: 'Instant browser AI preview on any web page with transparent unverified draft labeling.',
+          },
+          {
+            title: 'Open Weights Build Trust',
+            detail: 'Inspect OpenDeaf 0.6B/0.8B, 4B, and 35B-A3B-Pro weights plus Apache-2.0 source and verifier tests.',
+          },
+        ],
+        ctaPrimary: 'Inspect Open Weights ↓',
+        ctaSecondary: 'Read Data Charter ↗',
+      },
+      ee: {
+        badge: 'ENTERPRISE EDITION · EE · CLOSED-SOURCE PAID',
+        price: 'B2G / B2B COMMERCIAL',
+        title: 'For Governments, Hospitals, Banks & Broadcasters',
+        subtitle: 'Turnkey certified sign language compliance, Deaf linguist review, broadcast rendering, and sovereign on-premise deployment under SLA.',
+        sectors: 'GOVERNMENTS · HOSPITALS · BANKS · BROADCASTERS · UNIVERSITIES · TRANSIT',
+        bullets: [
+          {
+            title: 'Zero-Install 1-Line Web Widget + Sovereign Appliance',
+            detail: 'Drop-in @opendeaf/web-widget or air-gapped GPU cluster with SSO/RBAC, PDPO (Cap. 486) audit trails, and commercial SLA.',
+          },
+          {
+            title: 'Deaf Certification Studio & Cryptographic /verify QR',
+            detail: 'Paid Deaf linguist review, tamper-proof verification receipts, transparent HKD payout ledger, and Cap. 1 §10B safety gates.',
+          },
+          {
+            title: 'Broadcast 1080p/4K MP4, SCAIL-2 & Live Human VRS Kiosk',
+            detail: 'Ofcom §5.18 PiP exports, photoreal SCAIL-2 real-human rendering, and 2-way hospital/counter kiosks with 1-tap interpreter handoff.',
+          },
+        ],
+        ctaPrimary: 'View Pricing & Pilot Tiers →',
+        ctaSecondary: 'Contact support@opendeaf.ai',
+      },
+      showcase: {
+        hudLeft: 'OPENDEAF PLATFORM SHOWCASE · 20S REEL',
+        hudRight: 'EE · B2G  |  EE · B2B  |  CE · B2C',
+        videoAria: 'OpenDeaf open-core platform showcase showing Enterprise Edition B2G, Enterprise Edition B2B, and Community Edition B2C software in action',
+        tracks: [
+          { tag: 'EE · B2G', label: '1-Line Certified Web Widget, Cap. 1 §10B Gate & /verify QR' },
+          { tag: 'EE · B2B', label: 'Deaf Certification Studio, Broadcast MP4 & Counter Kiosk VRS' },
+          { tag: 'CE · B2C', label: 'Offline 0.6B Mobile App & Personal Chrome Extension' },
+        ],
+        note: 'Sample workflow preview only — not an official HKSAR endorsement; human_or_deaf_validation: false.',
+      },
+      whyTitle: 'Why institutions pay for EE even when 35B-A3B weights are open.',
+      whyLead: 'Inspectable open weights with reproducible automated benchmarks build technical transparency — they do not give a hospital, bank, or government bureau compliance, per-publication Deaf sign-off workflows, broadcast rendering, or a contractual SLA.',
+      whyItems: [
+        {
+          index: '01',
+          tag: 'SOVEREIGN INFRASTRUCTURE',
+          title: 'Managed Cloud / Sovereign On-Premise Appliance',
+          body: 'Air-gapped Docker/GPU appliance running 35B-A3B + 4,235-clip HKSL Hybrid, SSO/RBAC, Hong Kong PDPO (Cap. 486) audit logs, commercial SLA, and institutional licensing.',
+        },
+        {
+          index: '02',
+          tag: 'ZERO CITIZEN INSTALL',
+          title: '1-Line Certified Web Widget (@opendeaf/web-widget)',
+          body: 'Drop-in <script> tag for public portals, clinics, and banking sites — zero citizen install, high-contrast theme designed for WCAG 2.2 AA/AAA contrast targets (pending formal third-party audit), strict CSP/CORS isolation, and verified domain registry.',
+        },
+        {
+          index: '03',
+          tag: 'HUMAN CERTIFICATION & AUDIT',
+          title: 'Deaf Certification Studio & QR Verification (/verify)',
+          body: 'Paid Deaf linguist review studio issuing tamper-proof cryptographic certificates, transparent HKD payout ledger, Cap. 1 §10B bilingual equivalence, and fail-closed safety gates.',
+        },
+        {
+          index: '04',
+          tag: 'MEDIA & TV PRODUCTION',
+          title: 'Broadcast 1080p/4K MP4 & SCAIL-2 Real-Human Rendering',
+          body: 'Ofcom §5.18 PiP layout with zero subtitle overlap, burned-in /verify QR badge, plus photoreal async SCAIL-2 real-human signer rendering for TV and public service announcements.',
+        },
+        {
+          index: '05',
+          tag: 'FRONTLINE COUNTERS',
+          title: 'Two-Way Hospital / Counter Kiosk & Live Human VRS',
+          body: 'Touchscreen reception kiosk for hospitals, banks, and transit hubs with instant 1-tap transcript handoff to paid live human HKSL interpreters whenever stakes escalate.',
+        },
+      ],
+      whyCtaCard: {
+        index: '06',
+        tag: 'PROCUREMENT & PILOTS',
+        title: 'Start with an 8–12 week fixed-fee institutional pilot.',
+        body: 'Validate 1-Line Web Widget or Broadcast Certification on one real workflow with Deaf reviewer calibration and a full PDPO/WCAG/Cap. 1 §10B readiness report.',
+        ctaPrimary: 'View Pricing & Pilot Tiers →',
+        ctaSecondary: 'Email support@opendeaf.ai ↗',
+      },
     },
     phrases: [
       {
@@ -244,7 +397,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     ],
     capabilities: {
-      index: '01 / DEMOS & ARCHITECTURE',
+      index: '02 / DEMOS & ARCHITECTURE',
       heading: 'Two ways to run OpenDeaf.',
       lead: 'A shared semantic backbone handles 60+ input languages. Each sign language needs its own grammar and vocabulary. The same 3D motion engine can extend from HKSL to ASL, CSL, BSL, JSL, LSF, Auslan and beyond.',
       splitOffline: {
@@ -396,7 +549,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     ],
     weights: {
-      index: '02 / OPEN WEIGHTS',
+      index: '03 / OPEN WEIGHTS',
       heading: 'Seven models. Open weights.',
       lead: 'Inspect the planners, v1 HKSL motion stack, and our new 757K-clip 6-SL SignFamily-MoE-DiT research foundation models. Code is Apache-2.0; motion weights are non-commercial research previews.',
       evalLinkLabel: 'Benchmarks & Blind Eval →',
@@ -497,7 +650,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     },
     mission: {
-      index: '03 / MISSION',
+      index: '04 / MISSION',
       statement: 'Deaf communities should shape the AI that signs their languages.',
       body: 'OpenDeaf is an open-weights research and engineering effort built on the shoulders of the AI, 3D, and sign-linguistics communities. We publish weights so people can inspect, critique, and adapt the models. Native signers decide whether a message comes through.',
       pillars: [
@@ -524,53 +677,162 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaEnterprise: 'Partner / Contribute',
     },
     enquiries: {
-      kicker: 'INSTITUTIONAL, NGO & RESEARCH ENQUIRIES',
-      title: 'Pilot OpenDeaf with your organization.',
-      body: 'Hospitals, banks, museums, public agencies, Deaf NGOs, and universities can reach our founder directly to schedule a live offline 3D demo, Deaf community evaluation, or private on-premise pilot.',
-      emailCta: 'Email vincent@opendeaf.ai',
+      kicker: 'ENTERPRISE EDITION (EE) · COMMERCIAL PILOTS & PROCUREMENT',
+      title: 'Start an 8–12 week institutional pilot with OpenDeaf.',
+      body: 'Governments, hospitals, banks, broadcasters, universities, and transit operators can request a fixed-fee pilot, security & PDPO (Cap. 486) review, or annual sovereign on-premise license directly from our team.',
+      pilotCta: 'Plan a Paid Pilot →',
+      emailCta: 'Email support@opendeaf.ai',
       whatsappCta: 'WhatsApp +852 5617 1671',
-      briefCta: 'Draft a Pilot Brief ↗',
-      emailSubject: 'OpenDeaf Institutional / Partnership Enquiry',
-      whatsappText: 'Hi Vincent, I am reaching out regarding an OpenDeaf 3D sign language pilot or partnership.',
+      pricingCta: 'View EE Licensing & Pricing Tiers →',
+      emailSubject: 'OpenDeaf Enterprise Edition (EE) Pilot & Licensing Enquiry',
+      whatsappText: 'Hello OpenDeaf team, we would like to discuss an Enterprise Edition (EE) pilot or institutional license.',
     },
     footer: {
-      tagline: 'OPENDEAF · 3D SIGN LANGUAGE RESEARCH',
-      colPlatform: 'PLATFORM',
+      tagline: 'OPENDEAF · OPEN-CORE 3D SIGN LANGUAGE PLATFORM',
+      colPlatform: 'EDITIONS & PROCUREMENT',
       colWeights: 'OPEN WEIGHTS',
       colEcosystem: 'ECOSYSTEM',
-      directEnquiries: 'DIRECT ENQUIRIES',
+      directEnquiries: 'ENTERPRISE & SUPPORT DESK',
+      linkPricing: 'Enterprise Pricing & Tiers',
+      linkPilot: 'Plan a Paid Pilot',
+      linkEnterprise: 'Enterprise Edition (EE)',
+      linkCharter: 'Data & Ethics Charter',
+      linkEval: 'Blind Eval',
       legal:
-        'OpenDeaf · Code & verifier under Apache-2.0 · Upstream training datasets carry item-level provenance licenses. Assistive research preview — "human_or_deaf_validation": false.',
+        'OpenDeaf · Open-Core: Apache-2.0 source code & CE free forever · Closed-source Enterprise Edition (EE) commercial platform · Upstream datasets carry item-level licenses. Assistive research preview — "human_or_deaf_validation": false.',
     },
   },
 
   'zh-TW': {
     htmlLang: 'zh-Hant-TW',
-    pageTitle: 'OpenDeaf — 即時 3D 手語生成開源基礎模型',
-    pageDesc: '將文字、語音與文件轉化為連續 3D 手語的即時 3D 手語生成開源基礎模型家族。以香港手語（HKSL）深耕起步，架構可擴展至全球各種手語。',
+    pageTitle: 'OpenDeaf — 開放核心 3D 手語平台（免費社群版 CE 與付費企業版 EE）',
+    pageDesc: '開放核心 3D 手語平台：個人免費社群版（CE）與開源權重（0.6B/0.8B、4B、35B-A3B-Pro）建立信任；政府、醫院、銀行與廣播媒體專用閉源付費企業版（EE）。',
     nav: {
+      editions: '版本比較',
       demos: '互動示範',
       models: '開源權重',
-      mission: '核心使命',
-      eval: '聾人盲測',
+      enterprise: '企業版與定價',
       api: 'API',
-      enquiries: '合作洽詢',
-      cta: '下載權重 ↓',
+      eval: '聾人盲測',
+      cta: '購買企業版 / 試點 →',
     },
-    railLabels: ['01 首頁', '02 示範', '03 權重', '04 使命'],
+    railLabels: ['01 首頁', '02 版本', '03 示範', '04 權重', '05 使命'],
     hero: {
-      kicker: 'OPENDEAF · 開源 3D 手語基礎模型',
-      title: '即時 3D 手語生成開源基礎模型。',
-      subhead: '從香港手語（HKSL）深耕起步，架構設計以攜手各地聾人社群擴展至每一種手語為目標。',
-      ctaPrimary: '個人離線版',
-      ctaSecondary: '3D 手語翻譯 API',
+      kicker: 'OPENDEAF · 開放核心 3D 手語平台',
+      title: '開放核心 3D 手語平台：個人免費社群版，機構專用企業版。',
+      subhead: '透過開源權重（0.6B/0.8B、4B、35B-A3B-Pro）與永久免費的社群版（CE）建立透明信任；閉源付費企業版（EE）則為政府、醫院與銀行提供認證網頁手語、聾人專家簽核、廣播影片與商業 SLA。',
+      ctaPrimary: '探索企業版（EE）→',
+      ctaSecondary: '免費社群版與開源權重',
       ctaEval: '參與香港手語無字幕盲測 ↗',
-      pills: ['支援 60 多種輸入語言', '55 骨 + ARKit-52', '研究預覽版'],
+      pills: ['CE 個人永久免費（B2C）', 'EE 雲端／地端（B2G · B2B）', '開源權重 0.8B · 4B · 35B-A3B'],
       stageHud: '3D 香港手語示範 · 60 FPS',
       stageHint: '選擇示範語句',
       blindEvalLink: '無字幕盲測 ↗',
       playLabel: '播放',
       pauseLabel: '暫停',
+    },
+    editions: {
+      index: '01 / 開放核心平台',
+      heading: '社群版 CE 與企業版 EE',
+      lead: '開源權重讓聾人社群、稽核單位與工程師檢驗模型運作方式；企業版（EE）則將核心引擎封裝為聾人審查與認證工作流平台（逐件發布簽核），提供機構合規與商業 SLA。',
+      ce: {
+        badge: '社群版 · CE · B2C 個人用途',
+        price: '永久免費 · $0',
+        title: '服務聾人、家庭與開放研究者',
+        subtitle: '個人離線工具與可檢視的開源權重，讓日常對話全程留在自己的裝置上。',
+        bullets: [
+          {
+            title: 'iOS 與 Android 離線應用程式（0.6B Edge）',
+            detail: '預設 100% 裝置端隱私。可選填之模型改進項目預設關閉，僅傳送去識別化文字／詞彙，絕不收集音訊、鏡頭或 OCR。',
+          },
+          {
+            title: '個人 Chrome 擴充元件（CE · AI 草稿）',
+            detail: '於一般網頁提供即時 AI 手語草稿預覽，並清楚標示尚未經人工認證。',
+          },
+          {
+            title: '以開源權重建立信任',
+            detail: '公開檢視 OpenDeaf 0.6B/0.8B、4B、35B-A3B-Pro 權重，以及 Apache-2.0 原始碼與驗證測試。',
+          },
+        ],
+        ctaPrimary: '檢視開源權重 ↓',
+        ctaSecondary: '閱讀資料憲章 ↗',
+      },
+      ee: {
+        badge: '企業版 · EE · 閉源商業付費平台',
+        price: 'B2G / B2B 商業授權',
+        title: '服務政府、醫院、銀行與廣播媒體',
+        subtitle: '一站式認證手語無障礙合規、支薪聾人語言專家審查、廣播級影片產製與主權地端部署，附帶完整商業 SLA。',
+        sectors: '政府機關 · 醫院 · 銀行 · 廣播媒體 · 大專院校 · 公共運輸',
+        bullets: [
+          {
+            title: '一行程式碼認證網頁元件 ＋ 主權地端設備',
+            detail: '嵌入 @opendeaf/web-widget 或部署氣隙隔離 GPU 叢集，內建 SSO/RBAC、PDPO（第 486 章）稽核紀錄與商業 SLA。',
+          },
+          {
+            title: '聾人認證工作室與加密 /verify QR 驗證',
+            detail: '支薪聾人語言專家簽核、防竄改加密憑證、透明港幣酬勞帳本，以及第 1 章 §10B 安全閘門。',
+          },
+          {
+            title: '廣播 1080p/4K MP4、SCAIL-2 與雙向真人 VRS 資訊站',
+            detail: 'Ofcom §5.18 畫中畫輸出、擬真 SCAIL-2 真人算繪，以及醫院／櫃檯觸控資訊站一鍵轉接真人傳譯員。',
+          },
+        ],
+        ctaPrimary: '檢視定價與試點方案 →',
+        ctaSecondary: '聯絡 support@opendeaf.ai',
+      },
+      showcase: {
+        hudLeft: 'OPENDEAF 平台實機展示 · 20 秒精華',
+        hudRight: 'EE · B2G  |  EE · B2B  |  CE · B2C',
+        videoAria: 'OpenDeaf 開放核心平台實機展示影片，呈現企業版 B2G、企業版 B2B 與社群版 B2C 實際運作畫面',
+        tracks: [
+          { tag: 'EE · B2G', label: '一行程式碼認證網頁元件、第 1 章 §10B 閘門與 /verify QR' },
+          { tag: 'EE · B2B', label: '聾人認證工作室、廣播 MP4 與櫃檯 VRS 資訊站' },
+          { tag: 'CE · B2C', label: '離線 0.6B 行動應用與個人 Chrome 擴充元件' },
+        ],
+        note: '僅供工作流程示範預覽——非香港特區政府官方背書；human_or_deaf_validation: false。',
+      },
+      whyTitle: '既然 35B-A3B 權重已開源，為何機構仍選擇付費採用企業版（EE）？',
+      whyLead: '可檢視的開源權重搭配可重現自動化基準測試能建立技術透明度，但醫院、銀行與政府部門還需要法規合規、逐件聾人審查簽核流程、廣播產製管線與合約層級 SLA。',
+      whyItems: [
+        {
+          index: '01',
+          tag: '主權基礎設施',
+          title: '託管雲端／主權地端一體機',
+          body: '氣隙隔離 Docker/GPU 設備運行 35B-A3B ＋ 4,235 片段 HKSL 混合引擎，提供 SSO/RBAC、香港個人資料（私隱）條例（第 486 章）稽核紀錄、商業 SLA 與授權。',
+        },
+        {
+          index: '02',
+          tag: '民眾免安裝',
+          title: '一行程式碼認證網頁元件（@opendeaf/web-widget）',
+          body: '公部門、診所與銀行網站嵌入單一 <script> 標籤即可啟用，民眾無須安裝應用程式，採用依 WCAG 2.2 AA/AAA 對比目標設計的高對比主題（尚待第三方正式稽核），並具備 CSP/CORS 隔離與官方網域清冊。',
+        },
+        {
+          index: '03',
+          tag: '人工認證與稽核',
+          title: '聾人認證工作室與 QR 驗證（/verify）',
+          body: '由支薪聾人語言專家審查，簽發防竄改加密憑證與透明港幣酬勞帳本，落實第 1 章 §10B 雙語等效與失敗即攔截安全閘門。',
+        },
+        {
+          index: '04',
+          tag: '媒體與電視產製',
+          title: '廣播 1080p/4K MP4 與 SCAIL-2 真人算繪',
+          body: '符合 Ofcom §5.18 畫中畫規範、零字幕遮擋、內嵌 /verify QR 碼，並支援電視公益宣導專用的 SCAIL-2 擬真真人手語非同步渲染管線。',
+        },
+        {
+          index: '05',
+          tag: '前線服務櫃檯',
+          title: '雙向醫院／櫃檯資訊站與真人即時 VRS',
+          body: '醫院、銀行與交通場站觸控資訊站，遇高風險診療、金融或法律溝通時，一鍵帶對話紀錄轉接至支薪真人香港手語傳譯員。',
+        },
+      ],
+      whyCtaCard: {
+        index: '06',
+        tag: '機構採購與試點',
+        title: '從 8–12 週固定費用機構試點開始。',
+        body: '選定單一實際工作流驗證網頁元件或廣播認證，包含聾人審查校準與完整 PDPO／WCAG／第 1 章 §10B 就緒報告。',
+        ctaPrimary: '檢視定價與試點方案 →',
+        ctaSecondary: '電郵 support@opendeaf.ai ↗',
+      },
     },
     phrases: [
       {
@@ -608,7 +870,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     ],
     capabilities: {
-      index: '01 / 示範與核心架構',
+      index: '02 / 示範與核心架構',
       heading: '兩種使用方式。',
       lead: '共用的語意模型可處理 60 多種輸入語言。每種手語都有自己的語法與詞彙。從香港手語出發，同一套 3D 動作引擎可逐步延伸至 ASL、CSL、BSL、JSL、LSF、Auslan 等手語。',
       splitOffline: {
@@ -760,7 +1022,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     ],
     weights: {
-      index: '02 / 開源權重陣容',
+      index: '03 / 開源權重陣容',
       heading: '七款模型，公開權重。',
       lead: '涵蓋語意規劃器、v1 HKSL 動作套件，以及全新 75.7 萬片段六語 SignFamily-MoE-DiT 基礎動作模型。程式碼採 Apache-2.0，動作權重為非商業研究預覽版。',
       evalLinkLabel: '完整基準與盲測 →',
@@ -861,7 +1123,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     },
     mission: {
-      index: '03 / 核心使命',
+      index: '04 / 核心使命',
       statement: '讓每一種手語都能在 AI 時代保有自己的語法與表達方式。',
       body: 'OpenDeaf 建立在開源人工智慧、3D 圖學與手語語言學社群的累積之上。我們公開模型權重，讓各地聾人社群能檢視、批評並調整模型。手語是否自然、意思是否清楚，由手語使用者判斷。',
       pillars: [
@@ -888,53 +1150,162 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaEnterprise: '機構合作與貢獻',
     },
     enquiries: {
-      kicker: '機構、聾人團體與研究合作洽詢',
-      title: '與您的機構共同推動離線 3D 手語試點。',
-      body: '歡迎醫院、銀行、博物館、公部門、聾人社福機構及大專院校直接聯絡創辦人，預約離線 3D 手語原型示範、聾人社群評測或內網部署合作。',
-      emailCta: '電郵 vincent@opendeaf.ai',
+      kicker: '企業版（EE）· 商業試點與機構採購',
+      title: '與您的機構啟動 8–12 週付費試點。',
+      body: '歡迎政府部門、醫院、銀行、電視廣播機構、大專院校及交通營運商直接聯絡團隊，預約固定費用試點、香港個人資料（私隱）條例（第 486 章）架構審查或年度地端主權授權。',
+      pilotCta: '規劃付費試點 →',
+      emailCta: '電郵 support@opendeaf.ai',
       whatsappCta: 'WhatsApp +852 5617 1671',
-      briefCta: '填寫試點合作簡報 ↗',
-      emailSubject: 'OpenDeaf 機構試點／合作洽詢',
-      whatsappText: '您好 Vincent，我們希望了解 OpenDeaf 離線 3D 手語試點及合作機會。',
+      pricingCta: '檢視企業版授權與定價方案 →',
+      emailSubject: 'OpenDeaf 企業版（EE）機構試點與採購洽詢',
+      whatsappText: '您好 OpenDeaf 團隊，我們希望洽詢企業版（EE）機構試點或年度授權方案。',
     },
     footer: {
-      tagline: 'OPENDEAF · 3D 手語研究',
-      colPlatform: '平台導覽',
-      colWeights: '開源模型',
+      tagline: 'OPENDEAF · 開放核心 3D 手語平台',
+      colPlatform: '版本與機構採購',
+      colWeights: '開源權重',
       colEcosystem: '開源生態',
-      directEnquiries: '直接聯絡',
+      directEnquiries: '企業採購與支援信箱',
+      linkPricing: '企業版定價與方案',
+      linkPilot: '規劃付費試點',
+      linkEnterprise: '企業版（EE）總覽',
+      linkCharter: '資料與倫理憲章',
+      linkEval: '聾人盲測',
       legal:
-        'OpenDeaf · 程式碼與驗證器採 Apache-2.0 授權 · 上游訓練資料集保留逐項來源授權宣告。目前為輔助研究預覽版——"human_or_deaf_validation": false。',
+        'OpenDeaf · 開放核心：Apache-2.0 原始碼與個人社群版（CE）永久免費 · 閉源付費企業版（EE）商業授權 · 上游訓練資料集保留逐項來源授權宣告。目前為輔助研究預覽版——"human_or_deaf_validation": false。',
     },
   },
 
   'zh-CN': {
     htmlLang: 'zh-Hans-CN',
-    pageTitle: 'OpenDeaf — 实时 3D 手语生成开源基础模型',
-    pageDesc: '将文字、语音与文档转化为连续 3D 手语的实时 3D 手语生成开源基础模型家族。从香港手语（HKSL）深耕起步，架构可扩展至全球各种手语。',
+    pageTitle: 'OpenDeaf — 开放核心 3D 手语平台（免费社区版 CE 与付费企业版 EE）',
+    pageDesc: '开放核心 3D 手语平台：个人免费社区版（CE）与开源权重（0.6B/0.8B、4B、35B-A3B-Pro）建立信任；政府、医院、银行与广电媒体专用闭源付费企业版（EE）。',
     nav: {
+      editions: '版本对比',
       demos: '互动演示',
       models: '开源权重',
-      mission: '核心使命',
-      eval: '聋人盲测',
+      enterprise: '企业版与定价',
       api: 'API',
-      enquiries: '合作咨询',
-      cta: '获取权重 ↓',
+      eval: '聋人盲测',
+      cta: '购买企业版 / 试点 →',
     },
-    railLabels: ['01 首页', '02 演示', '03 权重', '04 使命'],
+    railLabels: ['01 首页', '02 版本', '03 演示', '04 权重', '05 使命'],
     hero: {
-      kicker: 'OPENDEAF · 开源 3D 手语基础模型',
-      title: '实时 3D 手语生成开源基础模型。',
-      subhead: '从香港手语（HKSL）深耕起步，架构设计以携手各地聋人社区扩展至每一种手语为目标。',
-      ctaPrimary: '个人离线版',
-      ctaSecondary: '3D 手语翻译 API',
+      kicker: 'OPENDEAF · 开放核心 3D 手语平台',
+      title: '开放核心 3D 手语平台：个人免费社区版，机构专用企业版。',
+      subhead: '通过开源权重（0.6B/0.8B、4B、35B-A3B-Pro）与永久免费的社区版（CE）建立透明信任；闭源付费企业版（EE）则为政府、医院与银行提供认证网页手语、聋人专家签核、广播视频与商业 SLA。',
+      ctaPrimary: '探索企业版（EE）→',
+      ctaSecondary: '免费社区版与开源权重',
       ctaEval: '参与香港手语无字幕盲测 ↗',
-      pills: ['支持 60 多种输入语言', '55 骨 + ARKit-52', '研究预览版'],
+      pills: ['CE 个人永久免费（B2C）', 'EE 云端／私有本地（B2G · B2B）', '开源权重 0.8B · 4B · 35B-A3B'],
       stageHud: '3D 香港手语演示 · 60 FPS',
       stageHint: '选择演示语句',
       blindEvalLink: '无字幕盲测 ↗',
       playLabel: '播放',
       pauseLabel: '暂停',
+    },
+    editions: {
+      index: '01 / 开放核心平台',
+      heading: '社区版 CE 与企业版 EE',
+      lead: '开源权重让聋人社区、审计方与工程师检验模型如何工作；企业版（EE）则将核心引擎封装为聋人审核与认证工作流平台（逐件发布签核），提供机构合规与商业 SLA。',
+      ce: {
+        badge: '社区版 · CE · B2C 个人用途',
+        price: '永久免费 · $0',
+        title: '服务聋人、家庭与开放研究者',
+        subtitle: '个人离线工具与可检验的开源权重，让日常对话全程留在自己的设备上。',
+        bullets: [
+          {
+            title: 'iOS 与 Android 离线应用（0.6B Edge）',
+            detail: '默认 100% 端侧隐私。可选的模型改进开关默认关闭，仅提交去识别化文本／词汇，绝不采集音频、摄像头或 OCR。',
+          },
+          {
+            title: '个人 Chrome 扩展插件（CE · AI 草稿）',
+            detail: '在任意网页提供实时 AI 手语草稿预览，并清晰标示未经人工认证。',
+          },
+          {
+            title: '用开源权重建立透明信任',
+            detail: '开放检验 OpenDeaf 0.6B/0.8B、4B、35B-A3B-Pro 权重，以及 Apache-2.0 源码与校验测试。',
+          },
+        ],
+        ctaPrimary: '查看开源权重 ↓',
+        ctaSecondary: '阅读数据宪章 ↗',
+      },
+      ee: {
+        badge: '企业版 · EE · 闭源商业付费平台',
+        price: 'B2G / B2B 商业授权',
+        title: '服务政府、医院、银行与广播媒体',
+        subtitle: '一站式认证手语无障碍合规、付费聋人语言专家审核、广播级视频输出与主权本地部署，附带完整商业 SLA。',
+        sectors: '政府部门 · 医院 · 银行 · 广播媒体 · 高校 · 公共交通',
+        bullets: [
+          {
+            title: '一行代码认证网页组件 ＋ 主权本地一体机',
+            detail: '嵌入 @opendeaf/web-widget 或部署物理隔离 GPU 集群，内置 SSO/RBAC、PDPO（第 486 章）审计日志与商业 SLA。',
+          },
+          {
+            title: '聋人认证工作室与加密 /verify 二维码核验',
+            detail: '付费聋人语言专家签核、防篡改加密证书、透明港币结算账本，以及第 1 章 §10B 安全门控。',
+          },
+          {
+            title: '广播 1080p/4K MP4、SCAIL-2 与双向真人 VRS 柜台终端',
+            detail: 'Ofcom §5.18 画中画导出、拟真 SCAIL-2 真人渲染，以及医院／柜台触控终端一键转接真人传译员。',
+          },
+        ],
+        ctaPrimary: '查看定价与试点方案 →',
+        ctaSecondary: '联系 support@opendeaf.ai',
+      },
+      showcase: {
+        hudLeft: 'OPENDEAF 平台实机演示 · 20 秒精华',
+        hudRight: 'EE · B2G  |  EE · B2B  |  CE · B2C',
+        videoAria: 'OpenDeaf 开放核心平台实机演示视频，展示企业版 B2G、企业版 B2B 与社区版 B2C 真实运行效果',
+        tracks: [
+          { tag: 'EE · B2G', label: '一行代码认证网页组件、第 1 章 §10B 门控与 /verify 二维码' },
+          { tag: 'EE · B2B', label: '聋人认证工作室、广播 MP4 与柜台 VRS 终端' },
+          { tag: 'CE · B2C', label: '离线 0.6B 移动应用与个人 Chrome 扩展插件' },
+        ],
+        note: '仅供工作流程演示预览——非香港特区政府官方背书；human_or_deaf_validation: false。',
+      },
+      whyTitle: '既然 35B-A3B 权重已开源，为什么机构仍选择付费采购企业版（EE）？',
+      whyLead: '可检验的开源权重与可复现自动化基准测试能建立技术透明度，但医院、银行与政府机构还需要合规保障、逐件聋人审核签核流程、广播制作管线与合同级 SLA。',
+      whyItems: [
+        {
+          index: '01',
+          tag: '主权基础设施',
+          title: '托管云端／主权本地一体机',
+          body: '物理隔离 Docker/GPU 设备运行 35B-A3B ＋ 4,235 片段 HKSL 混合引擎，提供 SSO/RBAC、香港个人资料（私隐）条例（第 486 章）审计日志、商业 SLA 与授权。',
+        },
+        {
+          index: '02',
+          tag: '市民零安装',
+          title: '一行代码认证网页组件（@opendeaf/web-widget）',
+          body: '公共门户、医院与银行网站嵌入单行 <script> 标签即可启用，市民无需安装应用，采用按 WCAG 2.2 AA/AAA 对比度目标设计的高对比主题（尚待第三方正式审计），并具备 CSP/CORS 隔离与域名登记。',
+        },
+        {
+          index: '03',
+          tag: '人工认证与审计',
+          title: '聋人认证工作室与二维码核验（/verify）',
+          body: '由付费聋人语言专家审核，签发防篡改加密证书与透明港币酬劳账本，落实第 1 章 §10B 双语等效与失败即阻断安全门控。',
+        },
+        {
+          index: '04',
+          tag: '媒体与电视制作',
+          title: '广播 1080p/4K MP4 与 SCAIL-2 真人渲染',
+          body: '符合 Ofcom §5.18 画中画比例、零字幕遮挡、烧录 /verify 二维码标识，并支持电视公益宣传专用的 SCAIL-2 拟真真人手语异步渲染管线。',
+        },
+        {
+          index: '05',
+          tag: '一线服务柜台',
+          title: '双向医院／柜台终端与实时真人 VRS',
+          body: '医院、银行与交通枢纽触控柜台终端，遇到高风险医疗、金融或法律沟通时，一键携带对话记录转接至付费真人香港手语传译员。',
+        },
+      ],
+      whyCtaCard: {
+        index: '06',
+        tag: '机构采购与试点',
+        title: '从 8–12 周固定费用机构试点起步。',
+        body: '围绕单个真实业务流程验证网页组件或广播认证，包含聋人审核校准与完整 PDPO／WCAG／第 1 章 §10B 就绪报告。',
+        ctaPrimary: '查看定价与试点方案 →',
+        ctaSecondary: '邮件 support@opendeaf.ai ↗',
+      },
     },
     phrases: [
       {
@@ -972,7 +1343,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     ],
     capabilities: {
-      index: '01 / 演示与核心架构',
+      index: '02 / 演示与核心架构',
       heading: '两种使用方式。',
       lead: '共享语义模型可处理 60 多种输入语言。每种手语都有自己的语法和词汇。从香港手语出发，同一套 3D 动作引擎可逐步扩展到 ASL、CSL、BSL、JSL、LSF、Auslan 等手语。',
       splitOffline: {
@@ -1124,7 +1495,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     ],
     weights: {
-      index: '02 / 开源权重阵容',
+      index: '03 / 开源权重阵容',
       heading: '七款模型，开放权重。',
       lead: '涵盖语义规划器、v1 HKSL 动作套件，以及全新 75.7 万片段六语 SignFamily-MoE-DiT 基础动作模型。代码采用 Apache-2.0，动作权重为非商业研究预览版。',
       evalLinkLabel: '完整基准与盲测 →',
@@ -1225,7 +1596,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       },
     },
     mission: {
-      index: '03 / 核心使命',
+      index: '04 / 核心使命',
       statement: '让每一种手语都能在 AI 时代保留自己的语法和表达方式。',
       body: 'OpenDeaf 建立在开源人工智能、3D 图形学与手语语言学社区的积累之上。我们开放模型权重，让各地聋人社区能够检视、批评并调整模型。手语是否自然、意思是否清楚，由手语使用者判断。',
       pillars: [
@@ -1252,23 +1623,29 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaEnterprise: '机构合作与贡献',
     },
     enquiries: {
-      kicker: '机构、聋人组织与研究合作咨询',
-      title: '与您的机构共同推进离线 3D 手语试点。',
-      body: '欢迎医院、银行、博物馆、公共部门、聋人公益组织及高校科研团队直接联系创始人，预约离线 3D 手语原型演示、聋人社区盲测或机构内网部署合作。',
-      emailCta: '邮件 vincent@opendeaf.ai',
+      kicker: '企业版（EE）· 商业试点与机构采购',
+      title: '与您的机构启动 8–12 周付费试点。',
+      body: '欢迎政府部门、医院、银行、广播电视机构、高校及交通运营方直接联系团队，预约固定费用试点、香港个人资料（私隐）条例（第 486 章）架构评审或年度私有本地主权授权。',
+      pilotCta: '规划付费试点 →',
+      emailCta: '邮件 support@opendeaf.ai',
       whatsappCta: 'WhatsApp +852 5617 1671',
-      briefCta: '填写试点合作简报 ↗',
-      emailSubject: 'OpenDeaf 机构试点与合作咨询',
-      whatsappText: '您好 Vincent，我们希望了解 OpenDeaf 离线 3D 手语试点及合作机会。',
+      pricingCta: '查看企业版授权与定价方案 →',
+      emailSubject: 'OpenDeaf 企业版（EE）机构试点与采购咨询',
+      whatsappText: '您好 OpenDeaf 团队，我们希望咨询企业版（EE）机构试点或年度授权方案。',
     },
     footer: {
-      tagline: 'OPENDEAF · 3D 手语研究',
-      colPlatform: '平台导航',
-      colWeights: '开源模型',
+      tagline: 'OPENDEAF · 开放核心 3D 手语平台',
+      colPlatform: '版本与机构采购',
+      colWeights: '开源权重',
       colEcosystem: '开源生态',
-      directEnquiries: '直接联系',
+      directEnquiries: '企业采购与支持邮箱',
+      linkPricing: '企业版定价与方案',
+      linkPilot: '规划付费试点',
+      linkEnterprise: '企业版（EE）总览',
+      linkCharter: '数据伦理宪章',
+      linkEval: '聋人盲测',
       legal:
-        'OpenDeaf · 代码与校验器采用 Apache-2.0 协议 · 上游训练数据集保留逐项来源协议声明。当前为辅助研究预览版——"human_or_deaf_validation": false。',
+        'OpenDeaf · 开放核心：Apache-2.0 源码与个人社区版（CE）永久免费 · 闭源付费企业版（EE）商业授权 · 上游训练数据集保留逐项来源协议声明。当前为辅助研究预览版——"human_or_deaf_validation": false。',
     },
   },
 };

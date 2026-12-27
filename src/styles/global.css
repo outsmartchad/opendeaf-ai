@@ -254,6 +254,32 @@ main {
   color: #ffffff;
 }
 
+.header-buy-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.header-buy-cta:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -858,17 +884,22 @@ h1 {
     display: block;
   }
   .header-inner {
-    gap: 6px;
+    gap: 8px;
     padding-block: 10px;
+  }
+  .header-buy-cta {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.68rem;
   }
   .nav-links {
     order: 3;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 4px 12px;
   }
   .nav-links a {
-    padding: 5px 0;
-    font-size: 13px;
+    padding: 4px 0;
+    font-size: 12.5px;
   }
   .chapter {
     padding: 30px 0;

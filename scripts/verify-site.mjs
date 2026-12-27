@@ -23,6 +23,7 @@ const EXPECTED_MEDIA = [
   '/videos/opendeaf/pudding.jpg',
   '/videos/opendeaf/lunch.mp4',
   '/videos/opendeaf/lunch.jpg',
+  '/videos/opendeaf/opendeaf_showcase_reel.mp4',
   '/favicon.svg',
 ];
 
@@ -88,9 +89,29 @@ for (const [route, html] of pageHtml.entries()) {
     errors.push(`Unbalanced <svg> tags on ${route}: open=${openSvg}, close=${closeSvg}`);
   }
 
-  // Check honest validation flag presence
-  if (!html.includes('human_or_deaf_validation') || !html.includes('false')) {
-    errors.push(`Missing honest human_or_deaf_validation: false disclosure on ${route}`);
+  // Check exact visible human_or_deaf_validation: false disclosure (outside <script>/<style> and hidden elements)
+  const visibleHtml = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<([a-z][a-z0-9-]*)\b[^>]*\bhidden(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+  const visibleText = visibleHtml
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ');
+  if (!/(?:"human_or_deaf_validation"|human_or_deaf_validation)\s*:\s*false/.test(visibleText)) {
+    errors.push(`Missing exact visible human_or_deaf_validation: false disclosure on ${route}`);
+  }
+
+  // Reject unhedged accuracy, certification, or WCAG 2.2 AAA claims across all pages
+  const FORBIDDEN_CLAIMS = [
+    { pattern: /Open weights prove accuracy/i, label: 'unhedged "Open weights prove accuracy" claim' },
+    { pattern: /WCAG 2\.2 AAA/i, label: 'unhedged categorical "WCAG 2.2 AAA" claim' },
+    { pattern: /Deaf-certified commercial platform/i, label: 'unhedged "Deaf-certified commercial platform" claim' },
+  ];
+  for (const { pattern, label } of FORBIDDEN_CLAIMS) {
+    if (pattern.test(visibleText)) {
+      errors.push(`Forbidden ${label} found on ${route}`);
+    }
   }
 
   // Extract href, src, poster attributes (ignoring inside <script>)
@@ -155,6 +176,39 @@ for (const [route, html] of pageHtml.entries()) {
 }
 checks.push(`Verified ${totalInternalLinks} internal links, anchors, and asset references across ${pageHtml.size} pages`);
 
+// 3b. Verify Enterprise commercial hub, gated direct API, & support contact desk presence
+const enterpriseHtml = pageHtml.get('/enterprise/') || '';
+const requiredEnterpriseTokens = [
+  ['id="pricing"', '#pricing licensing section'],
+  ['id="pilot-builder"', '#pilot-builder intake section'],
+  ['support@opendeaf.ai', 'support@opendeaf.ai contact desk'],
+  ['+852 5617 1671', '+852 5617 1671 WhatsApp desk'],
+  ['data-direct-api="disabled"', 'data-direct-api="disabled" DNS gate'],
+  ['not an official HKSAR endorsement', 'showcase non-endorsement disclaimer'],
+];
+for (const [token, desc] of requiredEnterpriseTokens) {
+  if (!enterpriseHtml.includes(token)) {
+    errors.push(`Missing ${desc} (${token}) on /enterprise/`);
+  }
+}
+const submitBtnMatch = enterpriseHtml.match(/<button\b[^>]*\bid="submit-lead"[^>]*>/i);
+if (!submitBtnMatch || !/\bdisabled\b/i.test(submitBtnMatch[0])) {
+  errors.push('Direct submit button #submit-lead must carry disabled attribute while data-direct-api="disabled" on /enterprise/');
+}
+checks.push(
+  'Verified /enterprise/ has #pricing, #pilot-builder, support@opendeaf.ai, +852 5617 1671, data-direct-api="disabled", and no unhedged accuracy/WCAG claims',
+);
+for (const homeRoute of ['/', '/zh-tw/', '/zh-cn/']) {
+  const h = pageHtml.get(homeRoute) || '';
+  if (!h.includes('id="editions"')) {
+    errors.push(`Missing id="editions" open-core section on ${homeRoute}`);
+  }
+  if (!h.includes('support@opendeaf.ai')) {
+    errors.push(`Missing support@opendeaf.ai contact desk on ${homeRoute}`);
+  }
+}
+checks.push('Verified #editions open-core contrast & support@opendeaf.ai across /, /zh-tw/, /zh-cn/');
+
 // 4. Verify /eval/ base64-masked clip references resolve to real built media files
 const evalHtml = pageHtml.get('/eval/') || '';
 const evalJsonMatch = evalHtml.match(/<script id="eval-clips-data" type="application\/json">([\s\S]*?)<\/script>/);
@@ -203,10 +257,12 @@ for (const twRoute of ['/zh-tw/', '/eval/']) {
   if (hits.length > 0) {
     const unique = [...new Set(hits.map((h) => h[0]))].join(', ');
     errors.push(`Cantonese colloquialisms detected in ${twRoute} prose: ${unique}`);
-  } else if (techHits.length > 0) {
+  }
+  if (techHits.length > 0) {
     const unique = [...new Set(techHits.map((h) => h[0]))].join(', ');
     errors.push(`Non-Taiwan Traditional Chinese tech terms detected in ${twRoute} prose: ${unique}`);
-  } else {
+  }
+  if (hits.length === 0 && techHits.length === 0) {
     checks.push(`Zero Cantonese colloquialisms & 100% standard Taiwan zh-TW terms in ${twRoute} prose`);
   }
 }
