@@ -2,219 +2,214 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { OPENDEAF_CONTACT } from '@/data/contact';
 
-const eeProducts = [
+const sectors = ['Government', 'Healthcare', 'Banking', 'Retail', 'Broadcast'];
+
+const solutions = [
   {
-    index: '01',
-    tag: 'SOVEREIGN INFRASTRUCTURE',
-    name: 'Managed Cloud & Sovereign On-Premise Appliance',
+    id: 'websites',
+    label: 'Websites & Portals',
+    kicker: 'ZERO-INSTALL ACCESS',
+    headline: 'Add sign language to any public portal in one afternoon.',
     summary:
-      'Air-gapped Docker/GPU appliance running OpenDeaf 35B-A3B + 4,235-clip HKSL Hybrid inside your own data center or dedicated VPC.',
-    specs: [
-      'Zero external cloud calls (ZDR) & network egress lock',
-      'SSO/RBAC & Hong Kong PDPO (Cap. 486) audit trail logs',
-      'Commercial license, SLA & dedicated engineering support',
+      'Citizens, patients, and customers view clear 3D signing directly on your pages without downloading an app or browser extension.',
+    bullets: [
+      'Works cleanly inside existing government, banking, and retail sites with strict visual isolation.',
+      'High-contrast controls, adjustable speed, and clear mobile layouts designed for readability.',
+      'Displays a scannable verification badge on every Deaf-reviewed page and notice.',
     ],
+    tierValue: 'Business Website',
+    previewTag: 'Web Portal Experience',
+    previewMeta: '16:9 Preview · Overview',
+    previewNote: 'Embedded signer sits alongside plain-language notices, forms, and booking flows.',
+    previewSrc: '/videos/opendeaf/opendeaf_showcase_reel.mp4',
+    previewPoster: '',
+    previewStart: 0,
   },
   {
-    index: '02',
-    tag: 'ZERO CITIZEN INSTALL',
-    name: '1-Line Certified Web Widget (@opendeaf/web-widget)',
+    id: 'broadcast',
+    label: 'Broadcast & Video',
+    kicker: 'TV & PUBLIC CAMPAIGNS',
+    headline: 'Broadcast-ready signed videos without studio bottlenecks.',
     summary:
-      'Single <script> embed for government portals, hospital booking sites, and banks — citizens sign instantly without installing apps or extensions.',
-    specs: [
-      'High-contrast theme designed for WCAG 2.2 AA/AAA contrast targets (pending formal third-party audit), plus speed controls',
-      'Strict Shadow DOM, CSP/CORS isolation & verified domain registry',
-      'Signed PDF brief drawer + per-publication Deaf sign-off badge',
+      'Produce crisp signed versions of public announcements, news clips, and customer explainers with synchronized timing and human sign-off.',
+    bullets: [
+      'Clean 1080p and 4K exports with generous signer framing that never covers subtitles.',
+      'Optional realistic signer rendering for flagship campaigns and national announcements.',
+      'Burned-in verification QR seal links viewers straight to the Deaf review record.',
     ],
+    tierValue: 'Broadcast & Studio',
+    previewTag: 'Broadcast Mastering',
+    previewMeta: '16:9 Preview · Broadcast PiP',
+    previewNote: 'Consistent framing, subtitle clearance, and export readiness for TV, transit, and social video.',
+    previewSrc: '/videos/opendeaf/v3_pro_kongish_pip_condensed.mp4',
+    previewPoster: '/videos/opendeaf/v3_pro_kongish_pip_condensed_preview.png',
+    previewStart: 0,
   },
   {
-    index: '03',
-    tag: 'HUMAN CERTIFICATION & LEDGER',
-    name: 'Deaf Certification Studio & QR Verification (/verify)',
+    id: 'certification',
+    label: 'Deaf Certification',
+    kicker: 'HUMAN ACCOUNTABILITY',
+    headline: 'Every high-impact message reviewed and signed off by Deaf linguists.',
     summary:
-      'Commercial review console where paid native Deaf HKSL linguists audit, sign off, and cryptographically seal institutional translations.',
-    specs: [
-      'Tamper-proof cryptographic certificates verifiable at /verify',
-      'Transparent HKD payout ledger ensuring fair Deaf linguist pay',
-      'Cap. 1 §10B bilingual equivalence & fail-closed safety gate',
+      'Move beyond unverified drafts with a dedicated review workspace where paid native Deaf reviewers approve phrasing before publication.',
+    bullets: [
+      'Clear side-by-side editing so Deaf linguists refine nuance, pacing, and cultural accuracy.',
+      'Tamper-proof publication receipts record reviewer sign-off and revision history.',
+      'Transparent reviewer payouts ensure fair compensation for the Deaf community.',
     ],
+    tierValue: 'Deaf Certification & Review',
+    previewTag: 'Review & Sign-Off Desk',
+    previewMeta: '16:9 Preview · Side-by-Side',
+    previewNote: 'Human approval checkpoints stop uncertain passages from publishing automatically.',
+    previewSrc: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive.mp4',
+    previewPoster: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive_preview.png',
+    previewStart: 0,
   },
   {
-    index: '04',
-    tag: 'TV & PUBLIC CAMPAIGNS',
-    name: 'Broadcast 1080p/4K MP4 & SCAIL-2 Real-Human Rendering',
+    id: 'kiosks',
+    label: 'Hospital & Branch Kiosks',
+    kicker: 'FRONTLINE COUNTERS',
+    headline: 'Welcome Deaf visitors at reception with live interpreter handoff.',
     summary:
-      'Turnkey video mastering pipeline producing compliant broadcast sign overlays and photoreal async real-human signer exports for PSAs.',
-    specs: [
-      'Ofcom §5.18 PiP sizing (≥1/6 frame area) & zero subtitle overlap',
-      'Burned-in /verify QR badge & <1 frame drift across 60-minute tracks',
-      'Photoreal async SCAIL-2 real-human signer pipeline for flagship TV',
+      'Help clinics, bank branches, and service halls handle routine check-ins and directions immediately—and escalate sensitive topics to humans.',
+    bullets: [
+      'Touch-friendly counter displays guide triage, queue numbers, and basic wayfinding.',
+      'One-tap escalation connects visitors to a live qualified human interpreter with context.',
+      'Automatic pause holds diagnosis, consent, legal, and financial decisions for human care.',
     ],
+    tierValue: 'Hospital & Branch Kiosks',
+    previewTag: 'Frontline Counter Mode',
+    previewMeta: '16:9 Preview · Counter Chapter',
+    previewNote: 'Routine guidance stays fast; complex or sensitive moments route directly to people.',
+    previewSrc: '/videos/opendeaf/opendeaf_showcase_reel.mp4',
+    previewPoster: '',
+    previewStart: 9,
   },
   {
-    index: '05',
-    tag: 'FRONTLINE COUNTERS',
-    name: 'Two-Way Hospital / Counter Kiosk & Live Human VRS',
+    id: 'sovereign',
+    label: 'Sovereign Deployment',
+    kicker: 'PRIVATE & REGULATED',
+    headline: 'Keep citizen, patient, and customer records inside your own walls.',
     summary:
-      'Touchscreen reception kiosk for hospital registration, banking counters, and transit hubs with instant escalation to live human interpreters.',
-    specs: [
-      'Real-time 3D signing for routine triage, intake, and directions',
-      '1-tap transcript handoff to paid live human HKSL VRS interpreters',
-      'Fail-closed hold on medical diagnosis, consent, or legal passages',
+      'Run OpenDeaf in a dedicated private cloud or fully disconnected on-premise environment tailored to Hong Kong privacy law (PDPO, Cap. 486).',
+    bullets: [
+      'Zero external cloud calls and zero data retention options for sensitive public agencies.',
+      'Enterprise sign-in, role-based permissions, and complete compliance audit trails.',
+      'Contractual uptime commitments, dedicated onboarding, and ongoing security support.',
     ],
+    tierValue: 'Government & Sovereign',
+    previewTag: 'Private Infrastructure',
+    previewMeta: '16:9 Preview · Regulated Flow',
+    previewNote: 'Designed for ministries, hospital clusters, and financial institutions with strict residency rules.',
+    previewSrc: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive.mp4',
+    previewPoster: '/videos/opendeaf/v3_pro_kongish_side_by_side_adaptive_preview.png',
+    previewStart: 10,
   },
 ];
 
 const pricingTiers = [
   {
-    id: 'ce',
-    badge: 'COMMUNITY EDITION · B2C',
-    name: 'Community Edition (CE)',
-    price: '$0 Forever',
-    cadence: 'Individuals · Deaf community · Open researchers',
-    summary:
-      'Free personal tools and inspectable open weights (0.6B/0.8B, 4B, 35B-A3B-Pro) that keep private conversations on your own device.',
+    id: 'community',
+    eyebrow: 'INDIVIDUALS & RESEARCH',
+    name: 'Community',
+    price: 'Free Forever',
+    audience: 'Deaf individuals, families, educators, and open researchers',
     features: [
-      'iOS & Android offline app (0.6B Edge, 100% private default)',
-      'Optional default-OFF de-identified text/gloss improvement',
-      'Personal Chrome Extension (CE · AI Draft, clearly labeled)',
-      'Apache-2.0 source code & open-weights research preview',
+      'Offline mobile signing experience on personal devices',
+      'Free personal browser companion clearly labeled as drafts',
+      'Strict opt-in-only improvement controls, off by default',
+      'Inspectable open-source foundations and public research previews',
     ],
-    ctaLabel: 'Explore Open Weights →',
-    ctaHref: '/#models',
-    tierValue: '',
+    cta: 'Explore Free Apps & Models →',
+    href: '/#demos',
+    secondaryLabel: 'Open weights & docs →',
+    secondaryHref: '/api/',
+    tierValue: 'Community (Free Forever)',
     featured: false,
   },
   {
-    id: 'pilot',
-    badge: 'RECOMMENDED ENTRY · B2G / B2B',
-    name: 'EE Institutional Pilot',
-    price: '8–12 Weeks',
-    cadence: 'Scoped Fixed Fee · Custom Quote',
-    summary:
-      'Structured low-risk evaluation for one government portal, hospital workflow, banking notice pipeline, or broadcast campaign.',
+    id: 'business',
+    eyebrow: 'RECOMMENDED PILOT',
+    name: 'Business Website',
+    price: 'Custom Quote',
+    audience: 'Retailers, clinics, universities, and service portals',
     features: [
-      '1-Line Certified Web Widget OR Broadcast Certification Studio',
-      'Paid Deaf linguist reviewer calibration & blind evaluation',
-      'PDPO (Cap. 486), WCAG 2.2 AA/AAA contrast target & Cap. 1 §10B readiness report (pre-audit)',
-      'Direct executive architecture review & clear stop/go criteria',
+      'One-line website embed with zero visitor downloads',
+      'Guided 8–12 week pilot on one live portal or flow',
+      'Paid Deaf linguist review for launch pages and notices',
+      'High-contrast design targets (pending third-party audit)',
+      'Clear success metrics and executive go/no-go review',
     ],
-    ctaLabel: 'Request Pilot Quote ↓',
-    ctaHref: '#pilot-builder',
-    tierValue: 'EE Institutional Pilot (8–12 Weeks)',
+    cta: 'Request a Pilot →',
+    tierValue: 'Business Website',
     featured: true,
   },
   {
-    id: 'annual',
-    badge: 'PRODUCTION PLATFORM · B2G / B2B',
-    name: 'EE Annual Institutional License',
-    price: 'Annual Contract',
-    cadence: 'Managed Cloud or Sovereign On-Premise · Custom Quote',
-    summary:
-      'Full commercial deployment across portals, clinics, branches, and public agencies under contractual SLA and security compliance.',
+    id: 'broadcast',
+    eyebrow: 'MEDIA & CAMPAIGNS',
+    name: 'Broadcast & Studio',
+    price: 'Per-Program',
+    audience: 'TV networks, transit operators, ministries, and ad studios',
     features: [
-      'Unlimited verified portal signing via @opendeaf/web-widget',
-      'Deaf Certification Studio seats & cryptographic /verify registry',
-      'Two-Way Kiosk + live human HKSL VRS interpreter escalation',
-      'Air-gapped GPU appliance, SSO/RBAC, SLA & indemnification',
+      'Broadcast-ready 1080p and 4K signed video masters',
+      'Optional realistic signer rendering for flagship spots',
+      'Paid Deaf linguist approval on every final cut',
+      'Scannable QR verification seal for public transparency',
+      'Flexible minute packs for recurring announcements',
     ],
-    ctaLabel: 'Request Annual License ↓',
-    ctaHref: '#pilot-builder',
-    tierValue: 'EE Annual Institutional License (Cloud / On-Premise)',
+    cta: 'Quote Broadcast Pack →',
+    tierValue: 'Broadcast & Studio',
     featured: false,
   },
   {
-    id: 'credits',
-    badge: 'BROADCAST & MEDIA · B2G / B2B',
-    name: 'Broadcast & Deaf Certification Credits',
-    price: 'Per-Minute / Pack',
-    cadence: 'Turnkey Media Mastering · Custom Quote',
-    summary:
-      'On-demand certified video mastering for TV stations, ministries, transit announcements, and corporate campaigns.',
+    id: 'sovereign',
+    eyebrow: 'ENTERPRISE & PUBLIC SECTOR',
+    name: 'Government & Sovereign',
+    price: 'Annual License',
+    audience: 'Ministries, hospital clusters, banks, and regulated teams',
     features: [
-      'Turnkey 1080p/4K Ofcom §5.18 3D sign PiP or Side-by-Side MP4',
-      'Optional photoreal SCAIL-2 Real-Human signer rendering',
-      'Paid Deaf linguist sign-off & transparent HKD payout receipt',
-      'Burned-in tamper-proof /verify QR certificate on every master',
+      'Dedicated private cloud or air-gapped on-premise hosting',
+      'Hong Kong PDPO (Cap. 486) review and zero data retention',
+      'Deaf Certification Studio seats and tamper-proof receipts',
+      'Hospital and branch kiosks with live interpreter handoff',
+      'Enterprise sign-in, audit logs, SLA, and dedicated support',
     ],
-    ctaLabel: 'Quote Certification Pack ↓',
-    ctaHref: '#pilot-builder',
-    tierValue: 'Broadcast & Deaf Certification Credits',
+    cta: 'Contact Procurement →',
+    tierValue: 'Government & Sovereign',
     featured: false,
   },
 ];
 
-const procurementSteps = [
+const pilotSteps = [
   {
-    step: '01',
-    title: 'Scoping Call',
-    detail:
-      'Align on target portals, PDF/video volumes, sign languages (HKSL, ASL, BSL, CSL, TSL, IS), and measurable acceptance criteria.',
+    num: '1',
+    title: 'Scope',
+    detail: 'Align on target channels, sign languages, privacy rules, and clear acceptance criteria.',
   },
   {
-    step: '02',
-    title: 'Security & Data Rights Review',
-    detail:
-      'Complete Hong Kong PDPO (Cap. 486) architecture sign-off, Zero Data Retention / air-gap topology, and commercial licensing clearance.',
+    num: '2',
+    title: 'Guided Pilot',
+    detail: 'Launch cleanly in one portal, video series, or counter with zero disruption to live teams.',
   },
   {
-    step: '03',
-    title: '8–12 Week Scoped Pilot',
-    detail:
-      'Deploy @opendeaf/web-widget or Certification Studio in one controlled channel with paid Deaf linguist calibration and safety gating.',
+    num: '3',
+    title: 'Deaf Review',
+    detail: 'Calibrate quality with paid native Deaf reviewers and verify escalation paths on edge cases.',
   },
   {
-    step: '04',
-    title: 'Annual License & Rollout',
-    detail:
-      'Transition smoothly to Managed Cloud or Sovereign On-Premise GPU appliance with SSO/RBAC, SLA, and ongoing Deaf certification credits.',
+    num: '4',
+    title: 'Production',
+    detail: 'Move to annual licensing with private hosting, staff training, SLAs, and ongoing sign-off.',
   },
 ];
 
-const scenarios = [
-  [
-    'Healthcare & clinics',
-    'Draft HKSL appointment reminders, triage instructions, and clinic directions. Two-way counter kiosks escalate diagnosis, treatment, and consent to qualified human HKSL interpreters.',
-  ],
-  [
-    'Public agencies & official PDFs',
-    'Turn public health notices, LegCo briefings, and civic portals into certified signed briefs with Cap. 1 §10B bilingual equivalence and deterministic date/amount/polarity verification.',
-  ],
-  [
-    'Banks, transit & broadcast',
-    'Master Ofcom §5.18 station alerts, banking disclosures, and TV PSAs in 1080p/4K MP4 or SCAIL-2 Real-Human rendering with burned-in /verify QR certificates.',
-  ],
-  [
-    'Universities & Deaf NGOs',
-    'Co-design signed curriculum and caption-hidden blind evaluations with paid Deaf reviewers, transparent HKD payout receipts, and full audit trails.',
-  ],
-];
-
-const controls = [
-  [
-    'Hong Kong PDPO (Cap. 486) & Zero Data Retention',
-    'In sovereign on-premise mode, disable all outbound traffic so documents and patient records never leave your building. In managed cloud mode, automated PII redaction aligned with Hong Kong PDPO (Cap. 486) masks detected HKIDs, phone numbers, bank accounts, and emails prior to processing.',
-  ],
-  [
-    'Fail-closed 6-point & V7 verification',
-    'Deterministic checks verify quantities, dates, dosages, exceptions, and negation against source text. Any high-stakes passage that fails verification is blocked and escalated to a paid qualified HKSL interpreter.',
-  ],
-  [
-    'Cryptographic audit trail & /verify receipts',
-    'Every certified publication stores the source hash, structured sign plan, deterministic check status, and Deaf linguist approval receipt under your retention policy.',
-  ],
-  [
-    'Open-core auditability & commercial rights',
-    'Audit the Apache-2.0 source code and verifier tests before procurement. Closed-source Enterprise Edition (EE) commercial licensing separates production compliance, certification studio, and rendering pipelines from non-commercial research preview weights.',
-  ],
-];
-
-const steps = [
-  ['Source document', 'Portal, PDF, or video'],
-  ['Document parser', 'Span-level extraction'],
-  ['OpenDeaf 35B-A3B-Pro', 'HKSL Hybrid planner'],
-  ['Fail-closed verifier', 'Escalate if uncertain'],
-  ['Certified output', 'Deaf studio + /verify QR'],
+const tierOptions = [
+  'Community (Free Forever)',
+  'Business Website',
+  'Broadcast & Studio',
+  'Government & Sovereign',
+  'Hospital & Branch Kiosks',
+  'Deaf Certification & Review',
 ];
 
 const signLanguages = [
@@ -225,432 +220,301 @@ const signLanguages = [
   { code: 'tsl', label: 'TSL (Taiwan)', checked: false },
   { code: 'is', label: 'IS (International)', checked: false },
 ];
-
-const tierOptions = [
-  'EE Institutional Pilot (8–12 Weeks)',
-  'EE Annual Institutional License (Cloud / On-Premise)',
-  'Broadcast & Deaf Certification Credits',
-  '1-Line Certified Web Widget (@opendeaf/web-widget)',
-  'Two-Way Hospital / Counter Kiosk + Live Human VRS',
-  'Deaf Community Co-Design / Blind Evaluation',
-];
 ---
 
 <BaseLayout
-  title="Enterprise Edition (EE) & Pricing | OpenDeaf"
-  description="Closed-source Enterprise Edition (EE) sign language compliance, Deaf certification studio, 1-line web widget, broadcast 4K/SCAIL-2 rendering, and sovereign on-premise licensing."
+  title="Enterprise & Public Sector | OpenDeaf"
+  description="Trusted sign language solutions for government portals, hospitals, banks, retailers, and broadcast teams—with paid Deaf review, privacy controls, and flexible pilots."
   currentPath="/enterprise/"
 >
-  <div class="container">
-    <!-- HERO -->
-    <header class="hero ee-hero">
-      <p class="kicker">Enterprise Edition (EE) · Closed-Source B2G &amp; B2B Platform</p>
-      <h1>Enterprise Edition (EE) — Closed-Source Sign Language Compliance &amp; Certification Platform</h1>
-      <p class="ee-hero-lead">
-        OpenDeaf’s inspectable open weights (<code>0.6B/0.8B</code>, <code>4B</code>, <code>35B-A3B-Pro</code>)
-        with reproducible automated benchmarks and free Community Edition build public trust. Enterprise Edition
-        delivers the closed-source Deaf-review &amp; certification workflow platform (per-publication sign-off)
-        governments, hospitals, banks, and broadcasters actually procure: sovereign appliances, 1-line web signing,
-        paid Deaf linguist sign-off with <code>/verify</code> QR certificates, broadcast 4K/SCAIL-2 rendering, and
-        live human VRS kiosks.
+  <div class="container ent-page">
+    <!-- 1. EXECUTIVE HERO -->
+    <header class="ent-hero">
+      <p class="eyebrow">OpenDeaf for Institutions</p>
+      <h1>Sign language built for public trust.</h1>
+      <p class="ent-lead">
+        Serve Deaf citizens, patients, and customers across websites, broadcasts, and frontline
+        counters—backed by paid Deaf linguist review and privacy-first deployment options.
       </p>
-      <div class="btn-row ee-hero-actions">
-        <a class="btn btn-primary" href="#pricing">View Licensing Tiers ↓</a>
-        <a class="btn btn-secondary" href="#pilot-builder">Request Pilot Quote ↓</a>
-        <a class="btn btn-secondary" href={OPENDEAF_CONTACT.mailto('OpenDeaf Enterprise Edition (EE) Licensing & Pilot Enquiry')}>
-          Email {OPENDEAF_CONTACT.email}
-        </a>
-        <a
-          class="btn btn-secondary"
-          href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss an Enterprise Edition (EE) pilot or institutional license.')}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp {OPENDEAF_CONTACT.whatsappDisplay} ↗
-        </a>
+      <div class="btn-row ent-hero-actions">
+        <a class="btn btn-primary" href="#pilot-builder">Request a Pilot →</a>
+        <a class="btn btn-secondary" href="#pricing">See Plans</a>
       </div>
-      <div class="ee-hero-meta">
-        <a href="/charter/#provenance">Review data rights &amp; license firewall ↗</a>
-        <span>·</span>
-        <a href="/#editions">Compare CE vs EE ↗</a>
+      <div class="ent-sector-strip" aria-label="Industries served">
+        <span class="ent-strip-label">Built for</span>
+        {sectors.map((s) => (
+          <span class="ent-sector-pill">{s}</span>
+        ))}
       </div>
+      <p class="ent-tech-note">
+        Technical team? Explore <a href="/api/">developer documentation</a> or inspect open-source code on{' '}
+        <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.
+      </p>
     </header>
 
-    <!-- HONEST STATUS DISCLOSURE -->
-    <div class="honest-banner ee-honest" role="status">
-      <div>
-        <strong>Transparent status:</strong> Public open-weights previews carry
-        <code>"human_or_deaf_validation": false</code>. Production institutional publications in
-        Enterprise Edition require Deaf Certification Studio review and qualified human interpreter
-        escalation for medical, financial, and legal stakes.
-      </div>
-      <a href="/eval/">Inspect Blind Eval →</a>
-    </div>
-
-    <!-- 5 CLOSED-SOURCE PAID EE PRODUCTS + EMBEDDED SHOWCASE REEL -->
-    <section class="chapter" id="products">
-      <p class="kicker">Closed-Source Commercial Stack</p>
-      <h2>Five Enterprise Edition (EE) Products</h2>
-      <p>
-        Built on top of OpenDeaf’s inspectable open-weight models so your security, accessibility, and
-        procurement teams get turnkey deployment without maintaining raw ML infrastructure.
-      </p>
-
-      <div class="ee-showcase-card">
-        <div class="ee-showcase-bar">
-          <span class="mono">OPENDEAF PLATFORM REEL · 1280×720 · 20S</span>
-          <div class="ee-showcase-pills">
-            <span class="pill pill-teal">EE · B2G</span>
-            <span class="pill pill-teal">EE · B2B</span>
-            <span class="pill">CE · B2C</span>
-          </div>
-        </div>
-        <div class="ee-showcase-video-wrap">
-          <video
-            id="ee-showcase-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            preload="metadata"
-            width="1280"
-            height="720"
-            src="/videos/opendeaf/opendeaf_showcase_reel.mp4"
-            aria-label="OpenDeaf Enterprise Edition and Community Edition working software showcase"
-          ></video>
-        </div>
-        <div class="ee-showcase-disclaimer" role="status">
-          <span class="ee-showcase-dot" aria-hidden="true"></span>
-          <span>
-            Sample workflow preview only — not an official HKSAR endorsement;
-            <code>human_or_deaf_validation: false</code>.
-          </span>
-        </div>
-        <div class="ee-showcase-caption">
-          <span><strong>EE · B2G:</strong> 1-Line Certified Web Widget &amp; /verify QR</span>
-          <span><strong>EE · B2B:</strong> Deaf Certification Studio, Broadcast MP4 &amp; Counter Kiosk</span>
-          <span><strong>CE · B2C:</strong> Free Offline 0.6B Mobile App &amp; Chrome Extension</span>
-        </div>
+    <!-- 2. INTERACTIVE 5-TAB SOLUTIONS SHOWCASE -->
+    <section class="ent-section" id="solutions" aria-labelledby="solutions-heading">
+      <div class="ent-section-head">
+        <p class="eyebrow">Solutions</p>
+        <h2 id="solutions-heading">One platform across every public touchpoint.</h2>
+        <p class="ent-section-sub">
+          Start with the channel your visitors rely on most and expand at your own pace.
+        </p>
       </div>
 
-      <div class="ee-products-grid">
-        {eeProducts.map((prod) => (
-          <article class="card ee-product-card">
-            <div class="ee-product-head">
-              <span class="mono ee-product-idx">{prod.index}</span>
-              <span class="mono ee-product-tag">{prod.tag}</span>
-            </div>
-            <h3>{prod.name}</h3>
-            <p>{prod.summary}</p>
-            <ul class="ee-spec-list">
-              {prod.specs.map((spec) => (
-                <li>{spec}</li>
-              ))}
-            </ul>
-          </article>
+      <div class="ent-tabs" role="tablist" aria-label="Enterprise solutions">
+        {solutions.map((sol, idx) => (
+          <button
+            type="button"
+            class="ent-tab"
+            role="tab"
+            id={`tab-${sol.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${sol.id}`}
+            tabindex={idx === 0 ? 0 : -1}
+            data-tab-id={sol.id}
+            data-preview-tag={sol.previewTag}
+            data-preview-meta={sol.previewMeta}
+            data-preview-note={sol.previewNote}
+            data-preview-src={sol.previewSrc}
+            data-preview-poster={sol.previewPoster}
+            data-preview-start={String(sol.previewStart)}
+          >
+            {sol.label}
+          </button>
         ))}
+      </div>
 
-        <article class="card ee-product-card ee-product-card--dark">
-          <div class="ee-product-head">
-            <span class="mono ee-product-idx">06</span>
-            <span class="mono ee-product-tag">WHY PAY FOR EE?</span>
+      <div class="ent-showcase-shell">
+        <div class="ent-panels-col">
+          {solutions.map((sol, idx) => (
+            <div
+              class="ent-panel"
+              role="tabpanel"
+              id={`panel-${sol.id}`}
+              aria-labelledby={`tab-${sol.id}`}
+              tabindex="0"
+              hidden={idx !== 0}
+            >
+              <span class="ent-panel-kicker">{sol.kicker}</span>
+              <h3>{sol.headline}</h3>
+              <p class="ent-panel-summary">{sol.summary}</p>
+              <ul class="ent-bullet-list">
+                {sol.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              <a class="ent-inline-cta" href="#pilot-builder" data-select-tier={sol.tierValue}>
+                Scope {sol.label} →
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div class="ent-media-col">
+          <div class="ent-media-chrome">
+            <span class="ent-media-tag" id="showcase-preview-tag">{solutions[0].previewTag}</span>
+            <span class="ent-media-meta" id="showcase-preview-meta">{solutions[0].previewMeta}</span>
           </div>
-          <h3>Inspectable open weights with reproducible automated benchmarks. EE ships compliance &amp; sign-off workflows.</h3>
-          <p>
-            Running raw weights still leaves your organization without a high-contrast theme designed for
-            WCAG 2.2 AA/AAA contrast targets (pending formal third-party audit), paid Deaf linguist sign-off,
-            tamper-proof <code>/verify</code> receipts, SCAIL-2 TV mastering, VRS interpreter escalation, or a
-            contractual SLA.
+          <div class="ent-video-frame">
+            <video
+              id="ee-showcase-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              width="1280"
+              height="720"
+              src="/videos/opendeaf/opendeaf_showcase_reel.mp4"
+              aria-label="Illustrative demonstration of OpenDeaf sign language workflows"
+            ></video>
+          </div>
+          <p class="ent-media-note" id="showcase-preview-note">{solutions[0].previewNote}</p>
+          <p class="ent-disclaimer" role="status">
+            <span class="ent-disclaimer-dot" aria-hidden="true"></span>
+            <span>Illustrative demonstration — not an official HKSAR endorsement.</span>
           </p>
-          <div class="ee-card-cta">
-            <a class="btn btn-primary" href="#pricing">Compare CE vs EE Tiers ↓</a>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- #PRICING: CE VS EE LICENSING & PROCUREMENT TIERS -->
-    <section class="chapter" id="pricing">
-      <p class="kicker">Transparent Open-Core Licensing</p>
-      <h2>CE vs EE Licensing &amp; Procurement Tiers</h2>
-      <p>
-        Community Edition stays <strong>$0 forever</strong> for individuals and Deaf communities.
-        Institutional Enterprise Edition deployments are scoped honestly to your portal footprint,
-        deployment topology (Managed Cloud vs Sovereign On-Premise), and Deaf linguist certification
-        volume.
-      </p>
+    <!-- 3. 4-TIER PRICING GRID -->
+    <section class="ent-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="ent-section-head">
+        <p class="eyebrow">Plans &amp; Licensing</p>
+        <h2 id="pricing-heading">Free for people. Scoped fairly for institutions.</h2>
+        <p class="ent-section-sub">
+          Open-source previews remain publicly inspectable and uncertified; institutional plans add
+          paid Deaf linguist review, support commitments, and private hosting.
+        </p>
+      </div>
 
-      <div class="pricing-grid">
+      <div class="ent-pricing-grid">
         {pricingTiers.map((tier) => (
-          <article class:list={['card', 'pricing-card', { 'pricing-card--featured': tier.featured }]}>
-            <div class="pricing-badge mono">{tier.badge}</div>
+          <article class:list={['ent-tier-card', { 'ent-tier-card--featured': tier.featured }]}>
+            <span class="ent-tier-eyebrow">{tier.eyebrow}</span>
             <h3>{tier.name}</h3>
-            <div class="pricing-figure">{tier.price}</div>
-            <div class="pricing-cadence">{tier.cadence}</div>
-            <p class="pricing-summary">{tier.summary}</p>
-            <ul class="pricing-features">
+            <div class="ent-tier-price">{tier.price}</div>
+            <p class="ent-tier-audience">{tier.audience}</p>
+            <ul class="ent-tier-features">
               {tier.features.map((feat) => (
                 <li>{feat}</li>
               ))}
             </ul>
-            <div class="pricing-foot">
-              <a
-                class:list={['btn', tier.featured ? 'btn-primary' : 'btn-secondary', 'pricing-btn']}
-                href={tier.ctaHref}
-                data-select-tier={tier.tierValue || undefined}
-              >
-                {tier.ctaLabel}
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- 4-STEP PROCUREMENT FLOW -->
-    <section class="chapter" id="procurement">
-      <p class="kicker">How Institutions Buy</p>
-      <h2>Four-Step Procurement &amp; Pilot Flow</h2>
-      <p>
-        Designed for public-sector procurement committees, hospital IT security teams, and banking
-        compliance reviews.
-      </p>
-      <div class="procurement-grid">
-        {procurementSteps.map((item) => (
-          <article class="card-subtle procurement-step">
-            <span class="mono procurement-num">STEP {item.step}</span>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- SOVEREIGN ON-PREMISE ARCHITECTURE (#pcpd preserved) -->
-    <figure id="pcpd">
-      <figcaption>
-        <strong>Sovereign On-Premise Reference Topology (Hong Kong PDPO Cap. 486)</strong>
-        <span>Zero external cloud calls · Air-gapped Docker / GPU</span>
-      </figcaption>
-      <div class="pipeline">
-        {steps.map(([title, sub], i) => (
-          <div>
-            <svg
-              viewBox="0 0 40 40"
-              width="40"
-              height="40"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
+            <a
+              class:list={['btn', tier.featured ? 'btn-primary' : 'btn-secondary', 'ent-tier-btn']}
+              href={tier.href ?? '#pilot-builder'}
+              data-select-tier={tier.href ? undefined : tier.tierValue}
             >
-              <path
-                d={
-                  [
-                    'M9 4H24L32 12V36H9Z M24 4V12H32 M14 19H27M14 24H27M14 29H22',
-                    'M12 6H5V34H12M28 6H35V34H28M11 14H29M11 20H21M11 26H25',
-                    'M9 9H31V31H9Z M15 15H25V25H15Z M15 4V9M25 4V9M15 31V36M25 31V36M4 15H9M4 25H9M31 15H36M31 25H36',
-                    'M20 4L33 9V20Q33 30 20 36Q7 30 7 20V9Z M13 19L18 24L27 15',
-                    'M4 20H8L12 10L18 33L23 6L29 27L32 20H37',
-                  ][i]
-                }
-              />
-            </svg>
-            <strong>{title}</strong>
-            <span>{sub}</span>
-            {i < 4 && (
-              <svg class="arrow" viewBox="0 0 32 12" aria-hidden="true">
-                <path d="M0 6H30L25 1M30 6L25 11" fill="none" stroke="currentColor" />
-              </svg>
+              {tier.cta}
+            </a>
+            {tier.secondaryHref && tier.secondaryLabel && (
+              <a class="ent-tier-secondary" href={tier.secondaryHref}>
+                {tier.secondaryLabel}
+              </a>
             )}
-          </div>
-        ))}
-      </div>
-      <small>Single on-premise GPU server or dedicated VPC &nbsp; / &nbsp; PDPO Cap. 486 ZDR reference configuration</small>
-    </figure>
-
-    <!-- EXISTING #workflows AND #guardrails PRESERVED -->
-    <section class="chapter split" id="workflows">
-      <h2>Institutional workflows</h2>
-      <div>
-        {scenarios.map(([name, detail]) => (
-          <article class="ee-row-item">
-            <h3>{name}</h3>
-            <p>{detail}</p>
           </article>
         ))}
       </div>
     </section>
 
-    <section class="chapter split" id="guardrails">
-      <h2>Governance &amp; safety</h2>
-      <div>
-        {controls.map(([name, detail]) => (
-          <article class="ee-row-item">
-            <h3>{name}</h3>
-            <p>{detail}</p>
-          </article>
+    <!-- 4. 4-STEP PILOT TIMELINE -->
+    <section class="ent-section" id="pilot-timeline" aria-labelledby="timeline-heading">
+      <div class="ent-section-head">
+        <p class="eyebrow">Pilot Process</p>
+        <h2 id="timeline-heading">From first call to production in four clear steps.</h2>
+      </div>
+      <ol class="ent-timeline">
+        {pilotSteps.map((step) => (
+          <li class="ent-timeline-step">
+            <span class="ent-step-node" aria-hidden="true">{step.num}</span>
+            <h3>{step.num}. {step.title}</h3>
+            <p>{step.detail}</p>
+          </li>
         ))}
-        <div class="btn-row" style="margin-top: 8px;">
-          <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
-            Inspect Apache-2.0 source &amp; tests ↗
+      </ol>
+    </section>
+
+    <!-- 5. 2-COLUMN PROCUREMENT DESK (#pilot-builder) -->
+    <section class="ent-section ent-section--last" id="pilot-builder" aria-labelledby="pilot-heading">
+      <div class="ent-section-head">
+        <p class="eyebrow">Procurement Desk</p>
+        <h2 id="pilot-heading">Request a pilot or institutional quote.</h2>
+        <p class="ent-section-sub">
+          Draft your brief below and send it straight via Email (
+          <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Pilot & Enterprise Quote Request')}>
+            {OPENDEAF_CONTACT.email}
           </a>
-          <a href="/charter/#provenance">Review data provenance &amp; license firewall ↗</a>
-        </div>
+          ) or WhatsApp (
+          <a
+            href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss a pilot or enterprise deployment.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {OPENDEAF_CONTACT.whatsappDisplay}
+          </a>
+          ). Sensitive patterns in notes are masked automatically before leaving this page.
+        </p>
       </div>
-    </section>
 
-    <!-- UPGRADED #pilot-builder QUOTE & PILOT REQUEST FORM -->
-    <section class="chapter" id="pilot-builder">
-      <p class="kicker">Enterprise Desk &nbsp; / &nbsp; Quote &amp; Pilot Brief Builder</p>
-      <h2>Request an EE Quote or 8–12 Week Pilot</h2>
-      <p>
-        Build your institutional pilot or licensing brief below and send it immediately via Email (
-        <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Enterprise Edition (EE) Pilot & Quote Request')}>
-          {OPENDEAF_CONTACT.email}
-        </a>
-        ), WhatsApp (
-        <a
-          href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to request an Enterprise Edition (EE) pilot quote.')}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {OPENDEAF_CONTACT.whatsappDisplay}
-        </a>
-        ), or Copy Brief. Leave out personal or patient data — sensitive patterns in scope notes are
-        automatically redacted before leaving this page.
-      </p>
-
-      <div class="grid-2 pilot-grid">
-        <form id="lead-form" class="card pilot-form" novalidate>
-          <div class="field-group">
-            <label class="field-label" for="tier">Tier / Interest</label>
-            <select id="tier" name="tier">
-              {tierOptions.map((opt) => (
-                <option value={opt}>{opt}</option>
-              ))}
-            </select>
+      <div class="ent-pilot-grid">
+        <form id="lead-form" class="ent-desk-card" novalidate>
+          <div class="ent-field">
+            <label class="field-label" for="org">Organization <span class="ent-opt">(optional)</span></label>
+            <input type="text" id="org" name="org_name" placeholder="e.g. Hospital cluster, Bureau, Bank, University" autocomplete="organization" aria-describedby="org-error" />
+            <div id="org-error" class="ent-field-error" role="alert" hidden></div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="org">
-              Organization <span class="field-optional">(optional)</span>
-            </label>
-            <input
-              type="text"
-              id="org"
-              name="org_name"
-              placeholder="e.g. Hospital Authority Cluster, HKSAR Bureau, Bank, University"
-              autocomplete="organization"
-              aria-describedby="org-error"
-            />
-            <div id="org-error" class="field-error" role="alert" hidden></div>
+          <div class="ent-field">
+            <label class="field-label" for="email">Work Email <span class="ent-req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="contact_email" required placeholder="name@organization.gov.hk" autocomplete="email" aria-describedby="email-error" />
+            <div id="email-error" class="ent-field-error" role="alert" hidden></div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="email">
-              Work Email <span class="field-required" aria-hidden="true">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="contact_email"
-              required
-              placeholder="name@organization.gov.hk"
-              autocomplete="email"
-              aria-describedby="email-error"
-            />
-            <div id="email-error" class="field-error" role="alert" hidden></div>
+          <div class="ent-field-pair">
+            <div class="ent-field">
+              <label class="field-label" for="role">Role</label>
+              <select id="role" name="requester_role">
+                <option value="institution_staff">Executive / IT / Procurement</option>
+                <option value="accessibility_officer">Accessibility / Compliance Officer</option>
+                <option value="deaf_user">Deaf / Community Representative</option>
+              </select>
+            </div>
+            <div class="ent-field">
+              <label class="field-label" for="tier">Use Case / Tier</label>
+              <select id="tier" name="tier">
+                {tierOptions.map((opt) => (
+                  <option value={opt} selected={opt === 'Business Website'}>{opt}</option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="role">Requester Role</label>
-            <select id="role" name="requester_role">
-              <option value="institution_staff">Institution / Executive / IT Procurement Staff</option>
-              <option value="accessibility_officer">Accessibility / Compliance Officer</option>
-              <option value="deaf_user">Deaf / Hard-of-Hearing User or Community Representative</option>
-            </select>
-          </div>
-
-          <fieldset class="field-group lang-fieldset">
+          <fieldset class="ent-field ent-fieldset">
             <legend class="field-label">Sign Languages</legend>
-            <div class="lang-checks">
+            <div class="ent-lang-grid">
               {signLanguages.map((sl) => (
-                <label class="check-chip">
-                  <input
-                    type="checkbox"
-                    name="requested_languages"
-                    value={sl.code}
-                    checked={sl.checked}
-                  />
+                <label class="ent-chip">
+                  <input type="checkbox" name="requested_languages" value={sl.code} checked={sl.checked} />
                   <span>{sl.label}</span>
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <div class="field-group">
-            <label class="field-label" for="workflow">Scope Notes</label>
-            <textarea
-              rows="4"
-              id="workflow"
-              name="notes"
-              placeholder="Target web domains, monthly PDF/video volume, on-premise vs cloud preference, target timeline"
-              aria-describedby="workflow-counter"
-            ></textarea>
-            <div class="field-meta">
-              <span class="field-hint">Do not enter HKID, patient details, phone numbers, cards, or API keys.</span>
-              <span id="workflow-counter" class="char-counter mono" aria-live="polite"></span>
+          <div class="ent-field">
+            <label class="field-label" for="workflow">Brief Notes</label>
+            <textarea id="workflow" name="notes" rows="4" placeholder="Target websites or counters, monthly video volume, hosting preference, and timeline" aria-describedby="workflow-counter"></textarea>
+            <div class="ent-field-meta">
+              <span class="ent-hint">Leave out ID numbers, patient records, phone numbers, cards, and keys.</span>
+              <span id="workflow-counter" class="ent-counter mono" aria-live="polite"></span>
             </div>
           </div>
         </form>
 
-        <div class="card pilot-preview">
-          <label class="field-label" for="brief">Live Draft Brief</label>
-          <div id="pii-notice" class="pii-notice" role="status" aria-live="polite" hidden></div>
-          <textarea id="brief" readonly rows="12"></textarea>
+        <div class="ent-desk-card ent-preview-card">
+          <div class="ent-preview-head">
+            <label class="field-label" for="brief">Live Draft Brief</label>
+            <span class="ent-live-badge">Ready to send</span>
+          </div>
+          <div id="pii-notice" class="ent-pii-notice" role="status" aria-live="polite" hidden></div>
+          <textarea id="brief" readonly rows="13"></textarea>
 
-          <!-- Direct web intake gated behind explicit data-direct-api="enabled" attribute -->
-          <div class="direct-intake-box" id="direct-intake" data-direct-api="disabled">
-            <p class="direct-api-caption" id="direct-api-caption">
-              Direct web intake opens once <code>api.opendeaf.ai</code> is live — use Email, WhatsApp, or
-              Copy Brief below for immediate delivery.
+          <div class="ent-direct-box" id="direct-intake" data-direct-api="disabled">
+            <p class="ent-api-caption" id="direct-api-caption">
+              Direct web intake opens once <code>api.opendeaf.ai</code> is live — use Email, WhatsApp,
+              or Copy Brief below for immediate delivery.
             </p>
-            <div class="submit-row">
-              <button
-                class="btn btn-primary submit-direct-btn"
-                id="submit-lead"
-                type="button"
-                disabled
-              >
+            <div class="ent-submit-row">
+              <button class="btn btn-primary ent-full-btn" id="submit-lead" type="button" disabled hidden>
                 Submit Directly to OpenDeaf →
               </button>
             </div>
-            <div id="submit-status" class="submit-status" role="status" aria-live="polite" hidden></div>
+            <div id="submit-status" class="ent-submit-status" role="status" aria-live="polite" hidden></div>
           </div>
 
-          <div class="brief-actions brief-actions--primary">
-            <a
-              class="btn btn-primary"
-              id="send-email"
-              href={OPENDEAF_CONTACT.mailto('EE Institutional Pilot (8–12 Weeks) — Quote Request')}
-            >
-              Send via Email ({OPENDEAF_CONTACT.email}) ↗
+          <div class="ent-actions">
+            <a class="btn btn-primary" id="send-email" href={OPENDEAF_CONTACT.mailto('Business Website — Pilot Quote Request')}>
+              Send via Email ({OPENDEAF_CONTACT.email})
             </a>
             <a
               class="btn btn-secondary"
               id="send-whatsapp"
-              href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to request an Enterprise Edition (EE) pilot quote.')}
+              href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss a pilot or enterprise deployment.')}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Send via WhatsApp ({OPENDEAF_CONTACT.whatsappDisplay}) ↗
+              Send via WhatsApp ({OPENDEAF_CONTACT.whatsappDisplay})
             </a>
             <button class="btn btn-secondary" id="copy" type="button" aria-live="polite">
               Copy Brief
             </button>
           </div>
+          <p class="ent-privacy-link">
+            Review our privacy safeguards and data rights in the <a href="/charter/">Trust &amp; Privacy Charter</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -658,6 +522,93 @@ const tierOptions = [
 </BaseLayout>
 
 <script>
+  // --- Showcase Tabs (accessible keyboard arrow navigation) ---
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-tab-id]'));
+  const previewTagEl = document.getElementById('showcase-preview-tag');
+  const previewMetaEl = document.getElementById('showcase-preview-meta');
+  const previewNoteEl = document.getElementById('showcase-preview-note');
+  const eeVideo = document.getElementById('ee-showcase-video') as HTMLVideoElement | null;
+  let swapTimer: number | undefined;
+
+  function syncShowcaseMedia(tab: HTMLButtonElement) {
+    if (!eeVideo) return;
+    const nextSrc = tab.dataset.previewSrc || '';
+    const nextPoster = tab.dataset.previewPoster || '';
+    const nextStart = Number(tab.dataset.previewStart || '0');
+    const currentSrc = eeVideo.getAttribute('src') || '';
+
+    const seekAndPlay = () => {
+      if (Number.isFinite(nextStart) && nextStart >= 0) {
+        const clamped = eeVideo.duration && Number.isFinite(eeVideo.duration)
+          ? Math.min(nextStart, Math.max(0, eeVideo.duration - 0.5))
+          : nextStart;
+        try { eeVideo.currentTime = clamped; } catch {}
+      }
+      eeVideo.muted = true;
+      eeVideo.play().catch(() => {});
+    };
+
+    if (!nextSrc || nextSrc === currentSrc) {
+      seekAndPlay();
+      return;
+    }
+
+    eeVideo.classList.add('is-swapping');
+    if (swapTimer) window.clearTimeout(swapTimer);
+    swapTimer = window.setTimeout(() => {
+      if (nextPoster) eeVideo.setAttribute('poster', nextPoster);
+      else eeVideo.removeAttribute('poster');
+      eeVideo.setAttribute('src', nextSrc);
+      eeVideo.load();
+      const onLoaded = () => {
+        eeVideo.removeEventListener('loadedmetadata', onLoaded);
+        seekAndPlay();
+        eeVideo.classList.remove('is-swapping');
+      };
+      if (eeVideo.readyState >= 1) onLoaded();
+      else {
+        eeVideo.addEventListener('loadedmetadata', onLoaded, { once: true });
+        window.setTimeout(() => eeVideo.classList.remove('is-swapping'), 450);
+      }
+    }, 120);
+  }
+
+  function activateTab(nextIdx: number, moveFocus = false) {
+    if (tabs.length === 0) return;
+    const idx = (nextIdx + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      const selected = i === idx;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panelId = tab.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) panel.hidden = !selected;
+      if (selected) {
+        if (previewTagEl && tab.dataset.previewTag) previewTagEl.textContent = tab.dataset.previewTag;
+        if (previewMetaEl && tab.dataset.previewMeta) previewMetaEl.textContent = tab.dataset.previewMeta;
+        if (previewNoteEl && tab.dataset.previewNote) previewNoteEl.textContent = tab.dataset.previewNote;
+        syncShowcaseMedia(tab);
+      }
+    });
+    if (moveFocus) tabs[idx].focus();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(idx, false));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(idx + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(idx - 1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); activateTab(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); activateTab(tabs.length - 1, true); }
+    });
+  });
+
+  if (eeVideo) {
+    eeVideo.muted = true;
+    eeVideo.play().catch(() => {});
+  }
+
+  // --- Procurement Desk, SITE-FIX PII Redaction & Gated Direct API ---
   const LEAD_ENDPOINT = 'https://api.opendeaf.ai/api/v3/enterprise/lead';
   const SUPPORT_EMAIL = 'support@opendeaf.ai';
   const WHATSAPP_DIGITS = '85256171671';
@@ -689,14 +640,6 @@ const tierOptions = [
   let emailTouched = false;
   let isSubmitting = false;
 
-  // Ensure muted showcase video plays cleanly where allowed
-  const eeVideo = document.getElementById('ee-showcase-video') as HTMLVideoElement | null;
-  if (eeVideo) {
-    eeVideo.muted = true;
-    eeVideo.play().catch(() => {});
-  }
-
-  // Tier card CTAs pre-select the matching option in #tier
   document.querySelectorAll<HTMLAnchorElement>('[data-select-tier]').forEach((link) => {
     link.addEventListener('click', () => {
       const targetTier = link.dataset.selectTier;
@@ -710,26 +653,18 @@ const tierOptions = [
   function isDirectApiEnabled(): boolean {
     return directIntakeEl?.dataset.directApi === 'enabled';
   }
-
   function getSelectedTier(): string {
-    return tierEl?.value.trim() || 'EE Institutional Pilot (8–12 Weeks)';
+    return tierEl?.value.trim() || 'Business Website';
   }
-
   function getTierPrefix(tier: string): string {
     return `[Tier: ${tier}] `;
   }
-
-  function getMaxRawNotesLength(tier: string): number {
-    return Math.max(0, MAX_NOTES_LEN - getTierPrefix(tier).length);
-  }
-
   function getSelectedLanguages(): string[] {
     const checked = Array.from(
       document.querySelectorAll<HTMLInputElement>('input[name="requested_languages"]:checked'),
     ).map((el) => el.value.trim().toLowerCase());
     return checked.length > 0 ? checked : ['hksl'];
   }
-
   function getRoleValue(): 'deaf_user' | 'accessibility_officer' | 'institution_staff' {
     const raw = (roleEl?.value || 'institution_staff').trim().toLowerCase();
     return (VALID_ROLES.has(raw) ? raw : 'institution_staff') as
@@ -737,125 +672,126 @@ const tierOptions = [
       | 'accessibility_officer'
       | 'institution_staff';
   }
-
   function getRoleLabel(): string {
     return roleEl?.selectedOptions?.[0]?.textContent?.trim() || 'Institution Staff';
   }
-
   function isValidWorkEmail(value: string): boolean {
     const trimmed = value.trim();
-    if (!trimmed || trimmed.length > MAX_EMAIL_LEN) return false;
-    if (!EMAIL_REGEX.test(trimmed)) return false;
+    if (!trimmed || trimmed.length > MAX_EMAIL_LEN || !EMAIL_REGEX.test(trimmed)) return false;
     return emailEl ? emailEl.checkValidity() : true;
   }
 
   /**
-   * Client-side PII redaction for free-text #workflow notes using ASCII boundaries
-   * so CJK-adjacent sensitive tokens (including full-width punctuation) are caught.
-   * Preserves clean base URL paths and the user's designated #email Work Email separately.
+   * 1-to-1 shadow folding helper mapping full-width printable ASCII (\uFF01-\uFF5E -> 0x21-0x7E)
+   * and ideographic space (\u3000 -> ASCII space) while preserving exact UTF-16 code-unit indices.
    */
+  function foldFullWidthToAscii(input: string, preserveCjkClausePunct = false): string {
+    let out = '';
+    for (let i = 0; i < input.length; i++) {
+      const code = input.charCodeAt(i);
+      if (preserveCjkClausePunct && (code === 0xff0c || code === 0xff1b)) {
+        out += input[i];
+      } else if (code >= 0xff01 && code <= 0xff5e) {
+        out += String.fromCharCode(code - 0xfee0);
+      } else if (code === 0x3000) {
+        out += ' ';
+      } else {
+        out += input[i];
+      }
+    }
+    return out;
+  }
+
+  function spliceByShadow(
+    source: string,
+    shadow: string,
+    pattern: RegExp,
+    onMatch: (match: RegExpMatchArray, start: number, end: number) => string,
+  ): { text: string; changed: boolean } {
+    const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+    const re = new RegExp(pattern.source, flags);
+    let out = '';
+    let lastIndex = 0;
+    let changed = false;
+    for (const m of shadow.matchAll(re)) {
+      const start = m.index ?? 0;
+      const end = start + m[0].length;
+      if (start < lastIndex) continue;
+      changed = true;
+      out += source.slice(lastIndex, start) + onMatch(m, start, end);
+      lastIndex = end;
+    }
+    if (!changed) return { text: source, changed: false };
+    out += source.slice(lastIndex);
+    return { text: out, changed: true };
+  }
+
   function scrubNotesPii(input: string): { text: string; redactedTypes: string[] } {
     if (!input) return { text: '', redactedTypes: [] };
     let text = input;
     const found = new Set<string>();
 
-    const applyRule = (pattern: RegExp, replacement: string, label: string) => {
-      const next = text.replace(pattern, (...args) => {
-        found.add(label);
-        if (replacement.includes('$1')) {
-          return replacement.replace('$1', String(args[1] ?? ''));
-        }
-        return replacement;
-      });
-      text = next;
-    };
-
-    // 1. Strip Unicode URL query/fragment params while keeping base URLs intact across numeric rules.
     const urlPlaceholders: string[] = [];
-    const URL_STOP = String.raw`\s"'<>\u3000\u3001\u3002\uFF0C\uFF0E\uFF1B\uFF09\uFF3D\)\]`;
-    const urlParamRe = new RegExp(
-      `(https?:\\/\\/[^?#${URL_STOP}]+)([?#][^${URL_STOP}]+)`,
-      'giu',
-    );
-    text = text.replace(urlParamRe, (_m, base: string) => {
+    const URL_STOP = String.raw`\s"'<>\u0000\u3000\u3001\u3002\uFF0C\uFF1B\)\]`;
+    const urlParamRe = new RegExp(`(https?:\\/\\/[^?#${URL_STOP}]+)([?#][^${URL_STOP}]+)`, 'giu');
+    let urlShadow = foldFullWidthToAscii(text, true);
+    const paramRes = spliceByShadow(text, urlShadow, urlParamRe, (m, start) => {
       found.add('URL query/fragment params');
+      const base = text.slice(start, start + (m[1]?.length ?? 0));
       const idx = urlPlaceholders.length;
       urlPlaceholders.push(`${base}[REDACTED_URL_PARAMS]`);
       return `\u0000URL_${idx}\u0000`;
     });
+    if (paramRes.changed) {
+      text = paramRes.text;
+      urlShadow = foldFullWidthToAscii(text, true);
+    }
+
     const plainUrlRe = new RegExp(`https?:\\/\\/[^${URL_STOP}]+`, 'giu');
-    text = text.replace(plainUrlRe, (fullUrl: string) => {
+    const plainRes = spliceByShadow(text, urlShadow, plainUrlRe, (_m, start, end) => {
       const idx = urlPlaceholders.length;
-      urlPlaceholders.push(fullUrl);
+      urlPlaceholders.push(text.slice(start, end));
       return `\u0000URL_${idx}\u0000`;
     });
+    if (plainRes.changed) text = plainRes.text;
 
-    // 2. Bearer & sk- / sk_ API tokens (catch shorter bearer tokens >= 4 chars too)
-    applyRule(
-      /(?<![A-Za-z0-9])Bearer\s+[A-Za-z0-9._~+/=-]{4,}(?![A-Za-z0-9._~+/=-])/gi,
-      '[REDACTED_TOKEN]',
-      'bearer/API tokens',
-    );
-    applyRule(
-      /(?<![A-Za-z0-9_-])sk[-_](?:proj[-_]|live[-_]|test[-_])?[A-Za-z0-9_-]{10,}(?![A-Za-z0-9_-])/gi,
-      '[REDACTED_TOKEN]',
-      'bearer/API tokens',
-    );
+    let shadow = foldFullWidthToAscii(text);
+    const applyRule = (pattern: RegExp, replacement: string, label: string) => {
+      const res = spliceByShadow(text, shadow, pattern, () => {
+        found.add(label);
+        return replacement;
+      });
+      if (res.changed) {
+        text = res.text;
+        shadow = foldFullWidthToAscii(text);
+      }
+    };
 
-    // 3. Email addresses inside free-text notes (preserve sentence-ending '.')
-    applyRule(
-      /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,24}(?![A-Za-z0-9-])/g,
-      '[REDACTED_EMAIL]',
-      'emails',
-    );
+    // Bearer & sk- / sk_ API tokens
+    applyRule(/(?<![A-Za-z0-9])Bearer\s+[A-Za-z0-9._~+/=-]{4,}(?![A-Za-z0-9._~+/=-])/gi, '[REDACTED_TOKEN]', 'bearer/API tokens');
+    applyRule(/(?<![A-Za-z0-9_-])sk[-_](?:proj[-_]|live[-_]|test[-_])?[A-Za-z0-9_-]{10,}(?![A-Za-z0-9_-])/gi, '[REDACTED_TOKEN]', 'bearer/API tokens');
+    // Email addresses
+    applyRule(/(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,24}(?![A-Za-z0-9-])/g, '[REDACTED_EMAIL]', 'emails');
+    // HKID numbers (ASCII & full-width via shadow folding)
+    applyRule(/(?<![A-Za-z0-9])[A-Za-z]{1,2}(?:-\d{6}(?:[\s-]?\(\s?[0-9Aa]\s?\)|[\s-]?[0-9Aa])|\s\d{6}(?:[\s-]?\(\s?[0-9Aa]\s?\)|-[0-9Aa])|\d{6}(?:[\s-]?\(\s?[0-9Aa]\s?\)|[\s-]?[0-9Aa]))(?![A-Za-z0-9])/g, '[REDACTED_HKID]', 'HKID numbers');
+    applyRule(/(?<![A-Za-z0-9])[A-Z]{1,2}\s\d{6}[\s-]?[0-9A](?![A-Za-z0-9])/g, '[REDACTED_HKID]', 'HKID numbers');
+    // 13–19 digit payment / card numbers
+    applyRule(/(?<![0-9+])\d(?:[ -]?\d){12,18}(?![0-9])/g, '[REDACTED_CARD]', 'card numbers');
+    // International (+CC) and HK / CN / standard phone numbers
+    applyRule(/(?<![A-Za-z0-9])\+\d{1,3}(?:[\s().-]?\d){6,14}(?![0-9])/g, '[REDACTED_PHONE]', 'phone numbers');
+    applyRule(/(?<![A-Za-z0-9])(?:\(?852\)?[\s.-]?)?(?:2[1-9]|3[0-9]|[4-9]\d)\d{2}[\s.-]?\d{4}(?![0-9])/g, '[REDACTED_PHONE]', 'phone numbers');
+    applyRule(/(?<![A-Za-z0-9])(?:00\d{1,3}[\s.-]?|\(\d{2,4}\)[\s.-]?|\d{3}[\s.-])\d{3,4}[\s.-]\d{4}(?![0-9])/g, '[REDACTED_PHONE]', 'phone numbers');
+    applyRule(/(?<![A-Za-z0-9])1[3-9]\d{9}(?![0-9])/g, '[REDACTED_PHONE]', 'phone numbers');
 
-    // 4. Hong Kong Identity Card numbers (ASCII and full-width parens: A123456(7), A123456（7）, A1234567)
-    applyRule(
-      /(?<![A-Za-z0-9])[A-Z]{1,2}\d{6}(?:\s?[\(\uFF08][0-9A][\)\uFF09]|[0-9A])(?![A-Za-z0-9])/gi,
-      '[REDACTED_HKID]',
-      'HKID numbers',
-    );
-
-    // 5. 13–19 digit payment / card numbers (before phone numbers; never starts with '+')
-    applyRule(
-      /(?<![0-9+])\d(?:[ -]?\d){12,18}(?![0-9])/g,
-      '[REDACTED_CARD]',
-      'card numbers',
-    );
-
-    // 6. International (+CC ...) and HK / standard phone numbers
-    applyRule(
-      /(?<![A-Za-z0-9])\+\d{1,3}(?:[\s().-]?\d){6,14}(?![0-9])/g,
-      '[REDACTED_PHONE]',
-      'phone numbers',
-    );
-    applyRule(
-      /(?<![A-Za-z0-9])(?:\(?852\)?[\s.-]?)?(?:2[1-9]|3[0-9]|[4-9]\d)\d{2}[\s.-]?\d{4}(?![0-9])/g,
-      '[REDACTED_PHONE]',
-      'phone numbers',
-    );
-    applyRule(
-      /(?<![A-Za-z0-9])(?:00\d{1,3}[\s.-]?|\(\d{2,4}\)[\s.-]?|\d{3}[\s.-])\d{3,4}[\s.-]\d{4}(?![0-9])/g,
-      '[REDACTED_PHONE]',
-      'phone numbers',
-    );
-    applyRule(
-      /(?<![A-Za-z0-9])1[3-9]\d{9}(?![0-9])/g,
-      '[REDACTED_PHONE]',
-      'phone numbers',
-    );
-
-    // Restore base URLs (with query/fragment already stripped)
     text = text.replace(/\u0000URL_(\d+)\u0000/g, (_m, i: string) => urlPlaceholders[Number(i)] ?? '');
-
     return { text, redactedTypes: Array.from(found) };
   }
 
   function syncOrgValidation(): boolean {
     if (!orgEl || !orgErrorEl) return true;
-    const raw = orgEl.value.trim();
-    if (raw.length > MAX_ORG_LEN) {
-      orgErrorEl.textContent = `Organization must be ${MAX_ORG_LEN} characters or fewer (currently ${raw.length}).`;
+    const len = orgEl.value.trim().length;
+    if (len > MAX_ORG_LEN) {
+      orgErrorEl.textContent = `Organization must be ${MAX_ORG_LEN} characters or fewer (currently ${len}).`;
       orgErrorEl.hidden = false;
       orgEl.setAttribute('aria-invalid', 'true');
       return false;
@@ -870,25 +806,18 @@ const tierOptions = [
     if (!emailEl || !emailErrorEl) return false;
     const raw = emailEl.value.trim();
     const valid = isValidWorkEmail(raw);
-
     if (forceShow || (emailTouched && raw.length > 0) || (isDirectApiEnabled() && emailTouched)) {
-      if (!raw) {
-        emailErrorEl.textContent = 'Work email is required for direct intake (max 254 characters).';
-        emailErrorEl.hidden = false;
-        emailEl.setAttribute('aria-invalid', 'true');
-      } else if (raw.length > MAX_EMAIL_LEN) {
-        emailErrorEl.textContent = `Work email must be ${MAX_EMAIL_LEN} characters or fewer.`;
-        emailErrorEl.hidden = false;
-        emailEl.setAttribute('aria-invalid', 'true');
-      } else if (!valid) {
-        emailErrorEl.textContent = 'Please enter a valid work email address (e.g. name@organization.gov.hk).';
-        emailErrorEl.hidden = false;
-        emailEl.setAttribute('aria-invalid', 'true');
-      } else {
-        emailErrorEl.textContent = '';
-        emailErrorEl.hidden = true;
-        emailEl.removeAttribute('aria-invalid');
-      }
+      const msg = !raw
+        ? 'Work email is required for direct intake (max 254 characters).'
+        : raw.length > MAX_EMAIL_LEN
+          ? `Work email must be ${MAX_EMAIL_LEN} characters or fewer.`
+          : !valid
+            ? 'Please enter a valid work email address (e.g. name@organization.gov.hk).'
+            : '';
+      emailErrorEl.textContent = msg;
+      emailErrorEl.hidden = !msg;
+      if (msg) emailEl.setAttribute('aria-invalid', 'true');
+      else emailEl.removeAttribute('aria-invalid');
     } else if (valid || !raw) {
       emailErrorEl.textContent = '';
       emailErrorEl.hidden = true;
@@ -897,38 +826,28 @@ const tierOptions = [
     return valid;
   }
 
-  function syncNotesCounter(): { withinLimit: boolean; maxRaw: number; remaining: number } {
-    const tier = getSelectedTier();
-    const prefix = getTierPrefix(tier);
-    const maxRaw = getMaxRawNotesLength(tier);
-    const rawTrimmed = (workflowEl?.value || '').trim();
-    const scrubbedLen = scrubNotesPii(rawTrimmed).text.length;
+  function syncNotesCounter(): { withinLimit: boolean; remaining: number } {
+    const prefix = getTierPrefix(getSelectedTier());
     const rawLen = (workflowEl?.value || '').length;
-    const effectiveNotesLen = Math.max(rawLen, scrubbedLen);
-    const combinedLen = effectiveNotesLen > 0 ? prefix.length + effectiveNotesLen : prefix.length - 1;
+    const scrubbedLen = scrubNotesPii((workflowEl?.value || '').trim()).text.length;
+    const effectiveLen = Math.max(rawLen, scrubbedLen);
+    const combinedLen = effectiveLen > 0 ? prefix.length + effectiveLen : prefix.length - 1;
     const remaining = MAX_NOTES_LEN - combinedLen;
 
     if (workflowEl) {
-      if (remaining < 0) {
-        workflowEl.setAttribute('aria-invalid', 'true');
-      } else {
-        workflowEl.removeAttribute('aria-invalid');
-      }
+      if (remaining < 0) workflowEl.setAttribute('aria-invalid', 'true');
+      else workflowEl.removeAttribute('aria-invalid');
     }
-
     if (counterEl) {
-      const expandedNote = scrubbedLen > rawLen ? ' after redaction' : '';
-      if (remaining < 0) {
-        counterEl.textContent = `${Math.abs(remaining)} chars over 1,500 limit${expandedNote} (incl. tier tag)`;
-        counterEl.className = 'char-counter mono char-counter--over';
-      } else {
-        counterEl.textContent = `${remaining} chars left (${combinedLen}/${MAX_NOTES_LEN}${expandedNote} incl. tier tag)`;
-        counterEl.className =
-          remaining <= 100 ? 'char-counter mono char-counter--low' : 'char-counter mono';
-      }
+      const expanded = scrubbedLen > rawLen ? ' after redaction' : '';
+      counterEl.textContent =
+        remaining < 0
+          ? `${Math.abs(remaining)} chars over 1,500 limit${expanded} (incl. tier tag)`
+          : `${remaining} chars left (${combinedLen}/${MAX_NOTES_LEN}${expanded} incl. tier tag)`;
+      counterEl.className =
+        remaining < 0 ? 'ent-counter mono is-over' : remaining <= 100 ? 'ent-counter mono is-low' : 'ent-counter mono';
     }
-
-    return { withinLimit: remaining >= 0, maxRaw, remaining };
+    return { withinLimit: remaining >= 0, remaining };
   }
 
   function syncDirectApiState(orgValid: boolean, emailValid: boolean, notesWithinLimit: boolean) {
@@ -942,21 +861,15 @@ const tierOptions = [
 
   function buildPayload() {
     const tier = getSelectedTier();
-    const org = (orgEl?.value || '').trim();
-    const email = (emailEl?.value || '').trim();
-    const role = getRoleValue();
-    const langs = getSelectedLanguages();
-    const rawTrimmed = (workflowEl?.value || '').trim();
-    const scrubbed = scrubNotesPii(rawTrimmed).text;
-    const combinedNotes = scrubbed ? `${getTierPrefix(tier)}${scrubbed}` : `[Tier: ${tier}]`;
+    const scrubbed = scrubNotesPii((workflowEl?.value || '').trim()).text;
     return {
       host: 'opendeaf.ai',
       page_url: 'https://opendeaf.ai/enterprise/',
-      org_name: org,
-      contact_email: email,
-      requester_role: role,
-      requested_languages: langs,
-      notes: combinedNotes,
+      org_name: (orgEl?.value || '').trim(),
+      contact_email: (emailEl?.value || '').trim(),
+      requester_role: getRoleValue(),
+      requested_languages: getSelectedLanguages(),
+      notes: scrubbed ? `${getTierPrefix(tier)}${scrubbed}` : `[Tier: ${tier}]`,
     };
   }
 
@@ -973,36 +886,20 @@ const tierOptions = [
     const org = (orgEl?.value || '').trim();
     const email = (emailEl?.value || '').trim();
     const langs = getSelectedLanguages().map((c) => c.toUpperCase()).join(', ');
-    const rawNotes = (workflowEl?.value || '').trim();
-    const { text: cleanNotes, redactedTypes } = scrubNotesPii(rawNotes);
+    const { text: cleanNotes, redactedTypes } = scrubNotesPii((workflowEl?.value || '').trim());
 
     if (piiNoticeEl) {
-      if (redactedTypes.length > 0) {
-        piiNoticeEl.textContent = `Sensitive pattern masked in brief (${redactedTypes.join(', ')}). Your Work Email field above is preserved separately.`;
-        piiNoticeEl.hidden = false;
-      } else {
-        piiNoticeEl.textContent = '';
-        piiNoticeEl.hidden = true;
-      }
+      piiNoticeEl.textContent =
+        redactedTypes.length > 0
+          ? `Sensitive pattern masked in brief (${redactedTypes.join(', ')}). Your Work Email field above is preserved separately.`
+          : '';
+      piiNoticeEl.hidden = redactedTypes.length === 0;
     }
 
     const briefNotes =
-      cleanNotes ||
-      'Please share pilot scope, PDPO (Cap. 486) review checklist, and licensing options.';
+      cleanNotes || 'Please share pilot scope, privacy review checklist, and plan options.';
     const subject = `${tier}${org ? ' — ' + org : ''}`;
-    const body = `Hello OpenDeaf Enterprise team,
-
-We would like to request a quote / scoping call for:
-- Tier / Interest: ${tier}
-- Organization: ${org || '(Optional — not specified)'}
-- Work Email: ${email || '(Please specify)'}
-- Requester Role: ${getRoleLabel()} (${getRoleValue()})
-- Sign Languages: ${langs}
-
-Scope Notes:
-${briefNotes}
-
-Please let us know your availability for a scoping call and PDPO / data rights review.`;
+    const body = `Hello OpenDeaf team,\n\nWe would like to discuss a pilot or quote:\n- Use Case / Tier: ${tier}\n- Organization: ${org || '(Not specified)'}\n- Work Email: ${email || '(Please specify)'}\n- Role: ${getRoleLabel()} (${getRoleValue()})\n- Sign Languages: ${langs}\n\nBrief Notes:\n${briefNotes}\n\nPlease share your availability for a scoping call and privacy review.`;
 
     briefEl.value = `Subject: ${subject}\n\n${body}`;
     sendEmailLink.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1012,63 +909,34 @@ Please let us know your availability for a scoping call and PDPO / data rights r
   function showStatus(kind: 'ok' | 'warn' | 'error', message: string) {
     if (!statusEl) return;
     statusEl.hidden = false;
-    statusEl.className = `submit-status submit-status--${kind}`;
+    statusEl.className = `ent-submit-status is-${kind}`;
     statusEl.textContent = message;
   }
 
   emailEl?.addEventListener('blur', () => {
     emailTouched = true;
-    const orgValid = syncOrgValidation();
-    const valid = syncEmailValidation(true);
-    const { withinLimit } = syncNotesCounter();
-    syncDirectApiState(orgValid, valid, withinLimit);
+    syncDirectApiState(syncOrgValidation(), syncEmailValidation(true), syncNotesCounter().withinLimit);
   });
-
   form?.addEventListener('input', updateBrief);
   form?.addEventListener('change', updateBrief);
   updateBrief();
 
   submitBtn?.addEventListener('click', async () => {
     if (!isDirectApiEnabled()) {
-      showStatus(
-        'warn',
-        `Direct web intake is not yet live. Please use Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief below.`,
-      );
+      showStatus('warn', `Direct web intake is not yet live. Please use Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief below.`);
       return;
     }
-
     emailTouched = true;
     const orgValid = syncOrgValidation();
     const emailValid = syncEmailValidation(true);
     const { withinLimit, remaining } = syncNotesCounter();
-
-    if (!orgValid) {
-      showStatus('error', `Organization must be ${MAX_ORG_LEN} characters or fewer before submitting directly.`);
-      orgEl?.focus();
-      return;
-    }
-
-    if (!emailValid) {
-      showStatus('error', 'Please enter a valid Work Email before submitting directly.');
-      emailEl?.focus();
-      return;
-    }
-
-    if (!withinLimit) {
-      showStatus(
-        'error',
-        `Scope notes exceed the ${MAX_NOTES_LEN}-character combined limit (including tier tag) by ${Math.abs(remaining)} characters. Please shorten your notes before submitting.`,
-      );
-      workflowEl?.focus();
-      return;
-    }
+    if (!orgValid) { showStatus('error', `Organization must be ${MAX_ORG_LEN} characters or fewer.`); orgEl?.focus(); return; }
+    if (!emailValid) { showStatus('error', 'Please enter a valid Work Email before submitting.'); emailEl?.focus(); return; }
+    if (!withinLimit) { showStatus('error', `Brief notes exceed the ${MAX_NOTES_LEN}-character limit by ${Math.abs(remaining)} characters.`); workflowEl?.focus(); return; }
 
     const payload = buildPayload();
     if (payload.notes.length > MAX_NOTES_LEN) {
-      showStatus(
-        'error',
-        `Combined notes after formatting exceed ${MAX_NOTES_LEN} characters. Please shorten your scope notes.`,
-      );
+      showStatus('error', `Combined notes after formatting exceed ${MAX_NOTES_LEN} characters.`);
       workflowEl?.focus();
       return;
     }
@@ -1077,11 +945,10 @@ Please let us know your availability for a scoping call and PDPO / data rights r
     submitBtn.disabled = true;
     const prevText = submitBtn.textContent || 'Submit Directly to OpenDeaf →';
     submitBtn.textContent = 'Submitting…';
-    showStatus('ok', 'Sending your Enterprise Edition brief to api.opendeaf.ai…');
+    showStatus('ok', 'Sending your brief to api.opendeaf.ai…');
 
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
-
     try {
       const res = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
@@ -1089,82 +956,35 @@ Please let us know your availability for a scoping call and PDPO / data rights r
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
-
       if (!res.ok) {
         if (res.status === 422) {
           const errData = await res.json().catch(() => null);
-          const detail =
-            typeof errData?.detail === 'string'
-              ? ` (${errData.detail})`
-              : '';
-          showStatus(
-            'error',
-            `Validation error (HTTP 422)${detail}. Please verify your work email, organization, and scope notes length, or use Email / WhatsApp below.`,
-          );
-          return;
+          const detail = typeof errData?.detail === 'string' ? ` (${errData.detail})` : '';
+          showStatus('error', `Validation error (HTTP 422)${detail}. Please check your email, organization, and notes length, or use Email / WhatsApp.`);
+        } else if (res.status === 429) {
+          showStatus('warn', `Rate limit reached (HTTP 429). Wait a minute or send via Email (${SUPPORT_EMAIL}) / WhatsApp (+852 5617 1671).`);
+        } else {
+          showStatus('error', `Intake request failed (HTTP ${res.status}). Use Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief below.`);
         }
-        if (res.status === 429) {
-          showStatus(
-            'warn',
-            `Rate limit reached (HTTP 429). Please wait a minute before retrying, or send immediately via Email (${SUPPORT_EMAIL}) or WhatsApp (+852 5617 1671) below.`,
-          );
-          return;
-        }
-        if (res.status >= 500) {
-          showStatus(
-            'error',
-            `Intake service error (HTTP ${res.status}). Your draft brief is ready below — send via Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief.`,
-          );
-          return;
-        }
-        showStatus(
-          'error',
-          `Submission could not be completed (HTTP ${res.status}). Please send your brief via Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief below.`,
-        );
         return;
       }
-
-      let data: Record<string, unknown> | null = null;
-      try {
-        data = (await res.json()) as Record<string, unknown>;
-      } catch {
-        data = null;
-      }
-
+      const data = (await res.json().catch(() => null)) as Record<string, unknown> | null;
       const leadId = typeof data?.lead_id === 'string' ? data.lead_id.trim() : '';
-      const status = typeof data?.status === 'string' ? data.status : '';
-
-      if (leadId.length > 0 && status === 'received') {
-        showStatus(
-          'ok',
-          `Submitted directly to OpenDeaf (Ref: ${leadId}). Our enterprise team will respond from ${SUPPORT_EMAIL}.`,
-        );
+      if (leadId && data?.status === 'received') {
+        showStatus('ok', `Submitted directly to OpenDeaf (Ref: ${leadId}). We will reply from ${SUPPORT_EMAIL}.`);
       } else {
-        showStatus(
-          'error',
-          `Intake endpoint did not return a confirmed lead receipt (missing lead_id or status="received"). Please send your brief via Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief below so nothing is lost.`,
-        );
+        showStatus('error', `Unconfirmed receipt from intake service. Please send via Email (${SUPPORT_EMAIL}) or WhatsApp (+852 5617 1671) so nothing is lost.`);
       }
     } catch (err) {
       const isTimeout = err instanceof DOMException && err.name === 'AbortError';
       const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
-      const reason = isOffline
-        ? 'You appear to be offline.'
-        : isTimeout
-          ? 'The intake request timed out.'
-          : 'Direct API intake is unreachable from this network.';
-      showStatus(
-        'warn',
-        `${reason} Your draft brief is ready below — click "Send via Email (${SUPPORT_EMAIL})", "Send via WhatsApp (+852 5617 1671)", or "Copy Brief" to reach our team immediately.`,
-      );
+      const reason = isOffline ? 'You appear to be offline.' : isTimeout ? 'The request timed out.' : 'Direct intake is unreachable from this network.';
+      showStatus('warn', `${reason} Your draft brief is ready—use Email (${SUPPORT_EMAIL}), WhatsApp (+852 5617 1671), or Copy Brief.`);
     } finally {
       window.clearTimeout(timeout);
       isSubmitting = false;
       submitBtn.textContent = prevText;
-      const orgNow = syncOrgValidation();
-      const validNow = syncEmailValidation(false);
-      const { withinLimit: withinNow } = syncNotesCounter();
-      syncDirectApiState(orgNow, validNow, withinNow);
+      syncDirectApiState(syncOrgValidation(), syncEmailValidation(false), syncNotesCounter().withinLimit);
     }
   });
 
@@ -1173,9 +993,7 @@ Please let us know your availability for a scoping call and PDPO / data rights r
     try {
       await navigator.clipboard.writeText(briefEl.value);
       copyBtn.textContent = 'Copied ✓';
-      window.setTimeout(() => {
-        copyBtn.textContent = 'Copy Brief';
-      }, 2000);
+      window.setTimeout(() => { copyBtn.textContent = 'Copy Brief'; }, 2000);
     } catch {
       briefEl.select();
       copyBtn.textContent = 'Use your device’s copy command';
@@ -1184,587 +1002,128 @@ Please let us know your availability for a scoping call and PDPO / data rights r
 </script>
 
 <style>
-  .ee-hero h1 {
-    max-width: 28ch;
-    font-size: clamp(32px, 4.1vw, 56px);
-  }
-  .ee-hero-lead {
-    max-width: 68ch;
-    font-size: clamp(16.5px, 1.35vw, 19px);
-    line-height: 1.62;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-  .ee-hero-actions {
-    gap: 12px;
-    margin-top: 26px;
-  }
-  .ee-hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-top: 18px;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-  .ee-honest {
-    margin-bottom: 36px;
-  }
+  .ent-page { padding-bottom: 4.5rem; }
+  .ent-hero { padding: clamp(3rem, 6vw, 5.25rem) 0 2.75rem; border-bottom: 1px solid var(--line); }
+  .ent-hero h1 { font-size: clamp(2.35rem, 5vw, 3.85rem); max-width: 17ch; letter-spacing: -0.042em; margin-bottom: 1.15rem; }
+  .ent-lead { max-width: 58ch; font-size: clamp(1.05rem, 1.45vw, 1.2rem); line-height: 1.62; color: var(--ink-soft); margin: 0; }
+  .ent-hero-actions { margin-top: 1.85rem; gap: 0.75rem; }
+  .ent-sector-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 2rem; }
+  .ent-strip-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 0.25rem; }
+  .ent-sector-pill { padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 0.8rem; font-weight: 500; }
+  .ent-tech-note { margin: 1.25rem 0 0; font-size: 0.86rem; color: var(--muted); }
 
-  /* Embedded Showcase Video Card */
-  .ee-showcase-card {
-    margin: 28px 0 32px;
-    background: #0a0b0e;
-    color: #f4f4f2;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-  }
-  .ee-showcase-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    color: #a1a1aa;
-  }
-  .ee-showcase-pills {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .ee-showcase-card .pill {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: #e4e4e7;
-  }
-  .ee-showcase-card .pill-teal {
-    background: rgba(45, 212, 191, 0.14);
-    border-color: rgba(45, 212, 191, 0.45);
-    color: #2dd4bf;
-  }
-  .ee-showcase-video-wrap {
-    aspect-ratio: 16 / 9;
-    max-height: 560px;
-    background: #050608;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .ee-showcase-video-wrap video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-  .ee-showcase-disclaimer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    background: rgba(245, 158, 11, 0.12);
-    border-top: 1px solid rgba(245, 158, 11, 0.32);
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #fde68a;
-  }
-  .ee-showcase-disclaimer code {
-    background: rgba(0, 0, 0, 0.35);
-    border-color: rgba(245, 158, 11, 0.38);
-    color: #fef3c7;
-    font-size: 11.5px;
-  }
-  .ee-showcase-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #f59e0b;
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
-    flex: none;
-  }
-  .ee-showcase-caption {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 14px 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 13px;
-    color: #cbd5e1;
-  }
-  .ee-showcase-caption strong {
-    color: #2dd4bf;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    margin-right: 4px;
-  }
+  .ent-section { padding: clamp(2.75rem, 5vw, 4.25rem) 0; border-bottom: 1px solid var(--line); }
+  .ent-section--last { border-bottom: 0; padding-bottom: 1rem; }
+  .ent-section-head { max-width: 66ch; margin-bottom: 1.85rem; }
+  .ent-section-head h2 { margin-bottom: 0.65rem; }
+  .ent-section-sub { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
 
-  /* 5 EE Products Grid */
-  .ee-products-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 24px;
-  }
-  .ee-product-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .ee-product-card--dark {
-    background: #0b0c10;
-    color: #f4f4f2;
-    border-color: #2dd4bf;
-  }
-  .ee-product-card--dark h3 {
-    color: #ffffff;
-  }
-  .ee-product-card--dark p {
-    color: #cbd5e1;
-  }
-  .ee-product-card--dark code {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.16);
-    color: #2dd4bf;
-  }
-  .ee-product-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .ee-product-idx {
-    color: var(--teal);
-    font-weight: 700;
-  }
-  .ee-product-card--dark .ee-product-idx,
-  .ee-product-card--dark .ee-product-tag {
-    color: #2dd4bf;
-  }
-  .ee-product-tag {
-    color: var(--muted);
-  }
-  .ee-product-card h3 {
-    font-size: 18px;
-    margin-bottom: 2px;
-  }
-  .ee-product-card p {
-    font-size: 14px;
-    line-height: 1.58;
-    margin: 0;
-  }
-  .ee-spec-list {
-    margin: 6px 0 0;
-    padding-left: 18px;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .ee-card-cta {
-    margin-top: auto;
-    padding-top: 12px;
-  }
+  /* 5-Tab Solutions Showcase */
+  .ent-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.35rem; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 1.25rem; }
+  .ent-tab { flex: 1 1 auto; padding: 0.62rem 0.95rem; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 0.88rem; font-weight: 540; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  .ent-tab:hover { color: var(--ink); }
+  .ent-tab[aria-selected='true'] { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
 
-  /* Pricing Tiers Grid */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .pricing-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px 20px;
-  }
-  .pricing-card--featured {
-    background: #0b0c10;
-    color: #f4f4f2;
-    border-color: #2dd4bf;
-    box-shadow: 0 18px 44px rgba(10, 14, 18, 0.16);
-  }
-  .pricing-card--featured h3,
-  .pricing-card--featured .pricing-figure {
-    color: #ffffff;
-  }
-  .pricing-card--featured .pricing-cadence {
-    color: #2dd4bf;
-  }
-  .pricing-card--featured .pricing-summary,
-  .pricing-card--featured .pricing-features {
-    color: #cbd5e1;
-  }
-  .pricing-badge {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--teal);
-    font-weight: 650;
-  }
-  .pricing-card--featured .pricing-badge {
-    color: #2dd4bf;
-  }
-  .pricing-card h3 {
-    font-size: 18px;
-    margin: 0;
-  }
-  .pricing-figure {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    color: var(--ink);
-  }
-  .pricing-cadence {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--teal);
-  }
-  .pricing-summary {
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin: 4px 0 6px;
-  }
-  .pricing-features {
-    margin: 0;
-    padding: 12px 0 0 18px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    flex: 1;
-  }
-  .pricing-card--featured .pricing-features {
-    border-top-color: rgba(255, 255, 255, 0.14);
-  }
-  .pricing-foot {
-    padding-top: 14px;
-    margin-top: auto;
-  }
-  .pricing-btn {
-    width: 100%;
-    font-size: 13.5px;
-  }
+  .ent-showcase-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .ent-panels-col { padding: clamp(1.4rem, 3vw, 2.25rem); display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--line); }
+  .ent-panel-kicker { display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.7rem; }
+  .ent-panel h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -0.028em; margin-bottom: 0.7rem; }
+  .ent-panel-summary { margin: 0 0 1.1rem; color: var(--ink-soft); font-size: 0.96rem; line-height: 1.62; }
+  .ent-bullet-list { margin: 0 0 1.35rem; padding-left: 1.15rem; display: grid; gap: 0.55rem; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+  .ent-bullet-list li::marker { color: var(--teal); }
+  .ent-inline-cta { font-size: 0.9rem; font-weight: 600; text-decoration: none; }
 
-  /* 4-Step Procurement */
-  .procurement-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 24px;
-  }
-  .procurement-step {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .procurement-num {
-    font-size: 11px;
-    letter-spacing: 0.09em;
-    color: var(--teal);
-    font-weight: 700;
-  }
-  .procurement-step h3 {
-    font-size: 17px;
-    margin: 0;
-  }
-  .procurement-step p {
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin: 0;
-  }
+  .ent-media-col { background: #08080a; color: #f4f4f6; display: flex; flex-direction: column; }
+  .ent-media-chrome { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-family: var(--mono); font-size: 0.72rem; }
+  .ent-media-tag { color: #2dd4bf; font-weight: 600; }
+  .ent-media-meta { color: #a1a1aa; }
+  .ent-video-frame { aspect-ratio: 16 / 9; background: #050507; }
+  .ent-video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1; transition: opacity 0.18s ease; }
+  .ent-video-frame video.is-swapping { opacity: 0.25; }
+  .ent-media-note { margin: 0; padding: 0.8rem 1rem 0.65rem; font-size: 0.83rem; line-height: 1.48; color: #d4d4d8; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .ent-disclaimer { margin: 0; padding: 0.65rem 1rem 0.85rem; display: flex; align-items: center; gap: 0.55rem; font-size: 0.78rem; line-height: 1.4; color: #fde68a; background: rgba(245, 158, 11, 0.1); border-top: 1px solid rgba(245, 158, 11, 0.25); }
+  .ent-disclaimer-dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; flex: none; }
 
-  /* PCPD Reference Pipeline */
-  figure {
-    margin: 12px 0 56px;
-    padding: 22px 28px;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    background: var(--surface-subtle);
-  }
-  figcaption,
-  .pipeline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  figcaption,
-  small {
-    font: 12px var(--mono);
-  }
-  figcaption span {
-    color: var(--teal);
-  }
-  .pipeline {
-    padding: 32px 0;
-    margin: 18px 0;
-    border-block: 1px dashed var(--line-strong);
-  }
-  .pipeline div {
-    display: grid;
-    justify-items: center;
-    gap: 5px;
-    position: relative;
-    width: 20%;
-    font-size: 13px;
-    text-align: center;
-  }
-  .pipeline strong {
-    font-weight: 580;
-  }
-  .pipeline svg {
-    margin-bottom: 10px;
-  }
-  .pipeline span,
-  small {
-    color: var(--muted);
-  }
-  .arrow {
-    position: absolute;
-    right: -16px;
-    top: 14px;
-    width: 32px;
-    color: var(--teal);
-  }
+  /* 4-Tier Pricing */
+  .ent-pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+  .ent-tier-card { display: flex; flex-direction: column; padding: 1.45rem 1.3rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); min-width: 0; }
+  .ent-tier-card--featured { background: #08080a; color: #f5f5f7; border-color: #2dd4bf; box-shadow: var(--shadow-md); }
+  :global([data-theme='dark']) .ent-tier-card--featured { background: linear-gradient(180deg, rgba(45, 212, 191, 0.09) 0%, #111114 45%); }
+  .ent-tier-eyebrow { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.65rem; }
+  .ent-tier-card--featured .ent-tier-eyebrow { color: #2dd4bf; }
+  .ent-tier-card h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+  .ent-tier-card--featured h3, .ent-tier-card--featured .ent-tier-price { color: #ffffff; }
+  .ent-tier-price { font-size: 1.55rem; font-weight: 680; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 0.45rem; }
+  .ent-tier-audience { margin: 0 0 1rem; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+  .ent-tier-card--featured .ent-tier-audience { color: #a1a1aa; }
+  .ent-tier-features { margin: 0 0 1.35rem; padding: 1rem 0 0 1.1rem; border-top: 1px solid var(--line); display: grid; gap: 0.55rem; font-size: 0.85rem; line-height: 1.48; color: var(--ink-soft); flex: 1; }
+  .ent-tier-card--featured .ent-tier-features { border-top-color: rgba(255, 255, 255, 0.12); color: #e4e4e7; }
+  .ent-tier-features li::marker { color: var(--teal); }
+  .ent-tier-card--featured .ent-tier-features li::marker { color: #2dd4bf; }
+  .ent-tier-btn { width: 100%; font-size: 0.86rem; }
+  .ent-tier-secondary { display: block; margin-top: 0.55rem; text-align: center; font-size: 0.8rem; color: var(--muted); text-decoration: none; }
+  .ent-tier-secondary:hover { color: var(--teal); text-decoration: underline; }
+  .ent-tier-card--featured .btn-primary { background: #2dd4bf; color: #041210; }
+  .ent-tier-card--featured .btn-primary:hover { background: #5eead4; color: #041210; }
 
-  .ee-row-item + .ee-row-item {
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-  }
-  .ee-row-item p {
-    margin: 0 0 22px;
-  }
+  /* 4-Step Timeline */
+  .ent-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .ent-timeline-step { position: relative; padding-top: 1.1rem; border-top: 1px solid var(--line-strong); min-width: 0; }
+  .ent-step-node { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--teal-soft); border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent); color: var(--teal); font-family: var(--mono); font-size: 0.78rem; font-weight: 650; margin-bottom: 0.8rem; }
+  .ent-timeline-step h3 { font-size: 1.02rem; margin-bottom: 0.4rem; }
+  .ent-timeline-step p { margin: 0; font-size: 0.89rem; line-height: 1.56; color: var(--muted); }
 
-  /* Pilot Builder Form */
-  .pilot-grid {
-    margin-top: 24px;
-    align-items: start;
-  }
-  .field-group {
-    margin-bottom: 15px;
-  }
-  .field-group:last-child {
-    margin-bottom: 0;
-  }
-  .lang-fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0 0 15px;
-  }
-  .lang-checks {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .check-chip {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    margin: 0;
-  }
-  .check-chip input {
-    width: auto;
-    margin: 0;
-    accent-color: var(--teal);
-  }
-  .field-optional {
-    font-weight: 450;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .field-required {
-    color: var(--danger);
-    font-weight: 700;
-  }
-  .field-error {
-    margin-top: 5px;
-    font-size: 12.5px;
-    line-height: 1.4;
-    color: var(--danger);
-  }
-  .field-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 12px;
-    margin-top: 6px;
-  }
-  .field-hint {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .char-counter {
-    font-size: 11.5px;
-    color: var(--muted);
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .char-counter--low {
-    color: var(--warn);
-    font-weight: 600;
-  }
-  .char-counter--over {
-    color: var(--danger);
-    font-weight: 700;
-  }
-  .pii-notice {
-    margin-bottom: 10px;
-    padding: 9px 12px;
-    border-radius: var(--radius-sm);
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-border);
-    color: var(--warn);
-    font-size: 12.5px;
-    line-height: 1.45;
-  }
-  #brief {
-    background: var(--surface-subtle);
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.55;
-  }
-  .direct-intake-box {
-    margin-top: 14px;
-  }
-  .direct-intake-box[data-direct-api='disabled'] .submit-row {
-    display: none;
-  }
-  .direct-intake-box[data-direct-api='enabled'] .direct-api-caption {
-    display: none;
-  }
-  .direct-api-caption {
-    margin: 0 0 12px;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line-strong);
-    background: var(--surface-subtle);
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-  .submit-row {
-    margin-bottom: 12px;
-  }
-  .submit-direct-btn {
-    width: 100%;
-    font-size: 15px;
-  }
-  .submit-direct-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-  .submit-status {
-    margin: 10px 0 12px;
-    padding: 11px 13px;
-    border-radius: var(--radius-sm);
-    font-size: 13.5px;
-    line-height: 1.5;
-  }
-  .submit-status--ok {
-    background: var(--ok-bg);
-    border: 1px solid var(--ok-border);
-    color: var(--ok);
-  }
-  .submit-status--warn {
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-border);
-    color: var(--warn);
-  }
-  .submit-status--error {
-    background: var(--danger-bg);
-    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
-    color: var(--danger);
-  }
-  .brief-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .brief-actions--primary {
-    margin-top: 4px;
-  }
-  .brief-actions .btn {
-    font-size: 13.5px;
-    padding: 0.58rem 1rem;
-    min-height: 44px;
-  }
+  /* 2-Column Procurement Desk */
+  .ent-pilot-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 1.25rem; align-items: start; }
+  .ent-desk-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); min-width: 0; }
+  .ent-field { margin-bottom: 1rem; }
+  .ent-field:last-child { margin-bottom: 0; }
+  .ent-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .ent-fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+  .ent-lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.35rem; }
+  .ent-chip { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); font-size: 0.84rem; cursor: pointer; min-width: 0; }
+  .ent-chip input { width: auto; margin: 0; accent-color: var(--teal); flex: none; }
+  .ent-opt { font-weight: 450; font-size: 0.78rem; color: var(--muted); }
+  .ent-req { color: var(--danger); }
+  .ent-field-error { margin-top: 0.35rem; font-size: 0.8rem; color: var(--danger); }
+  .ent-field-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; margin-top: 0.4rem; }
+  .ent-hint { font-size: 0.76rem; color: var(--muted); }
+  .ent-counter { font-size: 0.73rem; color: var(--muted); overflow-wrap: anywhere; }
+  .ent-counter.is-low { color: var(--warn); font-weight: 600; }
+  .ent-counter.is-over { color: var(--danger); font-weight: 700; }
+
+  .ent-preview-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .ent-preview-head .field-label { margin-bottom: 0; }
+  .ent-live-badge { font-family: var(--mono); font-size: 0.68rem; color: var(--teal); background: var(--teal-soft); border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent); padding: 0.16rem 0.55rem; border-radius: 999px; }
+  .ent-pii-notice { margin-bottom: 0.65rem; padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); font-size: 0.8rem; line-height: 1.45; }
+  #brief { background: var(--surface-subtle); font-family: var(--mono); font-size: 0.79rem; line-height: 1.52; }
+  .ent-direct-box { margin-top: 0.85rem; }
+  .ent-direct-box[data-direct-api='disabled'] .ent-submit-row { display: none; }
+  .ent-direct-box[data-direct-api='enabled'] .ent-api-caption { display: none; }
+  .ent-api-caption { margin: 0 0 0.8rem; padding: 0.65rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-subtle); font-size: 0.82rem; line-height: 1.48; color: var(--muted); }
+  .ent-submit-row { margin-bottom: 0.75rem; }
+  .ent-full-btn { width: 100%; }
+  .ent-full-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .ent-submit-status { margin: 0.6rem 0; padding: 0.65rem 0.8rem; border-radius: var(--radius-sm); font-size: 0.84rem; line-height: 1.48; }
+  .ent-submit-status.is-ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
+  .ent-submit-status.is-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); }
+  .ent-submit-status.is-error { background: var(--danger-bg); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); color: var(--danger); }
+  .ent-actions { display: grid; gap: 0.6rem; }
+  .ent-actions .btn { width: 100%; font-size: 0.86rem; min-height: 44px; text-align: center; overflow-wrap: anywhere; }
+  .ent-privacy-link { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted); }
 
   @media (max-width: 1080px) {
-    .ee-products-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .pricing-grid,
-    .procurement-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    figure {
-      padding: 18px;
-    }
-    figcaption {
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .pipeline {
-      display: grid;
-      gap: 34px;
-      padding: 22px 0;
-    }
-    .pipeline div {
-      width: auto;
-      grid-template-columns: 56px 1fr;
-      justify-items: start;
-      text-align: left;
-      gap: 0;
-    }
-    .pipeline svg:first-child {
-      grid-row: span 2;
-      margin: 0;
-    }
-    .arrow {
-      transform: rotate(90deg);
-      left: 9px;
-      top: calc(100% + 11px);
-      width: 22px;
-    }
+    .ent-pricing-grid, .ent-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ent-showcase-shell { grid-template-columns: 1fr; }
+    .ent-panels-col { border-right: 0; border-bottom: 1px solid var(--line); }
   }
-
-  @media (max-width: 720px) {
-    .ee-products-grid,
-    .pricing-grid,
-    .procurement-grid,
-    .ee-showcase-caption,
-    .lang-checks {
-      grid-template-columns: 1fr;
-    }
-    .ee-hero-actions .btn {
-      width: 100%;
-    }
-    .brief-actions .btn {
-      width: 100%;
-    }
+  @media (max-width: 900px) {
+    .ent-pilot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .ent-pricing-grid, .ent-timeline, .ent-field-pair, .ent-lang-grid { grid-template-columns: 1fr; }
+    .ent-tab { flex: 1 1 100%; white-space: normal; text-align: left; }
+    .ent-hero-actions .btn { width: 100%; }
+    .ent-desk-card { padding: 1.15rem; }
   }
 </style>

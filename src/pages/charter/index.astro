@@ -1,46 +1,94 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { OPENDEAF_CONTACT } from '@/data/contact';
-const ids = ['commitments', 'licenses', 'provenance', 'governance'];
+
+const ids = [
+  'governance',
+  'evaluation',
+  'licenses',
+  'commitments',
+  'mobile-privacy',
+  'extension-privacy',
+];
+
 const editions = [
   {
     lang: 'en',
+    eyebrow: 'Trust & Privacy Center',
     title: 'Data & Ethics Charter',
-    intro: 'How we use signing data and how Deaf communities can challenge our decisions.',
-    sections: [
-      'Core commitments',
-      'Four-tier license firewall',
-      'v1 preview provenance',
-      'Community governance & takedown',
+    intro:
+      'Plain-language commitments for how OpenDeaf handles signing data, governs Deaf community review, licenses open-core releases, and protects your privacy across Mobile Apps and Chrome.',
+    switchLabel: '繁體中文',
+    jumpLabel: 'Platform privacy policies',
+    jumpMobile: 'Mobile Apps (iOS & Android)',
+    jumpExtension: 'Chrome Extension (MV3)',
+    tocCoreLabel: 'Core Charter',
+    tocPoliciesLabel: 'Privacy Policies',
+    summaryCards: [
+      {
+        title: 'Offline by Default',
+        detail: 'Everyday signing runs locally with the 0.8B Edge bundle—no account, no ads, no tracking.',
+      },
+      {
+        title: 'Opt-In Training Only',
+        detail: 'Model-improvement telemetry stays OFF by default and drops medical, legal, and financial inputs.',
+      },
+      {
+        title: 'Skeletons, Never Faces',
+        detail: 'We never redistribute raw signing videos. Written consent and withdrawal come first.',
+      },
+      {
+        title: 'Humans in Charge',
+        detail: 'Qualified interpreters lead high-stakes care, consent, legal, and emergency communication.',
+      },
     ],
-    promises: [
+    sections: [
+      'Deaf-First Governance',
+      'Honest Evaluation & High-Stakes Abstention',
+      'Open-Core Licensing & No Bait-and-Switch',
+      'Privacy by Architecture',
+      'Mobile Apps Privacy Policy (iOS & Android)',
+      'Chrome Extension Privacy Supplement',
+    ],
+    governanceIntro:
+      'OpenDeaf is built with Deaf signers, NGOs, and researchers—not merely for them. Community members can challenge decisions, audit our license checks, and request correction or removal without publishing personal information.',
+    governancePoints: [
       [
         'Share skeletons only',
         'We never redistribute raw signing videos or faces. We release only permitted skeletal motion data.',
       ],
       [
-        'Ask first. Respect withdrawal.',
-        'We require written consent for contributed recordings. Signers can withdraw permission for future use.',
-      ],
-      [
-        'Block unclear licenses',
-        'Our open-source checks reject data when permission for the intended use is missing or unclear.',
-      ],
-      [
-        'Keep offline access free',
-        'OpenDeaf Community Edition (CE) Edge remains free forever for Deaf individuals on their own devices, without a network connection.',
-      ],
-      [
-        'Strictly opt-in mobile telemetry (default OFF)',
-        'Mobile model-improvement telemetry is strictly opt-in and OFF by default. When enabled, it excludes audio, camera, OCR, and high-stakes medical, legal, or financial inputs, scrubs PII before submission, and can be switched off anytime in Settings.',
+        'Written consent & withdrawal',
+        'We require written consent before accepting contributed recordings. Signers can withdraw permission for future use at any time.',
       ],
       [
         'Keep interpreters in charge',
-        'Qualified human interpreters lead communication in high-stakes care, consent and legal proceedings. Generated signing is a review aid.',
+        'Qualified human interpreters lead communication in medical, consent, legal, financial, and emergency proceedings. Generated signing is a review aid.',
       ],
     ],
-    columns: ['Tier', 'Source', 'Permitted use'],
-    tiers: [
+    governanceContact:
+      'Deaf signers, NGOs, and research partners can propose a review or request permission, correction, or removal. Include the public asset ID and the action requested. Keep names, recordings, and personal details out of public issues.',
+    governanceLinks: [
+      `Email ${OPENDEAF_CONTACT.email} privately`,
+      'Contact maintainers publicly',
+      'Report a privacy concern privately',
+      'Explore Enterprise pilots & Deaf review',
+    ],
+    evalIntro:
+      'We publish honest status flags alongside every public model release instead of overstating readiness. Automated checks never replace review by native Deaf signers.',
+    evalCallout:
+      'High-stakes abstention: OpenDeaf automatically refuses to collect telemetry on medical, diagnosis, dosage, legal, financial, currency, and emergency (999/911/120/110) inputs. For any consequential decision, confirm in writing and work with a qualified human interpreter.',
+    provenanceTitle: 'v1 research preview provenance',
+    provenanceSource:
+      'The Apache-2.0 license covers the source code. Tier A civic texts, including eligible HKSAR publications, retain their own terms.',
+    provenanceMotion:
+      'The v1 motion weights draw on SignVerse-2M (CC BY-NC 4.0). Treat them as a research preview. Check upstream permissions before any commercial use or redistribution.',
+    provenanceStatus: 'Human and Deaf validation remains incomplete.',
+    evalCta: 'Join the HKSL blind evaluation',
+    licensingIntro:
+      'Personal offline tools and inspectable open-source foundations stay free forever. Institutional workflows—Deaf Certification Studio, private hosting, and SLAs—are licensed transparently so the core stays open with no bait-and-switch.',
+    licensingColumns: ['Tier', 'Source', 'Permitted use'],
+    licensingTiers: [
       [
         'Permissive and civic sources',
         'Eligible for commercial builds subject to each source’s terms and attribution.',
@@ -55,52 +103,318 @@ const editions = [
       ],
       ['Unlicensed recordings or scrapes', 'Blocked in all builds.'],
     ],
-    audit: 'Inspect the license checks',
-    source:
-      'The Apache-2.0 license covers the source code. Tier A civic texts, including eligible HKSAR publications, retain their own terms.',
-    motion:
-      'The v1 motion weights draw on SignVerse-2M (CC BY-NC 4.0). Treat them as a research preview. Check upstream permissions before any commercial use or redistribution.',
-    status: 'Human and Deaf validation remains incomplete.',
-    contact:
-      'Deaf signers, NGOs and research partners can propose a review or request permission, correction or removal. Include the public asset ID and the action requested. Keep names, recordings and personal details out of public issues.',
-    links: [
-      `Email ${OPENDEAF_CONTACT.email} privately`,
-      'Contact maintainers publicly',
-      'Report a privacy concern privately',
-      'Explore Enterprise Edition (EE) & pilots',
+    auditLabel: 'Inspect the open-source license checks',
+    licensingNote:
+      'Keep offline access free: OpenDeaf Community Edition (CE) Edge remains free forever for Deaf individuals on their own devices, without a network connection. Unclear licenses are automatically blocked before reaching any build.',
+    privacyArchIntro:
+      'Privacy is enforced structurally, not just by policy promises. Data we do not need is never collected, never linked, and never sold.',
+    privacyArchPoints: [
+      [
+        'Local on-device 0.8B default',
+        'OpenDeaf Mobile (CE) runs signing, starter phrases, OCR, and optional verified OpenDeaf1-0.6B/0.8B Edge bundles locally on your phone—even in airplane mode.',
+      ],
+      [
+        'Opt-in-only default-OFF training toggle',
+        'Anonymous model-improvement telemetry is OFF by default. When enabled, it excludes audio, camera, OCR, and high-stakes medical, legal, or financial inputs, scrubs PII both on-device and server-side, and turns off anytime in Settings.',
+      ],
+      [
+        'Architecturally unlinked waitlist table',
+        'If you voluntarily opt into beta updates, your email is stored in mobile_beta_waitlist with zero foreign key and zero link back to mobile_surveys role or feedback.',
+      ],
+      [
+        'Chrome MV3 zero background tracking',
+        'OpenDeaf for Chrome uses Manifest V3 with zero background tracking, zero passive telemetry, zero history queries, and local-only text selection until you explicitly act.',
+      ],
     ],
+    mobile: {
+      meta: [
+        'Applies to: iOS & Android (ai.opendeaf.app · CE)',
+        'Effective: 2026-12-27',
+        'Compliance: PDPO (Cap. 486) · App Store · Google Play',
+      ],
+      lead:
+        'OpenDeaf Mobile Community Edition (CE) is engineered so everyday conversations stay on your phone — offline by default, with zero required accounts, zero ads, zero cross-app tracking, and zero third-party ad, analytics, or crash-reporting SDKs.',
+      guaranteesTitle: '1. Privacy by architecture',
+      guarantees: [
+        'Zero required accounts or sign-in: You never need an account, email address, or phone number to use OpenDeaf.',
+        'Zero ads, zero cross-app tracking, zero data selling: We embed no advertising SDKs, behavioral trackers, or data brokers, and we never sell, rent, or trade personal data.',
+        '100% offline by default: 3D sign rendering (Sam & Amy), built-in starter phrases, optional SHA-256 verified .opendeaf Edge neural bundles (OpenDeaf1-0.6B/0.8B), on-device Camera/Photo OCR, private family home-sign skeletal pose capture, and on-device speech-to-caption work locally even in airplane mode.',
+        'Everything transmitted to OpenDeaf is strictly optional and OFF by default: If you skip optional forms and leave telemetry off, OpenDeaf collects zero data.',
+      ],
+      optionalTitle: '2. Optional submissions (architecturally separated & default-OFF)',
+      optionalCols: ['Optional Path', 'Default', 'What may be sent & architectural safeguards'],
+      optionalRows: [
+        [
+          'Skippable Onboarding Survey (/api/v3/mobile/survey)',
+          'Optional, skippable',
+          'Platform, app version, UI language, role, sign languages, use cases, PDPO consent flag (pdpo_consent = true), and optional PII-scrubbed feedback stored in mobile_surveys. If you separately opt into beta updates (beta_opt_in = true), your waitlist email is written to an architecturally separated mobile_beta_waitlist table with zero foreign key and zero link back to mobile_surveys role or feedback.',
+        ],
+        [
+          'Anonymous Model-Improvement Telemetry (/api/v3/mobile/telemetry)',
+          'DEFAULT OFF (false)',
+          'Requires explicit opt-in (opt_in_confirmed = true) and can be turned off anytime in Settings. Strictly restricted to input_source "keyboard" or "speech_text" prompts plus structured gloss/NMM outputs, missing gloss terms, optional thumbs rating, model ID, sign language, platform, and app version. NEVER sends audio, camera frames, OCR text, video, or documents. Automatically excludes medical, legal, financial, diagnosis, dosage, currency, and emergency (999/911/120/110) prompts both on-device and server-side (server returns HTTP 202 and stores zero rows). Scrubs PII (emails, HKIDs, phones, payment cards, tokens, URL params) both on-device and server-side, and stores zero device IDs, ad IDs, user IDs, or raw IP addresses.',
+        ],
+        [
+          'Enterprise Inquiry Form (/api/v3/enterprise/lead)',
+          'Optional, user-initiated',
+          'Work/contact email, optional organization, requester role, requested sign languages, and PII-scrubbed pilot scope notes submitted only when you explicitly request Enterprise Edition (EE) information.',
+        ],
+      ],
+      permissionsTitle: '3. Device permissions & Android / iOS disclosures',
+      permissions: [
+        'Camera & Photos (on-device only): Used for printed text OCR and private family home-sign skeletal pose keypoints. Raw camera frames and selected photos never leave your device; OCR images are discarded after extraction, and family signs store de-identified skeletal keypoints only inside the local app sandbox (never raw video). Exporting MP4/GIF clips or WhatsApp sticker packs runs locally and writes to Photos/Gallery or the OS Share Sheet only when you explicitly tap Save or Share.',
+        'iOS speech recognition: Uses Apple Vision for on-device OCR and enforces on-device speech recognition (requiresOnDeviceRecognition = true). Raw audio is processed ephemerally for live captions and is never recorded or sent to OpenDeaf servers.',
+        'Android disclosures (Google ML Kit OCR & speech fallback): Android uses on-device Google ML Kit Text Recognition (OCR) so scanned text stays on your device. For live speech-to-caption, Android prioritizes on-device speech recognition; if your device lacks an offline speech pack, an optional system speech recognition provider fallback is used only after a separate, explicit user consent prompt (governed by your device’s OS speech provider policy). OpenDeaf never records or transmits raw audio to OpenDeaf servers.',
+        'Optional user-configured custom server ("Spark Bridge" mode): Disabled by default (zero network calls in offline mode). If you or your institution manually configure a custom LAN or remote server URL (e.g., Spark 35B Pro or Sovereign On-Premise bridge), typed text, uploaded documents, or user-approved OCR text go directly to that configured server under that operator’s own privacy policy. OpenDeaf does not intercept or log custom-server traffic.',
+      ],
+      pdpoTitle: '4. PDPO (Cap. 486) DPP1–DPP6, retention & your rights',
+      pdpoCols: ['Principle', 'OpenDeaf Mobile commitment'],
+      pdpoRows: [
+        [
+          'DPP1 · Collection',
+          'Minimal on-device sensor access only when invoked; optional server submissions require explicit opt-in consent (pdpo_consent = true / opt_in_confirmed = true).',
+        ],
+        [
+          'DPP2 · Accuracy & Retention',
+          'Ephemeral on-device audio/camera processing; high-stakes telemetry dropped with HTTP 202 zero rows; PII scrubbed before insert; waitlist emails and Enterprise inquiries deleted upon request or conclusion of purpose.',
+        ],
+        [
+          'DPP3 · Use Limitation',
+          'Never sold, rented, or used for advertising, cross-app tracking, or behavioral profiling. Telemetry is strictly for sign-language quality improvement when explicitly enabled.',
+        ],
+        [
+          'DPP4 · Security',
+          'Device sandbox encryption, SHA-256 verification for optional .opendeaf bundles, TLS in transit, restrictive SQLite WAL permissions (0o700 / 0o600), fail-closed admin export auth, and unlinked waitlist/survey tables.',
+        ],
+        [
+          'DPP5 · Openness',
+          'Full data practices, open weights, and honest human_or_deaf_validation: false disclosures published openly at opendeaf.ai/charter/.',
+        ],
+        [
+          'DPP6 · Access, Correction & Deletion',
+          'Toggle telemetry off anytime in Settings; erase local data via in-app controls, OS Clear Storage, or uninstall. For access, correction, or deletion of optional beta waitlist emails or Enterprise inquiries, email support@opendeaf.ai (anonymous telemetry rows carry zero identifiers and cannot be re-linked).',
+        ],
+      ],
+      safetyNote:
+        'Children & high-stakes notice: OpenDeaf does not knowingly collect personal data from children under 13 and requires no accounts. Uncertified open-weight outputs carry human_or_deaf_validation: false — for medical dosages, diagnoses, legal documents, financial decisions, or 999 emergencies, always confirm in writing and consult a qualified human interpreter.',
+      contactLabel: `Mobile privacy, access, correction & deletion: ${OPENDEAF_CONTACT.email}`,
+    },
+    extension: {
+      meta: [
+        'Applies to: OpenDeaf for Chrome (v1.0.0 · CE · Manifest V3)',
+        'Chrome Web Store Limited Use Compliant',
+        'Compliance: PDPO (Cap. 486)',
+      ],
+      lead:
+        'OpenDeaf for Chrome (MV3) runs with zero background tracking and processes page text selections locally until you explicitly request signing, a page brief, or live captions — zero passive telemetry, zero ads, zero cross-site tracking, and zero data selling.',
+      blocks: [
+        {
+          heading: '1. Local processing, storage & MV3 zero background tracking',
+          points: [
+            'Selection detection runs locally in your browser with zero background tracking. Highlighting text alone makes no network request, and OpenDeaf never queries the browser history database or records keystrokes, click trails, or mouse positions for analytics.',
+            'Local preferences in chrome.storage.sync: Chrome sync storage stores only your Bridge URL, sign language, signer choice, playback speed, panel docking position, and high-contrast setting. It never stores page text, caption history, form submissions, or a synced history of signing requests.',
+            'Optional .vrm avatar asset caching (strictly binary data, never executable code): All JavaScript, HTML, CSS, Three.js, and the VRM loader ship inside the extension package. Optional .vrm files (Amy / Sam) may be cached in extension storage strictly as validated binary glTF data assets — the worker validates the format, rejects external buffer and image references, and never executes downloaded code.',
+            'Clear local data anytime: Change settings in the toolbar popup or remove the extension from Chrome to clear all local extension storage and cached avatar assets.',
+          ],
+        },
+        {
+          heading: '2. Explicit user-initiated transmission (configured Bridge URL & certification requests)',
+          points: [
+            'Default local loopback Bridge: By default, the extension connects only to your local Bridge (http://127.0.0.1 or http://localhost, normally port 8731). Remote HTTPS Bridge origins use on-demand optional_host_permissions requested only when you explicitly save a custom HTTPS Bridge URL.',
+            'Health checks & open-panel domain verification: Opening the popup checks Bridge availability. Open floating or side panels may fetch a validated avatar and send eligible site hostnames to your configured Bridge for domain certification verification (keeping the side panel open can repeat this hostname check as you navigate or switch tabs).',
+            'User-initiated signing, page briefs & captions: Only when you explicitly request signing or Summarize Active Tab (up to 12,000 characters of readable page text) does your configured Bridge receive the requested text and target sign language. Enabling caption watching sends supported caption cues until you stop it or close the overlay. Raw PDF files, video, and audio are never uploaded.',
+            'Optional certification / Enterprise lead form: If you voluntarily submit a certification or Enterprise lead request, your configured Bridge or Enterprise intake receives only your contact email, chosen role (selecting Deaf / HoH User may disclose hearing status; no medical record is required), requested language, optional organization and notes, and the site and page path with credentials, query strings, and URL fragments stripped. Avoid entering sensitive personal information.',
+          ],
+        },
+        {
+          heading: '3. Limited Use, Bridge operators & PDPO (Cap. 486) contact',
+          points: [
+            'Strict Limited Use: Submitted data is used solely to provide the requested sign-language accessibility features and respond to an optional certification request — never sold to third parties, and never used for ads, cross-site tracking, passive telemetry, credit scoring, or lending.',
+            'Choose a trusted Bridge operator: Your configured Bridge operator’s own privacy policy governs server-side access, processing, retention, and deletion. Contact that operator regarding data held on their Bridge.',
+            'PDPO (Cap. 486) rights & contact: For OpenDeaf privacy, access, correction, or deletion enquiries — including under Hong Kong’s Personal Data (Privacy) Ordinance (PDPO, Cap. 486) — email support@opendeaf.ai.',
+          ],
+        },
+      ],
+      contactLabel: `Chrome Extension privacy & PDPO (Cap. 486) enquiries: ${OPENDEAF_CONTACT.email}`,
+    },
   },
   {
     lang: 'zh-TW',
+    eyebrow: '信任與隱私中心',
     title: '資料與倫理憲章',
-    intro: '我們如何使用手語資料、公開哪些內容，以及聾人社群如何提出異議。',
-    sections: ['核心承諾', '四級授權管理', '第一版預覽模型的資料來源', '社群治理與下架申請'],
-    promises: [
-      ['僅分享骨架資料', '我們僅發布取得授權的骨架動作資料，絕不散布原始手語影片或臉部影像。'],
-      ['書面同意與撤回', '提供錄影前須取得書面同意。手語使用者可撤回授權，停止後續使用。'],
-      ['授權不明即停用', '公開的程式碼會檢查授權，若無法確認使用權限，便會阻擋資料。'],
-      ['永久免費離線使用', '聾人個人使用者可永久免費在自己的裝置上離線使用 OpenDeaf 社群版（CE）Edge。'],
-      [
-        '行動裝置模型改進遙測預設關閉（嚴格選擇加入）',
-        '行動版模型改進遙測採嚴格選擇加入機制且預設關閉；僅限去識別化文字與詞彙，排除音訊、鏡頭、OCR 與高風險醫療、法律、金融輸入，並可隨時於設定中關閉。',
-      ],
-      ['專業傳譯員主導', '醫療、知情同意與法律等重大決策須由合格傳譯員主導溝通，模型僅供輔助。'],
+    intro:
+      '以清晰易懂的方式說明 OpenDeaf 如何處理手語資料、落實聾人社群治理、區分開放核心授權，並完整揭露行動應用程式與 Chrome 擴充功能的隱私保護措施。',
+    switchLabel: 'English',
+    jumpLabel: '平台隱私政策',
+    jumpMobile: '行動應用程式（iOS 與 Android）',
+    jumpExtension: 'Chrome 擴充功能（MV3）',
+    tocCoreLabel: '核心憲章',
+    tocPoliciesLabel: '隱私政策',
+    summaryCards: [
+      {
+        title: '預設離線運作',
+        detail: '日常手語於裝置端以 0.8B Edge 套件執行，無須帳號、零廣告、零追蹤。',
+      },
+      {
+        title: '僅限選擇加入訓練',
+        detail: '模型改進遙測預設關閉，並自動排除醫療、法律與金融相關輸入內容。',
+      },
+      {
+        title: '僅分享骨架資料',
+        detail: '絕不散布原始手語影片或臉部影像，一切貢獻須取得書面同意並可撤回。',
+      },
+      {
+        title: '由專業人員主導',
+        detail: '醫療、知情同意、法律與緊急溝通一律由合格真人手語傳譯員主導。',
+      },
     ],
-    columns: ['分級', '資料來源', '使用範圍'],
-    tiers: [
+    sections: [
+      '聾人優先治理',
+      '誠實評估與高風險停用機制',
+      '開放核心授權與承諾',
+      '架構層面的隱私保護',
+      '行動應用程式隱私政策（iOS 與 Android）',
+      'Chrome 擴充功能隱私補充條款',
+    ],
+    governanceIntro:
+      'OpenDeaf 與聾人手語使用者、社福機構及研究團隊共同建構。社群成員無須公開個人資料，即可提出審查意見、檢視授權檢查程式碼，或申請更正與下架。',
+    governancePoints: [
+      ['僅分享骨架資料', '我們僅發布取得授權的骨架動作資料，絕不散布原始手語影片或臉部影像。'],
+      ['書面同意與隨時撤回', '提供錄影前須取得書面同意。手語使用者可隨時撤回授權，停止後續使用。'],
+      ['專業傳譯員主導', '醫療、知情同意、法律、金融與緊急狀況須由合格傳譯員主導溝通，模型僅供輔助。'],
+    ],
+    governanceContact:
+      '聾人、社福機構與研究夥伴可提出審查、授權、更正或下架申請。請提供公開資料編號與申請事項。請勿在公開討論中提供姓名、錄影或個人資料。',
+    governanceLinks: [
+      `私下電郵 ${OPENDEAF_CONTACT.email}`,
+      '公開聯絡維護團隊',
+      '私下回報隱私問題',
+      '了解企業試點與聾人審查',
+    ],
+    evalIntro:
+      '我們在每次公開模型發布時皆同步標示誠實狀態，絕不誇大準確度。自動化檢查永遠無法取代母語聾人手語使用者的審查。',
+    evalCallout:
+      '高風險自動排除：OpenDeaf 絕不收集醫療、診斷、劑量、法律、金融、貨幣與緊急求助（999/911/120/110）相關遙測。涉及任何重要決策時，請務必書面核對並諮詢合格真人手語傳譯員。',
+    provenanceTitle: '第一版預覽模型的資料來源',
+    provenanceSource:
+      '原始碼採用 Apache-2.0 授權。A 級公共資料（包括符合資格的香港政府出版品）仍適用各自的條款。',
+    provenanceMotion:
+      '第一版動作模型使用 SignVerse-2M（CC BY-NC 4.0）資料，僅供研究預覽。商業使用或再散布前須確認上游授權。',
+    provenanceStatus: '尚未完成人工及聾人社群驗證。',
+    evalCta: '參與香港手語盲測',
+    licensingIntro:
+      '個人離線工具與可檢視的開放原始碼基礎永久免費。企業與公部門所需的聾人認證工作台、私有部署與服務水準承諾則透過商業授權提供，不設變相鎖定。',
+    licensingColumns: ['分級', '資料來源', '使用範圍'],
+    licensingTiers: [
       ['寬鬆授權與公共資料', '依各來源條款及姓名標示要求，可用於商業版本。'],
       ['相同方式分享 · CC BY-SA', '須依相容條款另行發布，排除於 Apache-2.0 版本之外。'],
       ['研究或非商業用途', '僅限已取得授權的研究與評估。待授權資料暫停使用。'],
       ['未授權錄影或擷取內容', '所有版本均禁止使用。'],
     ],
-    audit: '檢視授權檢查程式碼',
-    source: '原始碼採用 Apache-2.0 授權。A 級公共資料（包括符合資格的香港政府出版品）仍適用各自的條款。',
-    motion:
-      '第一版動作模型使用 SignVerse-2M（CC BY-NC 4.0）資料，僅供研究預覽。商業使用或再散布前須確認上游授權。',
-    status: '尚未完成人工及聾人社群驗證。',
-    contact:
-      '聾人、社福機構與研究夥伴可提出審查、授權、更正或下架申請。請提供公開資料編號與申請事項。請勿在公開討論中提供姓名、錄影或個人資料。',
-    links: [`私下電郵 ${OPENDEAF_CONTACT.email}`, '公開聯絡維護團隊', '私下回報隱私問題', '了解企業版（EE）與試點'],
+    auditLabel: '檢視授權檢查程式碼',
+    licensingNote:
+      '永久免費離線使用：聾人個人使用者可永久免費在自己的裝置上離線使用 OpenDeaf 社群版（CE）Edge。公開的檢查程式會在無法確認授權時自動阻擋資料進入任何版本。',
+    privacyArchIntro:
+      '我們透過系統架構而非僅靠聲明來落實隱私。不需要的資料不會收集、不會連結，也絕不出售。',
+    privacyArchPoints: [
+      ['裝置端 0.8B 預設離線', 'OpenDeaf 行動社群版（CE）於手機本機執行手語、內建語句、OCR 與選配的 OpenDeaf1-0.6B/0.8B Edge 套件，飛航模式下仍可運作。'],
+      ['僅限選擇加入的訓練遙測開關', '匿名模型改進遙測預設關閉；開啟時亦排除音訊、鏡頭、OCR 與醫療、法律、金融輸入，於雙端清除個人資料，並可隨時在設定關閉。'],
+      ['架構隔離的候補名單資料表', '若您自願加入測試候補名單，電子郵件將獨立寫入 mobile_beta_waitlist 資料表，與 mobile_surveys 的角色或回饋零外鍵、零關聯。'],
+      ['Chrome MV3 零背景追蹤', 'OpenDeaf for Chrome 採用 Manifest V3，零背景追蹤、零被動遙測、不讀取瀏覽紀錄，僅在您主動操作時連線。'],
+    ],
+    mobile: {
+      meta: [
+        '適用範圍：iOS 與 Android（ai.opendeaf.app · CE）',
+        '生效日期：2026-12-27',
+        '法規依據：香港 PDPO（第 486 章）· App Store · Google Play',
+      ],
+      lead:
+        'OpenDeaf 行動社群版（CE）以本機優先架構打造，讓日常對話留在您的裝置內——預設離線運作，無須註冊帳號、零廣告、零跨應用程式追蹤，亦不含任何第三方廣告、分析或當機追蹤 SDK。',
+      guaranteesTitle: '一、架構層面的隱私保護',
+      guarantees: [
+        '無須帳號或登入：使用 OpenDeaf 完全不需要註冊帳號、填寫電子郵件或提供電話號碼。',
+        '零廣告、零跨應用程式追蹤、絕不出售資料：不含廣告或行為追蹤 SDK，絕不出售、出租或交易個人資料。',
+        '預設 100% 離線運作：3D 手語員（Sam 與 Amy）、內建常用語句、選配經 SHA-256 驗證的 .opendeaf Edge 模型套件（OpenDeaf1-0.6B/0.8B）、裝置端相機／相片 OCR、私人家庭手語骨架錄製與裝置端語音轉字幕，皆可於飛航模式下本地執行。',
+        '所有傳送至 OpenDeaf 的資料均為自願選配且預設關閉：若您略過選填表單並保持遙測關閉，OpenDeaf 不會收集任何資料。',
+      ],
+      optionalTitle: '二、自願選配提交項目（架構隔離與預設關閉）',
+      optionalCols: ['選配途徑', '預設狀態', '可能傳送內容與隔離保護機制'],
+      optionalRows: [
+        [
+          '可略過的新手問卷（/api/v3/mobile/survey）',
+          '自願選填，可略過',
+          '僅記錄平台、版本、介面語言、身分角色、手語種類、使用情境、PDPO 同意標記（pdpo_consent = true）及選填去識別化回饋，儲存於 mobile_surveys。若您另外勾選加入測試候補名單（beta_opt_in = true），聯絡電郵將寫入架構上完全獨立的 mobile_beta_waitlist 資料表，與 mobile_surveys 的角色或回饋資料零外鍵關聯、零連結，無法交叉回推個人身分。',
+        ],
+        [
+          '匿名模型改進遙測（/api/v3/mobile/telemetry）',
+          '預設關閉（false）',
+          '須明確選擇加入（opt_in_confirmed = true），並可隨時於設定關閉。嚴格限定 input_source 為 "keyboard" 或 "speech_text" 文字提示與結構化 gloss／NMM 輸出、缺漏詞彙、選填評分、模型 ID、手語代碼、平台與版本。絕不傳送音訊、相機畫面、OCR 文字、影片或文件。裝置端與伺服器端雙重自動排除醫療、法律、財務、診斷、劑量、貨幣與緊急求助（999/911/120/110）內容（伺服器直接回傳 HTTP 202 且零筆寫入）。雙重清除個人資料（電郵、香港身份證號碼、電話、卡號、憑證與網址參數），且不儲存任何裝置 ID、廣告 ID、使用者 ID 或原始 IP。',
+        ],
+        [
+          '企業版查詢表單（/api/v3/enterprise/lead）',
+          '自願主動提交',
+          '僅於您主動洽詢企業版（EE）方案時，傳送聯絡電郵、選填機構名稱、申請身分、需求手語及已去識別化的備註內容。',
+        ],
+      ],
+      permissionsTitle: '三、裝置權限與 Android／iOS 平台揭露',
+      permissions: [
+        '相機與相簿（全程裝置端處理）：用於辨識印刷文字（OCR）及錄製私人家庭手語骨架關鍵點。原始畫面與相片絕不離開您的裝置；OCR 影像於辨識後立即捨棄，家庭手語僅於本機沙盒儲存去識別化骨架數值（不保留原始影片）。匯出 MP4／GIF 或 WhatsApp 貼圖皆於本機產生，僅於您點選儲存或分享時交由系統處理。',
+        'iOS 語音辨識：採用 Apple Vision 執行本機 OCR，並強制啟用裝置端語音辨識（requiresOnDeviceRecognition = true）。原始語音僅作即時字幕暫時運算，不錄音亦不傳送至 OpenDeaf 伺服器。',
+        'Android 平台特別揭露（Google ML Kit OCR 與系統語音備援）：Android 版本使用裝置端 Google ML Kit 文字辨識（OCR）處理掃描文字。語音轉字幕優先採用裝置端離線辨識；若裝置未安裝離線語音套件，僅在您於獨立同意提示中明確授權後，才啟用選配的系統語音辨識供應商備援（受裝置作業系統語音供應商隱私條款規範）。OpenDeaf 絕不錄製或向 OpenDeaf 伺服器傳送原始語音。',
+        '選配使用者自訂伺服器（「Spark Bridge」模式）：預設停用（離線模式零網路連線）。若您或所屬機構手動設定自訂區域網路或遠端伺服器網址，輸入文字、上傳文件或您主動送出的 OCR 文字將直接傳送至您指定的伺服器，並受該營運者之隱私政策規範；OpenDeaf 不會攔截或記錄該連線內容。',
+      ],
+      pdpoTitle: '四、香港《個人資料（私隱）條例》（第 486 章）DPP1–DPP6 與資料權利',
+      pdpoCols: ['保障資料原則', 'OpenDeaf 行動版承諾'],
+      pdpoRows: [
+        ['DPP1 · 收集目的與方式', '僅於您主動操作時取用最低限度裝置感測器；選配伺服器提交須明確同意（pdpo_consent = true / opt_in_confirmed = true）。'],
+        ['DPP2 · 準確性與保留期限', '語音與相機皆為即時本機處理；高風險遙測以 HTTP 202 丟棄且零入庫；入庫前雙重清除 PII；候補電郵與企業查詢於完成目的或申請刪除後移除。'],
+        ['DPP3 · 資料使用限制', '絕不出售、出租或用於廣告、跨應用程式追蹤或個人剖析；遙測僅於明確選擇加入時用於改進手語模型品質。'],
+        ['DPP4 · 資料保安', '裝置沙盒加密、.opendeaf 套件 SHA-256 校驗、傳輸層 TLS 加密、SQLite WAL 權限隔離（0o700 / 0o600）、管理匯出強制驗證，以及候補電郵與問卷資料表物理分離。'],
+        ['DPP5 · 資訊公開', '完整資料實務、開放權重與 human_or_deaf_validation: false 誠實揭露均公開於 opendeaf.ai/charter/。'],
+        ['DPP6 · 查閱、更正與刪除', '可隨時於設定關閉遙測，並透過應用程式內清除功能、系統清除儲存空間或解除安裝移除本機資料。如需查閱、更正或刪除選填之候補電郵或企業查詢，請來信 support@opendeaf.ai（匿名遙測不含識別碼，無法回溯連結個人）。'],
+      ],
+      safetyNote:
+        '兒童隱私與高風險安全提示：OpenDeaf 不會刻意收集 13 歲以下兒童之個人資料，亦無須註冊帳號。未經聾人認證的開源模型輸出皆誠實標示 human_or_deaf_validation: false——涉及醫療劑量、診斷、法律文件、財務簽署或 999 緊急狀況，請務必書面核對並聯絡合格真人手語傳譯員。',
+      contactLabel: `行動版隱私、查閱、更正與刪除聯絡：${OPENDEAF_CONTACT.email}`,
+    },
+    extension: {
+      meta: [
+        '適用範圍：OpenDeaf for Chrome（v1.0.0 · CE · Manifest V3）',
+        '符合 Chrome Web Store Limited Use 規範',
+        '法規依據：香港 PDPO（第 486 章）',
+      ],
+      lead:
+        'OpenDeaf for Chrome（MV3）具備零背景追蹤設計，會先在您的瀏覽器本機處理文字選取，僅在您主動要求手語預覽、整理重點或啟用字幕監看時才會與您設定的 Bridge 連線——零被動遙測、零廣告、零跨網站追蹤、絕不出售資料。',
+      blocks: [
+        {
+          heading: '一、本機處理、本機儲存與 MV3 零背景追蹤',
+          points: [
+            '選取偵測全程於本機執行且零背景追蹤：僅反白選取網頁文字不會發出任何網路請求；本擴充功能不會讀取瀏覽器瀏覽紀錄資料庫，也不會記錄按鍵、點擊軌跡或滑鼠位置作為分析用途。',
+            'chrome.storage.sync 偏好設定：僅儲存您設定的 Bridge 網址、手語語言、手語員、播放速度、面板停靠位置與高對比偏好，絕不於同步儲存空間保留網頁文字、字幕歷史、表單內容或手語請求紀錄。',
+            '選配 .vrm 角色資產快取（純二進位 glTF 資料，絕非可執行程式碼）：所有 JavaScript、HTML、CSS、Three.js 與 VRM 載入器皆隨擴充功能封裝提供。選配的 .vrm 檔案（Amy／Sam）僅作為經格式驗證的二進位 glTF 資料資產快取於擴充功能儲存空間，背景程式會拒絕外部 buffer 與圖片參照，絕不執行任何下載的程式碼。',
+            '隨時清除本機資料：您可於工具列彈出視窗變更設定，或移除擴充功能以清除其所有本機設定與快取資產。',
+          ],
+        },
+        {
+          heading: '二、僅限使用者主動觸發之網路傳送（自訂 Bridge 與認證查詢）',
+          points: [
+            '預設本機迴環 Bridge：預設僅連接本機 OpenDeaf Bridge（http://127.0.0.1 或 http://localhost，預設連接埠 8731）。若您自行設定遠端 HTTPS Bridge，僅會在儲存設定時透過 optional_host_permissions 按需請求該特定網域權限。',
+            '連線檢查與開啟面板之網域查核：開啟工具列視窗會檢查 Bridge 狀態；開啟浮動或側邊面板時，可能會向您設定的 Bridge 載入經驗證的角色資產並查詢目前網站主機名稱是否已認證（保持側邊面板開啟並切換分頁時可能重複此主機名稱查核）。',
+            '主動要求手語、摘要或字幕：僅在您點選打手語或整理網頁重點（最多讀取 12,000 字元之可讀網頁文字）時，才會將該段文字與目標手語傳送至您設定的 Bridge；啟用影片字幕監看時僅於停用或關閉面板前傳送支援的字幕片段。本擴充功能絕不上傳原始 PDF 檔案、影片或音訊。',
+            '選填認證／企業版查詢表單：若您自願提交認證或企業查詢申請，您設定的 Bridge 或企業受理端僅會收到您填寫的聯絡電郵、身分選項（選擇聾人／弱聽使用者可能透露聽力狀況，無須醫療證明）、需求手語、選填機構與備註，以及已移除憑證、查詢參數與片段（fragment）的網頁路徑。請避免輸入敏感個人資料。',
+          ],
+        },
+        {
+          heading: '三、Limited Use、Bridge 營運者責任與 PDPO（第 486 章）聯絡方式',
+          points: [
+            '嚴格限定用途（Limited Use）：提交的資料僅用於提供您請求的手語無障礙功能與回覆自願提交的認證申請——絕不出售予第三方，亦絕不用於廣告、跨網站追蹤、被動遙測、信用評分或放貸決策。',
+            '請選擇您信任的 Bridge 營運者：伺服器端存取、處理、保存與刪除均受該 Bridge 營運者自身政策規範，相關資料查詢請聯絡該營運者。',
+            '香港 PDPO（第 486 章）權利與聯絡：如就 OpenDeaf 有任何隱私、資料查閱、更正或刪除查詢，請電郵聯絡 support@opendeaf.ai。',
+          ],
+        },
+      ],
+      contactLabel: `Chrome 擴充功能隱私與 PDPO（第 486 章）查詢：${OPENDEAF_CONTACT.email}`,
+    },
   },
 ];
 ---
@@ -110,35 +424,65 @@ const editions = [
   description={editions[0].intro}
   currentPath="/charter/"
 >
-  <div class="container">
+  <div class="container charter-page">
     {editions.map((edition, i) => {
       const anchor = (n: number) => ids[n] + (i ? '-tw' : '');
+      const provId = i ? 'provenance-tw' : 'provenance';
       return (
-        <article lang={edition.lang} hidden={i === 1}>
-          <header class="hero">
-            <button class="btn btn-secondary" lang={i ? 'en' : 'zh-TW'}>
-              {i ? 'English' : '繁體中文'}
-            </button>
-            <p class="kicker">OpenDeaf &nbsp; / &nbsp; {i ? '治理' : 'Governance'}</p>
+        <article class="charter-edition" id={i === 1 ? 'charter-tw' : 'charter-en'} lang={edition.lang} hidden={i === 1}>
+          <header class="charter-hero">
+            <div class="charter-hero-top">
+              <p class="eyebrow">{edition.eyebrow}</p>
+              <button class="btn btn-secondary charter-lang-btn" lang={i ? 'en' : 'zh-TW'} type="button">
+                {edition.switchLabel}
+              </button>
+            </div>
             <h1>{edition.title}</h1>
-            <p>{edition.intro}</p>
-          </header>
-          <div class="split chapter">
-            <nav aria-label={edition.title}>
-              {edition.sections.map((title, n) => (
-                <a href={'#' + anchor(n)}>
-                  <span>0{n + 1}</span>
-                  {title}
-                </a>
+            <p class="charter-lead">{edition.intro}</p>
+            <div class="charter-jumps" role="navigation" aria-label={edition.jumpLabel}>
+              <span class="charter-jump-label">{edition.jumpLabel}</span>
+              <a class="charter-jump-pill" href={'#' + anchor(4)}>{edition.jumpMobile} ↓</a>
+              <a class="charter-jump-pill" href={'#' + anchor(5)}>{edition.jumpExtension} ↓</a>
+            </div>
+            <div class="charter-summary-grid">
+              {edition.summaryCards.map((card) => (
+                <div class="charter-summary-card">
+                  <strong>{card.title}</strong>
+                  <p>{card.detail}</p>
+                </div>
               ))}
-            </nav>
-            <div>
-              <section id={anchor(0)}>
+            </div>
+          </header>
+
+          <div class="charter-layout">
+            <aside class="charter-rail" aria-label={edition.title}>
+              <nav class="charter-toc">
+                <span class="charter-toc-group">{edition.tocCoreLabel}</span>
+                {edition.sections.slice(0, 4).map((title, n) => (
+                  <a href={'#' + anchor(n)}>
+                    <span class="toc-idx">0{n + 1}</span>
+                    <span>{title}</span>
+                  </a>
+                ))}
+                <span class="charter-toc-group charter-toc-group--gap">{edition.tocPoliciesLabel}</span>
+                {edition.sections.slice(4).map((title, n) => (
+                  <a href={'#' + anchor(n + 4)}>
+                    <span class="toc-idx">0{n + 5}</span>
+                    <span>{title}</span>
+                  </a>
+                ))}
+              </nav>
+            </aside>
+
+            <div class="charter-body">
+              <section class="charter-sec" id={anchor(0)}>
+                <span class="sec-kicker">01</span>
                 <h2>{edition.sections[0]}</h2>
-                <ol>
-                  {edition.promises.map(([title, detail], j) => (
+                <p class="sec-intro">{edition.governanceIntro}</p>
+                <ol class="charter-list">
+                  {edition.governancePoints.map(([title, detail], j) => (
                     <li>
-                      <span>0{j + 1}</span>
+                      <span class="list-idx">0{j + 1}</span>
                       <div>
                         <h3>{title}</h3>
                         <p>{detail}</p>
@@ -146,25 +490,55 @@ const editions = [
                     </li>
                   ))}
                 </ol>
+                <p class="sec-note">{edition.governanceContact}</p>
+                <div class="charter-link-row">
+                  {[
+                    OPENDEAF_CONTACT.mailto('OpenDeaf Data Charter / Community Review Enquiry'),
+                    'https://github.com/OpenDeaf/opendeaf/issues/new',
+                    'https://github.com/OpenDeaf/opendeaf/security/advisories/new',
+                    '/enterprise/#pilot-builder',
+                  ].map((url, n) => (
+                    <a href={url}>{edition.governanceLinks[n]} ↗</a>
+                  ))}
+                </div>
               </section>
-              <section class="chapter" id={anchor(1)}>
+
+              <section class="charter-sec" id={anchor(1)}>
+                <span class="sec-kicker">02</span>
                 <h2>{edition.sections[1]}</h2>
-                <div class="sheet">
-                  <table>
+                <p class="sec-intro">{edition.evalIntro}</p>
+                <div class="charter-callout charter-callout--warn">
+                  <p>{edition.evalCallout}</p>
+                </div>
+                <div class="charter-subcard" id={provId}>
+                  <h3>{edition.provenanceTitle}</h3>
+                  <p>{edition.provenanceSource}</p>
+                  <p>{edition.provenanceMotion}</p>
+                  <div class="charter-status-row">
+                    <span>{edition.provenanceStatus}</span>
+                    <code>"human_or_deaf_validation": false</code>
+                  </div>
+                  <a class="sec-link" href="/eval/">{edition.evalCta} →</a>
+                </div>
+              </section>
+
+              <section class="charter-sec" id={anchor(2)}>
+                <span class="sec-kicker">03</span>
+                <h2>{edition.sections[2]}</h2>
+                <p class="sec-intro">{edition.licensingIntro}</p>
+                <div class="sheet charter-table-wrap">
+                  <table class="charter-table charter-table--tiers">
                     <thead>
                       <tr>
-                        {edition.columns.map((col) => (
+                        {edition.licensingColumns.map((col) => (
                           <th>{col}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody>
-                      {edition.tiers.map(([source, use], j) => (
+                      {edition.licensingTiers.map(([source, use], j) => (
                         <tr>
-                          <th>
-                            {i ? '' : 'Tier '}
-                            {'ABCD'[j]}
-                          </th>
+                          <th>{i ? '' : 'Tier '}{'ABCD'[j]}</th>
                           <td>{source}</td>
                           <td>{use}</td>
                         </tr>
@@ -172,29 +546,137 @@ const editions = [
                     </tbody>
                   </table>
                 </div>
-                <a href="https://github.com/OpenDeaf/opendeaf/blob/main/scripts/data_engine/license_guard.py">
-                  {edition.audit} ↗
+                <p class="sec-note">{edition.licensingNote}</p>
+                <a class="sec-link" href="https://github.com/OpenDeaf/opendeaf/blob/main/scripts/data_engine/license_guard.py" target="_blank" rel="noopener noreferrer">
+                  {edition.auditLabel} ↗
                 </a>
               </section>
-              <section class="chapter" id={anchor(2)}>
-                <h2>{edition.sections[2]}</h2>
-                <p>{edition.source}</p>
-                <p>{edition.motion}</p>
-                <p>{edition.status}</p>
-                <code>"human_or_deaf_validation": false</code>
-                <a href="/eval/">{i ? '參與香港手語盲測' : 'Join the HKSL blind evaluation'} →</a>
-              </section>
-              <section class="chapter" id={anchor(3)}>
+
+              <section class="charter-sec" id={anchor(3)}>
+                <span class="sec-kicker">04</span>
                 <h2>{edition.sections[3]}</h2>
-                <p>{edition.contact}</p>
-                {[
-                  OPENDEAF_CONTACT.mailto('OpenDeaf Data Charter / Community Review Enquiry'),
-                  'https://github.com/OpenDeaf/opendeaf/issues/new',
-                  'https://github.com/OpenDeaf/opendeaf/security/advisories/new',
-                  '/enterprise/#pilot-builder',
-                ].map((url, n) => (
-                  <a href={url}>{edition.links[n]} ↗</a>
+                <p class="sec-intro">{edition.privacyArchIntro}</p>
+                <div class="charter-arch-grid">
+                  {edition.privacyArchPoints.map(([title, detail]) => (
+                    <div class="charter-arch-card">
+                      <h3>{title}</h3>
+                      <p>{detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section class="charter-sec supplement" id={anchor(4)}>
+                <span class="sec-kicker">05 · Compliance Supplement</span>
+                <h2>{edition.sections[4]}</h2>
+                <div class="supplement-meta">
+                  {edition.mobile.meta.map((item) => (
+                    <span class="meta-chip">{item}</span>
+                  ))}
+                </div>
+                <p class="sec-intro">{edition.mobile.lead}</p>
+
+                <div class="policy-block">
+                  <h3>{edition.mobile.guaranteesTitle}</h3>
+                  <ul class="policy-points">
+                    {edition.mobile.guarantees.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="policy-block">
+                  <h3>{edition.mobile.optionalTitle}</h3>
+                  <div class="sheet charter-table-wrap">
+                    <table class="charter-table charter-table--optional">
+                      <thead>
+                        <tr>
+                          {edition.mobile.optionalCols.map((col) => (
+                            <th>{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {edition.mobile.optionalRows.map(([pathName, state, detail]) => (
+                          <tr>
+                            <th>{pathName}</th>
+                            <td>{state}</td>
+                            <td>{detail}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="policy-block">
+                  <h3>{edition.mobile.permissionsTitle}</h3>
+                  <ul class="policy-points">
+                    {edition.mobile.permissions.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="policy-block">
+                  <h3>{edition.mobile.pdpoTitle}</h3>
+                  <div class="sheet charter-table-wrap">
+                    <table class="charter-table charter-table--pdpo">
+                      <thead>
+                        <tr>
+                          {edition.mobile.pdpoCols.map((col) => (
+                            <th>{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {edition.mobile.pdpoRows.map(([principle, commitment]) => (
+                          <tr>
+                            <th>{principle}</th>
+                            <td>{commitment}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="charter-callout charter-callout--warn">
+                  <p>{edition.mobile.safetyNote}</p>
+                </div>
+                <div class="contact-strip">
+                  <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Mobile Privacy / PDPO (Cap. 486) Request')}>
+                    {edition.mobile.contactLabel} ↗
+                  </a>
+                </div>
+              </section>
+
+              <section class="charter-sec supplement charter-sec--last" id={anchor(5)}>
+                <span class="sec-kicker">06 · Compliance Supplement</span>
+                <h2>{edition.sections[5]}</h2>
+                <div class="supplement-meta">
+                  {edition.extension.meta.map((item) => (
+                    <span class="meta-chip">{item}</span>
+                  ))}
+                </div>
+                <p class="sec-intro">{edition.extension.lead}</p>
+
+                {edition.extension.blocks.map((block) => (
+                  <div class="policy-block">
+                    <h3>{block.heading}</h3>
+                    <ul class="policy-points">
+                      {block.points.map((point) => (
+                        <li>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
+
+                <div class="contact-strip">
+                  <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Chrome Extension Privacy / PDPO (Cap. 486) Enquiry')}>
+                    {edition.extension.contactLabel} ↗
+                  </a>
+                </div>
               </section>
             </div>
           </div>
@@ -203,106 +685,157 @@ const editions = [
     })}
   </div>
 </BaseLayout>
+
 <script>
-  const editions = document.querySelectorAll('article');
+  const editions = document.querySelectorAll<HTMLElement>('article.charter-edition');
   function showEdition(tw: boolean) {
-    editions.forEach((el, i) => (el.hidden = tw !== (i === 1)));
+    editions.forEach((el, i) => { el.hidden = tw !== (i === 1); });
   }
   function sync() {
     showEdition(location.hash.endsWith('-tw'));
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const targetId = location.hash.slice(1);
+    if (targetId) document.getElementById(targetId)?.scrollIntoView();
   }
-  editions.forEach(
-    (el, i) =>
-      (el.querySelector('button')!.onclick = () => {
-        history.replaceState(null, '', location.pathname + (i ? '' : '#charter-tw'));
-        showEdition(!i);
-      }),
-  );
+  editions.forEach((el, i) => {
+    const btn = el.querySelector<HTMLButtonElement>('.charter-lang-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const currentHash = location.hash.slice(1);
+      const switchingToTw = i === 0;
+      let nextHash = switchingToTw ? '#charter-tw' : '';
+      if (currentHash && currentHash !== 'charter-tw') {
+        const base = currentHash.replace(/-tw$/, '');
+        const candidate = switchingToTw ? `${base}-tw` : base;
+        if (document.getElementById(candidate)) nextHash = `#${candidate}`;
+      }
+      history.replaceState(null, '', location.pathname + nextHash);
+      showEdition(switchingToTw);
+      if (nextHash && nextHash !== '#charter-tw') {
+        document.getElementById(nextHash.slice(1))?.scrollIntoView();
+      }
+    });
+  });
+
+  // Subtle active TOC highlight while scrolling
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.id;
+          const parent = entry.target.closest('article.charter-edition');
+          if (!parent) continue;
+          parent.querySelectorAll('.charter-toc a').forEach((a) => {
+            const active = a.getAttribute('href') === `#${id}`;
+            if (active) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        }
+      },
+      { rootMargin: '-18% 0px -68% 0px' },
+    );
+    document.querySelectorAll<HTMLElement>('section.charter-sec[id]').forEach((sec) => observer.observe(sec));
+  }
+
   window.addEventListener('hashchange', sync);
   sync();
 </script>
+
 <style>
-  button {
-    float: right;
-    font-size: 14px;
-    padding: 7px 14px;
+  .charter-page { padding-bottom: 4.5rem; }
+  .charter-hero { padding: clamp(2.75rem, 5.5vw, 4.5rem) 0 2.5rem; border-bottom: 1px solid var(--line); }
+  .charter-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .charter-hero-top .eyebrow { margin: 0; }
+  .charter-lang-btn { min-height: 36px; padding: 0.4rem 0.9rem; font-size: 0.84rem; }
+  .charter-hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.35rem); letter-spacing: -0.04em; margin-bottom: 0.85rem; }
+  .charter-lead { margin: 0; max-width: 66ch; font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.62; color: var(--muted); }
+  .charter-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.65rem; margin-top: 1.35rem; }
+  .charter-jump-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .charter-jump-pill { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--teal) 32%, transparent); background: var(--teal-soft); color: var(--teal); font-size: 0.82rem; font-weight: 560; text-decoration: none; }
+  .charter-jump-pill:hover { border-color: var(--teal); color: var(--teal-hover); }
+
+  .charter-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-top: 2rem; }
+  .charter-summary-card { padding: 1.1rem 1.15rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); min-width: 0; }
+  .charter-summary-card strong { display: block; font-size: 0.94rem; color: var(--ink); margin-bottom: 0.3rem; letter-spacing: -0.015em; }
+  .charter-summary-card p { margin: 0; font-size: 0.83rem; line-height: 1.5; color: var(--muted); }
+
+  .charter-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 3.5rem; align-items: start; padding-top: 2.5rem; }
+  .charter-rail { position: sticky; top: 88px; align-self: start; min-width: 0; }
+  .charter-toc { display: flex; flex-direction: column; gap: 0.15rem; }
+  .charter-toc-group { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0.2rem 0.65rem 0.45rem; }
+  .charter-toc-group--gap { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+  .charter-toc a { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.48rem 0.65rem; border-radius: 7px; border-left: 2px solid transparent; color: var(--ink-soft); text-decoration: none; font-size: 0.85rem; line-height: 1.4; transition: color 0.15s ease, background-color 0.15s ease; }
+  .charter-toc a:hover { color: var(--ink); background: var(--surface-subtle); }
+  .charter-toc a[aria-current='location'] { color: var(--teal); background: var(--teal-soft); border-left-color: var(--teal); font-weight: 560; }
+  .toc-idx { font-family: var(--mono); font-size: 0.72rem; color: var(--teal); flex: none; padding-top: 0.1rem; }
+
+  .charter-body { max-width: 780px; min-width: 0; }
+  .charter-sec { padding: 2.5rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .charter-sec:first-child { padding-top: 0; border-top: 0; }
+  .charter-sec--last { padding-bottom: 0; }
+  .sec-kicker { display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; }
+  .charter-sec h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: 0.75rem; }
+  .sec-intro { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.65; max-width: 68ch; }
+  .sec-note { margin: 1.2rem 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+  .sec-link { display: inline-block; margin-top: 1rem; font-size: 0.9rem; font-weight: 560; }
+
+  .charter-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .charter-list li { display: flex; gap: 1rem; padding: 1.15rem 1.25rem; border-top: 1px solid var(--line); }
+  .charter-list li:first-child { border-top: 0; }
+  .list-idx { font-family: var(--mono); font-size: 0.78rem; color: var(--teal); flex: none; padding-top: 0.15rem; }
+  .charter-list h3 { font-size: 1.02rem; margin-bottom: 0.25rem; }
+  .charter-list p { margin: 0; font-size: 0.92rem; line-height: 1.58; color: var(--muted); }
+  .charter-link-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin-top: 1.1rem; font-size: 0.88rem; }
+
+  .charter-callout { margin-top: 1.25rem; padding: 1rem 1.15rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-subtle); }
+  .charter-callout--warn { border-color: var(--warn-border); background: var(--warn-bg); }
+  .charter-callout p { margin: 0; font-size: 0.89rem; line-height: 1.6; color: var(--ink); max-width: none; }
+
+  .charter-subcard { margin-top: 1.25rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .charter-subcard h3 { font-size: 1.08rem; margin-bottom: 0.55rem; }
+  .charter-subcard p { margin: 0 0 0.75rem; font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); }
+  .charter-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; margin-top: 0.9rem; font-size: 0.86rem; color: var(--muted); }
+
+  .charter-table-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow-x: auto; }
+  .charter-table-wrap table { min-width: 0; }
+  .charter-table-wrap thead th { white-space: normal; }
+  .supplement .charter-table-wrap tbody th { white-space: normal; min-width: 150px; }
+
+  .charter-arch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .charter-arch-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+  .charter-arch-card h3 { font-size: 0.98rem; margin-bottom: 0.4rem; }
+  .charter-arch-card p { margin: 0; font-size: 0.88rem; line-height: 1.56; color: var(--muted); }
+
+  .supplement-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.5rem 0 1rem; }
+  .meta-chip { display: inline-flex; align-items: center; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface-subtle); color: var(--ink-soft); font-family: var(--mono); font-size: 0.72rem; max-width: 100%; overflow-wrap: anywhere; }
+  .policy-block { margin-top: 1.5rem; }
+  .policy-block h3 { font-size: 1.08rem; margin-bottom: 0.7rem; }
+  .policy-points { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.65rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; }
+  .contact-strip { margin-top: 1.25rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font-size: 0.9rem; font-weight: 560; overflow-wrap: anywhere; }
+
+  @media (max-width: 960px) {
+    .charter-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .charter-layout { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 1.75rem; }
+    .charter-rail { position: static; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+    .charter-toc { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+    .charter-toc-group { flex: 1 0 100%; padding: 0.2rem 0; }
+    .charter-toc-group--gap { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 0; }
+    .charter-toc a { border: 1px solid var(--line); border-left-width: 1px; background: var(--surface); border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+    .charter-toc a[aria-current='location'] { border-color: var(--teal); }
   }
-  nav {
-    position: sticky;
-    top: 112px;
+  @media (min-width: 861px) {
+    .charter-table-wrap table { overflow-wrap: break-word; word-break: normal; table-layout: auto; }
+    .charter-table-wrap table.charter-table--tiers tbody th { white-space: nowrap; width: 96px; min-width: 96px; }
+    .supplement .charter-table-wrap table.charter-table--optional tbody th { min-width: 210px; width: 28%; overflow-wrap: break-word; }
+    .supplement .charter-table-wrap table.charter-table--optional tbody td:nth-child(2) { min-width: 160px; width: 21%; white-space: normal; overflow-wrap: normal; word-break: keep-all; }
+    .supplement .charter-table-wrap table.charter-table--pdpo tbody th { min-width: 190px; width: 26%; }
   }
-  nav a,
-  li {
-    display: flex;
-    gap: 20px;
-    padding: 12px 0;
+  @media (max-width: 860px) {
+    .charter-table-wrap { border: 0; background: transparent; }
+    .supplement .charter-table-wrap tbody th { min-width: 0; }
   }
-  nav a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    font-size: 14px;
-  }
-  nav a:hover,
-  span {
-    color: var(--teal);
-  }
-  span {
-    flex: none;
-    white-space: nowrap;
-    font: 13px/1.8 var(--mono);
-  }
-  ol {
-    padding: 0;
-    list-style: none;
-    margin: 0;
-  }
-  li {
-    padding: 22px 0;
-    gap: 28px;
-    border-top: 1px solid var(--line);
-  }
-  li:first-child {
-    border: 0;
-  }
-  li p {
-    margin: 0;
-    font-size: 15px;
-  }
-  li h3 {
-    margin: 0 0 5px;
-    letter-spacing: -0.025em;
-    font-size: 20px;
-  }
-  section > a {
-    display: block;
-    margin-top: 12px;
-  }
-  section {
-    overflow-wrap: anywhere;
-  }
-  th {
-    white-space: nowrap;
-  }
-  @media (max-width: 800px) {
-    nav {
-      position: static;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
-    }
-    nav a {
-      padding: 7px 0;
-    }
-    button {
-      margin-top: -8px;
-    }
-    .hero h1 {
-      clear: both;
-      padding-top: 10px;
-    }
-    li {
-      gap: 14px;
-    }
+  @media (max-width: 640px) {
+    .charter-summary-grid, .charter-arch-grid { grid-template-columns: 1fr; }
+    .charter-list li { gap: 0.7rem; padding: 1rem; }
   }
 </style>

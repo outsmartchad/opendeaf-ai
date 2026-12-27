@@ -12,62 +12,54 @@ interface Props {
 const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
 const defaultPhrase = copy.phrases[0];
-const defaultGrammar = copy.grammarCases[0];
-const longMedia = copy.capabilities.splitLongMedia;
-const defaultLongDemo = longMedia.demos[0];
-const quickstartSnippet = `from mlx_lm import load
-
-model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
+const defaultShowcase = copy.products.showcase[0];
+const charterHref = lang === 'zh-TW' ? '/charter/#charter-tw' : '/charter/';
+const mobilePrivacyHref =
+  lang === 'zh-TW' ? '/charter/#mobile-privacy-tw' : '/charter/#mobile-privacy';
+const extensionPrivacyHref =
+  lang === 'zh-TW' ? '/charter/#extension-privacy-tw' : '/charter/#extension-privacy';
 ---
 
 <LandingLayout lang={lang} currentPath={currentPath}>
-  <!-- ======================================================================
-       CHAPTER 1: CINEMA RUNWAY HERO (OBSIDIAN DARK #08080A)
-       ====================================================================== -->
-  <section class="hero-cinema" id="hero" data-polarity="dark">
+  <!-- 1. HERO (OBSIDIAN DARK) -->
+  <section class="hero" id="hero" data-polarity="dark">
     <canvas id="hero-kinematic-canvas" aria-hidden="true"></canvas>
     <div class="hero-vignette" aria-hidden="true"></div>
 
     <div class="shell">
       <div class="hero-grid">
-        <!-- Left: Monumental Display Typography & Key Metrics -->
         <div class="hero-copy">
-          <div class="kicker">
+          <div class="hero-kicker">
             <span class="live-dot" aria-hidden="true"></span>
             <span>{copy.hero.kicker}</span>
           </div>
 
           <h1 class="hero-title">{copy.hero.title}</h1>
-
           <p class="hero-sub">{copy.hero.subhead}</p>
 
           <div class="hero-actions">
-            <a class="btn-rect btn-rect--solid" href="/enterprise/#pricing">{copy.hero.ctaPrimary}</a>
-            <a class="btn-rect" href="#editions">{copy.hero.ctaSecondary}</a>
-          </div>
-
-          <a class="hero-eval-link" href="/eval/">{copy.hero.ctaEval}</a>
-
-          <div class="hero-pills" aria-label="Key technical specifications">
-            {copy.hero.pills.map((pill) => (
-              <span class="hero-pill">{pill}</span>
-            ))}
+            <a class="btn btn-solid-light" href="#demos">{copy.hero.ctaPrimary}</a>
+            <a class="btn btn-ghost-dark" href="/enterprise/">{copy.hero.ctaSecondary}</a>
           </div>
         </div>
 
-        <!-- Right: Front-and-Center Playable Real 3D HKSL Demo Stage -->
-        <div class="demo-stage" data-hero-stage>
-          <div class="stage-hud">
-            <div class="stage-hud-left">
+        <!-- Playable Sam & Amy 3D Signing Stage -->
+        <div class="stage-card">
+          <div class="stage-topbar">
+            <div class="stage-label">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>{copy.hero.stageHud}</span>
+              <span id="hero-active-label">{defaultPhrase.label}</span>
             </div>
             <div class="stage-controls">
-              <button type="button" class="hud-btn" data-hero-speed="0.5" aria-pressed="false">0.5×</button>
-              <button type="button" class="hud-btn active" data-hero-speed="1" aria-pressed="true">1×</button>
+              <button type="button" class="ctrl-btn" data-hero-speed="0.5" aria-pressed="false">
+                0.5×
+              </button>
+              <button type="button" class="ctrl-btn active" data-hero-speed="1" aria-pressed="true">
+                1×
+              </button>
               <button
                 type="button"
-                class="hud-btn"
+                class="ctrl-btn"
                 id="hero-play-toggle"
                 data-play={copy.hero.playLabel}
                 data-pause={copy.hero.pauseLabel}
@@ -89,717 +81,330 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
               height="1080"
               poster={defaultPhrase.poster}
               src={defaultPhrase.src}
-              aria-label={`${defaultPhrase.cantonese} — 3D HKSL demo`}
+              aria-label={defaultPhrase.ariaLabel}
             ></video>
-            <div class="stage-loci-tag" id="hero-loci-tag">{defaultPhrase.lociTag}</div>
-            <div class="stage-progress-track" aria-hidden="true">
-              <div class="stage-progress-bar" id="hero-progress-bar"></div>
+            <div class="stage-progress" aria-hidden="true">
+              <div class="stage-progress-fill" id="hero-progress-bar"></div>
             </div>
           </div>
 
-          <div class="stage-caption-strip">
-            <span class="cap-gloss" id="hero-active-gloss">
-              {defaultPhrase.cantonese} · {defaultPhrase.gloss}
-            </span>
-            <span class="cap-status" id="hero-active-status">{defaultPhrase.status}</span>
-          </div>
-
-          <div class="stage-dock">
-            <div class="stage-dock-top">
-              <span>{copy.hero.stageHint}</span>
-              <a href="/eval/">{copy.hero.blindEvalLink}</a>
-            </div>
-            <div class="phrase-tabs" role="tablist" aria-label="Select 3D HKSL demo phrase">
-              {copy.phrases.map((phrase, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class:list={['phrase-tab', { active: idx === 0 }]}
-                  aria-selected={idx === 0 ? 'true' : 'false'}
-                  data-phrase-idx={idx}
-                  data-phrase-src={phrase.src}
-                  data-phrase-poster={phrase.poster}
-                  data-phrase-loci={phrase.lociTag}
-                  data-phrase-caption={`${phrase.cantonese} · ${phrase.gloss}`}
-                  data-phrase-status={phrase.status}
-                  data-phrase-aria={`${phrase.cantonese} — 3D HKSL demo`}
-                >
-                  <span class="p-num">{phrase.index}</span>
-                  <span class="p-cant">{phrase.cantoneseShort}</span>
-                  <span class="p-gloss">{phrase.gloss}</span>
-                </button>
-              ))}
-            </div>
+          <div class="phrase-tabs" role="tablist" aria-label="Select 3D sign language phrase">
+            {copy.phrases.map((phrase, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['phrase-tab', { active: idx === 0 }]}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-phrase-idx={idx}
+                data-phrase-src={phrase.src}
+                data-phrase-poster={phrase.poster}
+                data-phrase-label={phrase.label}
+                data-phrase-aria={phrase.ariaLabel}
+              >
+                <span class="phrase-primary">{phrase.shortLabel}</span>
+                <span class="phrase-sub">{phrase.gloss}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>
     </div>
-
-    <a class="hero-scroll-cue" href="#editions" aria-label="Scroll to editions">
-      <span>SCROLL</span>
-      <span class="hero-scroll-line" aria-hidden="true"></span>
-    </a>
   </section>
 
-  <!-- ======================================================================
-       CHAPTER 2: OPEN-CORE PLATFORM — CE VS EE (GALLERY LIGHT)
-       ====================================================================== -->
-  <section class="section-light section-editions" id="editions" data-polarity="light">
+  <!-- 2. PRODUCTS BENTO & VIDEO SHOWCASE (GALLERY LIGHT) -->
+  <section class="section-light" id="demos" data-polarity="light">
     <div class="shell">
-      <div class="chapter-top reveal-text">
-        <div class="chapter-index">{copy.editions.index}</div>
-        <div>
-          <h2 class="chapter-heading">{copy.editions.heading}</h2>
-          <p class="chapter-lead">{copy.editions.lead}</p>
-        </div>
+      <div class="section-head">
+        <div class="eyebrow">{copy.products.eyebrow}</div>
+        <h2 class="section-title">{copy.products.title}</h2>
+        <p class="section-sub">{copy.products.sub}</p>
       </div>
 
-      <!-- 2-Column Crisp Contrast Cards: Free CE (B2C) vs Closed-Source Paid EE (B2G/B2B) -->
-      <div class="editions-compare">
-        <article class="edition-card edition-card--ce reveal-text">
-          <div class="edition-card-top">
-            <span class="edition-badge">{copy.editions.ce.badge}</span>
-            <span class="edition-price-pill edition-price-pill--ce">{copy.editions.ce.price}</span>
-          </div>
-          <h3 class="edition-title">{copy.editions.ce.title}</h3>
-          <p class="edition-sub">{copy.editions.ce.subtitle}</p>
-          <ul class="edition-list">
-            {copy.editions.ce.bullets.map((item) => (
-              <li>
-                <span class="edition-dot" aria-hidden="true"></span>
-                <div>
-                  <strong>{item.title}</strong>
-                  <span>{item.detail}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div class="edition-actions">
-            <a class="btn-rect btn-rect--dark" href="#models">{copy.editions.ce.ctaPrimary}</a>
-            <a class="edition-secondary-link" href="/charter/">{copy.editions.ce.ctaSecondary}</a>
-          </div>
-        </article>
+      <div class="bento-grid">
+        {copy.products.cards.map((card) => (
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-icon" aria-hidden="true">
+                {card.id === 'mobile' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                    <path d="M11 18h2" />
+                  </svg>
+                )}
+                {card.id === 'extension' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                    <path d="M3 9h18M8 6.5h.01M11.5 6.5h.01" />
+                  </svg>
+                )}
+                {card.id === 'overlay' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+                  </svg>
+                )}
+                {card.id === 'broadcast' && (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="14" rx="2.5" />
+                    <path d="M8 21h8M12 18v3" />
+                  </svg>
+                )}
+              </span>
+              <span class:list={['bento-badge', card.tier === 'free' ? 'bento-badge--free' : 'bento-badge--ee']}>
+                {card.badge}
+              </span>
+            </div>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+            <a class="bento-link" href={card.actionHref}>{card.actionLabel}</a>
+          </article>
+        ))}
+      </div>
 
-        <article class="edition-card edition-card--ee reveal-text">
-          <div class="edition-card-top">
-            <span class="edition-badge edition-badge--ee">{copy.editions.ee.badge}</span>
-            <span class="edition-price-pill edition-price-pill--ee">{copy.editions.ee.price}</span>
-          </div>
-          <h3 class="edition-title">{copy.editions.ee.title}</h3>
-          <p class="edition-sub">{copy.editions.ee.subtitle}</p>
-          <div class="edition-sectors">{copy.editions.ee.sectors}</div>
-          <ul class="edition-list">
-            {copy.editions.ee.bullets.map((item) => (
-              <li>
-                <span class="edition-dot edition-dot--ee" aria-hidden="true"></span>
-                <div>
-                  <strong>{item.title}</strong>
-                  <span>{item.detail}</span>
-                </div>
-              </li>
+      <!-- Compact Interactive Video & Document Showcase -->
+      <div class="showcase-frame">
+        <div class="showcase-header">
+          <div class="showcase-tabs" role="tablist" aria-label="Select product preview video">
+            {copy.products.showcase.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['showcase-tab', { active: idx === 0 }]}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-showcase-idx={idx}
+                data-showcase-src={item.src}
+                data-showcase-poster={item.poster || ''}
+                data-showcase-caption={item.caption}
+                data-showcase-aria={item.ariaLabel}
+              >
+                {item.tab}
+              </button>
             ))}
-          </ul>
-          <div class="edition-actions">
-            <a class="btn-rect btn-rect--solid" href="/enterprise/#pricing">
-              {copy.editions.ee.ctaPrimary}
-            </a>
-            <a
-              class="btn-rect"
-              href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="ctrl-btn" data-showcase-speed="0.5" aria-pressed="false">
+              0.5×
+            </button>
+            <button type="button" class="ctrl-btn active" data-showcase-speed="1" aria-pressed="true">
+              1×
+            </button>
+            <button
+              type="button"
+              class="ctrl-btn"
+              id="showcase-play-toggle"
+              data-play={copy.hero.playLabel}
+              data-pause={copy.hero.pauseLabel}
             >
-              {copy.editions.ee.ctaSecondary}
-            </a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Embedded 20-Second Working Platform Showcase Reel -->
-      <div class="showcase-theater wipe-reveal">
-        <div class="stage-hud">
-          <div class="stage-hud-left">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>{copy.editions.showcase.hudLeft}</span>
-          </div>
-          <div class="showcase-hud-badges">
-            <span class="showcase-pill showcase-pill--ee">EE · B2G</span>
-            <span class="showcase-pill showcase-pill--ee">EE · B2B</span>
-            <span class="showcase-pill showcase-pill--ce">CE · B2C</span>
+              {copy.hero.pauseLabel}
+            </button>
           </div>
         </div>
 
         <div class="showcase-viewport">
           <video
-            id="showcase-reel-video"
+            id="showcase-video"
             autoplay
             muted
             loop
             playsinline
-            controls
             preload="metadata"
             width="1280"
             height="720"
-            src="/videos/opendeaf/opendeaf_showcase_reel.mp4"
-            aria-label={copy.editions.showcase.videoAria}
+            src={defaultShowcase.src}
+            aria-label={defaultShowcase.ariaLabel}
           ></video>
+          <div class="stage-progress" aria-hidden="true">
+            <div class="stage-progress-fill" id="showcase-progress-bar"></div>
+          </div>
         </div>
 
-        <div class="showcase-disclaimer" role="status">
-          <span class="live-dot live-dot--amber" aria-hidden="true"></span>
-          <span>{copy.editions.showcase.note}</span>
-        </div>
-
-        <div class="showcase-track-strip">
-          {copy.editions.showcase.tracks.map((track, idx) => (
-            <div class="showcase-track-item">
-              <span class:list={['showcase-track-tag', { 'is-ce': idx === 2 }]}>{track.tag}</span>
-              <span class="showcase-track-label">{track.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Why Institutions Pay for EE Even When 35B-A3B Weights Are Open -->
-      <div class="ee-why-block">
-        <div class="ee-why-head reveal-text">
-          <h3>{copy.editions.whyTitle}</h3>
-          <p>{copy.editions.whyLead}</p>
-        </div>
-
-        <div class="ee-why-grid">
-          {copy.editions.whyItems.map((item) => (
-            <article class="ee-why-card reveal-text">
-              <div class="ee-why-card-top">
-                <span class="ee-why-idx">{item.index}</span>
-                <span class="ee-why-tag">{item.tag}</span>
-              </div>
-              <h4>{item.title}</h4>
-              <p>{item.body}</p>
-            </article>
-          ))}
-
-          <article class="ee-why-card ee-why-card--cta reveal-text">
-            <div class="ee-why-card-top">
-              <span class="ee-why-idx">{copy.editions.whyCtaCard.index}</span>
-              <span class="ee-why-tag">{copy.editions.whyCtaCard.tag}</span>
-            </div>
-            <h4>{copy.editions.whyCtaCard.title}</h4>
-            <p>{copy.editions.whyCtaCard.body}</p>
-            <div class="ee-why-cta-actions">
-              <a class="btn-rect btn-rect--solid" href="/enterprise/#pricing">
-                {copy.editions.whyCtaCard.ctaPrimary}
-              </a>
-              <a
-                class="ee-why-mail-link"
-                href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
-              >
-                {copy.editions.whyCtaCard.ctaSecondary}
-              </a>
-            </div>
-          </article>
+        <div class="showcase-footer">
+          <span id="showcase-caption">{defaultShowcase.caption}</span>
+          <span class="showcase-note">{copy.products.showcaseNote}</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================================================================
-       CHAPTER 2: DEMOS & ARCHITECTURE — EDITORIAL SPLITS (GALLERY LIGHT)
-       ====================================================================== -->
-  <section class="section-light" id="demos" data-polarity="light">
+  <!-- 3. OPEN-CORE SPLIT (#editions, PURE WHITE) -->
+  <section class="section-white" id="editions" data-polarity="light">
     <div class="shell">
-      <div class="chapter-top reveal-text">
-        <div class="chapter-index">{copy.capabilities.index}</div>
-        <div>
-          <h2 class="chapter-heading">{copy.capabilities.heading}</h2>
-          <p class="chapter-lead">{copy.capabilities.lead}</p>
-        </div>
+      <div class="section-head">
+        <div class="eyebrow">{copy.editions.eyebrow}</div>
+        <h2 class="section-title">{copy.editions.title}</h2>
+        <p class="section-sub">{copy.editions.sub}</p>
       </div>
 
-      <!-- SPLIT 01: True Airplane-Mode iPhone 3D Signing -->
-      <div class="editorial-split" id="edge">
-        <div class="reveal-text">
-          <div class="split-kicker">{copy.capabilities.splitOffline.kicker}</div>
-          <h3>{copy.capabilities.splitOffline.title}</h3>
-          <p>{copy.capabilities.splitOffline.body}</p>
-          <ul class="editorial-specs">
-            {copy.capabilities.splitOffline.specs.map((spec) => (
+      <div class="editions-grid">
+        <article class="edition-card edition-card--free">
+          <div class="edition-meta">
+            <span class="edition-tag">{copy.editions.free.tag}</span>
+            <span class="edition-price">{copy.editions.free.price}</span>
+          </div>
+          <h3 class="edition-title">{copy.editions.free.title}</h3>
+          <p class="edition-desc">{copy.editions.free.desc}</p>
+          <ul class="edition-list">
+            {copy.editions.free.bullets.map((bullet) => (
               <li>
-                <span class="k">{spec.k}</span>
-                <span class="v">{spec.v}</span>
+                <span class="check-mark" aria-hidden="true">✓</span>
+                <span>{bullet}</span>
               </li>
             ))}
           </ul>
-          <div class="product-links">
-            <a href="#models">{copy.nav.models} ↓</a>
-          </div>
-        </div>
-
-        <div class="gallery-stage wipe-reveal">
-          <div class="iphone-showcase">
-            <div class="iphone-frame" aria-label="iPhone airplane mode offline signing preview">
-              <div class="iphone-screen">
-                <div class="iphone-statusbar">
-                  <span class="iphone-airplane">✈ {copy.capabilities.phoneStatus}</span>
-                  <span>100%</span>
-                </div>
-                <div class="iphone-video-box">
-                  <video
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                    width="1200"
-                    height="1080"
-                    poster="/videos/opendeaf/pudding.jpg"
-                    src="/videos/opendeaf/pudding.mp4"
-                    aria-label="Offline iPhone 3D HKSL signing preview"
-                  ></video>
-                </div>
-                <div class="iphone-footer-bar">
-                  <span>{copy.capabilities.phoneLocation}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bundle-telemetry">
-              <div class="bundle-header">
-                <div class="bundle-title">588 MB</div>
-                <div class="bundle-sub">{copy.capabilities.phoneEngine}</div>
-              </div>
-
-              {copy.capabilities.phoneBreakdown.map((item) => (
-                <div class="bundle-row">
-                  <div class="bundle-row-head">
-                    <span>{item.label}</span>
-                    <span>{item.size}</span>
-                  </div>
-                  <div class="bundle-bar-track">
-                    <div class="bundle-bar-fill" style={`width: ${item.pct}%`}></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SPLIT 02: Translation API and HKSL grammar example -->
-      <div class="editorial-split editorial-split--flip" id="translation-api">
-        <div class="grammar-console wipe-reveal" data-grammar-console>
-          <div class="grammar-console-top">
-            <span>{copy.capabilities.grammarPromptLabel}</span>
-            <span class="live-dot" aria-hidden="true"></span>
-          </div>
-
-          <div class="grammar-tabs" role="tablist" aria-label="Cantonese grammatical polarity selector">
-            {copy.grammarCases.map((gc, idx) => (
-              <button
-                type="button"
-                role="tab"
-                class:list={['grammar-tab', { active: idx === 0 }]}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                data-grammar-idx={idx}
-              >
-                <span class="g-tok">{gc.token}</span>
-                <span class="g-code">{gc.statusCode}</span>
-              </button>
-            ))}
-          </div>
-
-          <div class="grammar-display">
-            <div class="grammar-sentence" id="grammar-sentence">{defaultGrammar.sentence}</div>
-            <div class="grammar-translation" id="grammar-translation">{defaultGrammar.translation}</div>
-            <div class="grammar-delta" id="grammar-delta">{defaultGrammar.actionDelta}</div>
-          </div>
-
-          <div class="grammar-telemetry-grid">
-            <div>
-              <div class="grammar-micro-label">{copy.capabilities.grammarNmmLabel}</div>
-              <div class="nmm-tags" id="grammar-nmm-tags">
-                {defaultGrammar.nonManuals.map((tag) => (
-                  <span class="nmm-tag">{tag}</span>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div class="grammar-micro-label">{copy.capabilities.grammarBitsLabel}</div>
-              <div class="status-vector" id="grammar-bits">{defaultGrammar.statusBits}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="reveal-text">
-          <div class="split-kicker">{copy.capabilities.splitApi.kicker}</div>
-          <h3>{copy.capabilities.splitApi.title}</h3>
-          <p>{copy.capabilities.splitApi.body}</p>
-          <ul class="editorial-specs">
-            {copy.capabilities.splitApi.specs.map((spec) => (
-              <li>
-                <span class="k">{spec.k}</span>
-                <span class="v">{spec.v}</span>
-              </li>
-            ))}
-          </ul>
-          <div class="product-links">
-            <a href="/api/">{copy.weights.links.api}</a>
-            <a href="/enterprise/">{copy.weights.links.enterprise}</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- SPLIT 03: Shared 3D motion engine -->
-      <div class="editorial-split">
-        <div class="reveal-text">
-          <div class="split-kicker">{copy.capabilities.splitMotion.kicker}</div>
-          <h3>{copy.capabilities.splitMotion.title}</h3>
-          <p>{copy.capabilities.splitMotion.body}</p>
-          <ul class="editorial-specs">
-            {copy.capabilities.splitMotion.specs.map((spec) => (
-              <li>
-                <span class="k">{spec.k}</span>
-                <span class="v">{spec.v}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="rig-stage wipe-reveal">
-          <div class="rig-canvas-wrap">
-            <canvas id="rig-inspector-canvas" aria-label="Interactive 3D 55-bone and ARKit-52 signing rig"></canvas>
-            <div class="rig-hud-top">
-              <span class="rig-hud-badge" id="rig-telemetry-count">55 BONES · 52 ARKIT</span>
-              <span class="rig-hud-badge" id="rig-telemetry-pen">COLLISION-FREE · ROT6D</span>
-            </div>
-          </div>
-          <div class="rig-hud-bottom">
-            <div class="rig-mode-group" role="group" aria-label="Highlight skeleton bone group">
-              <button type="button" class="rig-mode-btn active" data-rig-focus="all" aria-pressed="true">
-                {copy.capabilities.rigControls.all}
-              </button>
-              <button type="button" class="rig-mode-btn" data-rig-focus="hands" aria-pressed="false">
-                {copy.capabilities.rigControls.hands}
-              </button>
-              <button type="button" class="rig-mode-btn" data-rig-focus="face" aria-pressed="false">
-                {copy.capabilities.rigControls.face}
-              </button>
-            </div>
-            <span class="rig-drag-hint">{copy.capabilities.rigControls.dragHint}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SPLIT 04: Deaf-First Long PDF Brief + Synchronized Long-Video 3D Sign -->
-      <div class="editorial-split editorial-split--flip" id="pdf-and-video">
-        <div class="kongish-stage wipe-reveal" data-long-stage>
-          <div class="stage-hud">
-            <div class="stage-hud-left">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>{longMedia.stageHud}</span>
-            </div>
-            <div class="stage-controls">
-              <button type="button" class="hud-btn" data-long-speed="0.5" aria-pressed="false">0.5×</button>
-              <button type="button" class="hud-btn" data-long-speed="0.75" aria-pressed="false">0.75×</button>
-              <button type="button" class="hud-btn active" data-long-speed="1" aria-pressed="true">1×</button>
-              <button
-                type="button"
-                class="hud-btn"
-                id="long-play-toggle"
-                data-play={copy.hero.playLabel}
-                data-pause={copy.hero.pauseLabel}
-              >
-                {copy.hero.pauseLabel}
-              </button>
-            </div>
-          </div>
-
-          <div class="kongish-viewport">
-            <video
-              id="long-demo-video"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              width="1280"
-              height="720"
-              poster={defaultLongDemo.poster}
-              src={defaultLongDemo.src}
-              aria-label={defaultLongDemo.ariaLabel}
-            ></video>
-            <div class="stage-loci-tag" id="long-mode-tag">{defaultLongDemo.modeTag}</div>
-            <div class="stage-progress-track" aria-hidden="true">
-              <div class="stage-progress-bar" id="long-progress-bar"></div>
-            </div>
-          </div>
-
-          <div class="stage-caption-strip">
-            <span class="cap-gloss" id="long-active-caption">{defaultLongDemo.caption}</span>
-            <span class="cap-status" id="long-active-status">{defaultLongDemo.status}</span>
-          </div>
-
-          <div class="kongish-notice-bar" role="status">
-            <span class="kongish-notice-code">
-              <span class="live-dot live-dot--amber" aria-hidden="true"></span>
-              AI Draft · human_or_deaf_validation: false
+          <div class="edition-actions">
+            <a class="btn btn-outline-light" href="/eval/">{copy.editions.free.ctaPrimary}</a>
+            <span class="edition-sub-links">
+              <a class="text-link" href="#models">{copy.editions.free.ctaModels}</a>
+              <a class="text-link" href={charterHref}>{copy.editions.free.ctaSecondary}</a>
             </span>
-            <span class="kongish-notice-sub">{longMedia.draftNoticeLabel}</span>
           </div>
+        </article>
 
-          <div class="stage-dock">
-            <div class="stage-dock-top">
-              <span>{longMedia.stageHint}</span>
-              <span>{longMedia.stageModelBadge}</span>
-            </div>
-            <div class="kongish-tabs" role="tablist" aria-label="Select Kongish 3D Sign video sync layout">
-              {longMedia.demos.map((demo, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class:list={['phrase-tab', 'kongish-tab', { active: idx === 0 }]}
-                  aria-selected={idx === 0 ? 'true' : 'false'}
-                  data-long-idx={idx}
-                  data-long-src={demo.src}
-                  data-long-poster={demo.poster}
-                  data-long-mode={demo.modeTag}
-                  data-long-caption={demo.caption}
-                  data-long-status={demo.status}
-                  data-long-aria={demo.ariaLabel}
-                >
-                  <span class="p-num">{demo.index} · {demo.tabTag}</span>
-                  <span class="p-cant">{demo.tabTitle}</span>
-                  <span class="p-gloss">{demo.tabMeta}</span>
-                </button>
-              ))}
-            </div>
+        <article class="edition-card edition-card--enterprise">
+          <div class="edition-meta">
+            <span class="edition-tag">{copy.editions.enterprise.tag}</span>
+            <span class="edition-price">{copy.editions.enterprise.price}</span>
           </div>
-        </div>
-
-        <div class="reveal-text">
-          <div class="split-kicker">{longMedia.kicker}</div>
-          <h3>{longMedia.title}</h3>
-          <p>{longMedia.body}</p>
-
-          <div class="long-capability-cards">
-            <div class="long-capability-card">
-              <div class="long-cap-endpoint">{longMedia.pdfCard.endpoint}</div>
-              <h4>{longMedia.pdfCard.title}</h4>
-              <p>{longMedia.pdfCard.body}</p>
-            </div>
-            <div class="long-capability-card">
-              <div class="long-cap-endpoint">{longMedia.videoCard.endpoint}</div>
-              <h4>{longMedia.videoCard.title}</h4>
-              <p>{longMedia.videoCard.body}</p>
-            </div>
-          </div>
-
-          <ul class="editorial-specs">
-            {longMedia.specs.map((spec) => (
+          <h3 class="edition-title">{copy.editions.enterprise.title}</h3>
+          <p class="edition-desc">{copy.editions.enterprise.desc}</p>
+          <ul class="edition-list">
+            {copy.editions.enterprise.bullets.map((bullet) => (
               <li>
-                <span class="k">{spec.k}</span>
-                <span class="v">{spec.v}</span>
+                <span class="check-mark" aria-hidden="true">✓</span>
+                <span>{bullet}</span>
               </li>
             ))}
           </ul>
-
-          <div class="product-links">
-            <a href="/api/">{copy.weights.links.api}</a>
-            <a href="/eval/">{copy.hero.blindEvalLink}</a>
+          <div class="edition-actions">
+            <a class="btn btn-emerald" href="/enterprise/#pricing">
+              {copy.editions.enterprise.ctaPrimary}
+            </a>
+            <a class="text-link" href="/enterprise/#pilot-builder">
+              {copy.editions.enterprise.ctaSecondary}
+            </a>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ======================================================================
-       CHAPTER 3: THE OPEN WEIGHTS LINEUP (OBSIDIAN DARK #08080A)
-       ====================================================================== -->
+  <!-- 4. OPEN MODELS STRIP (#models, OBSIDIAN DARK) -->
   <section class="section-dark" id="models" data-polarity="dark">
     <div class="shell">
-      <div class="chapter-top reveal-text">
-        <div class="chapter-index">{copy.weights.index}</div>
-        <div>
-          <h2 class="chapter-heading">{copy.weights.heading}</h2>
-          <p class="chapter-lead">{copy.weights.lead}</p>
-          <a class="weights-eval-link" href="/eval/">{copy.weights.evalLinkLabel}</a>
-        </div>
+      <div class="section-head">
+        <div class="eyebrow">{copy.models.eyebrow}</div>
+        <h2 class="section-title">{copy.models.title}</h2>
+        <p class="section-sub">{copy.models.sub}</p>
       </div>
 
-      <div class="weights-grid">
-        {copy.weights.cards.map((model) => (
-          <article class:list={['weight-card', 'reveal-text', { 'weight-card--featured': model.featured }]}>
-            <div class="weight-card-top">
-              <span class="weight-tier">{model.tier}</span>
-              <span class="weight-license">{model.license}</span>
+      <div class="models-grid">
+        {copy.models.cards.map((model) => (
+          <article class:list={['model-card', { 'model-card--featured': model.featured }]}>
+            <div class="model-top">
+              <span class="model-badge">{model.badge}</span>
+              <span class="model-license">{model.license}</span>
             </div>
-
-            <h3 class="weight-name">{model.name}</h3>
-            <p class="weight-summary">{model.summary}</p>
-
-            <div class="weight-metrics">
-              <span>{model.size}</span>
-              <span class="muted-m">{model.metricA}</span>
-              <span>{model.metricB}</span>
-            </div>
-
+            <h3>{model.name}</h3>
+            <p>{model.summary}</p>
             <a
-              class="weight-hf-link"
+              class="model-link"
               href={model.hfUrl}
-              data-hf-repo={model.hfRepo}
-              target={model.hfUrl.startsWith('http') ? '_blank' : undefined}
-              rel={model.hfUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <span>{model.hfRepo}</span>
-              <span>{model.hfUrl.startsWith('http') ? 'HF ↗' : 'Eval →'}</span>
+              <span>{model.hfLabel}</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </article>
         ))}
       </div>
 
-      <!-- Sleek 3-Line Python Quickstart -->
-      <div class="quickstart-box reveal-text">
-        <div class="quickstart-code-pane">
-          <div class="quickstart-head">
-            <span class="quickstart-label">{copy.weights.quickstartLabel}</span>
-            <button
-              type="button"
-              class="copy-btn"
-              id="copy-quickstart-btn"
-              data-copy-label={copy.weights.copyLabel}
-              data-copied-label={copy.weights.copiedLabel}
-            >
-              {copy.weights.copyLabel}
-            </button>
-          </div>
-          <pre class="quickstart-pre"><code id="quickstart-code">{quickstartSnippet}</code></pre>
-        </div>
-
-        <div class="quickstart-links">
-          <a href="/api/">
-            <span>{copy.weights.links.api}</span>
+      <div class="dev-bar">
+        <p>{copy.models.devNote}</p>
+        <div class="dev-bar-links">
+          <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
+            {copy.models.githubLink}
           </a>
-          <a href="/enterprise/">
-            <span>{copy.weights.links.enterprise}</span>
+          <a href="https://huggingface.co/OpenDeaf" target="_blank" rel="noopener noreferrer">
+            {copy.models.hfLink}
           </a>
-          <a href="/eval/">
-            <span>{copy.weights.links.eval}</span>
-          </a>
+          <a href="/api/">{copy.models.apiLink}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================================================================
-       CHAPTER 4: THE MISSION (GALLERY LIGHT EDITORIAL MANIFESTO)
-       ====================================================================== -->
+  <!-- 5. DEAF-FIRST MISSION & CONTACT (#mission, GALLERY LIGHT) -->
   <section class="section-light" id="mission" data-polarity="light">
     <div class="shell">
-      <div class="chapter-index" style="margin-bottom: 24px;">{copy.mission.index}</div>
-
-      <h2 class="mission-statement reveal-text">{copy.mission.statement}</h2>
-      <p class="mission-body reveal-text">{copy.mission.body}</p>
-
-      <div class="mission-pillars reveal-text">
-        {copy.mission.pillars.map((pillar) => (
-          <div class="mission-pillar">
-            <div class="p-idx">{pillar.index}</div>
-            <h3>{pillar.title}</h3>
-            <p>{pillar.body}</p>
+      <div class="mission-grid">
+        <div class="mission-copy">
+          <div class="eyebrow">{copy.mission.eyebrow}</div>
+          <h2>{copy.mission.title}</h2>
+          <p>{copy.mission.body}</p>
+          <div class="trust-links">
+            <a href={charterHref}>{copy.mission.charterLink}</a>
+            <a href={mobilePrivacyHref}>{copy.mission.mobilePrivacyLink}</a>
+            <a href={extensionPrivacyHref}>{copy.mission.extensionPrivacyLink}</a>
+            <a href="/eval/">{copy.mission.evalLink}</a>
           </div>
-        ))}
-      </div>
-
-      <div class="honest-strip reveal-text" role="status">
-        <div class="honest-strip-left">
-          <span class="honest-code">
-            <span class="live-dot live-dot--amber" aria-hidden="true"></span>
-            "human_or_deaf_validation": false
-          </span>
-          <span>{copy.mission.honestNote}</span>
         </div>
-        <a href="/eval/">{copy.mission.honestCta}</a>
-      </div>
 
-      <div class="mission-actions reveal-text">
-        <a class="btn-rect btn-rect--dark-solid" href="/charter/">{copy.mission.ctaCharter}</a>
-        <a class="btn-rect btn-rect--dark" href="/eval/">{copy.mission.ctaEval}</a>
-        <a class="btn-rect btn-rect--dark" href="/enterprise/">{copy.mission.ctaEnterprise}</a>
-      </div>
-
-      <div class="enquiries-card reveal-text" id="enquiries">
-        <div>
-          <div class="enquiries-kicker">{copy.enquiries.kicker}</div>
-          <h3 class="enquiries-title">{copy.enquiries.title}</h3>
-          <p class="enquiries-body">{copy.enquiries.body}</p>
-        </div>
-        <div class="enquiries-actions">
-          <a class="btn-rect btn-rect--dark-solid" href="/enterprise/#pilot-builder">
-            <span>{copy.enquiries.pilotCta}</span>
-          </a>
-          <a
-            class="btn-rect btn-rect--dark"
-            href={OPENDEAF_CONTACT.mailto(copy.enquiries.emailSubject)}
-          >
-            <span>{copy.enquiries.emailCta}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="btn-rect btn-rect--dark"
-            href={OPENDEAF_CONTACT.whatsappUrl(copy.enquiries.whatsappText)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>{copy.enquiries.whatsappCta}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="enquiries-brief-link" href="/enterprise/#pricing">
-            {copy.enquiries.pricingCta}
-          </a>
-        </div>
+        <aside class="contact-card" id="enquiries">
+          <h3>{copy.mission.contactTitle}</h3>
+          <p>{copy.mission.contactBody}</p>
+          <div class="contact-actions">
+            <a class="btn btn-solid-dark" href="/enterprise/#pilot-builder">
+              {copy.mission.pilotCta}
+            </a>
+          </div>
+          <div class="contact-direct">
+            <a href={OPENDEAF_CONTACT.mailto(copy.mission.emailSubject)}>
+              {OPENDEAF_CONTACT.email}
+            </a>
+            <a
+              href={OPENDEAF_CONTACT.whatsappUrl(copy.mission.whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp {OPENDEAF_CONTACT.whatsappDisplay} ↗
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
-
-  <!-- Structured Data Payload for Client Interactivity -->
-  <script
-    id="grammar-cases-data"
-    type="application/json"
-    set:html={JSON.stringify(copy.grammarCases)}
-  />
-  <script
-    id="quickstart-raw-data"
-    type="application/json"
-    set:html={JSON.stringify(quickstartSnippet)}
-  />
 </LandingLayout>
 
 <script>
-  import { initHeroKinematicSpace, initRigInspector } from '@/scripts/kinematic-stage';
+  import { initHeroKinematicSpace } from '@/scripts/kinematic-stage';
 
-  // 1. Initialize Three.js WebGL Hero 55-Bone Kinematic Space
+  // 1. Mount ambient 3D hero stage cleanly onto #hero-kinematic-canvas
   const heroCanvas = document.getElementById('hero-kinematic-canvas') as HTMLCanvasElement | null;
   const heroStage3d = heroCanvas ? initHeroKinematicSpace(heroCanvas) : null;
 
-  // 2. Initialize Hero Live 3D HKSL Video Switcher + Speed/Play Controls
+  // 2. Hero Sam & Amy 3D signing video controls & phrase switcher
   const heroVideo = document.getElementById('hero-demo-video') as HTMLVideoElement | null;
   const heroProgress = document.getElementById('hero-progress-bar') as HTMLElement | null;
-  const heroLociTag = document.getElementById('hero-loci-tag') as HTMLElement | null;
-  const heroActiveGloss = document.getElementById('hero-active-gloss') as HTMLElement | null;
-  const heroActiveStatus = document.getElementById('hero-active-status') as HTMLElement | null;
-  const playToggle = document.getElementById('hero-play-toggle') as HTMLButtonElement | null;
+  const heroLabel = document.getElementById('hero-active-label') as HTMLElement | null;
+  const heroPlayBtn = document.getElementById('hero-play-toggle') as HTMLButtonElement | null;
   const phraseTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-phrase-idx]'));
-  const speedBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-speed]'));
+  const heroSpeedBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-hero-speed]')
+  );
 
-  let currentSpeed = 1;
+  let heroSpeed = 1;
 
   if (heroVideo) {
-    const syncPlayLabel = () => {
-      if (!playToggle) return;
-      playToggle.textContent = heroVideo.paused
-        ? playToggle.dataset.play || 'Play'
-        : playToggle.dataset.pause || 'Pause';
+    const syncHeroPlay = () => {
+      if (!heroPlayBtn) return;
+      heroPlayBtn.textContent = heroVideo.paused
+        ? heroPlayBtn.dataset.play || 'Play'
+        : heroPlayBtn.dataset.pause || 'Pause';
     };
 
-    const toggleVideo = () => {
+    const toggleHeroVideo = () => {
       if (heroVideo.paused) {
         heroVideo.muted = true;
         heroVideo.play().catch(() => {});
@@ -808,26 +413,25 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
       }
     };
 
-    heroVideo.addEventListener('click', toggleVideo);
-    playToggle?.addEventListener('click', toggleVideo);
-    heroVideo.addEventListener('play', syncPlayLabel);
-    heroVideo.addEventListener('pause', syncPlayLabel);
+    heroVideo.addEventListener('click', toggleHeroVideo);
+    heroPlayBtn?.addEventListener('click', toggleHeroVideo);
+    heroVideo.addEventListener('play', syncHeroPlay);
+    heroVideo.addEventListener('pause', syncHeroPlay);
 
     heroVideo.addEventListener('timeupdate', () => {
       if (!heroProgress || !Number.isFinite(heroVideo.duration) || heroVideo.duration <= 0) return;
-      const pct = (heroVideo.currentTime / heroVideo.duration) * 100;
-      heroProgress.style.width = `${pct.toFixed(1)}%`;
+      heroProgress.style.width = `${((heroVideo.currentTime / heroVideo.duration) * 100).toFixed(1)}%`;
     });
 
-    speedBtns.forEach((btn) => {
+    heroSpeedBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        currentSpeed = Number(btn.dataset.heroSpeed || '1');
-        heroVideo.defaultPlaybackRate = currentSpeed;
-        heroVideo.playbackRate = currentSpeed;
-        speedBtns.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', String(on));
+        heroSpeed = Number(btn.dataset.heroSpeed || '1');
+        heroVideo.defaultPlaybackRate = heroSpeed;
+        heroVideo.playbackRate = heroSpeed;
+        heroSpeedBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
       });
     });
@@ -837,9 +441,7 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
         const idx = Number(tab.dataset.phraseIdx || '0');
         const src = tab.dataset.phraseSrc || '';
         const poster = tab.dataset.phrasePoster || '';
-        const loci = tab.dataset.phraseLoci || '';
-        const caption = tab.dataset.phraseCaption || '';
-        const status = tab.dataset.phraseStatus || '';
+        const label = tab.dataset.phraseLabel || '';
         const aria = tab.dataset.phraseAria || '';
 
         phraseTabs.forEach((t) => {
@@ -848,16 +450,16 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
           t.setAttribute('aria-selected', String(active));
         });
 
-        if (heroLociTag && loci) heroLociTag.textContent = loci;
-        if (heroActiveGloss && caption) heroActiveGloss.textContent = caption;
-        if (heroActiveStatus && status) heroActiveStatus.textContent = status;
+        if (heroLabel && label) heroLabel.textContent = label;
         if (heroProgress) heroProgress.style.width = '0%';
+
         if (src && heroVideo.getAttribute('src') !== src) {
           heroVideo.setAttribute('poster', poster);
           heroVideo.setAttribute('src', src);
           heroVideo.setAttribute('aria-label', aria);
           heroVideo.load();
-          heroVideo.playbackRate = currentSpeed;
+          heroVideo.defaultPlaybackRate = heroSpeed;
+          heroVideo.playbackRate = heroSpeed;
           heroVideo.muted = true;
           heroVideo.play().catch(() => {});
         } else {
@@ -869,192 +471,106 @@ model, tokenizer = load("OpenDeaf/OpenDeaf1-0.8B")`;
       });
     });
 
-    // Ensure muted autoplay kicks off cleanly on browsers that delay autoplay
     heroVideo.muted = true;
     heroVideo.play().catch(() => {});
-    syncPlayLabel();
+    syncHeroPlay();
   }
 
-  // 2b. Ensure Showcase Reel starts cleanly muted on autoplay-capable browsers
-  const showcaseVideo = document.getElementById('showcase-reel-video') as HTMLVideoElement | null;
+  // 3. Compact Product & Document Showcase video switcher
+  const showcaseVideo = document.getElementById('showcase-video') as HTMLVideoElement | null;
+  const showcaseProgress = document.getElementById('showcase-progress-bar') as HTMLElement | null;
+  const showcaseCaption = document.getElementById('showcase-caption') as HTMLElement | null;
+  const showcasePlayBtn = document.getElementById('showcase-play-toggle') as HTMLButtonElement | null;
+  const showcaseTabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-showcase-idx]')
+  );
+  const showcaseSpeedBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-showcase-speed]')
+  );
+
+  let showcaseSpeed = 1;
+
   if (showcaseVideo) {
-    showcaseVideo.muted = true;
-    showcaseVideo.play().catch(() => {});
-  }
-
-  // 3. Interactive 4-Way Cantonese Grammar Polarity Console (Split 02)
-  const grammarDataEl = document.getElementById('grammar-cases-data');
-  const grammarCases = grammarDataEl ? JSON.parse(grammarDataEl.textContent || '[]') : [];
-  const grammarTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-grammar-idx]'));
-  const gSentence = document.getElementById('grammar-sentence');
-  const gTrans = document.getElementById('grammar-translation');
-  const gDelta = document.getElementById('grammar-delta');
-  const gNmm = document.getElementById('grammar-nmm-tags');
-  const gBits = document.getElementById('grammar-bits');
-
-  grammarTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const idx = Number(tab.dataset.grammarIdx || '0');
-      const item = grammarCases[idx];
-      if (!item) return;
-
-      grammarTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-
-      if (gSentence) gSentence.textContent = item.sentence;
-      if (gTrans) gTrans.textContent = item.translation;
-      if (gDelta) gDelta.textContent = item.actionDelta;
-      if (gBits) gBits.textContent = item.statusBits;
-      if (gNmm) {
-        gNmm.innerHTML = '';
-        (item.nonManuals as string[]).forEach((tag) => {
-          const span = document.createElement('span');
-          span.className = 'nmm-tag';
-          span.textContent = tag;
-          gNmm.appendChild(span);
-        });
-      }
-    });
-  });
-
-  // 4. Interactive Three.js 55-Bone Rig Inspector (Split 03)
-  const rigCanvas = document.getElementById('rig-inspector-canvas') as HTMLCanvasElement | null;
-  const rigCountBadge = document.getElementById('rig-telemetry-count');
-  const rigPenBadge = document.getElementById('rig-telemetry-pen');
-  const rigInspector = rigCanvas
-    ? initRigInspector(rigCanvas, ({ rotNorm, activeCount }) => {
-        if (rigCountBadge) rigCountBadge.textContent = activeCount;
-        if (rigPenBadge) rigPenBadge.textContent = `COLLISION-FREE · ‖R6‖ ${rotNorm}`;
-      })
-    : null;
-
-  const rigBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rig-focus]'));
-  rigBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = (btn.dataset.rigFocus || 'all') as 'all' | 'hands' | 'face';
-      rigBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      rigInspector?.setFocus(mode);
-    });
-  });
-
-  // 4b. Interactive Kongish V3 PRO Long-Video 3D Sign Switcher (Split 04)
-  const longVideo = document.getElementById('long-demo-video') as HTMLVideoElement | null;
-  const longProgress = document.getElementById('long-progress-bar') as HTMLElement | null;
-  const longModeTag = document.getElementById('long-mode-tag') as HTMLElement | null;
-  const longCaption = document.getElementById('long-active-caption') as HTMLElement | null;
-  const longStatus = document.getElementById('long-active-status') as HTMLElement | null;
-  const longPlayToggle = document.getElementById('long-play-toggle') as HTMLButtonElement | null;
-  const longTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-long-idx]'));
-  const longSpeedBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-long-speed]'));
-
-  let longSpeed = 1;
-
-  if (longVideo) {
-    const syncLongPlayLabel = () => {
-      if (!longPlayToggle) return;
-      longPlayToggle.textContent = longVideo.paused
-        ? longPlayToggle.dataset.play || 'Play'
-        : longPlayToggle.dataset.pause || 'Pause';
+    const syncShowcasePlay = () => {
+      if (!showcasePlayBtn) return;
+      showcasePlayBtn.textContent = showcaseVideo.paused
+        ? showcasePlayBtn.dataset.play || 'Play'
+        : showcasePlayBtn.dataset.pause || 'Pause';
     };
 
-    const toggleLongVideo = () => {
-      if (longVideo.paused) {
-        longVideo.muted = true;
-        longVideo.play().catch(() => {});
+    const toggleShowcaseVideo = () => {
+      if (showcaseVideo.paused) {
+        showcaseVideo.muted = true;
+        showcaseVideo.play().catch(() => {});
       } else {
-        longVideo.pause();
+        showcaseVideo.pause();
       }
     };
 
-    longVideo.addEventListener('click', toggleLongVideo);
-    longPlayToggle?.addEventListener('click', toggleLongVideo);
-    longVideo.addEventListener('play', syncLongPlayLabel);
-    longVideo.addEventListener('pause', syncLongPlayLabel);
+    showcaseVideo.addEventListener('click', toggleShowcaseVideo);
+    showcasePlayBtn?.addEventListener('click', toggleShowcaseVideo);
+    showcaseVideo.addEventListener('play', syncShowcasePlay);
+    showcaseVideo.addEventListener('pause', syncShowcasePlay);
 
-    longVideo.addEventListener('timeupdate', () => {
-      if (!longProgress || !Number.isFinite(longVideo.duration) || longVideo.duration <= 0) return;
-      const pct = (longVideo.currentTime / longVideo.duration) * 100;
-      longProgress.style.width = `${pct.toFixed(1)}%`;
+    showcaseVideo.addEventListener('timeupdate', () => {
+      if (
+        !showcaseProgress ||
+        !Number.isFinite(showcaseVideo.duration) ||
+        showcaseVideo.duration <= 0
+      ) {
+        return;
+      }
+      showcaseProgress.style.width = `${((showcaseVideo.currentTime / showcaseVideo.duration) * 100).toFixed(1)}%`;
     });
 
-    longSpeedBtns.forEach((btn) => {
+    showcaseSpeedBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        longSpeed = Number(btn.dataset.longSpeed || '1');
-        longVideo.defaultPlaybackRate = longSpeed;
-        longVideo.playbackRate = longSpeed;
-        longSpeedBtns.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', String(on));
+        showcaseSpeed = Number(btn.dataset.showcaseSpeed || '1');
+        showcaseVideo.defaultPlaybackRate = showcaseSpeed;
+        showcaseVideo.playbackRate = showcaseSpeed;
+        showcaseSpeedBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
       });
     });
 
-    longTabs.forEach((tab) => {
+    showcaseTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const src = tab.dataset.longSrc || '';
-        const poster = tab.dataset.longPoster || '';
-        const mode = tab.dataset.longMode || '';
-        const caption = tab.dataset.longCaption || '';
-        const status = tab.dataset.longStatus || '';
-        const aria = tab.dataset.longAria || '';
+        const src = tab.dataset.showcaseSrc || '';
+        const poster = tab.dataset.showcasePoster || '';
+        const caption = tab.dataset.showcaseCaption || '';
+        const aria = tab.dataset.showcaseAria || '';
 
-        longTabs.forEach((t) => {
+        showcaseTabs.forEach((t) => {
           const active = t === tab;
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
 
-        if (longModeTag && mode) longModeTag.textContent = mode;
-        if (longCaption && caption) longCaption.textContent = caption;
-        if (longStatus && status) longStatus.textContent = status;
-        if (longProgress) longProgress.style.width = '0%';
+        if (showcaseCaption && caption) showcaseCaption.textContent = caption;
+        if (showcaseProgress) showcaseProgress.style.width = '0%';
 
-        if (src && longVideo.getAttribute('src') !== src) {
-          longVideo.setAttribute('poster', poster);
-          longVideo.setAttribute('src', src);
-          longVideo.setAttribute('aria-label', aria);
-          longVideo.load();
-          longVideo.defaultPlaybackRate = longSpeed;
-          longVideo.playbackRate = longSpeed;
-          longVideo.muted = true;
-          longVideo.play().catch(() => {});
+        if (src && showcaseVideo.getAttribute('src') !== src) {
+          if (poster) showcaseVideo.setAttribute('poster', poster);
+          else showcaseVideo.removeAttribute('poster');
+          showcaseVideo.setAttribute('src', src);
+          showcaseVideo.setAttribute('aria-label', aria);
+          showcaseVideo.load();
+          showcaseVideo.defaultPlaybackRate = showcaseSpeed;
+          showcaseVideo.playbackRate = showcaseSpeed;
+          showcaseVideo.muted = true;
+          showcaseVideo.play().catch(() => {});
         } else {
-          longVideo.currentTime = 0;
-          longVideo.playbackRate = longSpeed;
-          longVideo.play().catch(() => {});
+          showcaseVideo.currentTime = 0;
+          showcaseVideo.play().catch(() => {});
         }
       });
     });
 
-    longVideo.muted = true;
-    longVideo.play().catch(() => {});
-    syncLongPlayLabel();
+    showcaseVideo.muted = true;
+    showcaseVideo.play().catch(() => {});
+    syncShowcasePlay();
   }
-
-  // 5. 1-Click Copy Python Quickstart
-  const copyBtn = document.getElementById('copy-quickstart-btn') as HTMLButtonElement | null;
-  const rawSnippetEl = document.getElementById('quickstart-raw-data');
-  const rawSnippet = rawSnippetEl ? JSON.parse(rawSnippetEl.textContent || '""') : '';
-
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(rawSnippet);
-      const copied = copyBtn.dataset.copiedLabel || 'Copied';
-      const orig = copyBtn.dataset.copyLabel || 'Copy';
-      copyBtn.textContent = `${copied} ✓`;
-      setTimeout(() => {
-        copyBtn.textContent = orig;
-      }, 1800);
-    } catch {
-      // Fallback
-    }
-  });
 </script>

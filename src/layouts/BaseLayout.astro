@@ -15,63 +15,93 @@ interface Props {
   showLangSwitcher?: boolean;
 }
 
-const {
-  title,
-  description,
-  lang = 'en',
-  currentPath,
-  showLangSwitcher = false,
-} = Astro.props;
+const { title, description, lang = 'en', currentPath } = Astro.props;
 
 const htmlLang = lang === 'zh-TW' ? 'zh-Hant-TW' : lang === 'zh-CN' ? 'zh-Hans-CN' : 'en';
 const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '/';
+const charterHref = lang === 'zh-TW' ? '/charter/#charter-tw' : '/charter/';
+const mobilePrivacyHref =
+  lang === 'zh-TW' ? '/charter/#mobile-privacy-tw' : '/charter/#mobile-privacy';
+const extensionPrivacyHref =
+  lang === 'zh-TW' ? '/charter/#extension-privacy-tw' : '/charter/#extension-privacy';
 
-const navLabels = {
+const ui = {
   en: {
-    editions: 'Editions',
-    models: 'Open Weights',
-    enterprise: 'Enterprise & Pricing',
-    api: 'API',
-    charter: 'Data Charter',
-    eval: 'Blind Eval',
-    buyCta: 'Buy EE / Pilot →',
     skip: 'Skip to content',
-    footerTagline: 'Open-core 3D sign language platform — free Community Edition (CE) and open weights for people, closed-source Enterprise Edition (EE) for institutions.',
-    footerPlatform: 'Editions & Procurement',
-    footerModels: 'Open Weights',
-    footerGovernance: 'Compliance & Trust',
+    products: 'Products',
+    enterprise: 'Enterprise',
+    developers: 'Developers',
+    eval: 'Blind Eval',
+    charter: 'Charter',
+    cta: 'Get Pilot',
+    tagline: 'Open-core 3D sign language — free apps for everyday people, certified tools for institutions.',
+    colProducts: 'Platform',
+    colDevelopers: 'Developers',
+    colTrust: 'Trust & Privacy',
+    linkProducts: 'Products',
+    linkEnterprise: 'Enterprise Platform',
+    linkPricing: 'Pricing & Pilots',
+    linkPilot: 'Request a Pilot',
+    linkModels: 'Open Models',
+    linkApi: 'Developer Guide',
+    linkCharter: 'Data & Ethics Charter',
+    linkMobilePrivacy: 'Mobile Privacy Policy',
+    linkExtensionPrivacy: 'Chrome Extension Privacy',
+    linkEval: 'Blind Evaluation',
+    copyright: 'OpenDeaf · Open-Core (Apache-2.0 & Enterprise Platform)',
+    disclosure: 'Uncertified open-weight previews: "human_or_deaf_validation": false',
   },
   'zh-TW': {
-    editions: '版本比較',
-    models: '開源權重',
-    enterprise: '企業版與定價',
-    api: 'API',
-    charter: '資料憲章',
-    eval: '聾人盲測',
-    buyCta: '購買企業版 / 試點 →',
     skip: '跳至主要內容',
-    footerTagline: '開放核心 3D 手語平台——個人免費社群版（CE）與開源權重建立信任，閉源付費企業版（EE）提供機構級合規與認證。',
-    footerPlatform: '版本與機構採購',
-    footerModels: '開源權重',
-    footerGovernance: '合規與透明問責',
+    products: '產品',
+    enterprise: '企業方案',
+    developers: '開發者',
+    eval: '盲測',
+    charter: '倫理憲章',
+    cta: '預約試點',
+    tagline: '開放核心 3D 手語——個人永久免費使用，公私機構享有專業認證方案。',
+    colProducts: '產品與方案',
+    colDevelopers: '開發者資源',
+    colTrust: '信任與隱私',
+    linkProducts: '產品總覽',
+    linkEnterprise: '企業平台',
+    linkPricing: '定價與試點',
+    linkPilot: '申請機構試點',
+    linkModels: '開放模型',
+    linkApi: '開發者指南',
+    linkCharter: '資料與倫理憲章',
+    linkMobilePrivacy: '行動版隱私政策',
+    linkExtensionPrivacy: 'Chrome 擴充功能隱私',
+    linkEval: '無字幕盲測',
+    copyright: 'OpenDeaf · 開放核心（Apache-2.0 與企業平台）',
+    disclosure: '未認證開源模型預覽："human_or_deaf_validation": false',
   },
   'zh-CN': {
-    editions: '版本对比',
-    models: '开源权重',
-    enterprise: '企业版与定价',
-    api: 'API',
-    charter: '数据伦理宪章',
-    eval: '聋人盲测',
-    buyCta: '购买企业版 / 试点 →',
     skip: '跳至主要内容',
-    footerTagline: '开放核心 3D 手语平台——个人免费社区版（CE）与开源权重建立信任，闭源付费企业版（EE）提供机构级合规与认证。',
-    footerPlatform: '版本与机构采购',
-    footerModels: '开源权重',
-    footerGovernance: '合规与透明问责',
+    products: '产品',
+    enterprise: '企业方案',
+    developers: '开发者',
+    eval: '盲测',
+    charter: '伦理宪章',
+    cta: '预约试点',
+    tagline: '开放核心 3D 手语——个人永久免费使用，公私机构享有专业认证方案。',
+    colProducts: '产品与方案',
+    colDevelopers: '开发者资源',
+    colTrust: '信任与隐私',
+    linkProducts: '产品总览',
+    linkEnterprise: '企业平台',
+    linkPricing: '定价与试点',
+    linkPilot: '申请机构试点',
+    linkModels: '开放模型',
+    linkApi: '开发者指南',
+    linkCharter: '数据与伦理宪章',
+    linkMobilePrivacy: '移动版隐私政策',
+    linkExtensionPrivacy: 'Chrome 扩展隐私',
+    linkEval: '无字幕盲测',
+    copyright: 'OpenDeaf · 开放核心（Apache-2.0 与企业平台）',
+    disclosure: '未认证开源模型预览："human_or_deaf_validation": false',
   },
 }[lang];
-
-const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath === '/zh-cn/';
 ---
 
 <!doctype html>
@@ -101,47 +131,40 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">{navLabels.skip}</a>
+    <a class="skip-link" href="#main-content">{ui.skip}</a>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={homeHref} aria-label="opendeaf.ai home">
-          <span
-            style="width:28px;height:28px;border-radius:6px;background:#08080A;color:#FFFFFF;display:inline-grid;place-items:center;flex-shrink:0;"
-            aria-hidden="true"
-          >
-            <BrandMark size={24} />
+        <a class="brand" href={homeHref} aria-label="OpenDeaf home">
+          <span class="brand-icon" aria-hidden="true">
+            <BrandMark size={20} />
           </span>
           <span>OpenDeaf</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href={homeHref + "#editions"} aria-current={isHome ? 'page' : undefined}>{navLabels.editions}</a>
-          <a href={homeHref + "#models"}>{navLabels.models}</a>
+          <a href={`${homeHref}#demos`}>{ui.products}</a>
           <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
-            {navLabels.enterprise}
+            {ui.enterprise}
           </a>
-          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>{navLabels.api}</a>
-          <a href="/charter/" aria-current={currentPath === '/charter/' ? 'page' : undefined}>
-            {navLabels.charter}
+          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>
+            {ui.developers}
           </a>
-          <a
-            href="/eval/"
-            aria-current={currentPath === '/eval/' ? 'page' : undefined}
-          >
-            {navLabels.eval}
+          <a href="/eval/" aria-current={currentPath === '/eval/' ? 'page' : undefined}>
+            {ui.eval}
+          </a>
+          <a href={charterHref} aria-current={currentPath === '/charter/' ? 'page' : undefined}>
+            {ui.charter}
           </a>
         </nav>
 
         <div class="header-controls">
-          {showLangSwitcher && (
-            <nav class="lang-switcher" aria-label="Language switcher">
-              <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-              <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
-              <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
-            </nav>
-          )}
-          <a class="header-buy-cta" href="/enterprise/#pricing">{navLabels.buyCta}</a>
+          <nav class="lang-switcher" aria-label="Language switcher">
+            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          </nav>
+
           <button
             type="button"
             class="theme-toggle"
@@ -149,7 +172,54 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
             aria-label="Toggle light and dark theme"
           >
             <span id="theme-toggle-icon" aria-hidden="true">☀</span>
-            <span id="theme-toggle-text">Light</span>
+          </button>
+
+          <a class="header-buy-cta" href="/enterprise/#pilot-builder">{ui.cta}</a>
+
+          <button
+            type="button"
+            class="nav-menu-btn"
+            id="base-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="base-mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="base-mobile-drawer" hidden>
+        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+          <a href={`${homeHref}#demos`}>{ui.products}</a>
+          <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
+            {ui.enterprise}
+          </a>
+          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>
+            {ui.developers}
+          </a>
+          <a href="/eval/" aria-current={currentPath === '/eval/' ? 'page' : undefined}>
+            {ui.eval}
+          </a>
+          <a href={charterHref} aria-current={currentPath === '/charter/' ? 'page' : undefined}>
+            {ui.charter}
+          </a>
+        </nav>
+        <div class="mobile-drawer-meta">
+          <nav class="lang-switcher" aria-label="Language switcher">
+            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          </nav>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle-mobile"
+            aria-label="Toggle light and dark theme"
+          >
+            <span id="theme-toggle-icon-mobile" aria-hidden="true">☀</span>
           </button>
         </div>
       </div>
@@ -163,87 +233,124 @@ const isHome = currentPath === '/' || currentPath === '/zh-tw/' || currentPath =
       <div class="container">
         <div class="footer-grid">
           <div>
-            <h4>opendeaf.ai</h4>
-            <p style="margin: 0 0 0.85rem;">{navLabels.footerTagline}</p>
-            <span class="mono">"human_or_deaf_validation": false</span>
-            <p style="margin: 0.9rem 0 0; font-size: 0.9rem; line-height: 1.7;">
-              <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Enterprise Edition (EE) Pilot & Licensing Enquiry')}>
+            <a class="brand" href={homeHref}>
+              <span class="brand-icon" aria-hidden="true">
+                <BrandMark size={20} />
+              </span>
+              <span>OpenDeaf</span>
+            </a>
+            <p class="footer-tagline">{ui.tagline}</p>
+            <div class="footer-contact">
+              <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Pilot & Enterprise Enquiry')}>
                 {OPENDEAF_CONTACT.email}
               </a>
-              <br />
               <a
-                href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss an Enterprise Edition (EE) pilot or institutional license.')}
+                href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss a pilot or enterprise deployment.')}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 WhatsApp {OPENDEAF_CONTACT.whatsappDisplay} ↗
               </a>
-            </p>
+            </div>
           </div>
+
           <div>
-            <h4>{navLabels.footerPlatform}</h4>
+            <h4>{ui.colProducts}</h4>
             <ul>
-              <li><a href="/enterprise/#pricing">Enterprise Edition &amp; Pricing</a></li>
-              <li><a href="/enterprise/#pilot-builder">Request a Paid Pilot</a></li>
-              <li><a href="/#editions">CE vs EE Overview</a></li>
-              <li><a href="/api/">3D Sign Translation API</a></li>
-              <li><a href="/charter/">Deaf Data Charter</a></li>
-              <li><a href="/eval/">Blind Eval</a></li>
+              <li><a href={`${homeHref}#demos`}>{ui.linkProducts}</a></li>
+              <li><a href="/enterprise/">{ui.linkEnterprise}</a></li>
+              <li><a href="/enterprise/#pricing">{ui.linkPricing}</a></li>
+              <li><a href="/enterprise/#pilot-builder">{ui.linkPilot}</a></li>
             </ul>
           </div>
+
           <div>
-            <h4>{navLabels.footerModels}</h4>
+            <h4>{ui.colDevelopers}</h4>
             <ul>
-              <li><a href="/#models">OpenDeaf1-0.8B (588 MB Offline)</a></li>
-              <li><a href="/#models">OpenDeaf1-4B (Live Bridge)</a></li>
-              <li><a href="/#models">OpenDeaf1-35B-A3B Pro</a></li>
-              <li><a href="/#models">OpenDeaf1-Motion-32M-Fast</a></li>
-              <li><a href="/#models">OpenDeaf1-VAE-10M</a></li>
+              <li><a href={`${homeHref}#models`}>{ui.linkModels}</a></li>
+              <li><a href="/api/">{ui.linkApi}</a></li>
+              <li>
+                <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://huggingface.co/OpenDeaf" target="_blank" rel="noopener noreferrer">
+                  Hugging Face ↗
+                </a>
+              </li>
             </ul>
           </div>
+
           <div>
-            <h4>{navLabels.footerGovernance}</h4>
+            <h4>{ui.colTrust}</h4>
             <ul>
-              <li><a href="/enterprise/#pcpd">Hong Kong PDPO Privacy (Cap. 486)</a></li>
-              <li><a href="/enterprise/#guardrails">6-Point Verification &amp; Human Review</a></li>
-              <li><a href="/charter/#provenance">License Firewall &amp; Provenance</a></li>
-              <li><a href="/eval/">SHA-256 Blind Eval Receipts</a></li>
-              <li><a href="/">English</a> · <a href="/zh-tw/">繁體</a> · <a href="/zh-cn/">简体</a></li>
+              <li><a href={charterHref}>{ui.linkCharter}</a></li>
+              <li><a href={mobilePrivacyHref}>{ui.linkMobilePrivacy}</a></li>
+              <li><a href={extensionPrivacyHref}>{ui.linkExtensionPrivacy}</a></li>
+              <li><a href="/eval/">{ui.linkEval}</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>
-            Open-Core · Apache-2.0 source code · Closed-source Enterprise Edition (EE) commercial licensing.
-          </span>
-          <span class="mono">OpenDeaf · CE Free Forever · EE Paid B2G/B2B</span>
+          <span>{ui.copyright}</span>
+          <span class="footer-disclosure">{ui.disclosure}</span>
         </div>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
-        var btn = document.getElementById('theme-toggle-btn');
-        var icon = document.getElementById('theme-toggle-icon');
-        var text = document.getElementById('theme-toggle-text');
-        if (!btn) return;
-        function sync() {
+        var btns = [
+          document.getElementById('theme-toggle-btn'),
+          document.getElementById('theme-toggle-mobile'),
+        ].filter(Boolean);
+        var icons = [
+          document.getElementById('theme-toggle-icon'),
+          document.getElementById('theme-toggle-icon-mobile'),
+        ].filter(Boolean);
+
+        function syncTheme() {
           var current = document.documentElement.getAttribute('data-theme') || 'light';
-          if (icon) icon.textContent = current === 'dark' ? '☾' : '☀';
-          if (text) text.textContent = current === 'dark' ? 'Dark' : 'Light';
-          btn.setAttribute('aria-pressed', String(current === 'dark'));
+          icons.forEach(function (ic) {
+            ic.textContent = current === 'dark' ? '☾' : '☀';
+          });
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(current === 'dark'));
+          });
         }
-        sync();
-        btn.addEventListener('click', function () {
+
+        function toggleTheme() {
           var current = document.documentElement.getAttribute('data-theme') || 'light';
           var next = current === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
           try {
             localStorage.setItem('opendeaf-theme', next);
           } catch (e) {}
-          sync();
+          syncTheme();
+        }
+
+        syncTheme();
+        btns.forEach(function (b) {
+          b.addEventListener('click', toggleTheme);
         });
+
+        var menuBtn = document.getElementById('base-menu-btn');
+        var drawer = document.getElementById('base-mobile-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var open = drawer.hidden;
+            drawer.hidden = !open;
+            menuBtn.setAttribute('aria-expanded', String(open));
+          });
+          drawer.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              drawer.hidden = true;
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
       })();
     </script>
   </body>
