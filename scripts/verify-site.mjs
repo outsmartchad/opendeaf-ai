@@ -10,11 +10,37 @@ const EXPECTED_PAGES = [
   '/',
   '/zh-tw/',
   '/zh-cn/',
-  '/api/',
   '/enterprise/',
-  '/charter/',
+  '/zh-tw/enterprise/',
+  '/zh-cn/enterprise/',
+  '/api/',
+  '/zh-tw/api/',
+  '/zh-cn/api/',
   '/eval/',
+  '/zh-tw/eval/',
+  '/zh-cn/eval/',
+  '/charter/',
+  '/zh-tw/charter/',
+  '/zh-cn/charter/',
 ];
+
+const TW_PAGES = [
+  '/zh-tw/',
+  '/zh-tw/enterprise/',
+  '/zh-tw/api/',
+  '/zh-tw/eval/',
+  '/zh-tw/charter/',
+];
+
+const CN_PAGES = [
+  '/zh-cn/',
+  '/zh-cn/enterprise/',
+  '/zh-cn/api/',
+  '/zh-cn/eval/',
+  '/zh-cn/charter/',
+];
+
+const NON_HOME_PAGE_KEYS = ['enterprise', 'api', 'eval', 'charter'];
 
 const EXPECTED_MEDIA = [
   '/videos/opendeaf/home.mp4',
@@ -176,28 +202,38 @@ for (const [route, html] of pageHtml.entries()) {
 }
 checks.push(`Verified ${totalInternalLinks} internal links, anchors, and asset references across ${pageHtml.size} pages`);
 
-// 3b. Verify Enterprise commercial hub, gated direct API, & support contact desk presence
-const enterpriseHtml = pageHtml.get('/enterprise/') || '';
-const requiredEnterpriseTokens = [
-  ['id="pricing"', '#pricing licensing section'],
-  ['id="pilot-builder"', '#pilot-builder intake section'],
-  ['support@opendeaf.ai', 'support@opendeaf.ai contact desk'],
-  ['+852 5617 1671', '+852 5617 1671 WhatsApp desk'],
-  ['data-direct-api="disabled"', 'data-direct-api="disabled" DNS gate'],
-  ['not an official HKSAR endorsement', 'showcase non-endorsement disclaimer'],
+// 3b. Verify Enterprise commercial hub, gated direct API, & support contact desk across all 3 locales
+const ENTERPRISE_PAGES = [
+  { route: '/enterprise/', disclaimer: 'not an official HKSAR endorsement' },
+  { route: '/zh-tw/enterprise/', disclaimer: '非香港特別行政區政府官方認證' },
+  { route: '/zh-cn/enterprise/', disclaimer: '非香港特别行政区政府官方认证' },
 ];
-for (const [token, desc] of requiredEnterpriseTokens) {
-  if (!enterpriseHtml.includes(token)) {
-    errors.push(`Missing ${desc} (${token}) on /enterprise/`);
+for (const { route, disclaimer } of ENTERPRISE_PAGES) {
+  const enterpriseHtml = pageHtml.get(route) || '';
+  const requiredEnterpriseTokens = [
+    ['id="pricing"', '#pricing licensing section'],
+    ['id="pilot-builder"', '#pilot-builder intake section'],
+    ['support@opendeaf.ai', 'support@opendeaf.ai contact desk'],
+    ['+852 5617 1671', '+852 5617 1671 WhatsApp desk'],
+    ['data-direct-api="disabled"', 'data-direct-api="disabled" DNS gate'],
+    [disclaimer, 'localized non-endorsement disclaimer'],
+  ];
+  for (const [token, desc] of requiredEnterpriseTokens) {
+    if (!enterpriseHtml.includes(token)) {
+      errors.push(`Missing ${desc} (${token}) on ${route}`);
+    }
+  }
+  const submitBtnMatch = enterpriseHtml.match(/<button\b[^>]*\bid="submit-lead"[^>]*>/i);
+  if (!submitBtnMatch || !/\bdisabled\b/i.test(submitBtnMatch[0])) {
+    errors.push(
+      `Direct submit button #submit-lead must carry disabled attribute while data-direct-api="disabled" on ${route}`,
+    );
   }
 }
-const submitBtnMatch = enterpriseHtml.match(/<button\b[^>]*\bid="submit-lead"[^>]*>/i);
-if (!submitBtnMatch || !/\bdisabled\b/i.test(submitBtnMatch[0])) {
-  errors.push('Direct submit button #submit-lead must carry disabled attribute while data-direct-api="disabled" on /enterprise/');
-}
 checks.push(
-  'Verified /enterprise/ has #pricing, #pilot-builder, support@opendeaf.ai, +852 5617 1671, data-direct-api="disabled", and no unhedged accuracy/WCAG claims',
+  'Verified /enterprise/, /zh-tw/enterprise/, and /zh-cn/enterprise/ have #pricing, #pilot-builder, support@opendeaf.ai, +852 5617 1671, data-direct-api="disabled", disabled #submit-lead, and localized non-endorsement disclaimers',
 );
+
 for (const homeRoute of ['/', '/zh-tw/', '/zh-cn/']) {
   const h = pageHtml.get(homeRoute) || '';
   if (!h.includes('id="editions"')) {
@@ -209,26 +245,222 @@ for (const homeRoute of ['/', '/zh-tw/', '/zh-cn/']) {
 }
 checks.push('Verified #editions open-core contrast & support@opendeaf.ai across /, /zh-tw/, /zh-cn/');
 
-// 4. Verify /eval/ base64-masked clip references resolve to real built media files
-const evalHtml = pageHtml.get('/eval/') || '';
-const evalJsonMatch = evalHtml.match(/<script id="eval-clips-data" type="application\/json">([\s\S]*?)<\/script>/);
-if (!evalJsonMatch) {
-  errors.push('Missing eval-clips-data bootstrap JSON on /eval/');
-} else {
-  const clips = JSON.parse(evalJsonMatch[1]);
-  if (clips.length !== 3) errors.push(`Expected 3 blind clips on /eval/, found ${clips.length}`);
+// 3c. Verify charter & privacy anchor IDs across all 3 locales (including backwards-compatible EN aliases)
+const REQUIRED_CHARTER_IDS = [
+  {
+    route: '/charter/',
+    ids: ['mobile-privacy', 'mobile-privacy-tw', 'extension-privacy', 'extension-privacy-tw', 'charter-tw', 'provenance'],
+  },
+  {
+    route: '/zh-tw/charter/',
+    ids: ['mobile-privacy', 'extension-privacy', 'provenance'],
+  },
+  {
+    route: '/zh-cn/charter/',
+    ids: ['mobile-privacy', 'extension-privacy', 'provenance'],
+  },
+];
+for (const { route, ids } of REQUIRED_CHARTER_IDS) {
+  const foundIds = pageIds.get(route) || new Set();
+  for (const id of ids) {
+    if (!foundIds.has(id)) {
+      errors.push(`Missing required anchor id="${id}" on ${route}`);
+    }
+  }
+}
+checks.push('Verified required charter & privacy anchor IDs across /charter/, /zh-tw/charter/, and /zh-cn/charter/');
+
+// 3d. CRITICAL REGRESSION GUARD: sibling locale switching, hreflang alternates, and internal locale stickiness
+function siblingPathsFor(route) {
+  const norm = route.replace(/^\/(zh-tw|zh-cn)(?=\/|$)/, '') || '/';
+  if (norm === '/') {
+    return { en: '/', tw: '/zh-tw/', cn: '/zh-cn/' };
+  }
+  const slug = norm.replace(/^\/+|\/+$/g, '');
+  return { en: `/${slug}/`, tw: `/zh-tw/${slug}/`, cn: `/zh-cn/${slug}/` };
+}
+
+// 3d-i. All 15 pages must carry hreflang="en", "zh-Hant-TW", "zh-Hans-CN", and "x-default"
+for (const [route, html] of pageHtml.entries()) {
+  const sibs = siblingPathsFor(route);
+  const altLinks = [...html.matchAll(/<link\b[^>]*>/gi)].filter((m) => /\brel="alternate"/i.test(m[0]));
+  const expectedAlternates = [
+    ['en', sibs.en],
+    ['zh-Hant-TW', sibs.tw],
+    ['zh-Hans-CN', sibs.cn],
+    ['x-default', sibs.en],
+  ];
+  for (const [hreflang, expectedPath] of expectedAlternates) {
+    const expectedUrl = `https://opendeaf.ai${expectedPath}`;
+    const found = altLinks.some(
+      (m) =>
+        new RegExp(`\\bhreflang="${hreflang}"`, 'i').test(m[0]) &&
+        m[0].includes(`href="${expectedUrl}"`),
+    );
+    if (!found) {
+      errors.push(`Missing <link rel="alternate" hreflang="${hreflang}" href="${expectedUrl}"> on ${route}`);
+    }
+  }
+}
+checks.push(`Verified hreflang alternates (en, zh-Hant-TW, zh-Hans-CN, x-default) across all ${pageHtml.size} pages`);
+
+// 3d-ii. Every non-home route's .lang-switcher <nav> blocks must point to exact sibling routes and NEVER /, /zh-tw/, /zh-cn/
+const FORBIDDEN_HOME_HREFS = new Set(['/', '/zh-tw/', '/zh-cn/']);
+let verifiedSwitcherBlocks = 0;
+for (const pageKey of NON_HOME_PAGE_KEYS) {
+  const expectedHrefs = [`/${pageKey}/`, `/zh-tw/${pageKey}/`, `/zh-cn/${pageKey}/`];
+  for (const route of expectedHrefs) {
+    const html = pageHtml.get(route) || '';
+    const navMatches = [
+      ...html.matchAll(/<nav\b[^>]*\bclass="[^"]*\blang-switcher\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/gi),
+    ];
+    if (navMatches.length < 2) {
+      errors.push(
+        `Expected desktop & mobile .lang-switcher <nav> blocks on ${route}, found ${navMatches.length}`,
+      );
+      continue;
+    }
+    for (let i = 0; i < navMatches.length; i += 1) {
+      const hrefs = [...navMatches[i][1].matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
+      for (const href of hrefs) {
+        if (FORBIDDEN_HOME_HREFS.has(href)) {
+          errors.push(
+            `Locale-switch regression on ${route} (.lang-switcher #${i + 1}): links to home route "${href}" instead of sibling route`,
+          );
+        }
+      }
+      for (const exp of expectedHrefs) {
+        if (!hrefs.includes(exp)) {
+          errors.push(
+            `Locale-switch regression on ${route} (.lang-switcher #${i + 1}): missing expected sibling href "${exp}" (found: ${hrefs.join(', ')})`,
+          );
+        }
+      }
+      if (hrefs.length !== expectedHrefs.length) {
+        errors.push(
+          `Unexpected link count in .lang-switcher #${i + 1} on ${route}: expected ${expectedHrefs.length}, found ${hrefs.length} (${hrefs.join(', ')})`,
+        );
+      }
+      verifiedSwitcherBlocks += 1;
+    }
+  }
+}
+checks.push(
+  `Verified ${verifiedSwitcherBlocks} .lang-switcher <nav> blocks across all 12 non-home routes stay on exact sibling pages`,
+);
+
+// 3d-iii. Verify home .lang-picker <nav> blocks on /, /zh-tw/, /zh-cn/
+const EXPECTED_HOME_HREFS = ['/', '/zh-tw/', '/zh-cn/'];
+for (const homeRoute of EXPECTED_HOME_HREFS) {
+  const html = pageHtml.get(homeRoute) || '';
+  const pickerMatches = [
+    ...html.matchAll(/<nav\b[^>]*\bclass="[^"]*\blang-picker\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/gi),
+  ];
+  if (pickerMatches.length < 2) {
+    errors.push(`Expected desktop & mobile .lang-picker <nav> blocks on ${homeRoute}, found ${pickerMatches.length}`);
+    continue;
+  }
+  for (let i = 0; i < pickerMatches.length; i += 1) {
+    const hrefs = [...pickerMatches[i][1].matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
+    for (const exp of EXPECTED_HOME_HREFS) {
+      if (!hrefs.includes(exp)) {
+        errors.push(
+          `Missing home locale link "${exp}" in .lang-picker #${i + 1} on ${homeRoute} (found: ${hrefs.join(', ')})`,
+        );
+      }
+    }
+  }
+}
+
+// 3d-iv. Internal locale stickiness: localized pages must not link nav/footer (or landing <main>) to unprefixed EN subpages or wrong locale
+const UNPREFIXED_EN_ROUTE = /^\/(?:(?:enterprise|api|eval|charter)(?:\/|#|$)|(?:#|$))/;
+function checkLocaleStickiness(route, expectedPrefix, otherPrefix) {
+  const html = pageHtml.get(route) || '';
+  const isHome = route === `${expectedPrefix}/`;
+  const regions = [];
+  const headerMatch = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/i);
+  if (headerMatch) regions.push(['header', headerMatch[0]]);
+  const footerMatch = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+  if (footerMatch) regions.push(['footer', footerMatch[0]]);
+  if (isHome) {
+    const mainMatch = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i);
+    if (mainMatch) regions.push(['main', mainMatch[0]]);
+  }
+
+  for (const [regionName, rawRegion] of regions) {
+    const stripped = rawRegion
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<nav\b[^>]*\bclass="[^"]*\b(?:lang-switcher|lang-picker)\b[^"]*"[^>]*>[\s\S]*?<\/nav>/gi, '');
+    const linkMatches = [...stripped.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)];
+    for (const m of linkMatches) {
+      const href = m[1];
+      if (
+        href.startsWith('#') ||
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('data:')
+      ) {
+        continue;
+      }
+      if (UNPREFIXED_EN_ROUTE.test(href)) {
+        errors.push(
+          `Locale stickiness violation on ${route} (${regionName}): links to unprefixed EN route "${href}" instead of "${expectedPrefix}..."`,
+        );
+      } else if (href === otherPrefix || href.startsWith(`${otherPrefix}/`) || href.startsWith(`${otherPrefix}#`)) {
+        errors.push(
+          `Locale stickiness violation on ${route} (${regionName}): leaks into other locale "${href}" instead of "${expectedPrefix}..."`,
+        );
+      }
+    }
+  }
+}
+
+for (const twRoute of TW_PAGES) {
+  checkLocaleStickiness(twRoute, '/zh-tw', '/zh-cn');
+}
+for (const cnRoute of CN_PAGES) {
+  checkLocaleStickiness(cnRoute, '/zh-cn', '/zh-tw');
+}
+checks.push('Verified internal locale stickiness across all 10 /zh-tw/* and /zh-cn/* pages');
+
+// 4. Verify base64-masked clip references resolve to real built media files across all 3 eval pages
+for (const evalRoute of ['/eval/', '/zh-tw/eval/', '/zh-cn/eval/']) {
+  const evalHtml = pageHtml.get(evalRoute) || '';
+  const evalJsonMatch = evalHtml.match(
+    /<script id="eval-clips-data" type="application\/json">([\s\S]*?)<\/script>/,
+  );
+  if (!evalJsonMatch) {
+    errors.push(`Missing eval-clips-data bootstrap JSON on ${evalRoute}`);
+    continue;
+  }
+  let clips;
+  try {
+    clips = JSON.parse(evalJsonMatch[1]);
+  } catch (err) {
+    errors.push(`Invalid eval-clips-data JSON on ${evalRoute}: ${err.message}`);
+    continue;
+  }
+  if (!Array.isArray(clips) || clips.length !== 3) {
+    errors.push(
+      `Expected 3 blind clips on ${evalRoute}, found ${Array.isArray(clips) ? clips.length : 'non-array'}`,
+    );
+    continue;
+  }
   for (const clip of clips) {
     const src = Buffer.from(clip.srcB64, 'base64').toString('utf8');
     const poster = Buffer.from(clip.posterB64, 'base64').toString('utf8');
     for (const rel of [src, poster]) {
       const abs = path.join(DIST, rel.replace(/^\/+/, ''));
-      if (!fs.existsSync(abs)) errors.push(`Blind eval clip ${clip.blindCode} references missing asset: ${rel}`);
+      if (!fs.existsSync(abs)) {
+        errors.push(`Blind eval clip ${clip.blindCode} on ${evalRoute} references missing asset: ${rel}`);
+      }
     }
   }
-  checks.push(`Verified ${clips.length} caption-hidden blind clips + SHA-256 receipt schema on /eval/`);
+  checks.push(`Verified ${clips.length} caption-hidden blind clips + SHA-256 receipt schema on ${evalRoute}`);
 }
 
-// 5. Strict zero-Cantonese-colloquialism & standard Taiwan zh-TW vocabulary check on /zh-tw/ and /eval/
+// 5. Strict zero-Cantonese-colloquialism & standard Taiwan zh-TW vocabulary check across all 5 /zh-tw/* pages
 const CANTONESE_COLLOQUIAL = /(?:(?<![關聯])係(?![數統])|[嘅唔咗喺啲冇佢咁嘢諗睇嚟嗰咪啩㗎囉啫])/g;
 const NON_TW_TECH_TERMS = /(軟件|數據|網絡|內存|緩存|視頻|組件|優化|實時)/g;
 
@@ -249,7 +481,7 @@ function extractProse(html, quoteStyle) {
   return cleaned;
 }
 
-for (const twRoute of ['/zh-tw/', '/eval/']) {
+for (const twRoute of TW_PAGES) {
   const html = pageHtml.get(twRoute) || '';
   const prose = extractProse(html, 'tw');
   const hits = [...prose.matchAll(CANTONESE_COLLOQUIAL)];
@@ -267,14 +499,18 @@ for (const twRoute of ['/zh-tw/', '/eval/']) {
   }
 }
 
-// 6. Strict Mainland Simplified Chinese check on /zh-cn/ prose
+// 6. Strict Mainland Simplified Chinese check across all 5 /zh-cn/* pages
 const STRAY_TRADITIONAL = /(資料|網路|記憶體|快取|軟體|隱私|飛航|影片|元件|語義|語言|離線|開源|訓練|驗證|評估|評測|傳統|繁體)/g;
-const cnProse = extractProse(pageHtml.get('/zh-cn/') || '', 'cn').replace(/繁體/g, ''); // allow language switcher label "繁體"
-const cnHits = [...cnProse.matchAll(STRAY_TRADITIONAL)];
-if (cnHits.length > 0) {
-  errors.push(`Stray Traditional Chinese terms in /zh-cn/ prose: ${[...new Set(cnHits.map((m) => m[0]))].join(', ')}`);
-} else {
-  checks.push('Zero stray Traditional Chinese terms in /zh-cn/ prose');
+for (const cnRoute of CN_PAGES) {
+  const cnProse = extractProse(pageHtml.get(cnRoute) || '', 'cn').replace(/繁體/g, ''); // allow language switcher label "繁體"
+  const cnHits = [...cnProse.matchAll(STRAY_TRADITIONAL)];
+  if (cnHits.length > 0) {
+    errors.push(
+      `Stray Traditional Chinese terms in ${cnRoute} prose: ${[...new Set(cnHits.map((m) => m[0]))].join(', ')}`,
+    );
+  } else {
+    checks.push(`Zero stray Traditional Chinese terms in ${cnRoute} prose`);
+  }
 }
 
 // 7. Validate all 5 Hugging Face model cards (YAML frontmatter + honest flag)

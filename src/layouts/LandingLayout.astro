@@ -7,6 +7,7 @@ import BrandMark from '@/components/BrandMark.astro';
 import type { SiteLang } from '@/data/models';
 import { LANDING_COPY } from '@/data/landing-copy';
 import { OPENDEAF_CONTACT } from '@/data/contact';
+import { routeFor, switchLocaleHref } from '@/data/routes';
 
 interface Props {
   lang: SiteLang;
@@ -15,12 +16,20 @@ interface Props {
 
 const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
-const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '/';
-const charterHref = lang === 'zh-TW' ? '/charter/#charter-tw' : '/charter/';
-const mobilePrivacyHref =
-  lang === 'zh-TW' ? '/charter/#mobile-privacy-tw' : '/charter/#mobile-privacy';
-const extensionPrivacyHref =
-  lang === 'zh-TW' ? '/charter/#extension-privacy-tw' : '/charter/#extension-privacy';
+
+const enHref = switchLocaleHref(currentPath, 'en');
+const twHref = switchLocaleHref(currentPath, 'zh-TW');
+const cnHref = switchLocaleHref(currentPath, 'zh-CN');
+
+const homeHref = routeFor('home', lang);
+const enterpriseHref = routeFor('enterprise', lang);
+const pricingHref = routeFor('enterprise', lang, 'pricing');
+const pilotHref = routeFor('enterprise', lang, 'pilot-builder');
+const apiHref = routeFor('api', lang);
+const evalHref = routeFor('eval', lang);
+const charterHref = routeFor('charter', lang);
+const mobilePrivacyHref = routeFor('charter', lang, 'mobile-privacy');
+const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
 ---
 
 <!doctype html>
@@ -33,6 +42,10 @@ const extensionPrivacyHref =
     <meta name="theme-color" content="#08080a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href={`https://opendeaf.ai${enHref}`} />
+    <link rel="alternate" hreflang="zh-Hant-TW" href={`https://opendeaf.ai${twHref}`} />
+    <link rel="alternate" hreflang="zh-Hans-CN" href={`https://opendeaf.ai${cnHref}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://opendeaf.ai${enHref}`} />
     <meta property="og:title" content={copy.pageTitle} />
     <meta property="og:description" content={copy.pageDesc} />
     <meta property="og:image" content="https://opendeaf.ai/brand/opendeaf-logo-1024.png" />
@@ -44,29 +57,29 @@ const extensionPrivacyHref =
 
     <header class="top-nav" id="site-top-nav">
       <div class="top-nav-inner">
-        <a class="brand" href={homeHref} aria-label="OpenDeaf home">
+        <a class="brand" href={homeHref} aria-label={copy.nav.homeAria}>
           <span class="brand-icon" aria-hidden="true">
             <BrandMark size={20} />
           </span>
           <span>OpenDeaf</span>
         </a>
 
-        <nav class="nav-links" aria-label="Primary navigation">
+        <nav class="nav-links" aria-label={copy.nav.primaryNavAria}>
           <a href="#demos">{copy.nav.products}</a>
-          <a href="/enterprise/">{copy.nav.enterprise}</a>
-          <a href="/api/">{copy.nav.developers}</a>
-          <a href="/eval/">{copy.nav.eval}</a>
+          <a href={enterpriseHref}>{copy.nav.enterprise}</a>
+          <a href={apiHref}>{copy.nav.developers}</a>
+          <a href={evalHref}>{copy.nav.eval}</a>
           <a href={charterHref}>{copy.nav.charter}</a>
         </nav>
 
         <div class="nav-right">
-          <nav class="lang-picker" aria-label="Language switcher">
-            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
-            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          <nav class="lang-picker" aria-label={copy.nav.langSwitcherAria}>
+            <a href={enHref} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href={twHref} aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href={cnHref} aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
           </nav>
 
-          <a class="nav-cta" href="/enterprise/#pilot-builder">{copy.nav.cta}</a>
+          <a class="nav-cta" href={pilotHref}>{copy.nav.cta}</a>
 
           <button
             type="button"
@@ -84,18 +97,18 @@ const extensionPrivacyHref =
       </div>
 
       <div class="mobile-drawer" id="landing-mobile-drawer" hidden>
-        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+        <nav class="mobile-drawer-links" aria-label={copy.nav.mobileNavAria}>
           <a href="#demos">{copy.nav.products}</a>
-          <a href="/enterprise/">{copy.nav.enterprise}</a>
-          <a href="/api/">{copy.nav.developers}</a>
-          <a href="/eval/">{copy.nav.eval}</a>
+          <a href={enterpriseHref}>{copy.nav.enterprise}</a>
+          <a href={apiHref}>{copy.nav.developers}</a>
+          <a href={evalHref}>{copy.nav.eval}</a>
           <a href={charterHref}>{copy.nav.charter}</a>
         </nav>
         <div class="mobile-drawer-langs">
-          <nav class="lang-picker" aria-label="Language switcher">
-            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
-            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          <nav class="lang-picker" aria-label={copy.nav.langSwitcherAria}>
+            <a href={enHref} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href={twHref} aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href={cnHref} aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
           </nav>
         </div>
       </div>
@@ -109,7 +122,7 @@ const extensionPrivacyHref =
       <div class="shell">
         <div class="footer-grid">
           <div>
-            <a class="brand" href={homeHref}>
+            <a class="brand" href={homeHref} aria-label={copy.nav.homeAria}>
               <span class="brand-icon" aria-hidden="true">
                 <BrandMark size={20} />
               </span>
@@ -134,9 +147,9 @@ const extensionPrivacyHref =
             <h4>{copy.footer.colProducts}</h4>
             <ul>
               <li><a href="#demos">{copy.footer.linkProducts}</a></li>
-              <li><a href="/enterprise/">{copy.footer.linkEnterprise}</a></li>
-              <li><a href="/enterprise/#pricing">{copy.footer.linkPricing}</a></li>
-              <li><a href="/enterprise/#pilot-builder">{copy.footer.linkPilot}</a></li>
+              <li><a href={enterpriseHref}>{copy.footer.linkEnterprise}</a></li>
+              <li><a href={pricingHref}>{copy.footer.linkPricing}</a></li>
+              <li><a href={pilotHref}>{copy.footer.linkPilot}</a></li>
             </ul>
           </div>
 
@@ -144,7 +157,7 @@ const extensionPrivacyHref =
             <h4>{copy.footer.colDevelopers}</h4>
             <ul>
               <li><a href="#models">{copy.footer.linkModels}</a></li>
-              <li><a href="/api/">{copy.footer.linkApi}</a></li>
+              <li><a href={apiHref}>{copy.footer.linkApi}</a></li>
               <li>
                 <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
                   GitHub ↗
@@ -164,7 +177,7 @@ const extensionPrivacyHref =
               <li><a href={charterHref}>{copy.footer.linkCharter}</a></li>
               <li><a href={mobilePrivacyHref}>{copy.footer.linkMobilePrivacy}</a></li>
               <li><a href={extensionPrivacyHref}>{copy.footer.linkExtensionPrivacy}</a></li>
-              <li><a href="/eval/">{copy.footer.linkEval}</a></li>
+              <li><a href={evalHref}>{copy.footer.linkEval}</a></li>
             </ul>
           </div>
         </div>
@@ -214,6 +227,28 @@ const extensionPrivacyHref =
             });
           });
         }
+
+        document.querySelectorAll('.lang-picker a').forEach(function (a) {
+          var baseHref = (a.getAttribute('href') || '').split('#')[0];
+          a.addEventListener('click', function () {
+            var hash = window.location.hash || '';
+            if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(hash)) {
+              a.setAttribute('href', baseHref);
+              return;
+            }
+            var lower = hash.toLowerCase();
+            if (lower === '#charter-tw' || lower === '#charter-en') {
+              a.setAttribute('href', baseHref);
+              return;
+            }
+            var cleanHash = hash.replace(/-tw$/i, '');
+            if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(cleanHash)) {
+              a.setAttribute('href', baseHref);
+              return;
+            }
+            a.setAttribute('href', baseHref + cleanHash);
+          });
+        });
       })();
     </script>
   </body>

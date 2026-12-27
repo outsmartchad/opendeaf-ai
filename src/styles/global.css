@@ -820,6 +820,12 @@ textarea {
   transition: border-color 0.15s ease;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 textarea {
   resize: vertical;
 }

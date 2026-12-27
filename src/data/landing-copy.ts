@@ -1,4 +1,5 @@
 import type { SiteLang } from './models';
+import { routeFor } from './routes';
 
 export interface DemoPhrase {
   id: 'home' | 'pudding' | 'lunch';
@@ -53,6 +54,10 @@ export interface LandingCopy {
     charter: string;
     cta: string;
     menuLabel: string;
+    homeAria: string;
+    primaryNavAria: string;
+    mobileNavAria: string;
+    langSwitcherAria: string;
   };
   hero: {
     kicker: string;
@@ -62,6 +67,7 @@ export interface LandingCopy {
     ctaSecondary: string;
     playLabel: string;
     pauseLabel: string;
+    phraseTabsAria: string;
   };
   phrases: DemoPhrase[];
   products: {
@@ -70,6 +76,7 @@ export interface LandingCopy {
     sub: string;
     cards: ProductCard[];
     showcase: ShowcaseItem[];
+    showcaseTabsAria: string;
     showcaseNote: string;
   };
   editions: {
@@ -155,6 +162,10 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       charter: 'Charter',
       cta: 'Get Pilot',
       menuLabel: 'Toggle navigation menu',
+      homeAria: 'OpenDeaf home',
+      primaryNavAria: 'Primary navigation',
+      mobileNavAria: 'Mobile navigation',
+      langSwitcherAria: 'Language switcher',
     },
     hero: {
       kicker: 'HKSL-First · Open-Core 3D Sign Language',
@@ -165,6 +176,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaSecondary: 'For Organizations',
       playLabel: 'Play',
       pauseLabel: 'Pause',
+      phraseTabsAria: 'Select 3D sign language phrase',
     },
     phrases: [
       {
@@ -207,7 +219,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: 'Mobile Apps',
           body: 'Offline everyday signing, live voice-to-sign, camera scan for printed notices, and shareable clips — private on your phone.',
           actionLabel: 'Free Preview & Privacy →',
-          actionHref: '/charter/#mobile-privacy',
+          actionHref: routeFor('charter', 'en', 'mobile-privacy'),
         },
         {
           id: 'extension',
@@ -216,7 +228,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: 'Chrome Extension',
           body: 'One-click 3D signing overlay on websites and videos so Deaf readers can preview pages at their own pace.',
           actionLabel: 'Extension Privacy & Preview →',
-          actionHref: '/charter/#extension-privacy',
+          actionHref: routeFor('charter', 'en', 'extension-privacy'),
         },
         {
           id: 'overlay',
@@ -225,7 +237,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: 'Certified Web Overlay',
           body: 'Add Deaf-reviewed sign language to public portals, clinics, and banking sites in minutes — nothing for visitors to install.',
           actionLabel: 'Explore Enterprise →',
-          actionHref: '/enterprise/',
+          actionHref: routeFor('enterprise', 'en'),
         },
         {
           id: 'broadcast',
@@ -234,7 +246,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: 'Broadcast & Counter Kiosks',
           body: 'Turnkey sign-language video exports for campaigns and lectures, plus live counter kiosks with instant human interpreter handoff.',
           actionLabel: 'See Broadcast Plans →',
-          actionHref: '/enterprise/#pricing',
+          actionHref: routeFor('enterprise', 'en', 'pricing'),
         },
       ],
       showcase: [
@@ -262,6 +274,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           ariaLabel: '3D HKSL side-by-side lecture and document preview',
         },
       ],
+      showcaseTabsAria: 'Select product preview video',
       showcaseNote: 'Preview only — not an official HKSAR endorsement · human_or_deaf_validation: false',
     },
     editions: {
@@ -324,7 +337,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           id: '35b',
           name: '35B Flagship',
-          badge: 'Highest Accuracy',
+          badge: 'Flagship Capacity',
           license: 'Apache-2.0',
           summary: 'High-accuracy model for complex public notices, hospital briefs, and private on-premise servers.',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -386,6 +399,10 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       charter: '倫理憲章',
       cta: '預約試點',
       menuLabel: '開啟或關閉導覽選單',
+      homeAria: 'OpenDeaf 首頁',
+      primaryNavAria: '主要導覽',
+      mobileNavAria: '行動版導覽',
+      langSwitcherAria: '語言切換',
     },
     hero: {
       kicker: '香港手語優先 · 開放核心 3D 手語',
@@ -396,6 +413,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaSecondary: '企業與機構方案',
       playLabel: '播放',
       pauseLabel: '暫停',
+      phraseTabsAria: '選擇 3D 手語示範短句',
     },
     phrases: [
       {
@@ -438,7 +456,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: '行動應用程式',
           body: '日常離線手語、即時語音轉手語、相機掃描印刷通知，並可匯出分享片段——全程保護裝置隱私。',
           actionLabel: '免費預覽與隱私政策 →',
-          actionHref: '/charter/#mobile-privacy-tw',
+          actionHref: routeFor('charter', 'zh-TW', 'mobile-privacy'),
         },
         {
           id: 'extension',
@@ -447,7 +465,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: 'Chrome 擴充功能',
           body: '一鍵於網頁與影片開啟 3D 手語視窗，讓聾人讀者能依自己的節奏輕鬆瀏覽資訊。',
           actionLabel: '擴充功能隱私與預覽 →',
-          actionHref: '/charter/#extension-privacy-tw',
+          actionHref: routeFor('charter', 'zh-TW', 'extension-privacy'),
         },
         {
           id: 'overlay',
@@ -456,7 +474,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: '認證網頁手語層',
           body: '數分鐘內為政府網站、醫院與銀行加入經聾人專家審核的手語服務，訪客無須安裝任何軟體。',
           actionLabel: '探索企業方案 →',
-          actionHref: '/enterprise/',
+          actionHref: routeFor('enterprise', 'zh-TW'),
         },
         {
           id: 'broadcast',
@@ -465,7 +483,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: '廣播影片與櫃檯資訊站',
           body: '一站式產製宣導與課程手語影片，並提供支援一鍵轉接真人手語傳譯員的雙向服務櫃檯。',
           actionLabel: '檢視廣播方案 →',
-          actionHref: '/enterprise/#pricing',
+          actionHref: routeFor('enterprise', 'zh-TW', 'pricing'),
         },
       ],
       showcase: [
@@ -493,6 +511,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           ariaLabel: '3D 香港手語並排簡報展示',
         },
       ],
+      showcaseTabsAria: '選擇產品預覽影片',
       showcaseNote: '僅供預覽——非香港特區政府官方背書 · human_or_deaf_validation: false',
     },
     editions: {
@@ -555,7 +574,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           id: '35b',
           name: '35B Flagship',
-          badge: '最高準確度',
+          badge: '旗艦規模',
           license: 'Apache-2.0',
           summary: '旗艦級高準確度模型，勝任複雜公部門公告、醫療指南與地端私有部署。',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',
@@ -616,6 +635,10 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       charter: '伦理宪章',
       cta: '预约试点',
       menuLabel: '打开或关闭导航菜单',
+      homeAria: 'OpenDeaf 首页',
+      primaryNavAria: '主导航',
+      mobileNavAria: '移动版导航',
+      langSwitcherAria: '语言切换',
     },
     hero: {
       kicker: '香港手语优先 · 开放核心 3D 手语',
@@ -626,6 +649,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       ctaSecondary: '企业与机构方案',
       playLabel: '播放',
       pauseLabel: '暂停',
+      phraseTabsAria: '选择 3D 手语演示短句',
     },
     phrases: [
       {
@@ -668,7 +692,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: '移动应用',
           body: '日常端侧手语、实时语音转手语、相机扫描纸质通知，并可导出分享片段——全程保护设备隐私。',
           actionLabel: '免费预览与隐私政策 →',
-          actionHref: '/charter/#mobile-privacy',
+          actionHref: routeFor('charter', 'zh-CN', 'mobile-privacy'),
         },
         {
           id: 'extension',
@@ -677,7 +701,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: 'Chrome 扩展插件',
           body: '一键在网页与视频上开启 3D 手语浮窗，让聋人读者按自己的节奏轻松获取信息。',
           actionLabel: '扩展隐私与预览 →',
-          actionHref: '/charter/#extension-privacy',
+          actionHref: routeFor('charter', 'zh-CN', 'extension-privacy'),
         },
         {
           id: 'overlay',
@@ -686,7 +710,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: '认证网页手语层',
           body: '数分钟内为政府网站、医院与银行接入经聋人专家审核的手语服务，访客无需安装任何软件。',
           actionLabel: '探索企业方案 →',
-          actionHref: '/enterprise/',
+          actionHref: routeFor('enterprise', 'zh-CN'),
         },
         {
           id: 'broadcast',
@@ -695,7 +719,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           title: '广播视频与柜台终端',
           body: '一站式制作宣传与课程手语视频，并提供支持一键转接真人手语传译员的双向服务柜台。',
           actionLabel: '查看广播方案 →',
-          actionHref: '/enterprise/#pricing',
+          actionHref: routeFor('enterprise', 'zh-CN', 'pricing'),
         },
       ],
       showcase: [
@@ -723,6 +747,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
           ariaLabel: '3D 香港手语并排课件演示',
         },
       ],
+      showcaseTabsAria: '选择产品预览视频',
       showcaseNote: '仅供预览——非香港特区政府官方背书 · human_or_deaf_validation: false',
     },
     editions: {
@@ -785,7 +810,7 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         {
           id: '35b',
           name: '35B Flagship',
-          badge: '最高准确度',
+          badge: '旗舰规模',
           license: 'Apache-2.0',
           summary: '旗舰级高准确度模型，胜任复杂公部门公告、医疗指南与本地私有部署。',
           hfUrl: 'https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro',

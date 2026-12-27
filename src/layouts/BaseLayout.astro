@@ -6,6 +6,7 @@ import '@/styles/global.css';
 import BrandMark from '@/components/BrandMark.astro';
 import type { SiteLang } from '@/data/models';
 import { OPENDEAF_CONTACT } from '@/data/contact';
+import { routeFor, switchLocaleHref, pageKeyFromPath } from '@/data/routes';
 
 interface Props {
   title: string;
@@ -18,16 +19,33 @@ interface Props {
 const { title, description, lang = 'en', currentPath } = Astro.props;
 
 const htmlLang = lang === 'zh-TW' ? 'zh-Hant-TW' : lang === 'zh-CN' ? 'zh-Hans-CN' : 'en';
-const homeHref = lang === 'zh-TW' ? '/zh-tw/' : lang === 'zh-CN' ? '/zh-cn/' : '/';
-const charterHref = lang === 'zh-TW' ? '/charter/#charter-tw' : '/charter/';
-const mobilePrivacyHref =
-  lang === 'zh-TW' ? '/charter/#mobile-privacy-tw' : '/charter/#mobile-privacy';
-const extensionPrivacyHref =
-  lang === 'zh-TW' ? '/charter/#extension-privacy-tw' : '/charter/#extension-privacy';
+const currentPage = pageKeyFromPath(currentPath);
+
+const enHref = switchLocaleHref(currentPath, 'en');
+const twHref = switchLocaleHref(currentPath, 'zh-TW');
+const cnHref = switchLocaleHref(currentPath, 'zh-CN');
+
+const homeHref = routeFor('home', lang);
+const demosHref = routeFor('home', lang, 'demos');
+const modelsHref = routeFor('home', lang, 'models');
+const enterpriseHref = routeFor('enterprise', lang);
+const pricingHref = routeFor('enterprise', lang, 'pricing');
+const pilotHref = routeFor('enterprise', lang, 'pilot-builder');
+const apiHref = routeFor('api', lang);
+const evalHref = routeFor('eval', lang);
+const charterHref = routeFor('charter', lang);
+const mobilePrivacyHref = routeFor('charter', lang, 'mobile-privacy');
+const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
 
 const ui = {
   en: {
     skip: 'Skip to content',
+    homeAria: 'OpenDeaf home',
+    primaryNavAria: 'Primary navigation',
+    mobileNavAria: 'Mobile navigation',
+    langSwitcherAria: 'Language switcher',
+    themeToggleAria: 'Toggle light and dark theme',
+    menuAria: 'Toggle navigation menu',
     products: 'Products',
     enterprise: 'Enterprise',
     developers: 'Developers',
@@ -35,6 +53,8 @@ const ui = {
     charter: 'Charter',
     cta: 'Get Pilot',
     tagline: 'Open-core 3D sign language — free apps for everyday people, certified tools for institutions.',
+    emailSubject: 'OpenDeaf Pilot & Enterprise Enquiry',
+    whatsappText: 'Hello OpenDeaf team, we would like to discuss a pilot or enterprise deployment.',
     colProducts: 'Platform',
     colDevelopers: 'Developers',
     colTrust: 'Trust & Privacy',
@@ -53,6 +73,12 @@ const ui = {
   },
   'zh-TW': {
     skip: '跳至主要內容',
+    homeAria: 'OpenDeaf 首頁',
+    primaryNavAria: '主要導覽',
+    mobileNavAria: '行動版導覽',
+    langSwitcherAria: '語言切換',
+    themeToggleAria: '切換淺色與深色主題',
+    menuAria: '開啟或關閉導覽選單',
     products: '產品',
     enterprise: '企業方案',
     developers: '開發者',
@@ -60,6 +86,8 @@ const ui = {
     charter: '倫理憲章',
     cta: '預約試點',
     tagline: '開放核心 3D 手語——個人永久免費使用，公私機構享有專業認證方案。',
+    emailSubject: 'OpenDeaf 機構試點與企業方案洽詢',
+    whatsappText: '您好 OpenDeaf 團隊，我們希望洽詢企業試點或機構部署方案。',
     colProducts: '產品與方案',
     colDevelopers: '開發者資源',
     colTrust: '信任與隱私',
@@ -78,6 +106,12 @@ const ui = {
   },
   'zh-CN': {
     skip: '跳至主要内容',
+    homeAria: 'OpenDeaf 首页',
+    primaryNavAria: '主导航',
+    mobileNavAria: '移动版导航',
+    langSwitcherAria: '语言切换',
+    themeToggleAria: '切换浅色与深色主题',
+    menuAria: '打开或关闭导航菜单',
     products: '产品',
     enterprise: '企业方案',
     developers: '开发者',
@@ -85,6 +119,8 @@ const ui = {
     charter: '伦理宪章',
     cta: '预约试点',
     tagline: '开放核心 3D 手语——个人永久免费使用，公私机构享有专业认证方案。',
+    emailSubject: 'OpenDeaf 机构试点与企业方案咨询',
+    whatsappText: '您好 OpenDeaf 团队，我们希望咨询企业试点或机构部署方案。',
     colProducts: '产品与方案',
     colDevelopers: '开发者资源',
     colTrust: '信任与隐私',
@@ -112,6 +148,10 @@ const ui = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang="en" href={`https://opendeaf.ai${enHref}`} />
+    <link rel="alternate" hreflang="zh-Hant-TW" href={`https://opendeaf.ai${twHref}`} />
+    <link rel="alternate" hreflang="zh-Hans-CN" href={`https://opendeaf.ai${cnHref}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://opendeaf.ai${enHref}`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -135,52 +175,52 @@ const ui = {
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={homeHref} aria-label="OpenDeaf home">
+        <a class="brand" href={homeHref} aria-label={ui.homeAria}>
           <span class="brand-icon" aria-hidden="true">
             <BrandMark size={20} />
           </span>
           <span>OpenDeaf</span>
         </a>
 
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href={`${homeHref}#demos`}>{ui.products}</a>
-          <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
+        <nav class="nav-links" aria-label={ui.primaryNavAria}>
+          <a href={demosHref}>{ui.products}</a>
+          <a href={enterpriseHref} aria-current={currentPage === 'enterprise' ? 'page' : undefined}>
             {ui.enterprise}
           </a>
-          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>
+          <a href={apiHref} aria-current={currentPage === 'api' ? 'page' : undefined}>
             {ui.developers}
           </a>
-          <a href="/eval/" aria-current={currentPath === '/eval/' ? 'page' : undefined}>
+          <a href={evalHref} aria-current={currentPage === 'eval' ? 'page' : undefined}>
             {ui.eval}
           </a>
-          <a href={charterHref} aria-current={currentPath === '/charter/' ? 'page' : undefined}>
+          <a href={charterHref} aria-current={currentPage === 'charter' ? 'page' : undefined}>
             {ui.charter}
           </a>
         </nav>
 
         <div class="header-controls">
-          <nav class="lang-switcher" aria-label="Language switcher">
-            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
-            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          <nav class="lang-switcher" aria-label={ui.langSwitcherAria}>
+            <a href={enHref} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href={twHref} aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href={cnHref} aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
           </nav>
 
           <button
             type="button"
             class="theme-toggle"
             id="theme-toggle-btn"
-            aria-label="Toggle light and dark theme"
+            aria-label={ui.themeToggleAria}
           >
             <span id="theme-toggle-icon" aria-hidden="true">☀</span>
           </button>
 
-          <a class="header-buy-cta" href="/enterprise/#pilot-builder">{ui.cta}</a>
+          <a class="header-buy-cta" href={pilotHref}>{ui.cta}</a>
 
           <button
             type="button"
             class="nav-menu-btn"
             id="base-menu-btn"
-            aria-label="Toggle navigation menu"
+            aria-label={ui.menuAria}
             aria-expanded="false"
             aria-controls="base-mobile-drawer"
           >
@@ -192,32 +232,32 @@ const ui = {
       </div>
 
       <div class="mobile-drawer" id="base-mobile-drawer" hidden>
-        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-          <a href={`${homeHref}#demos`}>{ui.products}</a>
-          <a href="/enterprise/" aria-current={currentPath === '/enterprise/' ? 'page' : undefined}>
+        <nav class="mobile-drawer-links" aria-label={ui.mobileNavAria}>
+          <a href={demosHref}>{ui.products}</a>
+          <a href={enterpriseHref} aria-current={currentPage === 'enterprise' ? 'page' : undefined}>
             {ui.enterprise}
           </a>
-          <a href="/api/" aria-current={currentPath === '/api/' ? 'page' : undefined}>
+          <a href={apiHref} aria-current={currentPage === 'api' ? 'page' : undefined}>
             {ui.developers}
           </a>
-          <a href="/eval/" aria-current={currentPath === '/eval/' ? 'page' : undefined}>
+          <a href={evalHref} aria-current={currentPage === 'eval' ? 'page' : undefined}>
             {ui.eval}
           </a>
-          <a href={charterHref} aria-current={currentPath === '/charter/' ? 'page' : undefined}>
+          <a href={charterHref} aria-current={currentPage === 'charter' ? 'page' : undefined}>
             {ui.charter}
           </a>
         </nav>
         <div class="mobile-drawer-meta">
-          <nav class="lang-switcher" aria-label="Language switcher">
-            <a href="/" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href="/zh-tw/" aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
-            <a href="/zh-cn/" aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
+          <nav class="lang-switcher" aria-label={ui.langSwitcherAria}>
+            <a href={enHref} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href={twHref} aria-current={lang === 'zh-TW' ? 'page' : undefined}>繁體</a>
+            <a href={cnHref} aria-current={lang === 'zh-CN' ? 'page' : undefined}>简体</a>
           </nav>
           <button
             type="button"
             class="theme-toggle"
             id="theme-toggle-mobile"
-            aria-label="Toggle light and dark theme"
+            aria-label={ui.themeToggleAria}
           >
             <span id="theme-toggle-icon-mobile" aria-hidden="true">☀</span>
           </button>
@@ -233,7 +273,7 @@ const ui = {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <a class="brand" href={homeHref}>
+            <a class="brand" href={homeHref} aria-label={ui.homeAria}>
               <span class="brand-icon" aria-hidden="true">
                 <BrandMark size={20} />
               </span>
@@ -241,11 +281,11 @@ const ui = {
             </a>
             <p class="footer-tagline">{ui.tagline}</p>
             <div class="footer-contact">
-              <a href={OPENDEAF_CONTACT.mailto('OpenDeaf Pilot & Enterprise Enquiry')}>
+              <a href={OPENDEAF_CONTACT.mailto(ui.emailSubject)}>
                 {OPENDEAF_CONTACT.email}
               </a>
               <a
-                href={OPENDEAF_CONTACT.whatsappUrl('Hello OpenDeaf team, we would like to discuss a pilot or enterprise deployment.')}
+                href={OPENDEAF_CONTACT.whatsappUrl(ui.whatsappText)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -257,18 +297,18 @@ const ui = {
           <div>
             <h4>{ui.colProducts}</h4>
             <ul>
-              <li><a href={`${homeHref}#demos`}>{ui.linkProducts}</a></li>
-              <li><a href="/enterprise/">{ui.linkEnterprise}</a></li>
-              <li><a href="/enterprise/#pricing">{ui.linkPricing}</a></li>
-              <li><a href="/enterprise/#pilot-builder">{ui.linkPilot}</a></li>
+              <li><a href={demosHref}>{ui.linkProducts}</a></li>
+              <li><a href={enterpriseHref}>{ui.linkEnterprise}</a></li>
+              <li><a href={pricingHref}>{ui.linkPricing}</a></li>
+              <li><a href={pilotHref}>{ui.linkPilot}</a></li>
             </ul>
           </div>
 
           <div>
             <h4>{ui.colDevelopers}</h4>
             <ul>
-              <li><a href={`${homeHref}#models`}>{ui.linkModels}</a></li>
-              <li><a href="/api/">{ui.linkApi}</a></li>
+              <li><a href={modelsHref}>{ui.linkModels}</a></li>
+              <li><a href={apiHref}>{ui.linkApi}</a></li>
               <li>
                 <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
                   GitHub ↗
@@ -288,7 +328,7 @@ const ui = {
               <li><a href={charterHref}>{ui.linkCharter}</a></li>
               <li><a href={mobilePrivacyHref}>{ui.linkMobilePrivacy}</a></li>
               <li><a href={extensionPrivacyHref}>{ui.linkExtensionPrivacy}</a></li>
-              <li><a href="/eval/">{ui.linkEval}</a></li>
+              <li><a href={evalHref}>{ui.linkEval}</a></li>
             </ul>
           </div>
         </div>
@@ -351,6 +391,28 @@ const ui = {
             });
           });
         }
+
+        document.querySelectorAll('.lang-switcher a').forEach(function (a) {
+          var baseHref = (a.getAttribute('href') || '').split('#')[0];
+          a.addEventListener('click', function () {
+            var hash = window.location.hash || '';
+            if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(hash)) {
+              a.setAttribute('href', baseHref);
+              return;
+            }
+            var lower = hash.toLowerCase();
+            if (lower === '#charter-tw' || lower === '#charter-en') {
+              a.setAttribute('href', baseHref);
+              return;
+            }
+            var cleanHash = hash.replace(/-tw$/i, '');
+            if (!/^#[A-Za-z][A-Za-z0-9_-]*$/.test(cleanHash)) {
+              a.setAttribute('href', baseHref);
+              return;
+            }
+            a.setAttribute('href', baseHref + cleanHash);
+          });
+        });
       })();
     </script>
   </body>

@@ -3,6 +3,7 @@ import LandingLayout from '@/layouts/LandingLayout.astro';
 import { LANDING_COPY } from '@/data/landing-copy';
 import { OPENDEAF_CONTACT } from '@/data/contact';
 import type { SiteLang } from '@/data/models';
+import { routeFor } from '@/data/routes';
 
 interface Props {
   lang: SiteLang;
@@ -13,11 +14,15 @@ const { lang, currentPath } = Astro.props;
 const copy = LANDING_COPY[lang];
 const defaultPhrase = copy.phrases[0];
 const defaultShowcase = copy.products.showcase[0];
-const charterHref = lang === 'zh-TW' ? '/charter/#charter-tw' : '/charter/';
-const mobilePrivacyHref =
-  lang === 'zh-TW' ? '/charter/#mobile-privacy-tw' : '/charter/#mobile-privacy';
-const extensionPrivacyHref =
-  lang === 'zh-TW' ? '/charter/#extension-privacy-tw' : '/charter/#extension-privacy';
+
+const enterpriseHref = routeFor('enterprise', lang);
+const pricingHref = routeFor('enterprise', lang, 'pricing');
+const pilotHref = routeFor('enterprise', lang, 'pilot-builder');
+const apiHref = routeFor('api', lang);
+const evalHref = routeFor('eval', lang);
+const charterHref = routeFor('charter', lang);
+const mobilePrivacyHref = routeFor('charter', lang, 'mobile-privacy');
+const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
 ---
 
 <LandingLayout lang={lang} currentPath={currentPath}>
@@ -39,7 +44,7 @@ const extensionPrivacyHref =
 
           <div class="hero-actions">
             <a class="btn btn-solid-light" href="#demos">{copy.hero.ctaPrimary}</a>
-            <a class="btn btn-ghost-dark" href="/enterprise/">{copy.hero.ctaSecondary}</a>
+            <a class="btn btn-ghost-dark" href={enterpriseHref}>{copy.hero.ctaSecondary}</a>
           </div>
         </div>
 
@@ -88,7 +93,7 @@ const extensionPrivacyHref =
             </div>
           </div>
 
-          <div class="phrase-tabs" role="tablist" aria-label="Select 3D sign language phrase">
+          <div class="phrase-tabs" role="tablist" aria-label={copy.hero.phraseTabsAria}>
             {copy.phrases.map((phrase, idx) => (
               <button
                 type="button"
@@ -164,7 +169,7 @@ const extensionPrivacyHref =
       <!-- Compact Interactive Video & Document Showcase -->
       <div class="showcase-frame">
         <div class="showcase-header">
-          <div class="showcase-tabs" role="tablist" aria-label="Select product preview video">
+          <div class="showcase-tabs" role="tablist" aria-label={copy.products.showcaseTabsAria}>
             {copy.products.showcase.map((item, idx) => (
               <button
                 type="button"
@@ -253,7 +258,7 @@ const extensionPrivacyHref =
             ))}
           </ul>
           <div class="edition-actions">
-            <a class="btn btn-outline-light" href="/eval/">{copy.editions.free.ctaPrimary}</a>
+            <a class="btn btn-outline-light" href={evalHref}>{copy.editions.free.ctaPrimary}</a>
             <span class="edition-sub-links">
               <a class="text-link" href="#models">{copy.editions.free.ctaModels}</a>
               <a class="text-link" href={charterHref}>{copy.editions.free.ctaSecondary}</a>
@@ -277,10 +282,10 @@ const extensionPrivacyHref =
             ))}
           </ul>
           <div class="edition-actions">
-            <a class="btn btn-emerald" href="/enterprise/#pricing">
+            <a class="btn btn-emerald" href={pricingHref}>
               {copy.editions.enterprise.ctaPrimary}
             </a>
-            <a class="text-link" href="/enterprise/#pilot-builder">
+            <a class="text-link" href={pilotHref}>
               {copy.editions.enterprise.ctaSecondary}
             </a>
           </div>
@@ -329,7 +334,7 @@ const extensionPrivacyHref =
           <a href="https://huggingface.co/OpenDeaf" target="_blank" rel="noopener noreferrer">
             {copy.models.hfLink}
           </a>
-          <a href="/api/">{copy.models.apiLink}</a>
+          <a href={apiHref}>{copy.models.apiLink}</a>
         </div>
       </div>
     </div>
@@ -347,7 +352,7 @@ const extensionPrivacyHref =
             <a href={charterHref}>{copy.mission.charterLink}</a>
             <a href={mobilePrivacyHref}>{copy.mission.mobilePrivacyLink}</a>
             <a href={extensionPrivacyHref}>{copy.mission.extensionPrivacyLink}</a>
-            <a href="/eval/">{copy.mission.evalLink}</a>
+            <a href={evalHref}>{copy.mission.evalLink}</a>
           </div>
         </div>
 
@@ -355,7 +360,7 @@ const extensionPrivacyHref =
           <h3>{copy.mission.contactTitle}</h3>
           <p>{copy.mission.contactBody}</p>
           <div class="contact-actions">
-            <a class="btn btn-solid-dark" href="/enterprise/#pilot-builder">
+            <a class="btn btn-solid-dark" href={pilotHref}>
               {copy.mission.pilotCta}
             </a>
           </div>
