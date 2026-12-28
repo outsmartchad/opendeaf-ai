@@ -202,7 +202,7 @@ for (const [route, html] of pageHtml.entries()) {
 }
 checks.push(`Verified ${totalInternalLinks} internal links, anchors, and asset references across ${pageHtml.size} pages`);
 
-// 3b. Verify Enterprise commercial hub, gated direct API, & support contact desk across all 3 locales
+// 3b. Verify Enterprise commercial hub, enabled direct API, & support contact desk across all 3 locales
 const ENTERPRISE_PAGES = [
   { route: '/enterprise/', disclaimer: 'not an official HKSAR endorsement' },
   { route: '/zh-tw/enterprise/', disclaimer: '非香港特別行政區政府官方認證' },
@@ -215,7 +215,7 @@ for (const { route, disclaimer } of ENTERPRISE_PAGES) {
     ['id="pilot-builder"', '#pilot-builder intake section'],
     ['support@opendeaf.ai', 'support@opendeaf.ai contact desk'],
     ['+852 5617 1671', '+852 5617 1671 WhatsApp desk'],
-    ['data-direct-api="disabled"', 'data-direct-api="disabled" DNS gate'],
+    ['data-direct-api="enabled"', 'data-direct-api="enabled" live intake flag'],
     [disclaimer, 'localized non-endorsement disclaimer'],
   ];
   for (const [token, desc] of requiredEnterpriseTokens) {
@@ -226,12 +226,12 @@ for (const { route, disclaimer } of ENTERPRISE_PAGES) {
   const submitBtnMatch = enterpriseHtml.match(/<button\b[^>]*\bid="submit-lead"[^>]*>/i);
   if (!submitBtnMatch || !/\bdisabled\b/i.test(submitBtnMatch[0])) {
     errors.push(
-      `Direct submit button #submit-lead must carry disabled attribute while data-direct-api="disabled" on ${route}`,
+      `Direct submit button #submit-lead must carry initial SSR disabled attribute before client validation on ${route}`,
     );
   }
 }
 checks.push(
-  'Verified /enterprise/, /zh-tw/enterprise/, and /zh-cn/enterprise/ have #pricing, #pilot-builder, support@opendeaf.ai, +852 5617 1671, data-direct-api="disabled", disabled #submit-lead, and localized non-endorsement disclaimers',
+  'Verified /enterprise/, /zh-tw/enterprise/, and /zh-cn/enterprise/ have #pricing, #pilot-builder, support@opendeaf.ai, +852 5617 1671, data-direct-api="enabled", initial disabled #submit-lead, and localized non-endorsement disclaimers',
 );
 
 for (const homeRoute of ['/', '/zh-tw/', '/zh-cn/']) {
