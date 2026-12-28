@@ -301,12 +301,22 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
             'Hovering alone sends no text. With the hover shortcut enabled, hover and press Alt+S (Option+S on Mac) to request signing. A quick tap of Alt or Option can also trigger signing.',
             'You can also select text and choose Sign, use the floating edge orb or enter text manually. Selecting text alone sends nothing unless you enable Auto-sign selection, which can send the selection for signing immediately.',
             'Signing from a page and Summarize Active Tab read only visible rendered page text, excluding hidden elements, templates, scripts and styles. The server receives the text you request, including any text you submit manually, and your chosen sign language. Signing requests use up to 4,000 characters and page briefs up to 12,000 characters.',
-            'On a supported video, invoking the signer or starting caption sync can send caption text until you stop syncing or close the floating panel. The extension never uploads raw PDF files, video or audio.',
+            'On a supported video, invoking the signer or starting caption sync can send caption text until you stop syncing or close the floating panel. The extension never uploads raw PDF files or full videos; user-initiated live tab audio transcription and subtitle OCR transmit only ephemeral chunks or cropped subtitle strips as disclosed below.',
             'An optional certification or Enterprise request sends your email, role, requested language, optional organization and notes, and the site and page path. The extension strips URL credentials, query strings and fragments. Choosing “Deaf / HoH User” may reveal your hearing status. No medical record is required. Leave sensitive information out of the form.',
           ],
         },
         {
-          heading: '3. “Help improve OpenDeaf models” (enabled by default, 1-click full-privacy opt-out)',
+          heading: '3. Live Tab Audio (ASR) and Hardcoded Video Subtitle OCR',
+          points: [
+            'Live Tab Audio to Sign (tabCapture + offscreen): Captures ONLY the active browser tab’s playback audio when you explicitly click to start it—never your microphone, and never passive or background recording.',
+            'Audio playback stays audible to you; short speech chunks are sent to your configured Bridge (default https://api.opendeaf.ai/api/v3/live/asr) for speech transcription, then discarded immediately in memory with zero audio retention on disk.',
+            'Live tab audio capture stops immediately when you click Stop, close the panel, or close or leave the tab.',
+            'Hardcoded Video Subtitle OCR: Only when you enable live subtitle OCR while the panel is open on a playing video without CC captions, the extension crops ONLY the bottom subtitle strip of the video frame and sends changed strips to your configured Bridge (default https://api.opendeaf.ai/api/v3/live/ocr) for text recognition.',
+            'Cropped subtitle frames are processed in memory and discarded immediately with zero image retention on disk.',
+          ],
+        },
+        {
+          heading: '4. “Help improve OpenDeaf models” (enabled by default, 1-click full-privacy opt-out)',
           points: [
             '“Help improve OpenDeaf models” is enabled by default to improve sign-language translation quality using eligible, de-identified translated phrases—covering typed, selected, hovered-block, and caption phrases—alongside only the sign language, input type, platform, app version, and model ID.',
             'No page URLs, browsing history, page metadata, account identifiers, or device identifiers are attached. Emails, phone numbers, Hong Kong ID numbers (HKIDs), payment card numbers, URLs, IP addresses, API keys, tokens, passwords, and high-stakes medical, legal, financial, and emergency content (including 999 calls) are automatically stripped or excluded both on-device and server-side before storage.',
@@ -315,7 +325,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
           ],
         },
         {
-          heading: '4. Limited Use, Bridge operators and PDPO (Cap. 486)',
+          heading: '5. Limited Use, Bridge operators and PDPO (Cap. 486)',
           points: [
             'We use data only to provide the requested accessibility features, respond to voluntary certification or Enterprise enquiries, and—unless you switch off “Help improve OpenDeaf models”—improve signing quality with de-identified phrases. We never sell data or use it for ads, cross-site tracking, passive telemetry, credit scoring or lending. We do not query your browsing history or log keystrokes, clicks or pointer movements for analytics.',
             'Choose a Bridge operator you trust. Its privacy policy governs server access, processing, retention and deletion. Contact the operator about data held on its server.',
@@ -497,12 +507,22 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
             '只將游標停在文字上不會傳送文字。啟用懸停快速鍵後，將游標停在文字上並按 Alt+S（Mac 上為 Option+S）即可要求手語翻譯。快速輕按一下 Alt 或 Option 鍵也可能啟動翻譯。',
             '您也可以選取文字後按「Sign」、點選頁面邊緣浮球，或手動輸入文字。依預設設定，單純選取文字不會傳送任何內容。若您開啟「Auto-sign selection」，擴充功能可能會立即將選取的文字傳給伺服器進行翻譯。',
             '翻譯網頁文字或使用「Summarize Active Tab」（產生目前分頁的摘要）時，擴充功能只會擷取瀏覽器實際呈現的可見網頁文字，排除隱藏元素、範本、指令碼與樣式。伺服器會收到您指定的文字（包括您手動輸入並送出的文字）與所選的手語語種。每次手語翻譯最多傳送 4,000 個字元，網頁摘要最多傳送 12,000 個字元。',
-            '在支援的影片上啟動手語翻譯或開啟字幕同步時，擴充功能可能會持續傳送字幕文字，直到您停止同步或關閉浮動面板。擴充功能絕不上傳原始 PDF 檔案、影片或音訊。',
+            '在支援的影片上啟動手語翻譯或開啟字幕同步時，擴充功能可能會持續傳送字幕文字，直到您停止同步或關閉浮動面板。擴充功能絕不上傳原始 PDF 檔案或完整影片；由您主動啟動的即時分頁音訊轉錄與內嵌影片字幕 OCR 僅於記憶體中即時處理短片段或裁切字幕條，詳見下方第三點。',
             '若您自願提交認證申請或企業版諮詢，伺服器會收到您的電子郵件地址、身分、所需手語、選填的機構與備註，以及網站和網頁路徑。擴充功能會移除網址中的登入憑證、查詢參數與片段。選擇「Deaf / HoH User」（聾人或聽障使用者）可能透露您的聽力狀況。您無須提供病歷，請避免在表單中填寫敏感資料。',
           ],
         },
         {
-          heading: '三、「協助改進 OpenDeaf 模型」（預設開啟，一鍵切換完整隱私模式）',
+          heading: '三、即時分頁音訊（ASR）與內嵌影片字幕 OCR',
+          points: [
+            '即時分頁音訊轉手語（tabCapture + offscreen）：僅在您明確點選啟動時，擷取目前作用中瀏覽器分頁的播放音訊——絕不取用麥克風，亦絕不進行被動或背景錄音。',
+            '分頁音訊播放期間仍維持正常出聲；擴充功能僅將簡短語音片段傳送至您設定的 Bridge（預設為 https://api.opendeaf.ai/api/v3/live/asr）進行語音轉錄，處理後立即於記憶體中捨棄，磁碟零音訊保留。',
+            '當您點選停止、關閉面板，或關閉／離開該分頁時，即時分頁音訊擷取會立即停止。',
+            '內嵌影片字幕 OCR（影片字幕文字辨識）：僅在面板開啟、影片播放中且缺乏 CC 字幕，並由您主動啟用即時字幕 OCR 時，僅裁切影片畫面底部的字幕條，並將有變動的字幕條傳送至您設定的 Bridge（預設為 https://api.opendeaf.ai/api/v3/live/ocr）進行文字辨識。',
+            '裁切後的字幕畫面僅於記憶體中處理並立即捨棄，磁碟零影像保留。',
+          ],
+        },
+        {
+          heading: '四、「協助改進 OpenDeaf 模型」（預設開啟，一鍵切換完整隱私模式）',
           points: [
             '「協助改進 OpenDeaf 模型」（Help improve OpenDeaf models）預設為開啟狀態，使用符合條件且已去識別化的已翻譯語句——涵蓋手動輸入、選取文字、游標懸停區塊與同步字幕語句——以提升手語翻譯品質，僅附帶手語語種、輸入方式、平台、應用程式版本與模型識別碼。',
             '不會附加任何網頁網址、瀏覽紀錄、頁面中繼資料、帳號識別碼或裝置識別碼。電子郵件地址、電話號碼、香港身份證號碼（HKID）、支付卡號、網址、IP 位址、API 金鑰、存取權杖、密碼，以及涉及醫療、法律、財務與緊急事件（包括撥打 999 求助）的高風險內容，均會於裝置端與伺服器端雙重自動移除或排除，確保儲存前不含敏感資料。',
@@ -511,7 +531,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
           ],
         },
         {
-          heading: '四、Limited Use、Bridge 營運者與香港 PDPO（第 486 章）',
+          heading: '五、Limited Use、Bridge 營運者與香港 PDPO（第 486 章）',
           points: [
             '我們僅使用資料來提供您要求的無障礙功能、回覆您主動提出的認證申請或企業版諮詢，以及在您未關閉「協助改進 OpenDeaf 模型」的情況下，運用去識別化語句改進手語翻譯品質。我們絕不出售資料，也不將資料用於廣告、跨網站追蹤、被動遙測、信用評分或放貸決策。擴充功能不會查閱瀏覽紀錄，也不會為了分析而記錄按鍵、點擊或滑鼠移動軌跡。',
             '請選擇您信任的 Bridge 營運者。伺服器上的資料存取、處理、保存與刪除均依該營運者的隱私權政策辦理。如需查詢該伺服器上的資料，請聯絡營運者。',
@@ -693,12 +713,22 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
             '仅将鼠标悬停在文字上不会发送文字。启用悬停快捷键后，将鼠标悬停在文字上并按 Alt+S（Mac 上为 Option+S）即可请求手语翻译。快速轻按一下 Alt 或 Option 键也可能启动翻译。',
             '您也可以选中文字后点击“Sign”、点击页面边缘悬浮球，或手动输入文字。默认情况下，仅选中文字不会发送任何内容。如果您开启“Auto-sign selection”，扩展程序可能会立即将所选文字发送给服务器进行翻译。',
             '翻译网页文字或使用“Summarize Active Tab”（总结当前标签页）时，扩展程序只会提取浏览器实际渲染的可见网页文字，排除隐藏元素、模板、脚本和样式。服务器会收到您指定的文字（包括您手动输入并提交的文字）和所选的手语语种。每次手语翻译最多发送 4,000 个字符，网页摘要最多发送 12,000 个字符。',
-            '在支持的视频上启动手语翻译或开启字幕同步时，扩展程序可能会持续发送字幕文字，直到您停止同步或关闭浮动面板。扩展程序绝不上传原始 PDF 文件、视频或音频。',
+            '在支持的视频上启动手语翻译或开启字幕同步时，扩展程序可能会持续发送字幕文字，直到您停止同步或关闭浮动面板。扩展程序绝不上传原始 PDF 文件或完整视频；由您主动启动的实时标签页音频转录与内嵌视频字幕 OCR 仅在内存中实时处理短片段或裁剪字幕条，详见下方第三点。',
             '如果您自愿提交认证申请或企业版咨询，服务器会收到您的邮箱地址、身份、所需手语、选填的机构和备注，以及网站和网页路径。扩展程序会移除网址中的登录凭据、查询参数和片段。选择“Deaf / HoH User”（聋人或听障用户）可能透露您的听力状况。您无需提供病历，请避免在表单中填写敏感信息。',
           ],
         },
         {
-          heading: '三、“协助改进 OpenDeaf 模型”（默认开启，一键切换完整隐私模式）',
+          heading: '三、实时标签页音频（ASR）与内嵌视频字幕 OCR',
+          points: [
+            '实时标签页音频转手语（tabCapture + offscreen）：仅在您明确点击启动时，采集当前活动浏览器标签页的播放音频——绝不使用麦克风，也绝不进行被动或后台录音。',
+            '标签页音频播放期间仍保持正常发声；扩展程序仅将简短语音片段发送至您设置的 Bridge（默认为 https://api.opendeaf.ai/api/v3/live/asr）进行语音转录，处理后立即在内存中丢弃，磁盘零音频保留。',
+            '当您点击停止、关闭面板，或关闭／离开该标签页时，实时标签页音频采集会立即停止。',
+            '内嵌视频字幕 OCR（视频字幕文字识别）：仅在面板打开、视频正在播放且缺少 CC 字幕，并由您主动启用实时字幕 OCR 时，仅裁剪视频帧底部的字幕条，并将发生变化的字幕条发送至您设置的 Bridge（默认为 https://api.opendeaf.ai/api/v3/live/ocr）进行文字识别。',
+            '裁剪后的字幕帧仅在内存中处理并立即丢弃，磁盘零图像保留。',
+          ],
+        },
+        {
+          heading: '四、“协助改进 OpenDeaf 模型”（默认开启，一键切换完整隐私模式）',
           points: [
             '“协助改进 OpenDeaf 模型”（Help improve OpenDeaf models）默认为开启状态，使用符合条件且已去标识化的已翻译语句——涵盖手动输入、所选文字、鼠标悬停区块与同步字幕语句——以提升手语翻译质量，仅附带手语语种、输入方式、平台、应用版本和模型标识符。',
             '不会附加任何网页网址、浏览历史、页面元数据、账号标识符或设备标识符。邮箱地址、电话号码、香港身份证号码（HKID）、支付卡号、网址、IP 地址、API 密钥、访问令牌、密码，以及涉及医疗、法律、财务和紧急事件（包括拨打 999 求助）的高风险内容，均会在设备端与服务器端双重自动移除或排除，确保存储前不含敏感数据。',
@@ -707,7 +737,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
           ],
         },
         {
-          heading: '四、Limited Use、Bridge 运营方与香港 PDPO（第 486 章）',
+          heading: '五、Limited Use、Bridge 运营方与香港 PDPO（第 486 章）',
           points: [
             '我们仅使用数据来提供您请求的无障碍功能、回复您主动提交的认证申请或企业版咨询，以及在您未关闭“协助改进 OpenDeaf 模型”的情况下，使用去标识化语句改进手语翻译质量。我们绝不出售数据，也不将数据用于广告、跨站跟踪、被动遥测、信用评分或放贷决策。扩展程序不会查询浏览历史，也不会为了分析而记录按键、点击或鼠标移动轨迹。',
             '请选择您信任的 Bridge 运营方。服务器上的数据访问、处理、保留与删除均遵循该运营方的隐私政策。如需查询该服务器上的数据，请联系运营方。',
