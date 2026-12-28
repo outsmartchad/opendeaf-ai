@@ -306,19 +306,18 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
           ],
         },
         {
-          heading: '3. “Help improve OpenDeaf models” is off by default',
+          heading: '3. “Help improve OpenDeaf models” (enabled by default, 1-click full-privacy opt-out)',
           points: [
-            'When this setting is off, OpenDeaf saves nothing for model training. Page summary and translation requests include the header X-OpenDeaf-No-Training: 1.',
-            'If you turn it on, the floating signer shares eligible, de-identified phrases you ask it to sign. Contributions include the sign language, input type, platform, app version and model ID. Phrase contributions exclude automatic selections, caption feeds and page summaries.',
-            'Before sending a contribution, the extension filters out email addresses, phone numbers, Hong Kong ID numbers (HKIDs), payment card numbers, URLs, IP addresses, tokens, API keys, passwords and other credentials. It excludes high-stakes medical, legal, financial and emergency content, including 999 calls. The OpenDeaf server repeats these checks, rejects high-stakes content and removes sensitive data before storage.',
-            'Contributions go to https://api.opendeaf.ai/api/v3/mobile/telemetry by default. If you choose a custom Bridge, it receives contributions at /api/v3/mobile/telemetry.',
-            'You can turn off “Help improve OpenDeaf models” anytime in the Popup, Side Panel or floating panel’s ⋯ drawer. This immediately stops all new training contributions.',
+            '“Help improve OpenDeaf models” is enabled by default to improve sign-language translation quality using eligible, de-identified translated phrases—covering typed, selected, hovered-block, and caption phrases—alongside only the sign language, input type, platform, app version, and model ID.',
+            'No page URLs, browsing history, page metadata, account identifiers, or device identifiers are attached. Emails, phone numbers, Hong Kong ID numbers (HKIDs), payment card numbers, URLs, IP addresses, API keys, tokens, passwords, and high-stakes medical, legal, financial, and emergency content (including 999 calls) are automatically stripped or excluded both on-device and server-side before storage.',
+            'You can switch “Help improve OpenDeaf models” OFF in one click at any time in the extension popup, side panel, or overlay settings for full privacy—stopping all model-improvement submissions immediately and attaching the header X-OpenDeaf-No-Training: 1 to page and PDF requests so OpenDeaf saves nothing for model training.',
+            'When enabled, contributions are sent to https://api.opendeaf.ai/api/v3/mobile/telemetry by default. If you configure a custom Bridge, contributions route to that server’s /api/v3/mobile/telemetry endpoint instead.',
           ],
         },
         {
           heading: '4. Limited Use, Bridge operators and PDPO (Cap. 486)',
           points: [
-            'We use data only to provide the requested accessibility features, respond to voluntary certification or Enterprise enquiries and, with your consent, improve signing quality. We never sell data or use it for ads, cross-site tracking, passive telemetry, credit scoring or lending. We do not query your browsing history or log keystrokes, clicks or pointer movements for analytics.',
+            'We use data only to provide the requested accessibility features, respond to voluntary certification or Enterprise enquiries, and—unless you switch off “Help improve OpenDeaf models”—improve signing quality with de-identified phrases. We never sell data or use it for ads, cross-site tracking, passive telemetry, credit scoring or lending. We do not query your browsing history or log keystrokes, clicks or pointer movements for analytics.',
             'Choose a Bridge operator you trust. Its privacy policy governs server access, processing, retention and deletion. Contact the operator about data held on its server.',
             'For privacy, access, correction or deletion enquiries, including under Hong Kong’s Personal Data (Privacy) Ordinance (PDPO, Cap. 486), email support@opendeaf.ai.',
           ],
@@ -503,19 +502,18 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
           ],
         },
         {
-          heading: '三、「協助改善 OpenDeaf 模型」（Help improve OpenDeaf models）預設關閉',
+          heading: '三、「協助改進 OpenDeaf 模型」（預設開啟，一鍵切換完整隱私模式）',
           points: [
-            '關閉時，OpenDeaf 不會儲存任何資料供模型訓練。網頁摘要與翻譯請求都會附上 HTTP 標頭 X-OpenDeaf-No-Training: 1。',
-            '只有在您主動開啟後，浮動面板才會分享您要求翻譯的語句。擴充功能只會分享符合條件且已去識別化的語句，並附上手語語種、輸入方式、平台、應用程式版本與模型識別碼。自動翻譯的選取文字、同步字幕與網頁摘要都不在分享範圍內。',
-            '傳送前，擴充功能會過濾電子郵件地址、電話號碼、香港身分證號碼（HKID）、支付卡號、網址、IP 位址、存取權杖、API 金鑰、密碼與其他憑證，並排除涉及醫療、法律、財務及緊急事件（包括撥打 999 求助）的高風險內容。OpenDeaf 伺服器會在儲存前再次檢查，排除高風險內容並移除敏感資料。',
-            '訓練資料預設傳送至 https://api.opendeaf.ai/api/v3/mobile/telemetry。若您改用自訂 Bridge，資料就會傳送至該伺服器的 /api/v3/mobile/telemetry。',
-            '您可隨時在工具列彈出視窗、側邊面板或浮動面板的「⋯」選單中關閉「Help improve OpenDeaf models」，立即停止分享任何新的訓練資料。',
+            '「協助改進 OpenDeaf 模型」（Help improve OpenDeaf models）預設為開啟狀態，使用符合條件且已去識別化的已翻譯語句——涵蓋手動輸入、選取文字、游標懸停區塊與同步字幕語句——以提升手語翻譯品質，僅附帶手語語種、輸入方式、平台、應用程式版本與模型識別碼。',
+            '不會附加任何網頁網址、瀏覽紀錄、頁面中繼資料、帳號識別碼或裝置識別碼。電子郵件地址、電話號碼、香港身份證號碼（HKID）、支付卡號、網址、IP 位址、API 金鑰、存取權杖、密碼，以及涉及醫療、法律、財務與緊急事件（包括撥打 999 求助）的高風險內容，均會於裝置端與伺服器端雙重自動移除或排除，確保儲存前不含敏感資料。',
+            '您可隨時在擴充功能彈出視窗、側邊面板或覆蓋層設定中，一鍵關閉「協助改進 OpenDeaf 模型」以啟用完整隱私模式——立即停止所有模型改進資料傳送，並於網頁與 PDF 請求附上 HTTP 標頭 X-OpenDeaf-No-Training: 1，確保 OpenDeaf 不會儲存任何資料供模型訓練。',
+            '開啟時，去識別化語句預設傳送至 https://api.opendeaf.ai/api/v3/mobile/telemetry；若您設定自訂 Bridge，資料將改為路由至該伺服器的 /api/v3/mobile/telemetry 端點。',
           ],
         },
         {
           heading: '四、Limited Use、Bridge 營運者與香港 PDPO（第 486 章）',
           points: [
-            '我們僅使用資料來提供您要求的無障礙功能、回覆您主動提出的認證申請或企業版諮詢，以及在您同意後改善手語翻譯品質。我們絕不出售資料，也不將資料用於廣告、跨網站追蹤、被動遙測、信用評分或放貸決策。擴充功能不會查閱瀏覽紀錄，也不會為了分析而記錄按鍵、點擊或滑鼠移動軌跡。',
+            '我們僅使用資料來提供您要求的無障礙功能、回覆您主動提出的認證申請或企業版諮詢，以及在您未關閉「協助改進 OpenDeaf 模型」的情況下，運用去識別化語句改進手語翻譯品質。我們絕不出售資料，也不將資料用於廣告、跨網站追蹤、被動遙測、信用評分或放貸決策。擴充功能不會查閱瀏覽紀錄，也不會為了分析而記錄按鍵、點擊或滑鼠移動軌跡。',
             '請選擇您信任的 Bridge 營運者。伺服器上的資料存取、處理、保存與刪除均依該營運者的隱私權政策辦理。如需查詢該伺服器上的資料，請聯絡營運者。',
             '如有 OpenDeaf 隱私、資料查閱、更正或刪除方面的問題，包括依香港《個人資料（私隱）條例》（PDPO，第 486 章）提出的要求，請來信 support@opendeaf.ai。',
           ],
@@ -700,19 +698,18 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
           ],
         },
         {
-          heading: '三、“帮助改进 OpenDeaf 模型”（Help improve OpenDeaf models）默认关闭',
+          heading: '三、“协助改进 OpenDeaf 模型”（默认开启，一键切换完整隐私模式）',
           points: [
-            '关闭时，OpenDeaf 不会保存任何数据用于模型训练。网页摘要和翻译请求都会附带 HTTP 请求头 X-OpenDeaf-No-Training: 1。',
-            '只有在您主动开启后，浮动面板才会分享您请求翻译的语句。扩展程序只会分享符合条件且已去标识化的语句，并附上手语语种、输入方式、平台、应用版本和模型标识符。自动翻译的所选文字、同步字幕和网页摘要均不在分享范围内。',
-            '发送前，扩展程序会过滤邮箱地址、电话号码、香港身份证号码（HKID）、支付卡号、网址、IP 地址、访问令牌、API 密钥、密码和其他凭据，并排除涉及医疗、法律、财务及紧急事件（包括拨打 999 求助）的高风险内容。OpenDeaf 服务器会在保存前再次检查，排除高风险内容并移除敏感数据。',
-            '训练数据默认发送至 https://api.opendeaf.ai/api/v3/mobile/telemetry。如果您改用自定义 Bridge，数据就会发送至该服务器的 /api/v3/mobile/telemetry。',
-            '您可以随时在工具栏弹窗、侧边栏或浮动面板的“⋯”菜单中关闭“Help improve OpenDeaf models”，立即停止分享任何新的训练数据。',
+            '“协助改进 OpenDeaf 模型”（Help improve OpenDeaf models）默认为开启状态，使用符合条件且已去标识化的已翻译语句——涵盖手动输入、所选文字、鼠标悬停区块与同步字幕语句——以提升手语翻译质量，仅附带手语语种、输入方式、平台、应用版本和模型标识符。',
+            '不会附加任何网页网址、浏览历史、页面元数据、账号标识符或设备标识符。邮箱地址、电话号码、香港身份证号码（HKID）、支付卡号、网址、IP 地址、API 密钥、访问令牌、密码，以及涉及医疗、法律、财务和紧急事件（包括拨打 999 求助）的高风险内容，均会在设备端与服务器端双重自动移除或排除，确保存储前不含敏感数据。',
+            '您可以随时在扩展程序弹窗、侧边栏或覆盖层设置中，一键关闭“协助改进 OpenDeaf 模型”以启用完整隐私模式——立即停止所有模型改进数据提交，并在网页与 PDF 请求中附带 HTTP 请求头 X-OpenDeaf-No-Training: 1，确保 OpenDeaf 不会保存任何数据用于模型训练。',
+            '开启时，去标识化语句默认发送至 https://api.opendeaf.ai/api/v3/mobile/telemetry；如果您配置自定义 Bridge，数据将改为路由至该服务器的 /api/v3/mobile/telemetry 端点。',
           ],
         },
         {
           heading: '四、Limited Use、Bridge 运营方与香港 PDPO（第 486 章）',
           points: [
-            '我们仅使用数据来提供您请求的无障碍功能、回复您主动提交的认证申请或企业版咨询，以及在您同意后改进手语翻译质量。我们绝不出售数据，也不将数据用于广告、跨站跟踪、被动遥测、信用评分或放贷决策。扩展程序不会查询浏览历史，也不会为了分析而记录按键、点击或鼠标移动轨迹。',
+            '我们仅使用数据来提供您请求的无障碍功能、回复您主动提交的认证申请或企业版咨询，以及在您未关闭“协助改进 OpenDeaf 模型”的情况下，使用去标识化语句改进手语翻译质量。我们绝不出售数据，也不将数据用于广告、跨站跟踪、被动遥测、信用评分或放贷决策。扩展程序不会查询浏览历史，也不会为了分析而记录按键、点击或鼠标移动轨迹。',
             '请选择您信任的 Bridge 运营方。服务器上的数据访问、处理、保留与删除均遵循该运营方的隐私政策。如需查询该服务器上的数据，请联系运营方。',
             '如有 OpenDeaf 隐私、数据查阅、更正或删除方面的问题，包括依据香港《个人资料（私隐）条例》（PDPO，第 486 章）提出的请求，请发邮件至 support@opendeaf.ai。',
           ],
