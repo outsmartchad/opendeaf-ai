@@ -17,9 +17,9 @@
 
 - `OpenDeaf1-0.8B` 是唯一同時提供完整離線規劃器和動作檔的下載套件，支援 Apple Silicon 上的 MLX 和 Core ML，並附有 WebGPU ONNX 動作檔。
 - `OpenDeaf1-0.8B-ONNX` 供 Transformers.js 進行純文字推論。模型卡僅記錄 Node CPU 的測試結果，瀏覽器 WebGPU 尚未經測試。
-- `OpenDeaf1-4B` 與 `OpenDeaf1-35B-A3B-Pro` 僅發布 LoRA 權重增量，未附基礎權重或 `adapter_config.json`，亦未有經驗證、可供 `vllm` 或 `transformers` 直接載入的適配器設定。35B 發布模型卡列出 [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)，而公開的 [pro_doc.py](https://github.com/OpenDeaf/opendeaf/blob/main/packages/doc_translator/opendeaf_doc_translator/planners/pro_doc.py) 引用 `Qwen3.5-35B-A3B`。請勿猜測應與哪個基礎模型合併，須先確認相容的基礎模型及適配器設定。
-- [公開程式碼儲存庫](https://github.com/OpenDeaf/opendeaf) 未附 VRM 角色檔。可按 [iOS 安裝說明](https://github.com/OpenDeaf/opendeaf/blob/main/apps/ios/README.md) 自備 VRM 0.x 或 1.0 角色。iOS 應用程式會核對檔案的 SHA-256 雜湊是否列入允許清單，未獲識別的角色可能無法載入。
-- 伺服器部署詳見 [bridge README](https://github.com/OpenDeaf/opendeaf/blob/main/services/bridge/README.md)。所有模型均為研究預覽，`human_or_deaf_validation` 為 `false`。動作權重涉及非商業上游資料，重用前請核對模型卡及[資料與倫理憲章](https://opendeaf.ai/zh-tw/charter/)所列條款。
+- `OpenDeaf1-4B` 與 `OpenDeaf1-35B-A3B-Pro` 僅發布 LoRA 權重增量，未附基礎權重或 `adapter_config.json`，亦未有經驗證、可供 `vllm` 或 `transformers` 直接載入的適配器設定。35B 發布模型卡列出 [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)，而公開的 [pro_doc.py](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/planners/pro_doc.py) 引用 `Qwen3.5-35B-A3B`。請勿猜測應與哪個基礎模型合併，須先確認相容的基礎模型及適配器設定。
+- [公開程式碼儲存庫](https://github.com/OpenDeaf/opendeaf) 未附 VRM 角色檔。可按 [iOS 安裝說明](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/ios/README.md) 自備 VRM 0.x 或 1.0 角色。iOS 應用程式會核對檔案的 SHA-256 雜湊是否列入允許清單，未獲識別的角色可能無法載入。
+- 伺服器部署詳見 [bridge README](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/services/bridge/README.md)。所有模型均為研究預覽，`human_or_deaf_validation` 為 `false`。動作權重涉及非商業上游資料，重用前請核對模型卡及[資料與倫理憲章](https://opendeaf.ai/zh-tw/charter/)所列條款。
 
 ## 已知檔案差異
 

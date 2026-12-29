@@ -20,8 +20,8 @@ Semantic planners classify six-way clause status and event roles from text. Moti
 - `OpenDeaf1-0.8B` is the only self-contained offline planner and motion package. It targets Apple Silicon MLX and CoreML and also ships WebGPU ONNX motion files.
 - `OpenDeaf1-0.8B-ONNX` provides text-only inference for Transformers.js. Model card notes cover CPU smoke tests in Node. Browser WebGPU execution remains untested on the card.
 - The 4B and 35B repositories contain LoRA weights without a base model or `adapter_config.json`. Confirm the base revision and adapter layout before merging. The [35B fit.json](https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro/blob/main/fit.json) lists `Qwen4-35B-A3B`, while [`pro_doc.py`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/planners/pro_doc.py) still references `Qwen3.5-35B-A3B`. Compatibility across these versions is unverified.
-- The [source repository](https://github.com/OpenDeaf/opendeaf) ships zero VRM character meshes. Supply your own VRM 0.x or 1.0 humanoid asset per the [iOS setup guide](https://github.com/OpenDeaf/opendeaf/blob/main/apps/ios/README.md). The iOS renderer checks the mesh digest and rig against its capability manifest.
-- For server integration, review the [bridge README](https://github.com/OpenDeaf/opendeaf/blob/main/services/bridge/README.md).
+- The [source repository](https://github.com/OpenDeaf/opendeaf) ships zero VRM character meshes. Supply your own VRM 0.x or 1.0 humanoid asset per the [iOS setup guide](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/ios/README.md). The iOS renderer checks the mesh digest and rig against its capability manifest.
+- For server integration, review the [bridge README](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/services/bridge/README.md).
 
 ## Known Artifact Discrepancies
 

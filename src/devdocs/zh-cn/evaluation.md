@@ -10,7 +10,7 @@ PYTHONPATH=.:packages/pose/python:models/opendeaf-motion \
   pytest scripts/data_engine/test_data_engine.py
 ```
 
-[确定性验证器](https://github.com/OpenDeaf/opendeaf/blob/main/packages/doc_translator/opendeaf_doc_translator/verifier.py) 在输出动作帧前检查六项规则，包括 `Status6` 语义守恒（V1）、精确分数数量与编号（V2）、字符区间与时间顺序（V3）、空间位置间距（V4）、HKSL 非手控标记安全与 `use_headshake=False`（V5），以及来源哈希与截断检查（V6）。在 `civic_gov`、`medical` 和 `legal` 模式下，任何规则失败都会触发 `HighStakesAbstentionGate` 并返回 `abstain_to_human`，输出帧为零。
+[确定性验证器](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/verifier.py) 在输出动作帧前检查六项规则，包括 `Status6` 语义守恒（V1）、精确分数数量与编号（V2）、字符区间与时间顺序（V3）、空间位置间距（V4）、HKSL 非手控标记安全与 `use_headshake=False`（V5），以及来源哈希与截断检查（V6）。在 `civic_gov`、`medical` 和 `legal` 模式下，任何规则失败都会触发 `HighStakesAbstentionGate` 并返回 `abstain_to_human`，输出帧为零。
 
 ## 指标含义与收据权限标记
 
@@ -30,12 +30,12 @@ PYTHONPATH=.:packages/pose/python:models/opendeaf-motion \
 
 | 文件类别 | 公开授权标示 | 来源链接 |
 | --- | --- | --- |
-| GitHub 源代码 | Apache-2.0 | [LICENSE](https://github.com/OpenDeaf/opendeaf/blob/main/LICENSE) |
+| GitHub 源代码 | Apache-2.0 | [LICENSE](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/LICENSE) |
 | 规划器文件（`0.8B`、`0.8B-ONNX`、`4B`、`35B-A3B-Pro`） | 模型卡标示 `apache-2.0`，评测收据 `policy` 标示 `research_noncommercial` | [OpenDeaf1-0.8B](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B) |
 | 动作模型权重（`Motion-32M-Fast`、`VAE-10M`） | 模型卡元数据为 `other` 并注明 SignVerse-2M（`CC BY-NC 4.0`），原始 `LICENSE` 文件内容为 Apache-2.0 | [Motion-32M-Fast](https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast)、[VAE-10M](https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M) |
 | 随附 Tesseract OCR 语言文件（`webgpu/tessdata/`） | 清单标示 Apache-2.0 | [webgpu_manifest.json](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B/blob/main/webgpu/webgpu_manifest.json) |
-| 可选 VRM 手语角色（`OpenDeaf_Sam.vrm`、`OpenDeaf_Amy.vrm`） | 文件内嵌的非商业／禁止修改与再分发标记与 TLTMedia 的 CC BY 4.0 声明存在冲突 | [CREDITS.md](https://github.com/OpenDeaf/opendeaf/blob/main/apps/ios/OpenDeaf/Resources/CREDITS.md) |
-| 训练数据防火墙（A–D 级） | 以代码区分宽松授权、相同方式共享、研究非商业与禁用来源 | [license_guard.py](https://github.com/OpenDeaf/opendeaf/blob/main/scripts/data_engine/license_guard.py)、[宪章](https://opendeaf.ai/charter/) |
+| 可选 VRM 手语角色（`OpenDeaf_Sam.vrm`、`OpenDeaf_Amy.vrm`） | 文件内嵌的非商业／禁止修改与再分发标记与 TLTMedia 的 CC BY 4.0 声明存在冲突 | [CREDITS.md](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/ios/OpenDeaf/Resources/CREDITS.md) |
+| 训练数据防火墙（A–D 级） | 以代码区分宽松授权、相同方式共享、研究非商业与禁用来源 | [license_guard.py](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/scripts/data_engine/license_guard.py)、[宪章](https://opendeaf.ai/charter/) |
 
 ## 限制与已知差异
 

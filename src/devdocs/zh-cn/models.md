@@ -20,8 +20,8 @@
 - `OpenDeaf1-0.8B` 是唯一包含完整离线规划器与动作文件的下载套件，面向 Apple Silicon MLX 与 CoreML，同时附带 WebGPU ONNX 动作文件。
 - `OpenDeaf1-0.8B-ONNX` 供 Transformers.js 执行纯文本推理。模型卡只记录了 Node CPU 测试结果，浏览器 WebGPU 尚未测试。
 - 4B 和 35B 仓库只提供 LoRA 权重，缺少基础模型及 `adapter_config.json`。合并前请确认基座版本及适配器结构。[35B fit.json](https://huggingface.co/OpenDeaf/OpenDeaf1-35B-A3B-Pro/blob/main/fit.json) 标明 `Qwen4-35B-A3B`，而 [`pro_doc.py`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/planners/pro_doc.py) 仍引用 `Qwen3.5-35B-A3B`。两者之间的兼容性尚未验证。
-- [公开代码仓库](https://github.com/OpenDeaf/opendeaf) 不包含任何 VRM 角色文件。请按 [iOS 配置说明](https://github.com/OpenDeaf/opendeaf/blob/main/apps/ios/README.md) 自行提供 VRM 0.x 或 1.0 角色模型。iOS 渲染器会对照能力清单检查模型文件摘要及骨架。
-- 服务器接入细节请参阅 [bridge README](https://github.com/OpenDeaf/opendeaf/blob/main/services/bridge/README.md)。
+- [公开代码仓库](https://github.com/OpenDeaf/opendeaf) 不包含任何 VRM 角色文件。请按 [iOS 配置说明](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/ios/README.md) 自行提供 VRM 0.x 或 1.0 角色模型。iOS 渲染器会对照能力清单检查模型文件摘要及骨架。
+- 服务器接入细节请参阅 [bridge README](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/services/bridge/README.md)。
 
 ## 已知文件差异
 

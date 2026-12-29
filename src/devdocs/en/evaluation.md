@@ -10,7 +10,7 @@ PYTHONPATH=.:packages/pose/python:models/opendeaf-motion \
   pytest scripts/data_engine/test_data_engine.py
 ```
 
-The [deterministic verifier](https://github.com/OpenDeaf/opendeaf/blob/main/packages/doc_translator/opendeaf_doc_translator/verifier.py) checks six properties before emitting motion frames. They cover `Status6` conservation (V1), exact rational quantities and identifiers (V2), span bounds and chronology (V3), spatial locus separation (V4), HKSL non-manual safety with `use_headshake=False` (V5), and provenance plus truncation checks (V6). In `civic_gov`, `medical`, and `legal` modes, `HighStakesAbstentionGate` returns `abstain_to_human` with zero frames when any rule fails.
+The [deterministic verifier](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/verifier.py) checks six properties before emitting motion frames. They cover `Status6` conservation (V1), exact rational quantities and identifiers (V2), span bounds and chronology (V3), spatial locus separation (V4), HKSL non-manual safety with `use_headshake=False` (V5), and provenance plus truncation checks (V6). In `civic_gov`, `medical`, and `legal` modes, `HighStakesAbstentionGate` returns `abstain_to_human` with zero frames when any rule fails.
 
 ## Metrics and Receipt Permissions
 
@@ -30,12 +30,12 @@ Check each component separately before redistribution. This summary documents pu
 
 | Artifact | Public License Notice | Key Source Link |
 | --- | --- | --- |
-| GitHub source code | Apache-2.0 | [LICENSE](https://github.com/OpenDeaf/opendeaf/blob/main/LICENSE) |
+| GitHub source code | Apache-2.0 | [LICENSE](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/LICENSE) |
 | Planner metadata (`0.8B`, `0.8B-ONNX`, `4B`, `35B-A3B-Pro`) | Card tag `apache-2.0`, receipt `policy` says `research_noncommercial` | [OpenDeaf1-0.8B](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B) |
 | Motion weights (`Motion-32M-Fast`, `VAE-10M`) | Card metadata `other` citing SignVerse-2M (`CC BY-NC 4.0`), raw `LICENSE` file is Apache-2.0 | [Motion-32M-Fast](https://huggingface.co/OpenDeaf/OpenDeaf1-Motion-32M-Fast), [VAE-10M](https://huggingface.co/OpenDeaf/OpenDeaf1-VAE-10M) |
 | Bundled Tesseract OCR data (`webgpu/tessdata/`) | Apache-2.0 per manifest | [webgpu_manifest.json](https://huggingface.co/OpenDeaf/OpenDeaf1-0.8B/blob/main/webgpu/webgpu_manifest.json) |
-| Optional VRM signers (`OpenDeaf_Sam.vrm`, `OpenDeaf_Amy.vrm`) | Embedded author/NC/no-mod/no-redistribution flags conflict with TLTMedia CC BY 4.0 notice | [CREDITS.md](https://github.com/OpenDeaf/opendeaf/blob/main/apps/ios/OpenDeaf/Resources/CREDITS.md) |
-| Training data firewall (Tiers A–D) | Enforced in code across permissive, share-alike, research/NC, and blocked sources | [license_guard.py](https://github.com/OpenDeaf/opendeaf/blob/main/scripts/data_engine/license_guard.py), [charter](https://opendeaf.ai/charter/) |
+| Optional VRM signers (`OpenDeaf_Sam.vrm`, `OpenDeaf_Amy.vrm`) | Embedded author/NC/no-mod/no-redistribution flags conflict with TLTMedia CC BY 4.0 notice | [CREDITS.md](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/ios/OpenDeaf/Resources/CREDITS.md) |
+| Training data firewall (Tiers A–D) | Enforced in code across permissive, share-alike, research/NC, and blocked sources | [license_guard.py](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/scripts/data_engine/license_guard.py), [charter](https://opendeaf.ai/charter/) |
 
 ## Limitations
 

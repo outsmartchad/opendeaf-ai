@@ -1,3 +1,5 @@
+import { excerpt, keywords, localHref, localPicker, normalize, rank, type Hit } from './docs-search';
+
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const { copy, copied, failed, link } = document.body.dataset;
 const announce = byId('announcement');
@@ -10,6 +12,14 @@ const search = byId<HTMLDialogElement>('search');
 const input = byId<HTMLInputElement>('query');
 const results = byId('matches');
 const count = byId('hit-count');
+const copyMatch = byId<HTMLButtonElement>('copy-match');
+const aiPick = byId<HTMLButtonElement>('ai-pick');
+const picker = localPicker(window as Window & Parameters<typeof localPicker>[0], document.documentElement.lang);
+if (location.origin === 'https://opendeaf.ai') {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://docs.opendeaf.ai/"]')) {
+    a.href = localHref(a.href, location.origin);
+  }
+}
 
 function drawer(show: boolean, restore = false) {
   const expanded = show && !desktop.matches;
@@ -57,6 +67,8 @@ async function write(button: HTMLElement, value: string) {
   const label = button.querySelector('span');
   const original = button.dataset.original ?? label?.textContent ?? '';
   button.dataset.original = original;
+  const originalTitle = button.dataset.title ?? button.title;
+  button.dataset.title = originalTitle;
   let notice: string;
   try {
     await navigator.clipboard.writeText(value);
@@ -73,7 +85,8 @@ async function write(button: HTMLElement, value: string) {
   timers.set(button, window.setTimeout(() => {
     if (label) label.textContent = original;
     button.classList.remove('feedback');
-    button.removeAttribute('title');
+    if (originalTitle) button.title = originalTitle;
+    else button.removeAttribute('title');
     announce.textContent = '';
   }, 1650));
 }
@@ -138,30 +151,12 @@ addEventListener('resize', markSection);
 markSection();
 
 // Search at section granularity, retaining exact API identifiers and two-character CJK terms.
-interface Hit { name: string; slug: string; title: string; text: string; href: string; }
 let index: Hit[] | undefined;
+let hits: Hit[] = [];
 let selected = 0;
 let composing = false;
-const suggestions = ['quickstart', 'playground', 'languages', 'models', 'self-hosting', 'inspector'];
-const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
-function keywords(q: string) {
-  const parts = q.match(/[\p{Script=Han}]+|[a-z0-9_.-]+/gu) ?? [];
-  return [...new Set(parts.flatMap(part => {
-    if (/^\p{Script=Han}/u.test(part) && part.length > 2) {
-      return Array.from({ length: part.length - 1 }, (_, i) => part.slice(i, i + 2));
-    }
-    return [part];
-  }).filter(w => !['how','do','i','the','in','a','to','is','and','for','my','can','on','an','of','with'].includes(w)))];
-}
-function score(hit: Hit, q: string, words: string[]) {
-  const name = normalize(hit.name + ' ' + hit.slug);
-  const title = normalize(hit.title);
-  const body = normalize(hit.text);
-  let value = (name.includes(q) ? 22 : 0) + (title.includes(q) ? 14 : 0) + (body.includes(q) ? 8 : 0);
-  for (const word of words) value += (name.includes(word) ? 5 : 0) + (title.includes(word) ? 4 : 0) + (body.includes(word) ? 2 : 0);
-  if (value && !title) value += 1;
-  return value;
-}
+let available = false;
+let attempt: AbortController | undefined;
 function highlight(next: number, scroll = true) {
   const items = results.children;
   if (!items.length) return;
@@ -171,36 +166,83 @@ function highlight(next: number, scroll = true) {
   input.setAttribute('aria-activedescendant', item.id);
   if (scroll) item.scrollIntoView({ block: 'nearest' });
 }
+function cancelPick() {
+  attempt?.abort();
+  attempt = undefined;
+  aiPick.disabled = false;
+}
 function findMatches() {
+  cancelPick();
   if (!index || composing) return;
+  hits = rank(index, input.value);
+  showMatches();
+}
+function showMatches() {
   results.replaceChildren();
   input.removeAttribute('aria-activedescendant');
   const q = normalize(input.value.trim());
   const terms = keywords(q);
-  const hits = q ? index.map(hit => ({ hit, rank: score(hit, q, terms) }))
-    .filter(x => x.rank > 0).sort((a, b) => b.rank - a.rank).slice(0, 24).map(x => x.hit)
-    : suggestions.map(slug => index!.find(hit => hit.slug === slug && !hit.title)!);
   count.textContent = (q ? (hits.length ? search.dataset.results : search.dataset.empty) : search.dataset.suggest)!;
+  aiPick.hidden = !q || !available;
+  copyMatch.hidden = !q || !hits.length;
   hits.forEach((hit, i) => {
     const a = document.createElement('a');
-    a.href = hit.href;
+    a.href = localHref(hit.href, location.origin);
     a.id = 'result-' + i;
     a.setAttribute('role', 'option');
     a.tabIndex = -1;
     const h = document.createElement('strong');
     h.textContent = [hit.name, hit.title].filter(Boolean).join(' / ');
-    const excerpt = document.createElement('span');
-    const body = normalize(hit.text);
+    const preview = document.createElement('span');
+    const plainText = excerpt(hit.text);
+    const body = normalize(plainText);
     const key = [q, ...terms].find(term => body.includes(term)) ?? '';
     const start = Math.max(0, body.indexOf(key) - 36);
-    excerpt.textContent = (start ? '…' : '') + hit.text.slice(start, start + 150);
-    a.append(h, excerpt);
+    preview.textContent = (start ? '…' : '') + plainText.slice(start, start + 150);
+    a.append(h, preview);
     a.addEventListener('pointermove', () => highlight(i, false));
     a.addEventListener('click', () => search.close());
     results.append(a);
   });
+  results.scrollTop = 0;
   highlight(0);
 }
+copyMatch.addEventListener('click', () => {
+  const hit = hits[selected];
+  if (!hit || composing || !input.value.trim()) return;
+  void write(copyMatch, [
+    copyMatch.dataset.prompt, input.value.trim(),
+    [hit.name, hit.title].filter(Boolean).join(' / '), hit.href, hit.text,
+  ].join('\n\n'));
+});
+aiPick.addEventListener('click', async () => {
+  const query = input.value.trim();
+  if (!query || !index || composing || attempt) return;
+  const task = new AbortController();
+  attempt = task;
+  aiPick.disabled = true;
+  count.textContent = aiPick.dataset.busy!;
+  const timer = window.setTimeout(() => {
+    if (attempt !== task) return;
+    cancelPick();
+    count.textContent = aiPick.dataset.none!;
+  }, 15000);
+  try {
+    const hit = await picker.pick(index, query, task.signal).catch(() => undefined);
+    if (task.signal.aborted || !search.open || query !== input.value.trim()) return;
+    hits = rank(index, query);
+    if (hit) hits = [hit, ...hits.filter(row => row !== hit)].slice(0, 24);
+    showMatches();
+    count.textContent = (hit ? aiPick.dataset.found : aiPick.dataset.none)!;
+  } finally {
+    clearTimeout(timer);
+    if (attempt === task) {
+      attempt = undefined;
+      aiPick.disabled = false;
+    }
+  }
+});
+search.addEventListener('close', cancelPick);
 async function showSearch() {
   if (search.open) return;
   locale.open = false;
@@ -208,6 +250,10 @@ async function showSearch() {
   input.value = '';
   search.showModal();
   input.focus();
+  void picker.ready().then(ready => {
+    available = ready;
+    aiPick.hidden = !ready || !index || !input.value.trim();
+  });
   if (!index) {
     count.textContent = search.dataset.loading!;
     try {

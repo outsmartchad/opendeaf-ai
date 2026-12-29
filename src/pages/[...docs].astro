@@ -166,7 +166,20 @@ const related = ({
     <div role="status" class="sr" id="announcement"></div>
     <dialog id="search" aria-label={ui.search} data-src={isHome ? './search.json' : '../search.json'} data-suggest={ui.shortcuts} data-results={ui.results} data-empty={ui.empty} data-loading={ui.loading} data-unavailable={ui.unavailable}>
       <div class="query"><Icon name="search" size={21}/><input id="query" aria-label={ui.search} placeholder={ui.search + '…'} type="search" autocomplete="off" maxlength="160" autofocus role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches"/><button class="icon-button" id="close-search" aria-label={ui.close}><Icon name="close"/></button></div>
-      <div id="hit-count" role="status"></div>
+      <div class="search-tools">
+        <div id="hit-count" role="status"></div>
+        <button class="subtle" id="ai-pick" hidden
+          data-busy={t('Finding a section…', '正在搜尋段落…', '正在搜索段落…')}
+          data-found={t('First result chosen by on-device AI', '首項由裝置上的 AI 選出', '首项由设备上的 AI 选出')}
+          data-none={t('No AI match. Showing keyword results.', 'AI 未能配對，以下為關鍵字結果。', 'AI 未找到匹配项，以下是关键词结果。')}>
+          <Icon name="spark" size={15}/>{t('Find with on-device AI', '使用本機 AI 搜尋', '使用本地 AI 搜索')}
+        </button>
+        <button class="subtle" id="copy-match" hidden
+          title={t('Copy the question and selected source to your clipboard', '將問題及所選段落複製到剪貼簿', '将问题和所选段落复制到剪贴板')}
+          data-prompt={t('Use the following OpenDeaf source and cite its link. Identify any missing information.', '請根據以下 OpenDeaf 文件作答並附上連結。如資料不足，請說明。', '请根据以下 OpenDeaf 文档回答并附上链接。如信息不足，请说明。')}>
+          <Icon name="copy" size={15}/><span>{t('Copy for AI', '複製給 AI', '复制给 AI')}</span>
+        </button>
+      </div>
       <div id="matches" role="listbox" aria-label={ui.results}></div>
       <div class="search-foot"><span>↑ ↓ {t('Navigate', '選擇', '选择')}</span><span>↵ {t('Open', '開啟', '打开')}</span><span>Esc {ui.close}</span></div>
     </dialog>

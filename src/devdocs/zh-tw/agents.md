@@ -1,3 +1,9 @@
+## 搜尋及複製資料來源
+
+按 **⌘ K** 或 **Ctrl K**，輸入問題，再以方向鍵選取段落。「複製給 AI」會將問題、所選文字及來源連結複製到剪貼簿。貼到編程助手前，請先核對內容。
+
+如瀏覽器已有可用的本機模型，搜尋欄會顯示「使用本機 AI 搜尋」。按下後，模型會根據標題推薦段落。你亦可隨時使用關鍵字搜尋。兩種方式均在本機處理問題。
+
 ## 載入文件
 
 [llms.txt](https://docs.opendeaf.ai/zh-tw/llms.txt) 是本地語言版本的頁面索引。[llms-full.txt](https://docs.opendeaf.ai/zh-tw/llms-full.txt) 包含全部指南。每頁亦可按「複製本頁」取得 Markdown。建立 HTTP 用戶端時，可使用 [OpenAPI 快照](https://docs.opendeaf.ai/openapi.json)，或從正在執行的 Bridge 取得 `/openapi.json`，以配合已安裝的版本。WebSocket 另有傳輸規格。

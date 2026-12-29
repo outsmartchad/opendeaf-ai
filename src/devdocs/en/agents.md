@@ -1,3 +1,9 @@
+## Search and copy a source
+
+Press **⌘ K** or **Ctrl K** and enter a question. Use the arrow keys to select a section. **Copy for AI** puts your question, the selected text and its link on the clipboard. Review them before pasting into an assistant.
+
+If your browser already has a compatible local model, **Find with on-device AI** can suggest a section from its heading. The button only appears when the model is available. You can always search by keyword. Neither search mode sends your question to a server.
+
 ## Load the documentation
 
 Use [llms.txt](https://docs.opendeaf.ai/llms.txt) as a page index. [llms-full.txt](https://docs.opendeaf.ai/llms-full.txt) contains all guides in one file. Each page also has a **Copy page** button for Markdown. For HTTP clients, use the [OpenAPI snapshot](https://docs.opendeaf.ai/openapi.json) or fetch `/openapi.json` from a running bridge to match the installed version. WebSockets have a separate wire protocol.

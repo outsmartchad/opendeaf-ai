@@ -48,14 +48,14 @@ export function searchIndex(lang: SiteLang) {
   return pages(lang).flatMap(page => {
     const file = article(lang, page.slug);
     const headings = file.getHeadings().filter(h => h.depth === 2);
-    const sections = file.rawContent().replace(/^```[a-z0-9_-]*$/gmi, '').split(/^## .+$/gm).slice(1);
+    const sections = file.rawContent().split(/^## .+$/gm).slice(1);
     if (headings.length !== sections.length) throw new Error('Heading mismatch: ' + page.slug);
     const route = { name: page.name, href: docsUrl(lang, page.slug), slug: page.slug };
     return [
       { ...route, title: '', text: page.description },
       ...sections.map((section, i) => ({
         ...route, href: route.href + '#' + headings[i].slug, title: headings[i].text,
-        text: section.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*|#]/g, ' ').replace(/\s+/g, ' ').trim(),
+        text: section.trim(),
       })),
     ];
   });

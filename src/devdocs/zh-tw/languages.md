@@ -11,16 +11,16 @@ OpenDeaf 公開版本以香港手語（HKSL）為核心。介面選項及 API �
 | `TSL` | 台灣手語 | 神經執行環境及文件端點均拒絕 | OpenDeaf 公開發布未見專用詞庫、句子驗證或動作評測 | `planning.py` 未提供專用規則 |
 | `IS` | 國際手語 | 神經執行環境及文件端點均拒絕 | OpenDeaf 公開發布未見專用詞庫、句子驗證或動作評測 | `planning.py` 未提供專用規則 |
 
-神經執行環境的允許清單見 [neural_runtime.py](https://github.com/OpenDeaf/opendeaf/blob/main/services/bridge/opendeaf_bridge/neural_runtime.py)，文件端點 `POST /api/v3/doc/translate` 接受的代碼見 [doc_api.py](https://github.com/OpenDeaf/opendeaf/blob/main/services/bridge/opendeaf_bridge/doc_api.py)。舊版 `/api/plan-sign` 和 `/api/chat` 仍可在回傳的規劃中包含 `[HEADSHAKE_NEG]`。否定標記及網頁介面常數分別見 [planning.py](https://github.com/OpenDeaf/opendeaf/blob/main/services/bridge/opendeaf_bridge/planning.py) 和 [domain.ts](https://github.com/OpenDeaf/opendeaf/blob/main/apps/family-chat/src/domain.ts)。
+神經執行環境的允許清單見 [neural_runtime.py](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/services/bridge/opendeaf_bridge/neural_runtime.py)，文件端點 `POST /api/v3/doc/translate` 接受的代碼見 [doc_api.py](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/services/bridge/opendeaf_bridge/doc_api.py)。舊版 `/api/plan-sign` 和 `/api/chat` 仍可在回傳的規劃中包含 `[HEADSHAKE_NEG]`。否定標記及網頁介面常數分別見 [planning.py](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/services/bridge/opendeaf_bridge/planning.py) 和 [domain.ts](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/family-chat/src/domain.ts)。
 
 ## 詞彙查詢與句子翻譯
 
 公開資料涵蓋詞彙示範、輸入文字分類及目標手語的有限動作片段。
 
-- **介面代碼與詞彙查詢。** 選單、入門短語或[資料與倫理憲章](https://opendeaf.ai/zh-tw/charter/)可能列出 `HKSL`、`ASL`、`BSL`、`CSL`、`TSL` 及 `IS`。[starterPhrases.ts](https://github.com/OpenDeaf/opendeaf/blob/main/apps/family-chat/src/phrase-match/starterPhrases.ts) 的內建家庭短語動作為合成示範，附有多語字幕。各手語的公開詞庫情況見上表。
+- **介面代碼與詞彙查詢。** 選單、入門短語或[資料與倫理憲章](https://opendeaf.ai/zh-tw/charter/)可能列出 `HKSL`、`ASL`、`BSL`、`CSL`、`TSL` 及 `IS`。[starterPhrases.ts](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/apps/family-chat/src/phrase-match/starterPhrases.ts) 的內建家庭短語動作為合成示範，附有多語字幕。各手語的公開詞庫情況見上表。
 - **多語文字狀態分類。** 規劃器模型卡所列的 `opendeaf-app-24` 涵蓋 60 種輸入語言，測試純文字的事件狀態辨識。API 接受語言代碼，並不代表模型已接受該手語的句子訓練。
 - **目標手語的句子與動作。** HKSL 的公開片段提供有限的詞彙動作證據。文件驗證器檢查規劃是否保留來源語義，自動化測試則量度規劃或動作的指定指標。完整句子是否自然、準確及易懂，仍須由以相應手語為母語的聾人評估。目前所有模型均屬研究預覽，`human_or_deaf_validation` 為 `false`。
 
 ## 公開範圍與研究資料界線
 
-[OpenDeaf Hugging Face 機構頁面](https://huggingface.co/OpenDeaf) 目前並無公開資料集。[hk_hksl.yaml](https://github.com/OpenDeaf/opendeaf/blob/main/scripts/data_engine/configs/hk_hksl.yaml) 將香港中文大學手語及聾人研究中心、SLCO 及無綫新聞手語等資源列為 C 級，限於研究或評測，部分須簽署諒解備忘錄。私人或受限的詞庫及錄像不隨公開版本發布。香港手語社群可參與[無字幕盲測](https://opendeaf.ai/zh-tw/eval/)。
+[OpenDeaf Hugging Face 機構頁面](https://huggingface.co/OpenDeaf) 目前並無公開資料集。[hk_hksl.yaml](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/scripts/data_engine/configs/hk_hksl.yaml) 將香港中文大學手語及聾人研究中心、SLCO 及無綫新聞手語等資源列為 C 級，限於研究或評測，部分須簽署諒解備忘錄。私人或受限的詞庫及錄像不隨公開版本發布。香港手語社群可參與[無字幕盲測](https://opendeaf.ai/zh-tw/eval/)。
