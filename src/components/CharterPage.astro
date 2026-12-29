@@ -200,7 +200,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         'On-device signing',
       ],
       lead:
-        'You can type, use built-in signs and read captions offline without an account, survey or email address. Signing and document input are processed on your device. You do not need to give camera or microphone access to type. The public app excludes private research models and dictionaries.',
+        'You can type, use built-in signs and read captions offline without an account, survey or email address. Signing and document input are processed on your device. You do not need to give camera or microphone access to type. The 0.8B text planner, motion models and six sign dictionaries install with the app. You can use them offline.',
       guaranteesTitle: '1. What stays on your phone',
       guarantees: [
         'This version uses local signing only. Earlier server settings no longer route your text or files.',
@@ -257,13 +257,13 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         'Model sharing starts off',
       ],
       lead:
-        'For private text, choose Local and leave “Help improve OpenDeaf models” off. Check both settings before selecting sensitive text or starting captions.',
+        'For private text, choose Local. Training contributions are disabled in the extension with bundled dictionaries.',
       blocks: [
         {
           heading: '1. Setup and saved choices',
           points: [
             'New installations and upgrades from earlier settings without a consent version start in Local mode with sharing off. Earlier defaults do not count as consent. Later updates can keep explicit choices recorded under this policy.',
-            'Setup downloads motion models and a dictionary from Hugging Face. The optional 0.8B planner is a separate download and starts off. Text and speech recognition may require additional language files. Downloads are cached locally.',
+            'The extension includes the 0.8B planner, motion models and six sign dictionaries. Text and speech recognition may require additional language files. Downloads are cached locally.',
             'The extension includes Amy and Sam. After setup, Local processes signing on your device without sending text for online inference.',
             'Chrome can sync your mode, model sharing choice, shortcuts, sign language, signer, playback speed and panel settings across devices.',
             'The floating button position stays on this device. These preferences do not store page text or signing history.',
@@ -293,10 +293,8 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         {
           heading: '4. Help improve OpenDeaf models',
           points: [
-            'Sharing is a separate opt-in in every mode. When enabled, eligible phrases can go to https://api.opendeaf.ai for model evaluation and training, including in Local mode.',
-            'Contributions may include typed, selected or shortcut text, captions, recognized words, sign labels, missing terms, ratings, language, input source, model, platform and version. Page and PDF summaries, raw media and browsing history are excluded.',
-            'Filters may miss names, identifiers and sensitive details. Keep sharing off for private material.',
-            'Turning off sharing stops new contributions. Online features you request can still send data. Choose Local to stop online signing and contact support about earlier submissions.',
+            'The bundled extension disables training contributions in every mode. The setting stays off even if another edition previously saved a preference.',
+            'Online signing, captions, summaries and support requests still send the information needed for the features you select. Switch to Local to stop online signing. Contact support about any earlier submissions.',
           ],
         },
         {
@@ -410,7 +408,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         '本機手語預覽',
       ],
       lead:
-        '免費個人版無須登入、填寫問卷或提供電郵。你可以離線打字、播放內置手語示範及閱讀字幕。手語預覽及文件輸入均在裝置上處理。打字無須授予相機或麥克風權限。公開版不包含私人研究模型及詞庫。',
+        '免費個人版無須登入、填寫問卷或提供電郵。你可以離線打字、播放內置手語示範及閱讀字幕。手語預覽及文件輸入均在裝置上處理。打字無須授予相機或麥克風權限。0.8B 文字規劃模型、動作模型及六套手語詞庫隨程式安裝，可離線使用。',
       guaranteesTitle: '一、手機上的資料',
       guarantees: [
         '本版本只在本機處理手語，舊版的伺服器設定不再用作傳送文字或檔案。',
@@ -467,13 +465,13 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         '模型改進分享預設關閉',
       ],
       lead:
-        '處理私人文字時，請使用 Local 並關閉「Help improve OpenDeaf models」。選取敏感文字或開啟字幕前，請確認這兩項設定。',
+        '處理私人文字時請選擇 Local。內置詞庫的擴充功能已停用訓練資料分享。',
       blocks: [
         {
           heading: '一、首次設定及已儲存的選擇',
           points: [
             '新安裝或從未記錄同意版本的舊設定升級時，系統會使用 Local 模式並關閉分享。舊版預設值不代表你已同意。日後更新可保留你按本政策明確作出的選擇。',
-            '設定時會從 Hugging Face 下載動作模型及詞庫。0.8B 規劃模型須另行下載，預設關閉。文字及語音辨識可能需要額外語言檔案。下載的檔案會在本機快取。',
+            '擴充功能內置 0.8B 規劃模型、動作模型及六套手語詞庫。文字及語音辨識可能需要額外語言檔案。下載的檔案會在本機快取。',
             '擴充功能內置 Amy 及 Sam。完成設定後，Local 在裝置上處理手語，無須傳送文字作網上推理。',
             'Chrome 可跨裝置同步模式、分享選項、快捷鍵、手語、角色、播放速度及面板設定。',
             '浮動按鈕位置只儲存在此裝置。這些設定不會儲存網頁文字或手語播放紀錄。',
@@ -503,10 +501,8 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         {
           heading: '四、分享資料以改進模型',
           points: [
-            '所有模式均須另行同意才會分享。開啟後，即使使用 Local，符合條件的短句亦可傳送至 https://api.opendeaf.ai 作模型評估及訓練。',
-            '分享內容可包括輸入、選取或以快捷鍵指定的文字、字幕、辨識字詞、手語標記、缺漏詞彙、評分、語言、輸入來源、模型、平台及版本。網頁及 PDF 摘要、原始影音和瀏覽紀錄均不包括在內。',
-            '過濾可能漏掉姓名、識別資料及敏感內容。處理私人資料時，請保持分享關閉。',
-            '關閉分享會停止日後提交。你要求的網上功能仍可傳送資料。請選擇 Local 停止網上手語處理。如需查詢過往提交的資料，請聯絡支援團隊。',
+            '內置詞庫的擴充功能在所有模式下均停用訓練資料分享。即使其他版本曾儲存分享選項，此版本亦不會啟用。',
+            '網上手語處理、字幕、摘要及支援查詢仍會傳送所選功能所需的資料。請選擇 Local 停止網上手語處理。如需查詢過往提交的資料，請聯絡支援團隊。',
           ],
         },
         {
@@ -620,7 +616,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         '本机手语预览',
       ],
       lead:
-        '免费个人版无需登录、填写问卷或提供邮箱。你可以离线打字、播放内置手语演示和阅读字幕。手语预览和文档输入均在设备上处理。打字无需授予相机或麦克风权限。公开版不包含私人研究模型或词库。',
+        '免费个人版无需登录、填写问卷或提供邮箱。你可以离线打字、播放内置手语演示和阅读字幕。手语预览和文档输入均在设备上处理。打字无需授予相机或麦克风权限。0.8B 文字规划模型、动作模型及六套手语词库随应用安装，可离线使用。',
       guaranteesTitle: '一、手机上的数据',
       guarantees: [
         '此版本只在本机处理手语，旧版的服务器设置不再用于发送文字或文件。',
@@ -677,13 +673,13 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         '模型改进分享默认关闭',
       ],
       lead:
-        '处理私人文字时，请使用 Local 并关闭“Help improve OpenDeaf models”。选择敏感文字或开启字幕前，请确认这两项设置。',
+        '处理私人文字时请选择 Local。内置词库的扩展程序已停用训练数据分享。',
       blocks: [
         {
           heading: '一、首次设置和已保存的选择',
           points: [
             '全新安装或从没有记录同意版本的旧设置升级时，系统会使用 Local 模式并关闭分享。旧版默认值不代表你已同意。今后更新可保留你按本政策明确作出的选择。',
-            '设置时会从 Hugging Face 下载动作模型和词库。0.8B 规划模型需要单独下载，默认关闭。文字和语音识别可能需要额外语言文件。下载的文件会缓存在本机。',
+            '扩展程序内置 0.8B 规划模型、动作模型和六套手语词库。文字和语音识别可能需要额外语言文件。下载的文件会缓存在本机。',
             '扩展程序内置 Amy 和 Sam。完成设置后，Local 在设备上处理手语，无需发送文字进行在线推理。',
             'Chrome 可以跨设备同步模式、分享选项、快捷键、手语、角色、播放速度和面板设置。',
             '浮动按钮位置只保存在此设备。这些设置不保存网页文字或手语播放记录。',
@@ -713,10 +709,8 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         {
           heading: '四、分享数据以改进模型',
           points: [
-            '所有模式均需另行同意才会分享。开启后，即使使用 Local，符合条件的短句也可发送至 https://api.opendeaf.ai 用于模型评估和训练。',
-            '分享内容可包括输入、选中或用快捷键指定的文字、字幕、识别出的词语、手语标记、缺漏词汇、评分、语言、输入来源、模型、平台和版本。不包括网页和 PDF 摘要、原始音视频和浏览记录。',
-            '过滤可能遗漏姓名、身份信息及敏感内容。处理私人信息时，请保持分享关闭。',
-            '关闭分享会停止今后的提交。你请求的在线功能仍可发送信息。请选择 Local 停止在线手语处理。如需咨询过往提交的信息，请联系支持团队。',
+            '内置词库的扩展程序在所有模式下均停用训练数据分享。即使其他版本曾保存分享选项，此版本也不会启用。',
+            '在线手语处理、字幕、摘要及支持请求仍会发送所选功能所需的信息。请选择 Local 停止在线手语处理。如需查询以往提交的信息，请联系支持团队。',
           ],
         },
         {
