@@ -77,7 +77,7 @@ export function pageTitle(page: Entry) {
 }
 
 // Always build a complete copy on Pages. The optional dedicated hostname serves the same files.
-export const docsOrigin: string = '';
+export const docsOrigin: string = 'https://docs.opendeaf.ai';
 export function docsRoot(lang: SiteLang) {
   return docsOrigin ? docsOrigin + localePrefix(lang) + '/' : localePrefix(lang) + '/docs/';
 }

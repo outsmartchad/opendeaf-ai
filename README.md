@@ -22,7 +22,7 @@ Keep a page in each language under `src/devdocs/` with matching slugs. Navigatio
 
 Use Node 22.18+ and run `npm ci`, `npm run check`, `npm run build`, then `npm run verify`. Check the examples against the revision in `src/data/docs.ts` when changing the public source snapshot. Capture `/openapi.json` from a clean local bridge without configured backends. Keep only the selected fields of the four synthetic request fixtures in `src/data/bridge-examples.json`.
 
-The Pages deployment carries the full documentation. The read-only Worker in `deploy/` maps a dedicated documentation hostname to those same built files. It forwards no client credentials, request bodies or query strings. Redeploy the Worker only when changing the routing code, using an authenticated Cloudflare session and `wrangler deploy --config deploy/wrangler.jsonc`. Keep tokens outside the repository.
+[docs.opendeaf.ai](https://docs.opendeaf.ai/) is the primary entry point. The Pages deployment carries the full documentation. The read-only Worker in `deploy/` maps a dedicated documentation hostname to those same built files. It forwards no client credentials, request bodies or query strings. Redeploy the Worker only when changing the routing code, using an authenticated Cloudflare session and `wrangler deploy --config deploy/wrangler.jsonc`. Keep tokens outside the repository.
 
 ## Hugging Face Release Pack
 

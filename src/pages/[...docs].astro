@@ -76,16 +76,16 @@ const related = ({
     <header class="bar">
       <div class="bar-inner">
         <button class="icon-button mobile" id="open-nav" aria-label={ui.menu} aria-controls="sidebar" aria-expanded="false"><Icon name="menu" size={21}/></button>
-        <a class="brand" href={href('overview')} aria-label={'OpenDeaf ' + ui.section}>
-          <span class="brand-logo"><BrandMark size={28}/></span>OpenDeaf<span class="docs-tag">Docs</span>
+        <a class="brand" href={href('overview')}>
+          <span class="brand-logo"><BrandMark size={28}/></span>OpenDeaf <span class="docs-tag">Docs</span>
         </a>
-        <button class="find" id="open-search" aria-label={ui.search} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
+        <button class="find" id="open-search" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
           <Icon name="search"/><span>{ui.search}…</span><kbd id="hotkey">⌘ K</kbd>
         </button>
         <div class="bar-actions">
           <a class="repo" href={repository}><Icon name="github" size={20}/>GitHub<Icon name="external" size={14}/></a>
           <details class="locale" id="locale">
-            <summary aria-label={ui.change}><Icon name="language" size={18}/><span>{locale.label}</span><Icon name="down" size={14}/></summary>
+            <summary aria-label={locale.label + ' · ' + ui.change}><Icon name="language" size={18}/><span>{locale.label}</span><Icon name="down" size={14}/></summary>
             <nav aria-label={ui.change}>{locales.map(l => <a href={docsUrl(l.lang, slug)} lang={l.html} hreflang={l.html} aria-current={lang === l.lang ? 'page' : undefined}>
               {l.label}{lang === l.lang && <Icon name="check" size={15}/>}
             </a>)}</nav>
@@ -136,7 +136,7 @@ const related = ({
             {related.map(id => <a href={href(id)}>{list.find(p => p.slug === id)?.name}<Icon name="arrow" size={15}/></a>)}
           </div>
         </article>
-        <nav class="page-nav" aria-label={ui.section}>
+        <nav class="page-nav" aria-label={t('Adjacent pages', '前後頁面', '前后页面')}>
           {[current - 1, current + 1].map((index, i) => {const p = list[index]; return p &&
             <a class={i ? 'next' : 'prev'} href={href(p.slug)} rel={i ? 'next' : 'prev'}>
               {!i && <Icon name="back" size={17}/>}<span><small>{i ? ui.next : ui.previous}</small>{p.name}</span>{!!i && <Icon name="arrow" size={17}/>}
