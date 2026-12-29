@@ -9,7 +9,13 @@ assert.equal(resolvePath('/get-started').redirect, '/');
 assert.equal(resolvePath('/rest-api').redirect, '/rest-api/');
 assert.equal(resolvePath('/docs/theme.js').path, '/docs/theme.js');
 assert.equal(resolvePath('/_astro/_...docs_.page.js').path, '/_astro/_...docs_.page.js');
-for (const path of ['/api/v3/status', '/api/health', '//evil.example', '/..', '/%2e%2e/', '/_astro/../a.js']) assert.equal(resolvePath(path), null);
+for (const chapter of ['welcome', 'mission', 'motion']) {
+  for (const size of ['', '-small']) {
+    const art = '/docs/art/' + chapter + size + '.webp';
+    assert.equal(resolvePath(art).path, art);
+  }
+}
+for (const path of ['/docs/art/unknown.webp', '/docs/art/welcome.png', '/docs/art/welcome.webp/secret', '/docs/art/../welcome.webp', '/docs/art/test.svg', '/api/v3/status', '/api/health', '//evil.example', '/..', '/%2e%2e/', '/_astro/../a.js']) assert.equal(resolvePath(path), null);
 
 const upstream = globalThis.fetch;
 let received;
@@ -33,6 +39,12 @@ try {
   assert.match(res.headers.get('Cache-Control'), /no-transform/);
   assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(await res.text(), 'docs');
+  const image = await call('docs/art/welcome.webp?ref=unused', { headers: { Cookie: 'private' } });
+  assert.equal(received.url, 'https://opendeaf.ai/docs/art/welcome.webp');
+  assert.equal(received.options.headers, undefined);
+  assert.equal(image.headers.get('Content-Type'), 'image/webp');
+  assert.equal(image.headers.has('Set-Cookie'), false);
+  assert.match(image.headers.get('Content-Security-Policy'), /default-src 'self'/);
   await call('openapi.json', { method: 'HEAD' });
   assert.equal(received.options.method, 'HEAD');
   globalThis.fetch = async () => Response.redirect('https://example.org');

@@ -3,10 +3,11 @@
 const hostname = 'docs.opendeaf.ai';
 const origin = 'https://opendeaf.ai';
 const staticPath = /^\/(?:favicon\.svg|apple-touch-icon\.png|_astro\/[\w.-]+\.(?:js|css|woff2?))$/;
+const chapterArt = /^\/docs\/art\/(?:welcome|mission|motion)(?:-small)?\.webp$/;
 const pathPattern = /^(\/(?:zh-tw|zh-cn))?(?:\/docs)?\/(?:([a-z0-9-]+)(\/|\.md)?|((?:llms|llms-full)\.txt|(?:openapi|search)\.json|theme\.js|sitemap\.xml))?$/;
 
 export function resolvePath(pathname) {
-  if (staticPath.test(pathname)) return { path: pathname };
+  if (staticPath.test(pathname) || chapterArt.test(pathname)) return { path: pathname };
   if (/^\/(zh-tw|zh-cn)$/.test(pathname)) return { redirect: pathname + '/' };
   if (pathname === '/docs') return { redirect: '/' };
   const match = pathPattern.exec(pathname);
@@ -49,6 +50,7 @@ export default {
       if (value) headers.set(key, value);
     }
     if (route.path.endsWith('.md')) headers.set('Content-Type', 'text/plain; charset=utf-8');
+    if (chapterArt.test(route.path)) headers.set('Content-Type', 'image/webp');
     if (route.path.endsWith('.js')) headers.set('Content-Type', 'text/javascript; charset=utf-8');
     // Keep curl's file=@notice.pdf intact. Edge email obfuscation corrupts the command.
     headers.set('Cache-Control', route.path.startsWith('/_astro/')
