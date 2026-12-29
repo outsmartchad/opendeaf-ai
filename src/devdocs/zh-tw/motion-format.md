@@ -2,12 +2,16 @@
 
 `opendeaf.motion.v3` 為 `opendeaf.vrm55.v1` 骨架傳送 30 Hz 的動作資料。每個資料塊有 40 位元組的標頭，其後是 `frame_count × 800` 位元組的資料。多位元組數值採用小端序。UUID 佔 16 位元組，沿用標準 UUID 的位元組次序。[傳輸格式規格](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/pose/spec/motion-v3/wire.md#od3m-chunk)
 
+### 40 位元組的區塊標頭
+
 | 標頭偏移量 | 內容 |
 | --- | --- |
 | 0–7 | `OD3M` 識別字元、u16 版本 `3`、u16 旗標（第 0 位元代表最後一塊） |
 | 8–23 | 串流 UUID |
 | 24–31 | u32 首幀的絕對索引、u16 幀數、u16 每幀步距 `800` |
 | 32–39 | u32 元資料版本、預留的 u32 零值 |
+
+### 每幀 800 位元組的動作資料
 
 | 幀偏移量 | 內容 |
 | --- | --- |

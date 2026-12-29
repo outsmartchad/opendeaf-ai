@@ -1,0 +1,20 @@
+---
+import { docsUrl, select, type Slug } from '@/data/docs';
+import type { SiteLang } from '@/data/models';
+import Icon from './Icon.astro';
+interface Props { lang: SiteLang }
+const { lang } = Astro.props;
+const t = select(lang);
+const steps: { slug: Slug; label: string; format: string }[] = [
+  { slug: 'speech-captions', label: t('Message', '原訊息', '原消息'), format: t('Text', '文字', '文本') },
+  { slug: 'text-to-sign', label: t('Sign plan', '手語計劃', '手语计划'), format: 'JSON' },
+  { slug: 'streaming', label: t('Motion', '動作', '动作'), format: 'OD3M' },
+  { slug: 'avatar', label: t('Avatar', '虛擬角色', '虚拟角色'), format: 'VRM' },
+];
+---
+<nav class="motion-steps" aria-label={t('Explore each component', '查閱各部分的指引', '查看各部分的指南')}>
+  {steps.map(({ slug, label, format }, i) => <>
+    {i > 0 && <Icon name="chevron" size={15}/>}
+    <a href={docsUrl(lang, slug)}>{label}<small>{format}</small></a>
+  </>)}
+</nav>

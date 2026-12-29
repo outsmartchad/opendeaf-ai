@@ -9,7 +9,19 @@ const source = 'src/devdocs/';
 const slugs = readdirSync(source + 'en').filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)).sort();
 const read = path => readFileSync('dist' + path + (path.endsWith('/') ? 'index.html' : ''), 'utf8');
 const sitemap = read('/docs/sitemap.xml');
-assert(slugs.length >= 17);
+const entryChapters = ['overview', 'mission', 'how-it-works', 'contents', 'quickstart'];
+assert(slugs.length >= 20 && entryChapters.every(slug => slugs.includes(slug)));
+const outlineShapes = new Map();
+const artByChapter = new Map([['overview', 'welcome'], ['mission', 'mission'], ['how-it-works', 'motion']]);
+for (const art of artByChapter.values()) {
+  for (const size of ['', '-small']) {
+    const image = '/docs/art/' + art + size + '.webp';
+    assert.equal(resolvePath(image)?.path, image);
+    const bytes = readFileSync('dist' + image);
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image);
+    assert(bytes.length < (size ? 115 : 360) * 1024, 'oversize image ' + image);
+  }
+}
 const ids = new Map();
 const urls = new Set();
 function verifyLink(value, base) {
@@ -37,6 +49,33 @@ for (const [locale, prefix] of locales) {
     const route = root + tail;
     const html = read(route);
     const md = read(root + slug + '.md');
+    const inLocale = id => host + prefix + '/' + (id === 'overview' ? '' : id + '/');
+    const step = entryChapters.indexOf(slug);
+    if (step >= 0 && step < entryChapters.length - 1) {
+      assert(html.includes('href="' + inLocale(entryChapters[step + 1]) + '" rel="next"'), 'next chapter ' + route);
+    }
+    if (artByChapter.has(slug)) {
+      const art = '/docs/art/' + artByChapter.get(slug);
+      assert(html.includes('src="' + art + '.webp"') && html.includes(art + '-small.webp 900w'), 'missing chapter art ' + route);
+      assert.match(html, /<img class="chapter-art"[^>]+ alt="[^"]+"/);
+    }
+    if (slug === 'contents') {
+      const directory = html.split('class="directory"')[1]?.split('</article>')[0];
+      for (const other of slugs.filter(id => id !== slug)) {
+        assert(directory?.includes('href="' + inLocale(other) + '"') && md.includes('](' + inLocale(other) + ')'), 'missing directory entry ' + inLocale(other));
+      }
+    }
+    const levels = Array.from(html.matchAll(/<h([23]) id="([^"]+)"/g), m => [m[1], m[2]]);
+    const shape = levels.map(([level]) => level);
+    if (!outlineShapes.has(slug)) outlineShapes.set(slug, shape);
+    assert.deepEqual(shape, outlineShapes.get(slug), 'translated structure ' + route);
+    const desktop = html.match(/<aside class="toc">([\s\S]*?)<\/nav>/)?.[1];
+    const compact = html.match(/<details class="compact-toc"([\s\S]*?)<\/details>/)?.[1];
+    for (const [, id] of levels) {
+      const link = 'href="#' + id + '"';
+      assert(desktop?.includes(link) && compact?.includes(link), 'missing section in outline ' + route + '#' + id);
+      assert(search.some(item => item.slug === slug && item.href.endsWith('#' + id)), 'missing section in search ' + route + '#' + id);
+    }
     assert(index.includes('/' + slug + '.md)'), 'missing Markdown link ' + route);
     assert(full.includes(md.trim()) && md.startsWith('# '), 'missing aggregate Markdown ' + route);
     assert(search.some(item => item.slug === slug && item.title), 'missing search headings ' + route);

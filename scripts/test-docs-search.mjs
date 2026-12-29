@@ -9,6 +9,11 @@ const indexes = ['', '/zh-tw', '/zh-cn'].map(prefix =>
 
 for (const index of indexes) {
   assert.equal(rank(index, '')[0].slug, 'quickstart');
+  for (const page of index.filter(item => !item.title)) {
+    for (const title of [page.name, page.pageTitle].filter(Boolean)) {
+      assert.equal(rank(index, title)[0].href, page.href, 'chapter lookup ' + title);
+    }
+  }
   assert.equal(rank(index, 'zzzzz_nothing').length, 0);
   assert.equal(rank(index, 'PDF')[0].slug, 'documents');
   for (const code of ['HKSL', 'ASL', 'BSL', 'CSL', 'TSL', 'IS']) {
@@ -25,6 +30,11 @@ for (const index of indexes) {
   }
 }
 const [en, tw, cn] = indexes;
+assert.equal(rank(en, 'TOC')[0].slug, 'contents');
+assert.equal(rank(en, 'why OpenDeaf')[0].slug, 'mission');
+assert.equal(rank(tw, '還書箱')[0].slug, 'mission');
+assert.equal(rank(cn, '还书箱')[0].slug, 'mission');
+assert.match(rank(en, 'chunk header')[0].href, /motion-format\/#40-byte-chunk-header$/);
 assert.match(rank(en, 'How do I upload a PDF?')[0].title, /PDF/);
 assert.equal(rank(en, 'How to start the server?')[0].slug, 'self-hosting');
 assert.equal(rank(tw, '封包檢查器')[0].slug, 'inspector');

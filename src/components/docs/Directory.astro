@@ -1,0 +1,29 @@
+---
+import type { SiteLang } from '@/data/models';
+import { docsUrl } from '@/data/docs';
+import { directory } from '@/data/docs-content';
+import Icon from './Icon.astro';
+interface Props { lang: SiteLang }
+const { lang } = Astro.props;
+---
+<div class="directory">
+  {directory(lang).map(group =>
+    <section aria-labelledby={group.id}>
+      <h2 id={group.id}>{group.label}</h2>
+      <ul>
+        {group.entries.map(page =>
+          <li>
+            <a href={docsUrl(lang, page.slug)}>
+              <Icon name={page.icon} size={20}/>
+              <div>
+                <strong>{page.name}</strong>
+                <p>{page.description}</p>
+              </div>
+              <Icon name="arrow" size={17}/>
+            </a>
+          </li>
+        )}
+      </ul>
+    </section>
+  )}
+</div>

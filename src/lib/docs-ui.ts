@@ -4,6 +4,8 @@ const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getEl
 const { copy, copied, failed, link } = document.body.dataset;
 const announce = byId('announcement');
 const locale = byId<HTMLDetailsElement>('locale');
+const outline = byId<HTMLDetailsElement>('outline');
+const bar = document.querySelector<HTMLElement>('.bar')!;
 const desktop = matchMedia('(min-width: 941px)');
 const sidebar = byId('sidebar');
 const toggle = byId('open-nav');
@@ -23,6 +25,7 @@ if (location.origin === 'https://opendeaf.ai') {
 
 function drawer(show: boolean, restore = false) {
   const expanded = show && !desktop.matches;
+  if (expanded) outline.open = locale.open = false;
   sidebar.classList.toggle('open', expanded);
   sidebar.inert = !expanded && !desktop.matches;
   shade.hidden = !expanded;
@@ -51,12 +54,14 @@ byId('theme').addEventListener('click', () => {
   try { localStorage.setItem('opendeaf-theme', root.dataset.theme); } catch { /* Storage is optional. */ }
 });
 document.addEventListener('click', e => {
-  if (locale.open && !locale.contains(e.target as Node)) locale.open = false;
+  for (const panel of [locale, outline]) {
+    if (panel.open && !panel.contains(e.target as Node)) panel.open = false;
+  }
 });
-document.querySelectorAll('.compact-toc a').forEach(a => a.addEventListener('click', () => {
-  const element = a.closest('details');
-  if (element) element.open = false;
+outline.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  outline.open = false;
 }));
+matchMedia('(min-width: 1151px)').addEventListener('change', () => { outline.open = false; });
 
 function icon(name: string) {
   return byId<HTMLTemplateElement>(name + '-icon').content.cloneNode(true);
@@ -135,18 +140,42 @@ for (const h of document.querySelectorAll<HTMLElement>('article h2[id],article h
   h.append(anchor);
 }
 const toc = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc nav a')).map(a => ({
-  a, target: document.getElementById(decodeURIComponent(a.hash.slice(1))),
+  links: [a, ...Array.from(outline.querySelectorAll('a')).filter(link => link.hash === a.hash)],
+  target: document.getElementById(decodeURIComponent(a.hash.slice(1))),
 })).filter(item => item.target);
+let activeSection = -1;
 function markSection() {
+  const top = bar.getBoundingClientRect().bottom + 28;
   let current = 0;
-  toc.forEach(({ target }, i) => { if (target!.getBoundingClientRect().top < 125) current = i; });
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = toc.length - 1;
-  toc.forEach(({ a }, i) => {
-    if (i === current) a.setAttribute('aria-current', 'location');
-    else a.removeAttribute('aria-current');
+  toc.forEach(({ target }, i) => { if (target!.getBoundingClientRect().top <= top) current = i; });
+  if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    // Short final sections can share the same scroll position. Honor an explicit jump.
+    const linked = toc.findIndex(({ links, target }) =>
+      links[0].hash === location.hash && target!.getBoundingClientRect().top >= top - 5);
+    current = linked >= 0 ? linked : toc.length - 1;
+  }
+  if (activeSection === current) return;
+  activeSection = current;
+  toc.forEach(({ links }, i) => {
+    for (const a of links) {
+      if (i === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
   });
 }
+// Preserve the section being read when a visitor switches languages. Above the
+// first heading, retain the clean page URL so the translated introduction is visible.
+locale.addEventListener('toggle', () => {
+  if (!locale.open) return;
+  const first = toc[0]?.target?.getBoundingClientRect().top ?? Infinity;
+  const inside = scrollY > 0 && first <= bar.getBoundingClientRect().bottom + 28;
+  for (const a of locale.querySelectorAll<HTMLAnchorElement>('a[data-sections]')) {
+    const sections: string[] = JSON.parse(a.dataset.sections!);
+    a.hash = inside && sections.length === toc.length ? sections[activeSection] ?? '' : '';
+  }
+});
 addEventListener('scroll', markSection, { passive: true });
+addEventListener('hashchange', markSection);
 addEventListener('resize', markSection);
 markSection();
 
@@ -245,7 +274,7 @@ aiPick.addEventListener('click', async () => {
 search.addEventListener('close', cancelPick);
 async function showSearch() {
   if (search.open) return;
-  locale.open = false;
+  locale.open = outline.open = false;
   drawer(false);
   input.value = '';
   search.showModal();
@@ -281,7 +310,9 @@ document.addEventListener('keydown', e => {
   if (e.isComposing || composing) return;
   if (e.key === 'Escape') {
     if (search.open) { e.preventDefault(); search.close(); return; }
-    if (locale.open) { locale.open = false; locale.querySelector('summary')!.focus(); }
+    for (const panel of [locale, outline]) {
+      if (panel.open) { panel.open = false; panel.querySelector('summary')!.focus(); }
+    }
     if (!shade.hidden) drawer(false, true);
     return;
   }

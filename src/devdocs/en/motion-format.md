@@ -2,12 +2,16 @@
 
 `opendeaf.motion.v3` carries 30 Hz motion for the `opendeaf.vrm55.v1` rig. Each chunk has a 40-byte header followed by `frame_count × 800` bytes. Multibyte numbers are little-endian. The UUID occupies 16 bytes in canonical UUID order. [Wire specification](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/pose/spec/motion-v3/wire.md#od3m-chunk)
 
+### 40-byte chunk header
+
 | Header offset | Contents |
 | --- | --- |
 | 0–7 | `OD3M` magic, u16 version `3`, u16 flags (bit 0 means final) |
 | 8–23 | Stream UUID |
 | 24–31 | u32 first absolute frame index, u16 frame count, u16 stride `800` |
 | 32–39 | u32 metadata revision, u32 reserved zero |
+
+### 800-byte motion frame
 
 | Frame offset | Contents |
 | --- | --- |

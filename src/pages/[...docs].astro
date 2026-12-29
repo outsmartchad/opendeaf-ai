@@ -4,11 +4,12 @@ import '@fontsource-variable/jetbrains-mono';
 import '@/styles/docs.css';
 import BrandMark from '@/components/BrandMark.astro';
 import Icon from '@/components/docs/Icon.astro';
-import Overview from '@/components/docs/Overview.astro';
+import Directory from '@/components/docs/Directory.astro';
+import MotionSteps from '@/components/docs/MotionSteps.astro';
 import Playground from '@/components/docs/Playground.astro';
 import Inspector from '@/components/docs/Inspector.astro';
 import { type Slug, docsRoot, docsUrl, absolute, pageTitle, groups, locales, pages, links, site, select, repository, revision } from '@/data/docs';
-import { paths, article, markdown } from '@/data/docs-content';
+import { paths, article, pageOutline, markdown } from '@/data/docs-content';
 import { routeFor } from '@/data/routes';
 import type { SiteLang } from '@/data/models';
 
@@ -24,8 +25,25 @@ const ui = links(lang);
 const list = pages(lang);
 const current = list.findIndex(p => p.slug === slug);
 const page = list[current];
-const group = groups(lang).find(g => g.entries.some(p => p.slug === slug))!;
+const sections = groups(lang);
+const group = sections.find(g => g.entries.some(p => p.slug === slug))!;
 const isHome = slug === 'overview';
+const contents = list.find(p => p.slug === 'contents')!;
+const covers = {
+  overview: {
+    name: 'welcome',
+    alt: t('Illustration of a father and son talking over dinner, with Victoria Harbour at sunset outside their window.', '插畫中，一對父子一邊吃晚飯一邊交談，窗外是夕陽下的維港。', '插画中，一对父子边吃晚饭边交谈，窗外是夕阳下的维港。'),
+  },
+  mission: {
+    name: 'mission',
+    alt: t('Illustration of a reader carrying books to a return box outside a Hong Kong library.', '插畫中，一名讀者拿着書走向香港一間圖書館門外的還書箱。', '插画中，一位读者拿着书走向香港一间图书馆门外的还书箱。'),
+  },
+  'how-it-works': {
+    name: 'motion',
+    alt: t('Illustration of a developer studying an avatar and a wireframe hand on a monitor at night.', '插畫中，開發者在夜裏對照螢幕上的虛擬角色與手部線框模型。', '插画中，开发者在夜里对照屏幕上的虚拟角色与手部线框模型。'),
+  },
+};
+const cover = slug === 'overview' || slug === 'mission' || slug === 'how-it-works' ? covers[slug] : null;
 const title = pageTitle(page);
 const headTitle = isHome ? 'OpenDeaf ' + ui.section : title + ' · OpenDeaf Docs';
 const href = (id: Slug) => docsUrl(lang, id);
@@ -33,15 +51,15 @@ const root = docsRoot(lang);
 const canonical = absolute(href(slug));
 const home = site + routeFor('home', lang);
 const locale = locales.find(l => l.lang === lang)!;
-const { Content, getHeadings } = article(lang, slug);
-const toc = getHeadings().filter(h => h.depth === 2);
-if (isHome) toc.unshift({ depth: 2, slug: 'start', text: t('Choose a starting point', '選擇要做的事', '选择要做的事') });
-if (slug === 'playground' || slug === 'inspector') toc.unshift({ depth: 2, slug: 'tool', text: title });
+const { Content } = article(lang, slug);
+const toc = pageOutline(lang, slug);
 const md = markdown(lang, slug);
 const textPage = root + slug + '.md';
 const source = repository + '/tree/' + revision;
 const related = ({
-  overview: ['languages', 'self-hosting', 'models'], quickstart: ['self-hosting', 'playground'],
+  overview: ['contents', 'languages', 'playground'],
+  mission: ['languages', 'evaluation'], 'how-it-works': ['quickstart', 'motion-format', 'models'],
+  contents: [], quickstart: ['self-hosting', 'playground'],
   documents: ['playground', 'streaming'], streaming: ['inspector', 'self-hosting'],
   'rest-api': ['playground', 'self-hosting'], 'motion-format': ['streaming', 'inspector'],
   languages: ['models', 'evaluation'], 'text-to-sign': ['playground', 'rest-api'],
@@ -68,10 +86,17 @@ const related = ({
     <meta property="og:title" content={headTitle}/>
     <meta property="og:description" content={page.description}/>
     <meta property="og:url" content={canonical}/>
+    {cover && <>
+      <meta property="og:image" content={site + '/docs/art/' + cover.name + '.webp'}/>
+      <meta property="og:image:alt" content={cover.alt}/>
+      <meta property="og:image:width" content="1800"/>
+      <meta property="og:image:height" content="600"/>
+      <meta name="twitter:card" content="summary_large_image"/>
+    </>}
     <meta name="referrer" content="strict-origin-when-cross-origin"/>
     <script is:inline src="/docs/theme.js"></script>
   </head>
-  <body data-lang={lang} data-copy={ui.copy} data-copied={ui.copied} data-failed={ui.failure} data-link={ui.link}>
+  <body data-chapter={cover?.name} data-lang={lang} data-copy={ui.copy} data-copied={ui.copied} data-failed={ui.failure} data-link={ui.link}>
     <a class="skip" href="#main">{ui.skip}</a>
     <header class="bar">
       <div class="bar-inner">
@@ -86,19 +111,38 @@ const related = ({
           <a class="repo" href={repository}><Icon name="github" size={20}/>GitHub<Icon name="external" size={14}/></a>
           <details class="locale" id="locale">
             <summary aria-label={locale.label + ' · ' + ui.change}><Icon name="language" size={18}/><span>{locale.label}</span><Icon name="down" size={14}/></summary>
-            <nav aria-label={ui.change}>{locales.map(l => <a href={docsUrl(l.lang, slug)} lang={l.html} hreflang={l.html} aria-current={lang === l.lang ? 'page' : undefined}>
+            <nav aria-label={ui.change}>{locales.map(l => <a href={docsUrl(l.lang, slug)}
+              data-sections={JSON.stringify(pageOutline(l.lang, slug).map(h => h.slug))}
+              lang={l.html} hreflang={l.html} aria-current={lang === l.lang ? 'page' : undefined}>
               {l.label}{lang === l.lang && <Icon name="check" size={15}/>}
             </a>)}</nav>
           </details>
           <button id="theme" class="icon-button" aria-label={ui.theme} title={ui.theme}><Icon name="sun" size={19}/><Icon name="moon" size={19}/></button>
         </div>
       </div>
+      <div class="chapter-bar">
+        <nav class="tabs" aria-label={t('Documentation sections', '文件分類', '文档分类')}>
+          {sections.map(section =>
+            <a href={href(section.entries[0].slug)} aria-current={section.id === group.id ? 'location' : undefined}>{section.label}</a>
+          )}
+        </nav>
+        <a class="site-link" href={home}>OpenDeaf.ai <Icon name="external" size={14}/></a>
+        <a class="all-pages" href={href('contents')}><Icon name="list" size={17}/>{contents.name}</a>
+        <details class="compact-toc" id="outline">
+          <summary>{ui.jump}<Icon name="down" size={15}/></summary>
+          <nav aria-label={ui.jump}>
+            {toc.map(h => <a class:list={[{sub: h.depth === 3}]} href={'#' + h.slug}>{h.text}</a>)}
+            <a class="raw-link" href={textPage}><Icon name="file" size={15}/>{ui.md}</a>
+          </nav>
+        </details>
+      </div>
+      <div aria-hidden="true" class="progress"></div>
     </header>
     <div class="shell">
       <aside class="sidebar" id="sidebar" aria-label={ui.section}>
         <div class="drawer-head mobile"><strong>{ui.section}</strong><button class="icon-button" id="close-nav" aria-label={ui.close}><Icon name="close"/></button></div>
         <nav class="guide-nav" aria-label={ui.section}>
-          {groups(lang).map(g => <section>
+          {sections.map(g => <section>
             <h2>{g.label}</h2>
             {g.entries.map(p => <a aria-current={p.slug === slug ? 'page' : undefined} href={href(p.slug)}><Icon name={p.icon} size={17}/>{p.name}</a>)}
           </section>)}
@@ -112,29 +156,33 @@ const related = ({
       <div class="shade" id="shade" hidden></div>
       <main id="main" tabindex="-1">
         <div class="preamble">
-          <span class="category">{group.label}</span>
+          <div class="category">
+            <a href={href(group.entries[0].slug)}>{group.label}</a>
+            <Icon name="chevron" size={13}/><span>{page.name}</span>
+          </div>
           <button id="copy-page" class="subtle" data-copy-button><Icon name="copy" size={15}/><span>{ui.copyPage}</span></button>
         </div>
         <article aria-labelledby="title">
-          {isHome ? <Overview lang={lang}/> : <>
-            <h1 id="title">{title}</h1>
-            <p class="lede">{page.description}</p>
-          </>}
-          <details class="compact-toc"><summary>{ui.jump}<Icon name="down" size={16}/></summary>
-            {toc.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
-            <a href={textPage}>{ui.md}</a>
-          </details>
+          <h1 id="title">{title}</h1>
+          <p class="lede">{page.description}</p>
+          {cover && <img class="chapter-art"
+            src={'/docs/art/' + cover.name + '.webp'}
+            srcset={'/docs/art/' + cover.name + '-small.webp 900w, /docs/art/' + cover.name + '.webp 1800w'}
+            sizes="(max-width: 940px) 95vw, (max-width: 1150px) 74vw, (max-width: 1439px) 55vw, 790px"
+            width="1800" height="600" alt={cover.alt} fetchpriority="high" decoding="async"/>}
+          {slug === 'how-it-works' && <MotionSteps lang={lang}/>}
           {slug === 'playground' && <Playground lang={lang}/>}
           {slug === 'inspector' && <Inspector lang={lang}/>}
           {slug === 'rest-api' && <div class="reference-links">
             <a class="action" href={docsRoot('en') + 'openapi.json'} download="opendeaf-openapi.json"><Icon name="download" size={16}/>OpenAPI JSON</a>
             <a class="action primary" href={href('playground')}>{t('Build a request', '建立請求', '创建请求')}<Icon name="arrow" size={16}/></a>
           </div>}
-          <div class="prose"><Content/></div>
-          <div class="related">
+          <div class="prose" id={isHome ? 'start' : undefined}><Content/></div>
+          {slug === 'contents' && <Directory lang={lang}/>}
+          {related.length > 0 && <div class="related">
             <h2>{t('Related guides', '相關指引', '相关指南')}</h2>
             {related.map(id => <a href={href(id)}>{list.find(p => p.slug === id)?.name}<Icon name="arrow" size={15}/></a>)}
-          </div>
+          </div>}
         </article>
         <nav class="page-nav" aria-label={t('Adjacent pages', '前後頁面', '前后页面')}>
           {[current - 1, current + 1].map((index, i) => {const p = list[index]; return p &&
@@ -151,7 +199,7 @@ const related = ({
       <aside class="toc">
         <nav aria-label={ui.jump}>
           <h2><Icon name="list" size={16}/>{ui.jump}</h2>
-          {toc.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+          {toc.map(h => <a class:list={[{sub: h.depth === 3}]} href={'#' + h.slug}>{h.text}</a>)}
         </nav>
         <div class="tools">
           <a href={textPage}><Icon name="file" size={16}/>{ui.md}</a>

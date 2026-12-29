@@ -16,17 +16,35 @@ export const paths = locales.flatMap(({ lang }) => pages(lang).map(({ slug }) =>
   lang, slug, root: pathRoot(lang),
 })));
 
+export function directory(lang: SiteLang) {
+  return groups(lang).map(({ id, label, entries }) => ({
+    id: 'part-' + id,
+    label,
+    entries: entries.filter(page => page.slug !== 'contents'),
+  }));
+}
+
+// Keep translated anchors aligned across the article, the mobile outline and the language picker.
+export function pageOutline(lang: SiteLang, slug: Slug) {
+  const headings = article(lang, slug).getHeadings().filter(h => h.depth === 2 || h.depth === 3);
+  if (slug === 'contents') headings.push(...directory(lang).map(g => ({ depth: 2, slug: g.id, text: g.label })));
+  if (slug === 'playground' || slug === 'inspector') {
+    headings.unshift({ depth: 2, slug: 'tool', text: pageTitle(entry(lang, slug)) });
+  }
+  return headings;
+}
+
 export function markdown(lang: SiteLang, slug: Slug) {
   const page = entry(lang, slug);
   const t = select(lang);
   const content = article(lang, slug).rawContent();
-  const extra = slug === 'overview' ? groups(lang).map(({ label, entries }) =>
-    '## ' + label + '\n\n' + entries.filter(p => p.slug !== 'overview').map(p =>
+  const extra = slug === 'contents' ? directory(lang).map(({ label, entries }) =>
+    '## ' + label + '\n\n' + entries.map(p =>
       '- [' + p.name + '](' + absolute(docsUrl(lang, p.slug)) + ') — ' + p.description).join('\n')
   ).join('\n\n') : '';
   return [
     '# ' + pageTitle(page), page.description, absolute(docsUrl(lang, slug)),
-    extra, content.trim(), '[' + t('Public source', '公開原始碼', '公开源代码') + '](' + repository + '/tree/' + revision + ') · `human_or_deaf_validation: false`',
+    content.trim(), extra, '[' + t('Public source', '公開原始碼', '公开源代码') + '](' + repository + '/tree/' + revision + ') · `human_or_deaf_validation: false`',
   ].filter(Boolean).join('\n\n') + '\n';
 }
 
@@ -47,12 +65,16 @@ export function indexText(lang: SiteLang) {
 export function searchIndex(lang: SiteLang) {
   return pages(lang).flatMap(page => {
     const file = article(lang, page.slug);
-    const headings = file.getHeadings().filter(h => h.depth === 2);
-    const sections = file.rawContent().split(/^## .+$/gm).slice(1);
+    const headings = file.getHeadings().filter(h => h.depth === 2 || h.depth === 3);
+    const sections = file.rawContent().split(/^#{2,3} .+$/gm).slice(1);
     if (headings.length !== sections.length) throw new Error('Heading mismatch: ' + page.slug);
     const route = { name: page.name, href: docsUrl(lang, page.slug), slug: page.slug };
     return [
-      { ...route, title: '', text: page.description },
+      ...(page.slug === 'contents' ? directory(lang).map(group => ({
+        ...route, href: route.href + '#' + group.id, title: group.label,
+        text: group.entries.map(entry => entry.name).join(' · '),
+      })) : []),
+      { ...route, title: '', text: page.description, ...('title' in page && { pageTitle: page.title }) },
       ...sections.map((section, i) => ({
         ...route, href: route.href + '#' + headings[i].slug, title: headings[i].text,
         text: section.trim(),

@@ -18,6 +18,8 @@ Standalone Astro 5 static platform for **OpenDeaf**, an open-weights real-time 3
 
 ## Developer documentation
 
+The opening sequence introduces OpenDeaf, describes its mission and follows a Cantonese message through the components. The full [table of contents](https://docs.opendeaf.ai/contents/) is generated from the same group definitions as the sidebar. Keep equivalent H2 and H3 sections in the same order across translations so changing language preserves the current section. The responsive illustrations under `public/docs/art/` are fictional scenes. They do not demonstrate specific signs. New filenames need a corresponding entry in the Worker allowlist and its tests.
+
 Keep a page in each language under `src/devdocs/` with matching slugs. Navigation, page titles and descriptions live in `src/data/docs.ts`. The renderer generates local section search, Markdown, alternate language links and a sitemap from that same source. Search runs locally. A browser with an available built-in language model can optionally choose from numbered section headings. The search interface accepts only an index into the existing list and falls back to keywords. Copying a question and its source to the clipboard is a separate user action. The API playground builds commands for a local bridge. The browser does not upload text or OD3M bytes.
 
 Use Node 22.18+ and run `npm ci`, `npm run check`, `npm run build`, then `npm run verify`. Check the examples against the revision in `src/data/docs.ts` when changing the public source snapshot. Capture `/openapi.json` from a clean local bridge without configured backends. Keep only the selected fields of the four synthetic request fixtures in `src/data/bridge-examples.json`.

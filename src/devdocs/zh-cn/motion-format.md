@@ -2,12 +2,16 @@
 
 `opendeaf.motion.v3` 为 `opendeaf.vrm55.v1` 骨架传输 30 Hz 的动作数据。每个数据块由 40 字节的头部和 `frame_count × 800` 字节的数据组成。多字节数值采用小端序。UUID 占 16 字节，沿用标准 UUID 的字节顺序。[传输格式规范](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/pose/spec/motion-v3/wire.md#od3m-chunk)
 
+### 40 字节的数据块头
+
 | 头部偏移量 | 内容 |
 | --- | --- |
 | 0–7 | `OD3M` 魔数、u16 版本 `3`、u16 标志（第 0 位表示最后一块） |
 | 8–23 | 流 UUID |
 | 24–31 | u32 首帧绝对索引、u16 帧数、u16 帧步长 `800` |
 | 32–39 | u32 元数据版本、预留的 u32 零值 |
+
+### 每帧 800 字节的动作数据
 
 | 帧偏移量 | 内容 |
 | --- | --- |

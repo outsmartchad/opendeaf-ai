@@ -1,5 +1,6 @@
 export interface Hit {
   name: string;
+  pageTitle?: string;
   slug: string;
   title: string;
   href: string;
@@ -20,8 +21,18 @@ export function keywords(q: string) {
   }).filter(w => !['how','do','i','the','in','a','to','is','and','for','my','can','on','an','of','with'].includes(w)))];
 }
 
-const suggestions = ['quickstart', 'playground', 'languages', 'models', 'self-hosting', 'inspector'];
+const suggestions = ['quickstart', 'mission', 'how-it-works', 'contents', 'playground', 'inspector'];
+const chapterNames: [RegExp, string][] = [
+  [/^(?:toc|table of contents|目錄|目录)$/, 'contents'],
+  [/^(?:how does opendeaf work\??|how it works|運作原理|工作原理)$/, 'how-it-works'],
+  [/^(?:why opendeaf\??|mission|使命)$/, 'mission'],
+  [/^(?:what is opendeaf\??|introduction|簡介|简介)$/, 'overview'],
+];
 const topics: [RegExp, string][] = [
+  [/\b(mission|purpose|why opendeaf)\b|使命|宗旨/, 'mission'],
+  [/\b(toc|table of contents|full index)\b|目錄|目录/, 'contents'],
+  [/\b(how it works|how does opendeaf work|from words to movement)\b|運作原理|工作原理|手語動作|手语动作/, 'how-it-works'],
+  [/\b(what is opendeaf|introduction|welcome to opendeaf)\b|簡介|简介/, 'overview'],
   [/\b(hksl|asl|bsl|csl|tsl|international sign)\b|^is$|美國手語|美国手语|英國手語|英国手语|國際手語|国际手语/, 'languages'],
   [/\b(pdf|docx|ocr)\b/, 'documents'],
   [/\b(asr|vtt|srt|webvtt|captions?|subtitles?)\b|字幕|錄音|录音|語音|语音/, 'speech-captions'],
@@ -36,12 +47,15 @@ export function rank(index: Hit[], query: string): Hit[] {
   const q = normalize(query.trim());
   if (!q) return suggestions.flatMap(slug => index.filter(hit => hit.slug === slug && !hit.title));
   const terms = keywords(q);
+  const landing = chapterNames.find(([pattern]) => pattern.test(q))?.[1];
   const topicsMatched = topics.filter(([pattern]) => pattern.test(q)).map(([, slug]) => slug);
   const languageCode = /^(is|bsl|asl|csl|hksl|tsl)$/.test(q);
   const codePattern = languageCode ? new RegExp('\\b' + q + '\\b') : null;
   const formats = terms.filter(term => ['pdf', 'docx', 'ocr', 'vtt', 'srt', 'asr', 'vrm55', 'od3m'].includes(term));
   const score = (hit: Hit) => {
-    const name = normalize(hit.name + ' ' + hit.slug);
+    // A chapter's visible title can be different from its shorter navigation label.
+    if (!hit.title && (hit.slug === landing || [hit.name, hit.pageTitle, hit.slug].some(label => label && normalize(label) === q))) return 80;
+    const name = normalize([hit.name, hit.slug, hit.pageTitle].filter(Boolean).join(' '));
     const title = normalize(hit.title);
     const body = normalize(excerpt(hit.text));
     const matrix = hit.slug === 'languages' && hit.text.includes('|');
