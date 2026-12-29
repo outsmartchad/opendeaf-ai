@@ -1,0 +1,177 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@/styles/docs.css';
+import BrandMark from '@/components/BrandMark.astro';
+import Icon from '@/components/docs/Icon.astro';
+import Overview from '@/components/docs/Overview.astro';
+import Playground from '@/components/docs/Playground.astro';
+import Inspector from '@/components/docs/Inspector.astro';
+import { type Slug, docsRoot, docsUrl, absolute, pageTitle, groups, locales, pages, links, site, select, repository, revision } from '@/data/docs';
+import { paths, article, markdown } from '@/data/docs-content';
+import { routeFor } from '@/data/routes';
+import type { SiteLang } from '@/data/models';
+
+export function getStaticPaths() {
+  return paths.map(({ lang, slug, root }) => ({
+    params: { docs: root + (slug === 'overview' ? '' : '/' + slug) }, props: { lang, slug },
+  }));
+}
+interface Props { lang: SiteLang; slug: Slug }
+const { lang, slug } = Astro.props;
+const t = select(lang);
+const ui = links(lang);
+const list = pages(lang);
+const current = list.findIndex(p => p.slug === slug);
+const page = list[current];
+const group = groups(lang).find(g => g.entries.some(p => p.slug === slug))!;
+const isHome = slug === 'overview';
+const title = pageTitle(page);
+const headTitle = isHome ? 'OpenDeaf ' + ui.section : title + ' · OpenDeaf Docs';
+const href = (id: Slug) => docsUrl(lang, id);
+const root = docsRoot(lang);
+const canonical = absolute(href(slug));
+const home = site + routeFor('home', lang);
+const locale = locales.find(l => l.lang === lang)!;
+const { Content, getHeadings } = article(lang, slug);
+const toc = getHeadings().filter(h => h.depth === 2);
+if (isHome) toc.unshift({ depth: 2, slug: 'start', text: t('Choose a starting point', '選擇要做的事', '选择要做的事') });
+if (slug === 'playground' || slug === 'inspector') toc.unshift({ depth: 2, slug: 'tool', text: title });
+const md = markdown(lang, slug);
+const textPage = root + slug + '.md';
+const source = repository + '/tree/' + revision;
+const related = ({
+  overview: ['languages', 'self-hosting', 'models'], quickstart: ['self-hosting', 'playground'],
+  documents: ['playground', 'streaming'], streaming: ['inspector', 'self-hosting'],
+  'rest-api': ['playground', 'self-hosting'], 'motion-format': ['streaming', 'inspector'],
+  languages: ['models', 'evaluation'], 'text-to-sign': ['playground', 'rest-api'],
+  'speech-captions': ['documents', 'rest-api'], avatar: ['motion-format', 'streaming'],
+  ios: ['self-hosting', 'models'], models: ['languages', 'evaluation'], 'self-hosting': ['rest-api', 'playground'],
+  evaluation: ['models', 'languages'], agents: ['rest-api', 'quickstart'],
+  playground: ['self-hosting', 'rest-api'], inspector: ['motion-format', 'streaming'],
+} satisfies Record<Slug, Slug[]>)[slug];
+---
+<!doctype html>
+<html lang={locale.html} data-theme="light">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>{headTitle}</title>
+    <meta name="description" content={page.description}/>
+    <link rel="canonical" href={canonical}/>
+    {locales.map(l => <link rel="alternate" hreflang={l.html} href={absolute(docsUrl(l.lang, slug))}/>)}
+    <link rel="alternate" hreflang="x-default" href={absolute(docsUrl('en', slug))}/>
+    <link rel="alternate" type="text/markdown" href={absolute(textPage)}/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <meta property="og:type" content="article"/>
+    <meta property="og:title" content={headTitle}/>
+    <meta property="og:description" content={page.description}/>
+    <meta property="og:url" content={canonical}/>
+    <meta name="referrer" content="strict-origin-when-cross-origin"/>
+    <script is:inline src="/docs/theme.js"></script>
+  </head>
+  <body data-lang={lang} data-copy={ui.copy} data-copied={ui.copied} data-failed={ui.failure} data-link={ui.link}>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <header class="bar">
+      <div class="bar-inner">
+        <button class="icon-button mobile" id="open-nav" aria-label={ui.menu} aria-controls="sidebar" aria-expanded="false"><Icon name="menu" size={21}/></button>
+        <a class="brand" href={href('overview')} aria-label={'OpenDeaf ' + ui.section}>
+          <span class="brand-logo"><BrandMark size={28}/></span>OpenDeaf<span class="docs-tag">Docs</span>
+        </a>
+        <button class="find" id="open-search" aria-label={ui.search} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
+          <Icon name="search"/><span>{ui.search}…</span><kbd id="hotkey">⌘ K</kbd>
+        </button>
+        <div class="bar-actions">
+          <a class="repo" href={repository}><Icon name="github" size={20}/>GitHub<Icon name="external" size={14}/></a>
+          <details class="locale" id="locale">
+            <summary aria-label={ui.change}><Icon name="language" size={18}/><span>{locale.label}</span><Icon name="down" size={14}/></summary>
+            <nav aria-label={ui.change}>{locales.map(l => <a href={docsUrl(l.lang, slug)} lang={l.html} hreflang={l.html} aria-current={lang === l.lang ? 'page' : undefined}>
+              {l.label}{lang === l.lang && <Icon name="check" size={15}/>}
+            </a>)}</nav>
+          </details>
+          <button id="theme" class="icon-button" aria-label={ui.theme} title={ui.theme}><Icon name="sun" size={19}/><Icon name="moon" size={19}/></button>
+        </div>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label={ui.section}>
+        <div class="drawer-head mobile"><strong>{ui.section}</strong><button class="icon-button" id="close-nav" aria-label={ui.close}><Icon name="close"/></button></div>
+        <nav class="guide-nav" aria-label={ui.section}>
+          {groups(lang).map(g => <section>
+            <h2>{g.label}</h2>
+            {g.entries.map(p => <a aria-current={p.slug === slug ? 'page' : undefined} href={href(p.slug)}><Icon name={p.icon} size={17}/>{p.name}</a>)}
+          </section>)}
+          <div class="more">
+            <a href={home}><Icon name="external" size={17}/>{ui.homepage}</a>
+            <a href={repository}><Icon name="github" size={17}/>GitHub</a>
+            <a href="https://huggingface.co/OpenDeaf"><Icon name="boxes" size={17}/>Hugging Face</a>
+          </div>
+        </nav>
+      </aside>
+      <div class="shade" id="shade" hidden></div>
+      <main id="main" tabindex="-1">
+        <div class="preamble">
+          <span class="category">{group.label}</span>
+          <button id="copy-page" class="subtle" data-copy-button><Icon name="copy" size={15}/><span>{ui.copyPage}</span></button>
+        </div>
+        <article aria-labelledby="title">
+          {isHome ? <Overview lang={lang}/> : <>
+            <h1 id="title">{title}</h1>
+            <p class="lede">{page.description}</p>
+          </>}
+          <details class="compact-toc"><summary>{ui.jump}<Icon name="down" size={16}/></summary>
+            {toc.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+            <a href={textPage}>{ui.md}</a>
+          </details>
+          {slug === 'playground' && <Playground lang={lang}/>}
+          {slug === 'inspector' && <Inspector lang={lang}/>}
+          {slug === 'rest-api' && <div class="reference-links">
+            <a class="action" href={docsRoot('en') + 'openapi.json'} download="opendeaf-openapi.json"><Icon name="download" size={16}/>OpenAPI JSON</a>
+            <a class="action primary" href={href('playground')}>{t('Build a request', '建立請求', '创建请求')}<Icon name="arrow" size={16}/></a>
+          </div>}
+          <div class="prose"><Content/></div>
+          <div class="related">
+            <h2>{t('Related guides', '相關指引', '相关指南')}</h2>
+            {related.map(id => <a href={href(id)}>{list.find(p => p.slug === id)?.name}<Icon name="arrow" size={15}/></a>)}
+          </div>
+        </article>
+        <nav class="page-nav" aria-label={ui.section}>
+          {[current - 1, current + 1].map((index, i) => {const p = list[index]; return p &&
+            <a class={i ? 'next' : 'prev'} href={href(p.slug)} rel={i ? 'next' : 'prev'}>
+              {!i && <Icon name="back" size={17}/>}<span><small>{i ? ui.next : ui.previous}</small>{p.name}</span>{!!i && <Icon name="arrow" size={17}/>}
+            </a>;
+          })}
+        </nav>
+        <footer class="end">
+          <div><a href={source}>OpenDeaf · {revision.slice(0,7)} <Icon name="external" size={13}/></a> <a href={site + routeFor('api', lang)}>{t('Model overview', '模型概覽', '模型概览')}</a></div>
+          <div>{t('Research preview', '研究預覽', '研究预览')} · <code>human_or_deaf_validation: false</code></div>
+        </footer>
+      </main>
+      <aside class="toc">
+        <nav aria-label={ui.jump}>
+          <h2><Icon name="list" size={16}/>{ui.jump}</h2>
+          {toc.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+        </nav>
+        <div class="tools">
+          <a href={textPage}><Icon name="file" size={16}/>{ui.md}</a>
+          <a href={source}><Icon name="github" size={16}/>{ui.source}</a>
+          <a href={root + 'llms.txt'}><Icon name="spark" size={16}/>llms.txt</a>
+        </div>
+      </aside>
+    </div>
+    <template id="page-source">{md}</template>
+    <template id="copy-icon"><Icon name="copy" size={15}/></template>
+    <template id="link-icon"><Icon name="link" size={17}/></template>
+    <div role="status" class="sr" id="announcement"></div>
+    <dialog id="search" aria-label={ui.search} data-src={isHome ? './search.json' : '../search.json'} data-suggest={ui.shortcuts} data-results={ui.results} data-empty={ui.empty} data-loading={ui.loading} data-unavailable={ui.unavailable}>
+      <div class="query"><Icon name="search" size={21}/><input id="query" aria-label={ui.search} placeholder={ui.search + '…'} type="search" autocomplete="off" maxlength="160" autofocus role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches"/><button class="icon-button" id="close-search" aria-label={ui.close}><Icon name="close"/></button></div>
+      <div id="hit-count" role="status"></div>
+      <div id="matches" role="listbox" aria-label={ui.results}></div>
+      <div class="search-foot"><span>↑ ↓ {t('Navigate', '選擇', '选择')}</span><span>↵ {t('Open', '開啟', '打开')}</span><span>Esc {ui.close}</span></div>
+    </dialog>
+    <script>
+      import '@/lib/docs-ui';
+    </script>
+  </body>
+</html>

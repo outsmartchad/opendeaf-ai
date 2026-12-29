@@ -1,0 +1,104 @@
+---
+import type { SiteLang } from '@/data/models';
+import { select } from '@/data/docs';
+import Icon from './Icon.astro';
+interface Props { lang: SiteLang }
+const { lang } = Astro.props;
+const t = select(lang);
+const rows = [
+  ['streamId', t('Stream ID', '串流識別碼', '流标识')],
+  ['frameCount', t('Frame count', '幀數', '帧数')],
+  ['range', t('Frame range', '幀範圍', '帧范围')],
+  ['duration', t('Duration', '長度', '时长')],
+  ['frameStride', t('Bytes per frame', '每幀位元組數', '每帧字节数')],
+  ['metadataRevision', t('Metadata revision', '元資料版本', '元数据版本')],
+  ['final', t('Final chunk', '最後一個區塊', '最后一个数据块')],
+  ['byteLength', t('Total bytes', '總位元組數', '总字节数')],
+];
+---
+<section id="tool" class="lab inspector" aria-label="OD3M v3"
+ data-size={t('Choose a file up to 16 MiB.', '請選擇不超過 16 MiB 的檔案。', '请选择不超过 16 MiB 的文件。')}
+ data-failure={t('Could not read this file.', '無法讀取此檔案。', '无法读取此文件。')}
+ data-success={t('Valid OD3M v3 chunk', '符合 OD3M v3 格式', '符合 OD3M v3 格式')}
+ data-bad={t('Invalid chunk', '區塊無效', '数据块无效')}
+ data-frame={t('Frame', '幀', '帧')} data-byte={t('Byte offset', '位元組偏移量', '字节偏移量')}>
+  <div class="dropzone" id="drop">
+    <Icon name="upload" size={25}/>
+    <label for="packet">{t('Choose or drop an OD3M file', '選擇或拖放 OD3M 檔案', '选择或拖放 OD3M 文件')}</label>
+    <span>{t('Single chunk · local only · up to 16 MiB', '單一區塊 · 僅於本機處理 · 上限 16 MiB', '单个数据块 · 仅本地处理 · 上限 16 MiB')}</span>
+    <input type="file" accept=".od3m,.bin,application/octet-stream" id="packet"/>
+  </div>
+  <div class="lab-controls">
+    <button class="action" id="load-sample">{t('Load sample', '載入範例', '加载示例')}</button>
+    <button class="subtle" id="download-sample"><Icon name="download" size={15}/>example.od3m</button>
+  </div>
+  <div role="status" id="packet-status"></div>
+  <dl id="packet-info" hidden>{rows.map(([key,label]) => <div><dt>{label}</dt><dd data-prop={key}></dd></div>)}</dl>
+  <pre id="packet-error" tabindex="0" hidden></pre>
+</section>
+<script>
+  import { inspectPacket, samplePacket } from '@/lib/od3m';
+  const lab = document.querySelector<HTMLElement>('.inspector')!;
+  const label = lab.dataset;
+  const readout = document.getElementById('packet-status')!;
+  const info = document.getElementById('packet-info')!;
+  const error = document.getElementById('packet-error')!;
+  const input = document.querySelector<HTMLInputElement>('#packet')!;
+  const drop = document.getElementById('drop')!;
+  let generation = 0;
+  function showFailure(reason: string, message = '') {
+    info.hidden = true;
+    error.hidden = !message;
+    error.textContent = message;
+    readout.className = 'bad';
+    readout.textContent = reason;
+  }
+  function showPacket(bytes: Uint8Array, name: string) {
+    const result = inspectPacket(bytes);
+    if (result.ok === false) {
+      const issue = result.error;
+      const where = label.byte + ' ' + issue.offset + (issue.frameIndex == null ? '' : ' · ' + label.frame + ' ' + issue.frameIndex);
+      showFailure(name + ' · ' + label.bad, issue.code + '\n' + issue.message + '\n' + where);
+      return;
+    }
+    const meta = result.metadata;
+    const props: Record<string, string | boolean | number> = { ...meta,
+      duration: (meta.durationSeconds * 1000).toFixed(2) + ' ms · ' + meta.fps + ' fps',
+      range: '[' + meta.firstFrameIndex + ', ' + meta.endFrameIndexExclusive + ')',
+    };
+    error.hidden = true;
+    info.hidden = false;
+    readout.className = 'good';
+    readout.textContent = name + ' · ' + label.success;
+    info.querySelectorAll<HTMLElement>('[data-prop]').forEach(el => el.textContent = String(props[el.dataset.prop!]));
+  }
+  async function inspect(file?: File) {
+    if (!file) return;
+    const request = ++generation;
+    if (file.size > 16 * 1024 * 1024) return showFailure(label.size!);
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (request === generation) showPacket(bytes, file.name);
+    } catch {
+      if (request === generation) showFailure(label.failure!);
+    }
+  }
+  function sample() {
+    generation++;
+    input.value = '';
+    showPacket(samplePacket(), 'example.od3m');
+  }
+  input.addEventListener('change', () => { void inspect(input.files?.[0]); input.value = ''; });
+  drop.addEventListener('dragover', event => { event.preventDefault(); drop.classList.add('dragging'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragging'));
+  drop.addEventListener('drop', event => { event.preventDefault(); drop.classList.remove('dragging'); void inspect(event.dataTransfer?.files[0]); });
+  document.getElementById('load-sample')!.addEventListener('click', sample);
+  document.getElementById('download-sample')!.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([new Uint8Array(samplePacket())], { type: 'application/octet-stream' }));
+    link.download = 'example.od3m';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  sample();
+</script>

@@ -1,0 +1,1211 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenDeaf family bridge",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v3/doc/health": {
+      "get": {
+        "tags": [
+          "doc_translator"
+        ],
+        "summary": "Doc Health",
+        "description": "Health check reporting clean-room document translator capabilities.",
+        "operationId": "doc_health_api_v3_doc_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Doc Health Api V3 Doc Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/doc/tiers": {
+      "get": {
+        "tags": [
+          "doc_translator"
+        ],
+        "summary": "Doc Tiers",
+        "description": "Expose OpenDeaf two-tier planner catalog and live Pro35 endpoint routing state.",
+        "operationId": "doc_tiers_api_v3_doc_tiers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Doc Tiers Api V3 Doc Tiers Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/doc/translate": {
+      "post": {
+        "tags": [
+          "doc_translator"
+        ],
+        "summary": "Translate Document",
+        "description": "Ingest and translate raw text/Markdown/HTML through Tier 0/1/2 + V1-V6 verification.",
+        "operationId": "translate_document_api_v3_doc_translate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocTranslateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Translate Document Api V3 Doc Translate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/multimodal/capabilities": {
+      "get": {
+        "tags": [
+          "doc_translator"
+        ],
+        "summary": "Multimodal Capabilities",
+        "description": "Report installed/configured adapters without uploading data or probing any servers.",
+        "operationId": "multimodal_capabilities_api_v3_multimodal_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Multimodal Capabilities Api V3 Multimodal Capabilities Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/doc/upload": {
+      "post": {
+        "tags": [
+          "doc_translator"
+        ],
+        "summary": "Upload Document",
+        "description": "Translate a bounded document or return timed, individually verified sign plans.",
+        "operationId": "upload_document_api_v3_doc_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_document_api_v3_doc_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Upload Document Api V3 Doc Upload Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/multimodal/translate": {
+      "post": {
+        "tags": [
+          "doc_translator"
+        ],
+        "summary": "Upload Document",
+        "description": "Translate a bounded document or return timed, individually verified sign plans.",
+        "operationId": "upload_document_api_v3_multimodal_translate_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_document_api_v3_multimodal_translate_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Upload Document Api V3 Multimodal Translate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plan-sign": {
+      "post": {
+        "summary": "Plan Sign",
+        "operationId": "plan_sign_api_plan_sign_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignPlan"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "summary": "Chat",
+        "operationId": "chat_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/asr": {
+      "post": {
+        "summary": "Transcribe",
+        "operationId": "transcribe_api_asr_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_transcribe_api_asr_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/neural-slg": {
+      "post": {
+        "summary": "Neural Slg",
+        "operationId": "neural_slg_api_neural_slg_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NeuralSLGRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/neural-slt": {
+      "post": {
+        "summary": "Neural Slt",
+        "operationId": "neural_slt_api_neural_slt_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NeuralSLTRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/status": {
+      "get": {
+        "summary": "Motion V3 Status",
+        "operationId": "motion_v3_status_api_v3_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/samples": {
+      "get": {
+        "summary": "Motion V3 Samples",
+        "operationId": "motion_v3_samples_api_v3_samples_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/samples/{name}": {
+      "get": {
+        "summary": "Motion V3 Sample",
+        "operationId": "motion_v3_sample_api_v3_samples__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/samples/{name}/provenance": {
+      "get": {
+        "summary": "Motion V3 Sample Provenance",
+        "operationId": "motion_v3_sample_provenance_api_v3_samples__name__provenance_get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/civic/verify": {
+      "post": {
+        "summary": "Motion V3 Civic Verify",
+        "operationId": "motion_v3_civic_verify_api_v3_civic_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CivicVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_transcribe_api_asr_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 48,
+            "title": "Language",
+            "default": "yue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_transcribe_api_asr_post"
+      },
+      "Body_upload_document_api_v3_doc_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "sign_language": {
+            "type": "string",
+            "title": "Sign Language",
+            "default": "hksl"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain",
+            "default": "general"
+          },
+          "civic_strict": {
+            "type": "boolean",
+            "title": "Civic Strict",
+            "default": false
+          },
+          "tier_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier Hint"
+          },
+          "pdf_backend": {
+            "type": "string",
+            "title": "Pdf Backend",
+            "default": "auto"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "yue-Hant-HK"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_document_api_v3_doc_upload_post"
+      },
+      "Body_upload_document_api_v3_multimodal_translate_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "sign_language": {
+            "type": "string",
+            "title": "Sign Language",
+            "default": "hksl"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain",
+            "default": "general"
+          },
+          "civic_strict": {
+            "type": "boolean",
+            "title": "Civic Strict",
+            "default": false
+          },
+          "tier_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier Hint"
+          },
+          "pdf_backend": {
+            "type": "string",
+            "title": "Pdf Backend",
+            "default": "auto"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "yue-Hant-HK"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_document_api_v3_multimodal_translate_post"
+      },
+      "ChatRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "spoken_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Spoken Language",
+            "default": "yue"
+          },
+          "written_script": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Written Script",
+            "default": "zh-Hant-HK"
+          },
+          "sign_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Sign Language",
+            "default": "family"
+          },
+          "known_phrases": {
+            "items": {
+              "$ref": "#/components/schemas/KnownPhrase"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Known Phrases"
+          },
+          "confirmed_by_signer": {
+            "type": "boolean",
+            "title": "Confirmed By Signer",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ChatRequest"
+      },
+      "CivicVerifyRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "sign_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Sign Language",
+            "default": "hksl"
+          },
+          "is_high_stakes": {
+            "type": "boolean",
+            "title": "Is High Stakes",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "CivicVerifyRequest"
+      },
+      "DocTranslateRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1000000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "txt",
+              "md",
+              "html",
+              "auto"
+            ],
+            "title": "Format",
+            "default": "auto"
+          },
+          "sign_language": {
+            "type": "string",
+            "enum": [
+              "hksl",
+              "asl",
+              "csl",
+              "bsl"
+            ],
+            "title": "Sign Language",
+            "default": "hksl"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "general",
+              "civic",
+              "civic_gov",
+              "medical",
+              "legal",
+              "news"
+            ],
+            "title": "Domain",
+            "default": "general"
+          },
+          "civic_strict": {
+            "type": "boolean",
+            "title": "Civic Strict",
+            "default": false
+          },
+          "tier_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier Hint"
+          },
+          "doc_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Id"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 2,
+            "title": "Language",
+            "default": "yue-Hant-HK"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "DocTranslateRequest",
+        "description": "JSON payload for ``POST /api/v3/doc/translate``."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "KnownPhrase": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "signLanguage": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Signlanguage"
+          },
+          "meaningYue": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Meaningyue",
+            "default": ""
+          },
+          "meaningZh": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Meaningzh",
+            "default": ""
+          },
+          "meaningEn": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Meaningen",
+            "default": ""
+          },
+          "glossHint": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Glosshint",
+            "default": ""
+          },
+          "isHighStakes": {
+            "type": "boolean",
+            "title": "Ishighstakes",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "signLanguage"
+        ],
+        "title": "KnownPhrase"
+      },
+      "NeuralSLGRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "sign_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Sign Language",
+            "default": "hksl"
+          },
+          "written_script": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Written Script",
+            "default": "zh-Hant-HK"
+          },
+          "nmm_tags": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "[BROW_UP_YN_Q]",
+                "[BROW_FURROW_WH_Q]",
+                "[HEADSHAKE_NEG]"
+              ]
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Nmm Tags"
+          },
+          "max_sign_steps": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 4.0,
+            "title": "Max Sign Steps",
+            "default": 36
+          },
+          "min_sign_steps": {
+            "type": "integer",
+            "maximum": 48.0,
+            "minimum": 1.0,
+            "title": "Min Sign Steps",
+            "default": 6
+          },
+          "unrestricted": {
+            "type": "boolean",
+            "title": "Unrestricted",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "NeuralSLGRequest"
+      },
+      "NeuralSLTRequest": {
+        "properties": {
+          "features": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 2400,
+            "minItems": 1,
+            "title": "Features"
+          },
+          "sign_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Sign Language",
+            "default": "hksl"
+          },
+          "written_script": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Written Script",
+            "default": "zh-Hant-HK"
+          },
+          "has_arkit_face": {
+            "type": "boolean",
+            "title": "Has Arkit Face",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "features"
+        ],
+        "title": "NeuralSLTRequest"
+      },
+      "PlanRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "spoken_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Spoken Language",
+            "default": "yue"
+          },
+          "written_script": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Written Script",
+            "default": "zh-Hant-HK"
+          },
+          "sign_language": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Sign Language",
+            "default": "family"
+          },
+          "known_phrases": {
+            "items": {
+              "$ref": "#/components/schemas/KnownPhrase"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Known Phrases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "PlanRequest"
+      },
+      "SignPlan": {
+        "properties": {
+          "caption": {
+            "type": "string",
+            "title": "Caption"
+          },
+          "llm_suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Suggestion"
+          },
+          "sign_language": {
+            "type": "string",
+            "title": "Sign Language"
+          },
+          "written_script": {
+            "type": "string",
+            "title": "Written Script"
+          },
+          "gloss_sequence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gloss Sequence"
+          },
+          "nmm_tags": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "[BROW_UP_YN_Q]",
+                "[BROW_FURROW_WH_Q]",
+                "[HEADSHAKE_NEG]"
+              ]
+            },
+            "type": "array",
+            "title": "Nmm Tags"
+          },
+          "matched_phrase_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matched Phrase Ids"
+          },
+          "fingerspelling_spans": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Fingerspelling Spans"
+          },
+          "is_high_stakes": {
+            "type": "boolean",
+            "title": "Is High Stakes"
+          },
+          "backend": {
+            "type": "string",
+            "title": "Backend",
+            "default": "local-fallback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "caption",
+          "sign_language",
+          "written_script",
+          "gloss_sequence",
+          "nmm_tags",
+          "matched_phrase_ids",
+          "fingerspelling_spans",
+          "is_high_stakes"
+        ],
+        "title": "SignPlan"
+      },
+      "Span": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "start",
+          "end"
+        ],
+        "title": "Span"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

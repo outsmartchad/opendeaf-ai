@@ -1,0 +1,45 @@
+---
+/* A schematic of an open hand, separate from the avatar and wire-format examples. */
+const fingers = [
+  [[74, 139], [55, 118], [39, 96], [22, 87]],
+  [[87, 92], [80, 62], [74, 41], [69, 26]],
+  [[114, 85], [112, 51], [111, 28], [110, 9]],
+  [[141, 89], [146, 58], [150, 38], [153, 22]],
+  [[166, 101], [177, 79], [186, 65], [193, 53]],
+];
+const wrist = [121, 195];
+const lines = fingers.map(f => [wrist, ...f].map(x => x.join(',')).join(' '));
+const contour = 'M93 227C95 199 85 185 64 165C56 158 49 139 43 126L29 105C25 100 9 91 14 83C19 74 34 78 47 91L70 111C74 114 77 111 76 100L60 30C57 17 75 12 80 24L99 81Q102 85 103 79L100 12C100-4 120-5 121 11L125 78Q126 83 129 78L144 19C148 6 165 11 163 24L154 89Q156 95 160 89L185 49C193 37 209 46 202 60L180 109C177 149 168 170 155 188Q147 200 151 227';
+---
+<svg class="hand-study" aria-hidden="true" viewBox="0 0 326 255" fill="none">
+  <defs>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".92" fill="currentColor" opacity=".34"/></pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#b1ffdd" stop-opacity=".72"/><stop offset=".48" stop-color="#37d6ad" stop-opacity=".25"/><stop offset="1" stop-color="#078879" stop-opacity=".42"/>
+    </linearGradient>
+    <clipPath id="within"><path d={contour} /></clipPath>
+  </defs>
+  <rect x="0" width="326" height="255" fill="url(#grid)" />
+  <g transform="translate(41 20) rotate(14 118 126)">
+    <path d={contour} transform="translate(-22 21) rotate(-13 120 200)" stroke="currentColor" stroke-dasharray="2.5 4" opacity=".28"/>
+    <path d={contour} transform="translate(-11 10) rotate(-7 120 200)" stroke="currentColor" opacity=".35"/>
+    <path d={contour} fill="url(#glass)" stroke="currentColor" stroke-width="1.25"/>
+    <g clip-path="url(#within)" stroke="currentColor" opacity=".28" stroke-width=".65">
+      {Array.from({length: 40}, (_, i) => <path d={'M0 ' + (i*6) + 'q120 -49 230 0'}/>)}
+      {Array.from({length: 34}, (_, i) => <path d={'M' + (i*9 - 34) + ' 0Q' + (i*6 + 8) + ' 138 ' + (i*3 + 70) + ' 236'}/>)}
+    </g>
+    <g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      {lines.map(points => <polyline points={points}/>)}
+      <path d="m74 139 13-47 27-7 27 4 25 12" />
+      {[...fingers.flat(),wrist].map(([x, y]) => <circle cx={x} cy={y} r="3.2" fill="var(--node)" />)}
+    </g>
+    <g stroke="currentColor" opacity=".65">
+      <circle cx="114" cy="85" r="12"/><circle cx="114" cy="85" r="8"/>
+      <circle cx="121" cy="195" r="8"/>
+    </g>
+  </g>
+  <path d="M93 25H67l-8 8M208 181l24 23h65M250 115l22-25h27" stroke="currentColor" opacity=".75"/>
+  <g fill="currentColor" font-size="9.5" font-family="monospace">
+    <text x="29" y="23">x / y / z</text><text x="246" y="200">VRM55</text><text x="265" y="85">30 fps</text>
+  </g>
+</svg>

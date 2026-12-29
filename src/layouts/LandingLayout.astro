@@ -1,4 +1,5 @@
 ---
+import { docsUrl } from '@/data/docs';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-tc';
 import '@fontsource-variable/jetbrains-mono';
@@ -25,7 +26,7 @@ const homeHref = routeFor('home', lang);
 const enterpriseHref = routeFor('enterprise', lang);
 const pricingHref = routeFor('enterprise', lang, 'pricing');
 const pilotHref = routeFor('enterprise', lang, 'pilot-builder');
-const apiHref = routeFor('api', lang);
+const docsHref = docsUrl(lang);
 const evalHref = routeFor('eval', lang);
 const charterHref = routeFor('charter', lang);
 const mobilePrivacyHref = routeFor('charter', lang, 'mobile-privacy');
@@ -67,7 +68,7 @@ const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
         <nav class="nav-links" aria-label={copy.nav.primaryNavAria}>
           <a href="#demos">{copy.nav.products}</a>
           <a href={enterpriseHref}>{copy.nav.enterprise}</a>
-          <a href={apiHref}>{copy.nav.developers}</a>
+          <a href={docsHref}>{copy.nav.developers}</a>
           <a href={evalHref}>{copy.nav.eval}</a>
           <a href={charterHref}>{copy.nav.charter}</a>
         </nav>
@@ -100,7 +101,7 @@ const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
         <nav class="mobile-drawer-links" aria-label={copy.nav.mobileNavAria}>
           <a href="#demos">{copy.nav.products}</a>
           <a href={enterpriseHref}>{copy.nav.enterprise}</a>
-          <a href={apiHref}>{copy.nav.developers}</a>
+          <a href={docsHref}>{copy.nav.developers}</a>
           <a href={evalHref}>{copy.nav.eval}</a>
           <a href={charterHref}>{copy.nav.charter}</a>
         </nav>
@@ -157,7 +158,7 @@ const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
             <h4>{copy.footer.colDevelopers}</h4>
             <ul>
               <li><a href="#models">{copy.footer.linkModels}</a></li>
-              <li><a href={apiHref}>{copy.footer.linkApi}</a></li>
+              <li><a href={docsHref}>{copy.footer.linkApi}</a></li>
               <li>
                 <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
                   GitHub ↗

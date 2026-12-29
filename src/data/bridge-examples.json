@@ -1,0 +1,94 @@
+{
+  "notice": {
+    "path": "/api/v3/doc/translate",
+    "body": {
+      "text": "長者醫療券每年金額為 HK$2,000；如尚未登記，切勿提交重複申請。",
+      "format": "txt",
+      "sign_language": "hksl",
+      "domain": "civic_gov"
+    },
+    "response": {
+      "gate_action": "emit",
+      "abstain": false,
+      "frames_emitted_allowed": true,
+      "tier_backend_mode": "verified_deterministic_fallback",
+      "verification": {
+        "passed": true
+      },
+      "clauses": [
+        {
+          "text": "長者醫療券每年金額為 HK$2,000",
+          "status6": "ASSERTED"
+        },
+        {
+          "text": "如尚未登記",
+          "status6": "NOT_YET"
+        },
+        {
+          "text": "切勿提交重複申請",
+          "status6": "PROHIBITED"
+        }
+      ]
+    }
+  },
+  "conflict": {
+    "path": "/api/v3/doc/translate",
+    "body": {
+      "text": "申請人必須繳交 HK$500。\n\nApplicants must pay HK$800.",
+      "format": "txt",
+      "sign_language": "hksl",
+      "domain": "civic_gov"
+    },
+    "response": {
+      "gate_action": "abstain_to_human",
+      "abstain": true,
+      "frames_emitted_allowed": false,
+      "tier_backend_mode": "verified_deterministic_fallback",
+      "verification": {
+        "passed": false
+      },
+      "clauses": [
+        {
+          "text": "申請人必須繳交 HK$500",
+          "status6": "ASSERTED"
+        },
+        {
+          "text": "Applicants must pay HK$800.",
+          "status6": "ASSERTED"
+        }
+      ]
+    }
+  },
+  "plan": {
+    "path": "/api/plan-sign",
+    "body": {
+      "text": "你好",
+      "sign_language": "hksl"
+    },
+    "response": {
+      "caption": "你好",
+      "gloss_sequence": [
+        "你",
+        "好"
+      ],
+      "nmm_tags": [],
+      "backend": "local-fallback"
+    }
+  },
+  "health": {
+    "path": "/api/v3/doc/health",
+    "body": null,
+    "response": {
+      "status": "ok",
+      "package": "opendeaf_doc_translator",
+      "supported_formats": [
+        "txt",
+        "md",
+        "html",
+        "docx",
+        "pdf"
+      ],
+      "license_firewall": "apache-2.0-clean-room"
+    }
+  }
+}

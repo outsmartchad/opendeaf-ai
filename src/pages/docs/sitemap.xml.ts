@@ -1,0 +1,7 @@
+import { absolute, docsUrl } from '@/data/docs';
+import { paths } from '@/data/docs-content';
+
+export function GET() {
+  const urls = paths.map(({ lang, slug }) => '<url><loc>' + absolute(docsUrl(lang, slug)) + '</loc></url>');
+  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n');
+}

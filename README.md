@@ -9,10 +9,20 @@ Standalone Astro 5 static platform for **OpenDeaf**, an open-weights real-time 3
 - `/` — English landing page (3-layer Open-Core model, real DGX Spark 3D HKSL videos, architecture SVG, sealed model matrix & benchmark chart)
 - `/zh-tw/` — Standard written Taiwan Traditional Chinese landing page (zero Cantonese colloquialisms in prose)
 - `/zh-cn/` — Mainland Simplified Chinese landing page
-- `/api/` — Bridge quickstart, document and WebSocket requests, offline MLX and .od3m decoding
+- `/docs/`, `/zh-tw/docs/` and `/zh-cn/docs/` — developer guides, Bridge reference and browser tools
+- `/docs/openapi.json`, `/llms.txt` and `/llms-full.txt` — public schemas and assistant-readable guides
+- `/api/` — model overview and developer documentation entry point
 - `/enterprise/` — Private on-premise deployment, V1–V6 checks and a local pilot brief builder
 - `/charter/` — Data rights, licensing and community review in English and Traditional Chinese
 - `/eval/` — Bilingual (`繁體中文 + English`) caption-hidden blind evaluation studio for Hong Kong Deaf native signers & certified HKSL interpreters with `0.5× / 0.75× / 1.0×` playback speed, replay loop, structured 5-part rubric, post-submission ground-truth reveal, and SHA-256 hashed JSON receipt export (`opendeaf.deaf_blind_eval.v1`)
+
+## Developer documentation
+
+Keep a page in each language under `src/devdocs/` with matching slugs. Navigation, page titles and descriptions live in `src/data/docs.ts`. The renderer generates local section search, Markdown, alternate language links and a sitemap from that same source. The API playground builds commands for a local bridge. The browser does not upload text or OD3M bytes.
+
+Use Node 22.18+ and run `npm ci`, `npm run check`, `npm run build`, then `npm run verify`. Check the examples against the revision in `src/data/docs.ts` when changing the public source snapshot. Capture `/openapi.json` from a clean local bridge without configured backends. Keep only the selected fields of the four synthetic request fixtures in `src/data/bridge-examples.json`.
+
+The Pages deployment carries the full documentation. The read-only Worker in `deploy/` maps a dedicated documentation hostname to those same built files. It forwards no client credentials, request bodies or query strings. Redeploy the Worker only when changing the routing code, using an authenticated Cloudflare session and `wrangler deploy --config deploy/wrangler.jsonc`. Keep tokens outside the repository.
 
 ## Hugging Face Release Pack
 

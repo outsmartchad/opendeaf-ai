@@ -1,4 +1,5 @@
 ---
+import { docsUrl } from '@/data/docs';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { OPENDEAF_CONTACT } from '@/data/contact';
 import { routeFor } from '@/data/routes';
@@ -33,7 +34,7 @@ interface DevelopersCopy {
     kicker: string;
     title: string;
     lead: string;
-    githubCta: string;
+    docsCta: string;
     hfCta: string;
     consumerBefore: string;
     consumerLink: string;
@@ -79,12 +80,12 @@ const COPY: Record<SiteLang, DevelopersCopy> = {
   en: {
     metaTitle: 'Developers & Open Models | OpenDeaf',
     metaDescription:
-      'Explore OpenDeaf open weights on Hugging Face and full developer documentation on GitHub, or request managed Enterprise access.',
+      'Compare OpenDeaf model releases and start a local integration with the developer guides and API reference.',
     hero: {
       kicker: 'Developers & Open Models',
-      title: 'Open Weights. Developer-Ready on GitHub.',
-      lead: 'Pick the right OpenDeaf model for private on-device apps, scalable web and video accessibility, or certified institutional rollouts. Technical guides and code live on GitHub.',
-      githubCta: 'Explore on GitHub ↗',
+      title: 'OpenDeaf model releases',
+      lead: 'Compare the available weights and adapters. The developer guides walk through local setup, a first request and 3D motion streaming.',
+      docsCta: 'Read the docs →',
       hfCta: 'Download Weights on Hugging Face ↗',
       consumerBefore: 'Looking for free everyday mobile & Chrome apps? ',
       consumerLink: 'Explore the product overview →',
@@ -171,9 +172,9 @@ const COPY: Record<SiteLang, DevelopersCopy> = {
       provenanceLink: 'Read license & ethics bounds ↗',
     },
     handoff: {
-      eyebrow: 'Where to Find Docs',
-      heading: 'Full docs live on GitHub.',
-      body: 'Full integration guides, SDKs, examples, and self-hosting resources live in our GitHub repository.',
+      eyebrow: 'Public repository',
+      heading: 'Explore the source code',
+      body: 'Inspect the bridge, Python packages and iOS project, or contribute an example.',
       githubCta: 'Go to GitHub ↗',
       enterpriseLink: 'Need managed Enterprise keys? Request a pilot →',
       mailtoSubject: 'OpenDeaf Managed Enterprise Keys Enquiry',
@@ -182,12 +183,12 @@ const COPY: Record<SiteLang, DevelopersCopy> = {
   'zh-TW': {
     metaTitle: '開發者與開放模型 | OpenDeaf',
     metaDescription:
-      '前往 Hugging Face 取得 OpenDeaf 開放權重、在 GitHub 瀏覽完整開發者文件，或申請受管理的企業平台存取權。',
+      '比較 OpenDeaf 模型版本，按照開發者指引和 API 參考文件在本機進行整合。',
     hero: {
       kicker: '開發者與開放模型',
-      title: '開放權重，完整指南盡在 GitHub。',
-      lead: '依據應用場景挑選最合適的 OpenDeaf 模型——涵蓋注重隱私的離線行動應用、可擴展的網站與影片無障礙服務，以及具認證流程的機構部署。技術指南與原始碼均收錄於 GitHub。',
-      githubCta: '前往 GitHub 探索 ↗',
+      title: 'OpenDeaf 模型版本',
+      lead: '比較可下載的權重與適配器。開發者文件涵蓋本機設定、首次請求及 3D 動作串流。',
+      docsCta: '開啟開發者文件 →',
       hfCta: '前往 Hugging Face 下載權重 ↗',
       consumerBefore: '想找免費的日常手機與 Chrome 應用？',
       consumerLink: '瀏覽產品總覽 →',
@@ -271,9 +272,9 @@ const COPY: Record<SiteLang, DevelopersCopy> = {
       provenanceLink: '閱讀授權與倫理邊界 ↗',
     },
     handoff: {
-      eyebrow: '文件位置',
-      heading: '完整文件皆託管於 GitHub。',
-      body: '完整的整合指南、開發工具套件、範例程式與自行託管資源均收錄於我們的 GitHub 儲存庫。',
+      eyebrow: '公開儲存庫',
+      heading: '查閱原始碼',
+      body: '瀏覽 Bridge、Python 套件及 iOS 專案，或提交自己的範例。',
       githubCta: '前往 GitHub ↗',
       enterpriseLink: '需要受管理的企業存取金鑰？預約試點 →',
       mailtoSubject: 'OpenDeaf 企業存取金鑰洽詢',
@@ -282,12 +283,12 @@ const COPY: Record<SiteLang, DevelopersCopy> = {
   'zh-CN': {
     metaTitle: '开发者与开放模型 | OpenDeaf',
     metaDescription:
-      '前往 Hugging Face 获取 OpenDeaf 开放权重、在 GitHub 浏览完整开发者文档，或申请托管的企业平台访问权限。',
+      '比较 OpenDeaf 模型版本，按照开发者指南和 API 参考文档在本地进行集成。',
     hero: {
       kicker: '开发者与开放模型',
-      title: '开放权重，完整指南尽在 GitHub。',
-      lead: '按应用场景选择合适的 OpenDeaf 模型——涵盖注重隐私的离线移动应用、可扩展的网站与视频无障碍服务，以及带认证流程的机构部署。技术指南与代码均托管于 GitHub。',
-      githubCta: '前往 GitHub 探索 ↗',
+      title: 'OpenDeaf 模型版本',
+      lead: '比较可下载的权重与适配器。开发者文档涵盖本地配置、首次请求和 3D 动作流。',
+      docsCta: '打开开发者文档 →',
       hfCta: '前往 Hugging Face 下载权重 ↗',
       consumerBefore: '想找免费的日常手机与 Chrome 应用？',
       consumerLink: '浏览产品总览 →',
@@ -371,9 +372,9 @@ const COPY: Record<SiteLang, DevelopersCopy> = {
       provenanceLink: '阅读许可与伦理边界 ↗',
     },
     handoff: {
-      eyebrow: '文档位置',
-      heading: '完整文档均托管于 GitHub。',
-      body: '完整的接入指南、开发工具包、示例代码与自托管说明均位于我们的 GitHub 仓库。',
+      eyebrow: '公开仓库',
+      heading: '查看源代码',
+      body: '浏览 Bridge、Python 包和 iOS 项目，或提交自己的示例。',
       githubCta: '前往 GitHub ↗',
       enterpriseLink: '需要托管的企业访问密钥？申请试点 →',
       mailtoSubject: 'OpenDeaf 托管企业密钥咨询',
@@ -396,8 +397,8 @@ const copy = COPY[lang];
       <h1>{copy.hero.title}</h1>
       <p class="dev-lead">{copy.hero.lead}</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
-          {copy.hero.githubCta}
+        <a class="btn btn-primary" href={docsUrl(lang)}>
+          {copy.hero.docsCta}
         </a>
         <a class="btn btn-secondary" href="https://huggingface.co/OpenDeaf" target="_blank" rel="noopener noreferrer">
           {copy.hero.hfCta}

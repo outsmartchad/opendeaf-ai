@@ -1,4 +1,5 @@
 ---
+import { docsUrl } from '@/data/docs';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-tc';
 import '@fontsource-variable/jetbrains-mono';
@@ -31,7 +32,7 @@ const modelsHref = routeFor('home', lang, 'models');
 const enterpriseHref = routeFor('enterprise', lang);
 const pricingHref = routeFor('enterprise', lang, 'pricing');
 const pilotHref = routeFor('enterprise', lang, 'pilot-builder');
-const apiHref = routeFor('api', lang);
+const docsHref = docsUrl(lang);
 const evalHref = routeFor('eval', lang);
 const charterHref = routeFor('charter', lang);
 const mobilePrivacyHref = routeFor('charter', lang, 'mobile-privacy');
@@ -187,7 +188,7 @@ const ui = {
           <a href={enterpriseHref} aria-current={currentPage === 'enterprise' ? 'page' : undefined}>
             {ui.enterprise}
           </a>
-          <a href={apiHref} aria-current={currentPage === 'api' ? 'page' : undefined}>
+          <a href={docsHref}>
             {ui.developers}
           </a>
           <a href={evalHref} aria-current={currentPage === 'eval' ? 'page' : undefined}>
@@ -237,7 +238,7 @@ const ui = {
           <a href={enterpriseHref} aria-current={currentPage === 'enterprise' ? 'page' : undefined}>
             {ui.enterprise}
           </a>
-          <a href={apiHref} aria-current={currentPage === 'api' ? 'page' : undefined}>
+          <a href={docsHref}>
             {ui.developers}
           </a>
           <a href={evalHref} aria-current={currentPage === 'eval' ? 'page' : undefined}>
@@ -308,7 +309,7 @@ const ui = {
             <h4>{ui.colDevelopers}</h4>
             <ul>
               <li><a href={modelsHref}>{ui.linkModels}</a></li>
-              <li><a href={apiHref}>{ui.linkApi}</a></li>
+              <li><a href={docsHref}>{ui.linkApi}</a></li>
               <li>
                 <a href="https://github.com/OpenDeaf/opendeaf" target="_blank" rel="noopener noreferrer">
                   GitHub ↗

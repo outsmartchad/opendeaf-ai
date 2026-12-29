@@ -1,0 +1,74 @@
+---
+import type { SiteLang } from '@/data/models';
+import { select, links } from '@/data/docs';
+import examples from '@/data/bridge-examples.json';
+import { buildRequest } from '@/lib/bridge-request';
+import Icon from './Icon.astro';
+interface Props { lang: SiteLang }
+const { lang } = Astro.props;
+const t = select(lang);
+const ui = links(lang);
+const { notice } = examples;
+---
+<section id="tool" class="lab playground" aria-label={t('API playground', 'API 試驗台', 'API 试验台')}>
+  <div class="field">
+    <label for="preset">{t('Example', '範例', '示例')}</label>
+    <select id="preset">
+      <option value="notice">{t('Notice', '通告', '通知')}</option>
+      <option value="conflict">{t('Conflicting amounts', '金額矛盾', '金额矛盾')}</option>
+      <option value="plan">{t('Greeting', '問候語', '问候语')}</option>
+      <option value="health">{t('Health check', '服務狀態', '服务状态')}</option>
+    </select>
+  </div>
+  <div class="field" id="request-field">
+    <label for="request-text">{t('Source text', '原文', '原文')}</label>
+    <textarea id="request-text" rows="3" maxlength="2000" autocomplete="off" spellcheck="false" lang="zh-Hant">{notice.body.text}</textarea>
+  </div>
+  <div class="endpoint"><strong id="method">POST</strong><code id="route">{notice.path}</code></div>
+  <div class="code-window">
+    <div class="code-bar">
+      <div class="client-switch" role="group" aria-label={t('Client', '用戶端', '客户端')}>
+        <button data-client="curl" aria-pressed="true">cURL</button><button data-client="javascript" aria-pressed="false">Node.js</button><button data-client="python" aria-pressed="false">Python</button>
+      </div>
+      <button class="copy-code" data-copy-button data-code="request-code"><Icon name="copy" size={15}/><span>{ui.copy}</span></button>
+    </div>
+    <pre tabindex="0"><code id="request-code">{buildRequest('notice','curl',notice.body.text)}</code></pre>
+  </div>
+  <div id="preview-status" role="status">
+    <p id="custom-notice" hidden>{t('Custom input. Run the command on your computer to see its response. No request was sent.', '已修改輸入。請在電腦上執行指令以查看回應。本頁未發送任何請求。', '已修改输入。请在电脑上运行命令查看响应。本页未发送任何请求。')}</p>
+    <p id="sample-status"><span class="status-pill">200 OK</span>{t('Recorded response · selected fields', '實測回應 · 部分欄位', '实测响应 · 部分字段')}</p>
+  </div>
+  <pre id="recorded" tabindex="0"><code>{JSON.stringify(notice.response, null, 2)}</code></pre>
+</section>
+<script>
+  import presets from '@/data/bridge-examples.json';
+  import { buildRequest, type Client, type Preset } from '@/lib/bridge-request';
+
+  const preset = document.querySelector<HTMLSelectElement>('#preset')!;
+  const input = document.querySelector<HTMLTextAreaElement>('#request-text')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-client]');
+  const recorded = document.querySelector<HTMLElement>('#recorded')!;
+  let client: Client = 'curl';
+  function update(reset = false) {
+    const id = preset.value as Preset;
+    const { body, path, response } = presets[id];
+    if (reset) input.value = body?.text ?? '';
+    document.getElementById('request-field')!.hidden = !body;
+    document.getElementById('route')!.textContent = path;
+    document.getElementById('method')!.textContent = body ? 'POST' : 'GET';
+    document.getElementById('request-code')!.textContent = buildRequest(id, client, input.value);
+    const custom = !!body && input.value !== body.text;
+    recorded.hidden = custom;
+    recorded.querySelector('code')!.textContent = custom ? '' : JSON.stringify(response, null, 2);
+    document.getElementById('sample-status')!.hidden = custom;
+    document.getElementById('custom-notice')!.hidden = !custom;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    client = button.dataset.client as Client;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    update();
+  }));
+  input.addEventListener('input', () => update());
+  preset.addEventListener('change', () => update(true));
+  update(true);
+</script>
