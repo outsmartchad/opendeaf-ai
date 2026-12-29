@@ -7,6 +7,7 @@
 ```sh
 git clone https://github.com/OpenDeaf/opendeaf.git
 cd opendeaf
+git checkout --detach bea8d48cef752f70f6f0f5641aa316f49dbd4d70
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[bridge]"

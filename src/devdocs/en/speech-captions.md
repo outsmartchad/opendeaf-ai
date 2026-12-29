@@ -8,7 +8,7 @@ Save a short English recording as `sample.wav` in your working directory.
 
 ```sh
 curl -fsS http://127.0.0.1:8731/api/asr \
-  -F 'file=@sample.wav;type=audio/wav' -F 'language=en' \
+  -F 'file=@./sample.wav;type=audio/wav' -F 'language=en' \
   -o transcript.json &&
   jq '{status, text}' transcript.json
 ```
@@ -38,7 +38,7 @@ WEBVTT
 I drink water.
 VTT
 curl -fsS http://127.0.0.1:8731/api/v3/multimodal/translate \
-  -F 'file=@sample.vtt;type=text/vtt' -F 'language=en' \
+  -F 'file=@./sample.vtt;type=text/vtt' -F 'language=en' \
   -F 'sign_language=hksl' -F 'tier_hint=tier0' |
   jq -e '.segments[] | {start_s, end_s, text, abstain}'
 ```

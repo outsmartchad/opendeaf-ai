@@ -2,17 +2,37 @@
 
 OpenDeaf runs offline document planning with Python 3.11 or newer. The standalone [`opendeaf-doc-translator`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/pyproject.toml) package requires only `pydantic` and works without API keys, cloud accounts, GPUs, or model weight downloads.
 
-Clone the public repository and install the package into a virtual environment.
+Run these commands in Bash or Zsh to check out the tested revision and install the package in a virtual environment.
 
 ```sh
 git clone https://github.com/OpenDeaf/opendeaf.git
 cd opendeaf
+git checkout --detach bea8d48cef752f70f6f0f5641aa316f49dbd4d70
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ./packages/doc_translator
 ```
 
-## Run an offline translation
+## Check the first three clauses
+
+Paste this into the same terminal. The notice states an amount, sets a condition and prohibits a duplicate application.
+
+```sh
+python - <<'PY'
+from opendeaf_doc_translator import TwoTierRouter, ingest_txt
+text = "長者醫療券每年金額為 HK$2,000；如尚未登記，切勿提交重複申請。"
+result = TwoTierRouter().translate(ingest_txt(text, domain="civic_gov"))
+print([c.status for c in result.plan.clauses])
+PY
+```
+
+Expected output
+
+```text
+['ASSERTED', 'NOT_YET', 'PROHIBITED']
+```
+
+## Inspect the full plan
 
 Use [`ingest_txt`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/ingest/markup.py) and [`TwoTierRouter`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/router.py) to parse a short civic notice into a verified clause plan.
 

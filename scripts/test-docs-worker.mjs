@@ -30,6 +30,7 @@ try {
   assert.equal(received.options.body, undefined);
   assert.equal(received.options.redirect, 'manual');
   assert.equal(res.headers.has('Set-Cookie'), false);
+  assert.match(res.headers.get('Cache-Control'), /no-transform/);
   assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(await res.text(), 'docs');
   await call('openapi.json', { method: 'HEAD' });

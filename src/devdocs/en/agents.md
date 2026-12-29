@@ -1,10 +1,10 @@
 ## Load the documentation
 
-Use [llms.txt](https://opendeaf.ai/docs/llms.txt) as a page index. [llms-full.txt](https://opendeaf.ai/docs/llms-full.txt) contains all guides in one file. Each page also has a **Copy page** button for Markdown. For HTTP clients, use the [OpenAPI snapshot](https://opendeaf.ai/docs/openapi.json) or fetch `/openapi.json` from a running bridge to match the installed version. WebSockets have a separate wire protocol.
+Use [llms.txt](https://docs.opendeaf.ai/llms.txt) as a page index. [llms-full.txt](https://docs.opendeaf.ai/llms-full.txt) contains all guides in one file. Each page also has a **Copy page** button for Markdown. For HTTP clients, use the [OpenAPI snapshot](https://docs.opendeaf.ai/openapi.json) or fetch `/openapi.json` from a running bridge to match the installed version. WebSockets have a separate wire protocol.
 
 ```sh
-curl -fsSL https://opendeaf.ai/docs/llms.txt
-curl -fsSL https://opendeaf.ai/docs/rest-api.md
+curl -fsSL https://docs.opendeaf.ai/llms.txt
+curl -fsSL https://docs.opendeaf.ai/rest-api.md
 ```
 
 ## Try an integration task

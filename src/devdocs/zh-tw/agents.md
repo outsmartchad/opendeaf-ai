@@ -1,10 +1,10 @@
 ## 載入文件
 
-[llms.txt](https://opendeaf.ai/zh-tw/docs/llms.txt) 是本地語言版本的頁面索引。[llms-full.txt](https://opendeaf.ai/zh-tw/docs/llms-full.txt) 包含全部指南。每頁亦可按「複製本頁」取得 Markdown。建立 HTTP 用戶端時，可使用 [OpenAPI 快照](https://opendeaf.ai/docs/openapi.json)，或從正在執行的 Bridge 取得 `/openapi.json`，以配合已安裝的版本。WebSocket 另有傳輸規格。
+[llms.txt](https://docs.opendeaf.ai/zh-tw/llms.txt) 是本地語言版本的頁面索引。[llms-full.txt](https://docs.opendeaf.ai/zh-tw/llms-full.txt) 包含全部指南。每頁亦可按「複製本頁」取得 Markdown。建立 HTTP 用戶端時，可使用 [OpenAPI 快照](https://docs.opendeaf.ai/openapi.json)，或從正在執行的 Bridge 取得 `/openapi.json`，以配合已安裝的版本。WebSocket 另有傳輸規格。
 
 ```sh
-curl -fsSL https://opendeaf.ai/zh-tw/docs/llms.txt
-curl -fsSL https://opendeaf.ai/zh-tw/docs/rest-api.md
+curl -fsSL https://docs.opendeaf.ai/zh-tw/llms.txt
+curl -fsSL https://docs.opendeaf.ai/zh-tw/rest-api.md
 ```
 
 ## 嘗試整合任務

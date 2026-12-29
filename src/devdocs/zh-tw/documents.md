@@ -66,11 +66,11 @@ curl -s -X POST http://127.0.0.1:8731/api/v3/doc/translate \
 - 查詢請致電 1823，切勿向他人透露個人電話 9123-4567。
 ```
 
-使用 `curl` 上載該檔案。
+將上例儲存為目前目錄下的 `notice.md`，再使用 `curl` 上載。
 
 ```sh
 curl -s -X POST http://127.0.0.1:8731/api/v3/doc/upload \
-  -F "file=@notice.md;type=text/markdown" \
+  -F "file=@./notice.md;type=text/markdown" \
   -F "sign_language=hksl" \
   -F "domain=civic_gov"
 ```
@@ -85,7 +85,7 @@ curl -s -X POST http://127.0.0.1:8731/api/v3/doc/upload \
 
 ```sh
 curl -fsS http://127.0.0.1:8731/api/v3/doc/upload \
-  -F 'file=@notice.pdf;type=application/pdf' \
+  -F 'file=@./notice.pdf;type=application/pdf' \
   -F 'pdf_backend=pypdf' -F 'sign_language=hksl'
 ```
 

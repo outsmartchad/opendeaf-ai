@@ -50,6 +50,12 @@ for (const [locale, prefix] of locales) {
     urls.add(canonical);
     for (const ref of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) verifyLink(ref[1], canonical);
     for (const other of ['en', 'zh-Hant-TW', 'zh-Hans-CN']) assert(html.includes('hreflang="' + other + '"'), route);
+    // Bare "file=@notice.pdf" can be rewritten by email protection at the CDN.
+    assert(!/file=@[\w-]+\./.test(md), 'use file=@./ for local upload paths in ' + route);
+    if (slug === 'quickstart' || slug === 'self-hosting') {
+      const pinned = md.match(/^git checkout --detach ([a-f0-9]{40})$/m)?.[1];
+      assert(pinned && md.includes('/tree/' + pinned + ')'), 'missing tested source checkout ' + route);
+    }
     const stripped = md.replace(/^```[^\n]*\n[\s\S]*?^```$/gm, '');
     assert(!stripped.includes('```'), 'unclosed code fence ' + route);
     for (const match of md.matchAll(/^```json\n([\s\S]*?)^```$/gm)) JSON.parse(match[1]);

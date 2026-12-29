@@ -1,10 +1,10 @@
 ## 加载文档
 
-[llms.txt](https://opendeaf.ai/zh-cn/docs/llms.txt) 是当前语言的页面索引。[llms-full.txt](https://opendeaf.ai/zh-cn/docs/llms-full.txt) 包含全部指南。每页还可点击“复制本页”获取 Markdown。创建 HTTP 客户端时，可使用 [OpenAPI 快照](https://opendeaf.ai/docs/openapi.json)，或从正在运行的 Bridge 获取 `/openapi.json`，以匹配已安装的版本。WebSocket 另有传输规范。
+[llms.txt](https://docs.opendeaf.ai/zh-cn/llms.txt) 是当前语言的页面索引。[llms-full.txt](https://docs.opendeaf.ai/zh-cn/llms-full.txt) 包含全部指南。每页还可点击“复制本页”获取 Markdown。创建 HTTP 客户端时，可使用 [OpenAPI 快照](https://docs.opendeaf.ai/openapi.json)，或从正在运行的 Bridge 获取 `/openapi.json`，以匹配已安装的版本。WebSocket 另有传输规范。
 
 ```sh
-curl -fsSL https://opendeaf.ai/zh-cn/docs/llms.txt
-curl -fsSL https://opendeaf.ai/zh-cn/docs/rest-api.md
+curl -fsSL https://docs.opendeaf.ai/zh-cn/llms.txt
+curl -fsSL https://docs.opendeaf.ai/zh-cn/rest-api.md
 ```
 
 ## 尝试集成任务

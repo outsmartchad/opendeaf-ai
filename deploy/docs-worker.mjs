@@ -50,7 +50,10 @@ export default {
     }
     if (route.path.endsWith('.md')) headers.set('Content-Type', 'text/plain; charset=utf-8');
     if (route.path.endsWith('.js')) headers.set('Content-Type', 'text/javascript; charset=utf-8');
-    headers.set('Cache-Control', route.path.startsWith('/_astro/') ? 'public, max-age=31536000, immutable' : 'public, max-age=120');
+    // Keep curl's file=@notice.pdf intact. Edge email obfuscation corrupts the command.
+    headers.set('Cache-Control', route.path.startsWith('/_astro/')
+      ? 'public, max-age=31536000, immutable, no-transform'
+      : 'public, max-age=120, no-transform');
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');

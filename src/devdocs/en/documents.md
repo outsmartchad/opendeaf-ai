@@ -66,11 +66,11 @@ Without a live `OPENDEAF_PRO35_ENDPOINT`, the bridge runs Tier 2 in `verified_de
 - 查詢請致電 1823，切勿向他人透露個人電話 9123-4567。
 ```
 
-Upload the file with `curl`.
+Save the example as `notice.md` in the current directory and upload it with `curl`.
 
 ```sh
 curl -s -X POST http://127.0.0.1:8731/api/v3/doc/upload \
-  -F "file=@notice.md;type=text/markdown" \
+  -F "file=@./notice.md;type=text/markdown" \
   -F "sign_language=hksl" \
   -F "domain=civic_gov"
 ```
@@ -85,7 +85,7 @@ Install `pypdf` in the bridge environment with `python -m pip install pypdf` and
 
 ```sh
 curl -fsS http://127.0.0.1:8731/api/v3/doc/upload \
-  -F 'file=@notice.pdf;type=application/pdf' \
+  -F 'file=@./notice.pdf;type=application/pdf' \
   -F 'pdf_backend=pypdf' -F 'sign_language=hksl'
 ```
 

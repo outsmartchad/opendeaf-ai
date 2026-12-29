@@ -2,17 +2,37 @@
 
 OpenDeaf 可於 Python 3.11 或以上版本本機離線執行文件規劃。獨立套件 [`opendeaf-doc-translator`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/pyproject.toml) 只需安裝 `pydantic`，毋須 API 金鑰、雲端帳戶、GPU 或下載模型權重。
 
-複製公開儲存庫，並於虛擬環境中安裝該套件。
+在 Bash 或 Zsh 執行以下指令，取得本指南測試過的版本，並在虛擬環境中安裝套件。
 
 ```sh
 git clone https://github.com/OpenDeaf/opendeaf.git
 cd opendeaf
+git checkout --detach bea8d48cef752f70f6f0f5641aa316f49dbd4d70
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ./packages/doc_translator
 ```
 
-## 執行離線翻譯
+## 檢查首三個子句
+
+在同一個終端機貼上下列指令。這則通告先列出金額，再說明登記條件，最後指示讀者切勿重複申請。
+
+```sh
+python - <<'PY'
+from opendeaf_doc_translator import TwoTierRouter, ingest_txt
+text = "長者醫療券每年金額為 HK$2,000；如尚未登記，切勿提交重複申請。"
+result = TwoTierRouter().translate(ingest_txt(text, domain="civic_gov"))
+print([c.status for c in result.plan.clauses])
+PY
+```
+
+預期結果
+
+```text
+['ASSERTED', 'NOT_YET', 'PROHIBITED']
+```
+
+## 檢視完整規劃
 
 使用 [`ingest_txt`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/ingest/markup.py) 及 [`TwoTierRouter`](https://github.com/OpenDeaf/opendeaf/blob/bea8d48cef752f70f6f0f5641aa316f49dbd4d70/packages/doc_translator/opendeaf_doc_translator/router.py)，把簡短的公共通知解析為經檢查的子句規劃。
 
