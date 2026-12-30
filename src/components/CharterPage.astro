@@ -103,12 +103,12 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     tierPrefix: 'Tier ',
     summaryCards: [
       {
-        title: 'Local signing',
-        detail: 'Mobile signing runs on your phone. Chrome starts in Local mode and downloads models during setup.',
+        title: 'Offline signing on mobile',
+        detail: 'The 0.8B planner and six sign dictionaries install with the app. Typing works without an account.',
       },
       {
-        title: 'Opt-In Training Only',
-        detail: 'Sharing for model training starts off. You can turn it off again at any time.',
+        title: 'Optional contributions',
+        detail: 'Sharing text for model improvement starts off on your phone. You can change this in Settings.',
       },
       {
         title: 'Skeletons, Never Faces',
@@ -194,9 +194,9 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     ],
     mobile: {
       meta: [
-        'Updated 29 December 2026',
+        'Updated 30 December 2026',
         'iOS & Android · ai.opendeaf.app',
-        'Personal edition · 1.0.0',
+        'Personal edition · iOS 1.0.0 · Android 1.0.1',
         'On-device signing',
       ],
       lead:
@@ -329,12 +329,12 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     tierPrefix: '',
     summaryCards: [
       {
-        title: '本機手語預覽',
-        detail: '手機在本機處理手語。Chrome 預設使用 Local 模式，設定時會下載模型。',
+        title: '手機離線手語預覽',
+        detail: '0.8B 模型和六套手語詞庫隨應用程式安裝，無須帳戶即可打字。',
       },
       {
-        title: '僅限選擇加入訓練',
-        detail: '分享資料作模型訓練的選項預設關閉，開啟後可隨時關閉。',
+        title: '自選分享',
+        detail: '手機版預設關閉分享文字作模型改進的功能，你可隨時在設定中更改。',
       },
       {
         title: '僅分享骨架資料',
@@ -402,9 +402,9 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     ],
     mobile: {
       meta: [
-        '更新於 2026 年 12 月 29 日',
+        '更新於 2026 年 12 月 30 日',
         'iOS 及 Android · ai.opendeaf.app',
-        '個人版 · 1.0.0',
+        '個人版 · iOS 1.0.0 · Android 1.0.1',
         '本機手語預覽',
       ],
       lead:
@@ -422,17 +422,17 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         [
           '問卷及測試邀請',
           '可略過',
-          ' 你可略過問卷。同意提交後，我們會收到平台、版本、介面語言、身分、手語種類、使用情境、同意及自願參與選項和意見，以了解無障礙需要及改進產品。身分選項包括聾人或聽障人士（deaf_hoh）。如你選擇加入候補名單並填寫電郵，電郵會隨問卷一同送出。伺服器只會把候補電郵存放於獨立的 mobile_beta_waitlist，連同隨機候補編號、平台、介面語言及 UTC 日期，用作測試邀請。儲存的候補電郵不會連結問卷編號、身分、使用情境、意見或其他答案。問卷的電郵欄保持空白。電郵仍可識別個人身分。',
+          '你可略過問卷。同意提交後，我們會收到平台、版本、介面語言、身分、手語種類、使用情境、同意及自願參與選項和意見，以了解無障礙需要及改進產品。身分選項包括聾人或聽障人士（deaf_hoh）。如你選擇加入候補名單並填寫電郵，電郵會隨問卷一同送出。伺服器只會把候補電郵存放於獨立的 mobile_beta_waitlist，連同隨機候補編號、平台、介面語言及 UTC 日期，用作測試邀請。儲存的候補電郵不會連結問卷編號、身分、使用情境、意見或其他答案。問卷的電郵欄保持空白。電郵仍可識別個人身分。',
         ],
         [
           '模型改進',
           '關閉',
-          ' 如你在設定開啟分享，或接受同時開啟分享的評分提示，系統可提交符合條件的輸入文字或語音轉錄、手語詞彙及非手部標記、缺漏詞彙、選填評分、輸入來源、手語種類、模型編號、平台和版本，供模型評估及訓練。你可隨時在設定關閉日後分享。模型改進不收集錄音、相機畫面、掃描文字、影片或文件。伺服器在儲存前會排除偵測到的醫療、法律、財務及緊急內容，並遮蓋常見電郵、身份證號碼、電話、卡號及存取憑證。過濾可能有遺漏，請避免分享敏感資料。',
+          '如你在設定開啟分享，或接受同時開啟分享的評分提示，系統可提交符合條件的輸入文字或語音轉錄、手語詞彙及非手部標記、缺漏詞彙、選填評分、輸入來源、手語種類、模型編號、平台和版本，供模型評估及訓練。你可隨時在設定關閉日後分享。模型改進不收集錄音、相機畫面、掃描文字、影片或文件。伺服器在儲存前會排除偵測到的醫療、法律、財務及緊急內容，並遮蓋常見電郵、身份證號碼、電話、卡號及存取憑證。過濾可能有遺漏，請避免分享敏感資料。',
         ],
         [
           '企業查詢',
           '按要求提交',
-          ' 如你要求機構支援，我們會把電郵連同機構、查詢來源、申請人身分、所需語言及經過濾的備註一併儲存，以便回覆。',
+          '如你要求機構支援，我們會把電郵連同機構、查詢來源、申請人身分、所需語言及經過濾的備註一併儲存，以便回覆。',
         ],
       ],
       permissionsTitle: '三、相機、相片及語音',
@@ -443,7 +443,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         '如需查詢語音或檔案儲存服務處理的資料，請聯絡相關供應商。',
       ],
       pdpoTitle: '四、香港《個人資料（私隱）條例》（第 486 章）DPP1–DPP6 與資料權利',
-      pdpoCols: ['保障資料原則', 'OpenDeaf 行動版承諾'],
+      pdpoCols: ['保障資料原則', 'OpenDeaf 流動版承諾'],
       pdpoRows: [
         ['DPP1 · 收集', '使用相機或麥克風前會要求授權。你可以拒絕並改用打字。'],
         ['DPP2 · 保留', '資料按所述用途保留。用途完結或收到刪除要求後，我們會移除候補聯絡資料及企業查詢。'],
@@ -537,12 +537,12 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     tierPrefix: '',
     summaryCards: [
       {
-        title: '本机手语预览',
-        detail: '手机在本机处理手语。Chrome 默认使用 Local 模式，设置时会下载模型。',
+        title: '手机离线手语预览',
+        detail: '0.8B 模型和六套手语词典随应用安装，无需账号即可打字。',
       },
       {
-        title: '仅限选择加入训练',
-        detail: '分享数据用于模型训练的选项默认关闭，开启后可随时关闭。',
+        title: '自选分享',
+        detail: '手机版默认关闭分享文字用于模型改进的功能，你可随时在设置中更改。',
       },
       {
         title: '仅分享骨架数据',
@@ -610,9 +610,9 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     ],
     mobile: {
       meta: [
-        '更新于 2026 年 12 月 29 日',
+        '更新于 2026 年 12 月 30 日',
         'iOS 和 Android · ai.opendeaf.app',
-        '个人版 · 1.0.0',
+        '个人版 · iOS 1.0.0 · Android 1.0.1',
         '本机手语预览',
       ],
       lead:
@@ -630,7 +630,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         [
           '问卷和测试邀请',
           '可跳过',
-          ' 问卷可以跳过。同意提交后，我们会收到平台、版本、界面语言、身份、手语种类、使用场景、同意及自愿参与选项和意见，用于了解无障碍需求以及改进应用。身份选项包括聋人或听障人士（deaf_hoh）。如果你选择加入候补名单并填写邮箱，邮箱会随问卷一起发送。服务器将邮箱单独存入 mobile_beta_waitlist，只附随机候补编号、平台、界面语言和 UTC 日期，用于测试邀请。存储的邮箱不关联问卷编号、身份选项、使用场景、意见或其他答案。邮箱仍可识别个人身份。',
+          '问卷可以跳过。同意提交后，我们会收到平台、版本、界面语言、身份、手语种类、使用场景、同意及自愿参与选项和意见，用于了解无障碍需求以及改进应用。身份选项包括聋人或听障人士（deaf_hoh）。如果你选择加入候补名单并填写邮箱，邮箱会随问卷一起发送。服务器将邮箱单独存入 mobile_beta_waitlist，只附随机候补编号、平台、界面语言和 UTC 日期，用于测试邀请。存储的邮箱不关联问卷编号、身份选项、使用场景、意见或其他答案。邮箱仍可识别个人身份。',
         ],
         [
           '模型改进',
@@ -640,7 +640,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
         [
           '企业咨询',
           '按需提交',
-          ' 我们会将邮箱、机构、咨询来源、申请人身份、所需语言和经过滤的备注一起存储，以便回复。',
+          '我们会将邮箱、机构、咨询来源、申请人身份、所需语言和经过滤的备注一起存储，以便回复。',
         ],
       ],
       permissionsTitle: '三、相机、照片和语音',
