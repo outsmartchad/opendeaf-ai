@@ -102,12 +102,12 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     tierPrefix: 'Tier ',
     summaryCards: [
       {
-        title: 'Offline by Default',
-        detail: 'Everyday signing runs locally with the 0.8B Edge bundle—no account, no ads, no tracking.',
+        title: 'Offline signing on mobile',
+        detail: 'The 0.8B planner and six sign dictionaries install with the app. Typing works without an account.',
       },
       {
-        title: 'Opt-In Training Only',
-        detail: 'Model-improvement telemetry stays OFF by default and drops medical, legal, and financial inputs.',
+        title: 'Optional contributions',
+        detail: 'Sharing text for model improvement starts off on your phone. You can change this in Settings.',
       },
       {
         title: 'Skeletons, Never Faces',
@@ -153,7 +153,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     evalIntro:
       'We publish honest status flags alongside every public model release instead of overstating readiness. Automated checks never replace review by native Deaf signers.',
     evalCallout:
-      'High-stakes abstention: OpenDeaf automatically refuses to collect telemetry on medical, diagnosis, dosage, legal, financial, currency, and emergency (999/911/120/110) inputs. For any consequential decision, confirm in writing and work with a qualified human interpreter.',
+      'Filters can miss sensitive details. Keep sharing off for private conversations. For medical, legal, financial or emergency matters, confirm in writing and use a qualified interpreter.',
     provenanceTitle: 'v1 research preview provenance',
     provenanceSource:
       'The Apache-2.0 license covers the source code. Tier A civic texts, including eligible HKSAR publications, retain their own terms.',
@@ -183,20 +183,11 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     licensingNote:
       'Keep offline access free: OpenDeaf Community Edition (CE) Edge remains free forever for Deaf individuals on their own devices, without a network connection. Unclear licenses are automatically blocked before reaching any build.',
     privacyArchIntro:
-      'Privacy is enforced structurally, not just by policy promises. Data we do not need is never collected, never linked, and never sold.',
+      'Where a sign is generated and whether you share examples for training are separate choices.',
     privacyArchPoints: [
-      [
-        'Local on-device 0.8B default',
-        'OpenDeaf Mobile (CE) runs signing, starter phrases, OCR, and optional verified OpenDeaf1-0.6B/0.8B Edge bundles locally on your phone—even in airplane mode.',
-      ],
-      [
-        'Opt-in-only default-OFF training toggle',
-        'Anonymous model-improvement telemetry is OFF by default. When enabled, it excludes audio, camera, OCR, and high-stakes medical, legal, or financial inputs, scrubs PII both on-device and server-side, and turns off anytime in Settings.',
-      ],
-      [
-        'Architecturally unlinked waitlist table',
-        'If you voluntarily opt into beta updates, your email is stored in mobile_beta_waitlist with zero foreign key and zero link back to mobile_surveys role or feedback.',
-      ],
+      ['On your phone', 'Type and use built-in signs without an account or a server connection.'],
+      ['Model improvement', 'Sharing starts off. Enabling it can send eligible text even when signing runs locally.'],
+      ['Beta invitations', 'If you opt in, your email travels with your survey and is stored separately. It can identify you.'],
       [
         'Chrome MV3 zero background tracking',
         'OpenDeaf for Chrome uses Manifest V3 with zero background tracking, zero passive telemetry, zero history queries, and local-only text selection until you explicitly act.',
@@ -204,75 +195,58 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     ],
     mobile: {
       meta: [
-        'Applies to: iOS & Android (ai.opendeaf.app · CE)',
-        'Effective: 2026-12-27',
-        'Compliance: PDPO (Cap. 486) · App Store · Google Play',
+        'Updated 30 December 2026',
+        'iOS & Android · ai.opendeaf.app',
+        'Personal edition · iOS 1.0.0 · Android 1.0.1',
+        'On-device signing',
       ],
       lead:
-        'OpenDeaf Mobile Community Edition (CE) is engineered so everyday conversations stay on your phone — offline by default, with zero required accounts, zero ads, zero cross-app tracking, and zero third-party ad, analytics, or crash-reporting SDKs.',
-      guaranteesTitle: '1. Privacy by architecture',
+        'You can type, use built-in signs and read captions offline without an account, survey or email address. Signing and document input are processed on your device. You do not need to give camera or microphone access to type. The 0.8B text planner, motion models and six sign dictionaries install with the app. You can use them offline.',
+      guaranteesTitle: '1. What stays on your phone',
       guarantees: [
-        'Zero required accounts or sign-in: You never need an account, email address, or phone number to use OpenDeaf.',
-        'Zero ads, zero cross-app tracking, zero data selling: We embed no advertising SDKs, behavioral trackers, or data brokers, and we never sell, rent, or trade personal data.',
-        '100% offline by default: 3D sign rendering (Sam & Amy), built-in starter phrases, optional SHA-256 verified .opendeaf Edge neural bundles (OpenDeaf1-0.6B/0.8B), on-device Camera/Photo OCR, private family home-sign skeletal pose capture, and on-device speech-to-caption work locally even in airplane mode.',
-        'Everything transmitted to OpenDeaf is strictly optional and OFF by default: If you skip optional forms and leave telemetry off, OpenDeaf collects zero data.',
+        'This version uses local signing only. Earlier server settings no longer route your text or files.',
+        'OpenDeaf has no ads or cross-app advertising trackers. We do not sell or rent personal data.',
+        'The app reads supported documents locally. It does not upload the file to render a sign preview. A cloud storage provider may download a file you choose in the system picker. Copying text into a feedback form or sharing an export sends that content to the destination you choose.',
+        'The following submissions use OpenDeaf’s HTTPS service. Each submission is optional. A submission you chose to send while offline may queue on iPhone and be delivered when connectivity returns.',
       ],
-      optionalTitle: '2. Optional submissions (architecturally separated & default-OFF)',
-      optionalCols: ['Optional Path', 'Default', 'What may be sent & architectural safeguards'],
+      optionalTitle: '2. Optional submissions to OpenDeaf',
+      optionalCols: ['Feature', 'Default', 'Information and purpose'],
       optionalRows: [
         [
-          'Skippable Onboarding Survey (/api/v3/mobile/survey)',
-          'Optional, skippable',
-          'Platform, app version, UI language, role, sign languages, use cases, PDPO consent flag (pdpo_consent = true), and optional PII-scrubbed feedback stored in mobile_surveys. If you separately opt into beta updates (beta_opt_in = true), your waitlist email is written to an architecturally separated mobile_beta_waitlist table with zero foreign key and zero link back to mobile_surveys role or feedback.',
+          'Survey and beta invitations',
+          'Skippable',
+          'With your consent, the survey sends platform, app version, interface language, role, sign languages, use cases, consent and opt-in choices, and optional feedback to /api/v3/mobile/survey. The role can disclose that you are Deaf or hard of hearing (deaf_hoh). We use these answers to understand accessibility needs and improve the app. Skip the survey if you prefer. If you opt in to beta invitations and supply an email, it travels in the same submission. The server stores the email separately in mobile_beta_waitlist with a random waitlist ID, platform, interface language and UTC date. It never links the stored beta email to a survey ID, role, use cases, feedback or other survey answers. The survey email field stays empty. We use this address for beta contact. An email can identify you, and the separation does not make the submission anonymous.',
         ],
         [
-          'Anonymous Model-Improvement Telemetry (/api/v3/mobile/telemetry)',
-          'DEFAULT OFF (false)',
-          'Requires explicit opt-in (opt_in_confirmed = true) and can be turned off anytime in Settings. Strictly restricted to input_source "keyboard" or "speech_text" prompts plus structured gloss/NMM outputs, missing gloss terms, optional thumbs rating, model ID, sign language, platform, and app version. NEVER sends audio, camera frames, OCR text, video, or documents. Automatically excludes medical, legal, financial, diagnosis, dosage, currency, and emergency (999/911/120/110) prompts both on-device and server-side (server returns HTTP 202 and stores zero rows). Scrubs PII (emails, HKIDs, phones, payment cards, tokens, URL params) both on-device and server-side, and stores zero device IDs, ad IDs, user IDs, or raw IP addresses.',
+          'Model improvement',
+          'Off',
+          'If you enable sharing in Settings or accept a rating prompt that also enables sharing, eligible future typed or speech-transcribed phrases can be sent to /api/v3/mobile/telemetry for model evaluation and training. Shared data can include the text, sign labels (glosses), non-manual markers, missing terms, an optional rating, input source, sign language, model ID, platform and app version. Switch sharing off in Settings to stop future submissions. The telemetry service accepts only keyboard and transcribed speech text. It excludes camera input, OCR, audio, video and documents. Filters screen for medical, legal, financial and emergency content. The server discards flagged submissions before storage. It also redacts common identifiers and secrets in text, including email addresses, Hong Kong identity numbers, phone and card numbers and access tokens. Filters can miss details. Avoid entering personal or sensitive information in shared text.',
         ],
         [
-          'Enterprise Inquiry Form (/api/v3/enterprise/lead)',
-          'Optional, user-initiated',
-          'Work/contact email, optional organization, requester role, requested sign languages, and PII-scrubbed pilot scope notes submitted only when you explicitly request Enterprise Edition (EE) information.',
+          'Enterprise inquiries',
+          'On request',
+          'If you request support for your organization, /api/v3/enterprise/lead stores your email together with your organization, the inquiry source, your role, requested languages and screened notes so we can respond. This form is separate from the beta waitlist.',
         ],
       ],
-      permissionsTitle: '3. Device permissions & Android / iOS disclosures',
+      permissionsTitle: '3. Camera, photos and speech',
       permissions: [
-        'Camera & Photos (on-device only): Used for printed text OCR and private family home-sign skeletal pose keypoints. Raw camera frames and selected photos never leave your device; OCR images are discarded after extraction, and family signs store de-identified skeletal keypoints only inside the local app sandbox (never raw video). Exporting MP4/GIF clips or WhatsApp sticker packs runs locally and writes to Photos/Gallery or the OS Share Sheet only when you explicitly tap Save or Share.',
-        'iOS speech recognition: Uses Apple Vision for on-device OCR and enforces on-device speech recognition (requiresOnDeviceRecognition = true). Raw audio is processed ephemerally for live captions and is never recorded or sent to OpenDeaf servers.',
-        'Android disclosures (Google ML Kit OCR & speech fallback): Android uses on-device Google ML Kit Text Recognition (OCR) so scanned text stays on your device. For live speech-to-caption, Android prioritizes on-device speech recognition; if your device lacks an offline speech pack, an optional system speech recognition provider fallback is used only after a separate, explicit user consent prompt (governed by your device’s OS speech provider policy). OpenDeaf never records or transmits raw audio to OpenDeaf servers.',
-        'Optional user-configured custom server ("Spark Bridge" mode): Disabled by default (zero network calls in offline mode). If you or your institution manually configure a custom LAN or remote server URL (e.g., Spark 35B Pro or Sovereign On-Premise bridge), typed text, uploaded documents, or user-approved OCR text go directly to that configured server under that operator’s own privacy policy. OpenDeaf does not intercept or log custom-server traffic.',
+        'Camera and photos. Choose a photo or use the camera to read print. Apple Vision on iOS and Google ML Kit on Android recognize the text on your device. OCR itself does not upload the image. The Android SDK may send Google diagnostic and usage information such as app and device details, installation identifiers, feature events, errors and performance. These diagnostics are separate from OpenDeaf model improvement.',
+        'Family signs on iPhone. When you record a family sign, the app uses the camera to track movement and saves pose data locally. Treat those recordings as private. Saving and sharing. When you save or share an export, the destination you select receives a copy. Your photo library, cloud backup or receiving app may keep it after you delete the local app.',
+        'Microphone and speech. iOS requires on-device speech recognition for a supported language. Android tries local recognition first. If unavailable, you may allow the Android system speech provider for that session. That provider may transmit audio to its servers and apply its own privacy and retention rules. Decline and type to keep the conversation offline. OpenDeaf model improvement receives no audio.',
+        'Contact your speech or storage provider about the data it processes.',
       ],
       pdpoTitle: '4. PDPO (Cap. 486) DPP1–DPP6, retention & your rights',
       pdpoCols: ['Principle', 'OpenDeaf Mobile commitment'],
       pdpoRows: [
-        [
-          'DPP1 · Collection',
-          'Minimal on-device sensor access only when invoked; optional server submissions require explicit opt-in consent (pdpo_consent = true / opt_in_confirmed = true).',
-        ],
-        [
-          'DPP2 · Accuracy & Retention',
-          'Ephemeral on-device audio/camera processing; high-stakes telemetry dropped with HTTP 202 zero rows; PII scrubbed before insert; waitlist emails and Enterprise inquiries deleted upon request or conclusion of purpose.',
-        ],
-        [
-          'DPP3 · Use Limitation',
-          'Never sold, rented, or used for advertising, cross-app tracking, or behavioral profiling. Telemetry is strictly for sign-language quality improvement when explicitly enabled.',
-        ],
-        [
-          'DPP4 · Security',
-          'Device sandbox encryption, SHA-256 verification for optional .opendeaf bundles, TLS in transit, restrictive SQLite WAL permissions (0o700 / 0o600), fail-closed admin export auth, and unlinked waitlist/survey tables.',
-        ],
-        [
-          'DPP5 · Openness',
-          'Full data practices, open weights, and honest human_or_deaf_validation: false disclosures published openly at opendeaf.ai/charter/.',
-        ],
-        [
-          'DPP6 · Access, Correction & Deletion',
-          'Toggle telemetry off anytime in Settings; erase local data via in-app controls, OS Clear Storage, or uninstall. For access, correction, or deletion of optional beta waitlist emails or Enterprise inquiries, email support@opendeaf.ai (anonymous telemetry rows carry zero identifiers and cannot be re-linked).',
-        ],
+        ['DPP1 · Collection', 'We ask before using the camera or microphone. You can decline and type.'],
+        ['DPP2 · Retention', 'We keep submissions for the stated purpose. We remove beta contacts and enterprise inquiries when no longer needed or on request.'],
+        ['DPP3 · Use', 'Authorized administrators can review survey results and the separate waitlist. Training requires a separate choice.'],
+        ['DPP4 · Safeguards', 'The survey and model improvement tables record submission IDs and times. They omit account, device and advertising IDs and raw IP addresses. The service uses a temporary salted address hash in memory to limit request rates.'],
+        ['DPP5 · Openness', 'We publish policy updates here. Turning off sharing stops future contributions. Past submissions remain.'],
+        ['DPP6 · Access and correction', 'Preferences, installed packs and local recordings remain on the device. Remove local files, clear app storage where available or delete the app to remove local data. Delete exported or backed-up copies separately. Email us to request access, correction or deletion. Without an account or device identifier we may be unable to locate a specific training submission.'],
       ],
       safetyNote:
-        'Children & high-stakes notice: OpenDeaf does not knowingly collect personal data from children under 13 and requires no accounts. Uncertified open-weight outputs carry human_or_deaf_validation: false — for medical dosages, diagnoses, legal documents, financial decisions, or 999 emergencies, always confirm in writing and consult a qualified human interpreter.',
+        'We do not knowingly collect personal information from children under 13. Sign previews can be wrong. Confirm important information in writing with a qualified interpreter.',
       contactLabel: `Mobile privacy, access, correction & deletion: ${OPENDEAF_CONTACT.email}`,
     },
     extension: {
@@ -357,12 +331,12 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     tierPrefix: '',
     summaryCards: [
       {
-        title: '預設離線運作',
-        detail: '日常手語於裝置端以 0.8B Edge 套件執行，無須帳號、零廣告、零追蹤。',
+        title: '手機離線手語預覽',
+        detail: '0.8B 模型和六套手語詞庫隨應用程式安裝，無須帳戶即可打字。',
       },
       {
-        title: '僅限選擇加入訓練',
-        detail: '模型改進遙測預設關閉，並自動排除醫療、法律與金融相關輸入內容。',
+        title: '自選分享',
+        detail: '手機版預設關閉分享文字作模型改進的功能，你可隨時在設定中更改。',
       },
       {
         title: '僅分享骨架資料',
@@ -399,7 +373,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     evalIntro:
       '我們在每次公開模型發布時皆同步標示誠實狀態，絕不誇大準確度。自動化檢查永遠無法取代母語聾人手語使用者的審查。',
     evalCallout:
-      '高風險自動排除：OpenDeaf 絕不收集醫療、診斷、劑量、法律、金融、貨幣與緊急求助（999/911/120/110）相關遙測。涉及任何重要決策時，請務必書面核對並諮詢合格真人手語傳譯員。',
+      '過濾機制可能有遺漏。私人對話請關閉分享。醫療、法律、財務及緊急事項請以書面核對，並尋求合資格手語傳譯員協助。',
     provenanceTitle: '第一版預覽模型的資料來源',
     provenanceSource:
       '原始碼採用 Apache-2.0 授權。A 級公共資料（包括符合資格的香港政府出版品）仍適用各自的條款。',
@@ -420,66 +394,67 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     licensingNote:
       '永久免費離線使用：聾人個人使用者可永久免費在自己的裝置上離線使用 OpenDeaf 社群版（CE）Edge。公開的檢查程式會在無法確認授權時自動阻擋資料進入任何版本。',
     privacyArchIntro:
-      '我們透過系統架構而非僅靠聲明來落實隱私。不需要的資料不會收集、不會連結，也絕不出售。',
+      '手語的處理方式與分享例句作訓練是兩項獨立設定。',
     privacyArchPoints: [
-      ['裝置端 0.8B 預設離線', 'OpenDeaf 行動社群版（CE）於手機本機執行手語、內建語句、OCR 與選配的 OpenDeaf1-0.6B/0.8B Edge 套件，飛航模式下仍可運作。'],
-      ['僅限選擇加入的訓練遙測開關', '匿名模型改進遙測預設關閉；開啟時亦排除音訊、鏡頭、OCR 與醫療、法律、金融輸入，於雙端清除個人資料，並可隨時在設定關閉。'],
-      ['架構隔離的候補名單資料表', '若您自願加入測試候補名單，電子郵件將獨立寫入 mobile_beta_waitlist 資料表，與 mobile_surveys 的角色或回饋零外鍵、零關聯。'],
+      ['手機', '無須帳戶或連接伺服器即可打字及使用內置手語。'],
+      ['模型改進', '分享預設關閉。開啟後，即使在本機處理手語，仍可能傳送符合條件的文字。'],
+      ['測試邀請', '如你選擇參加，電郵會隨問卷送出，分開儲存。電郵仍可識別你的身分。'],
       ['Chrome MV3 零背景追蹤', 'OpenDeaf for Chrome 採用 Manifest V3，零背景追蹤、零被動遙測、不讀取瀏覽紀錄，僅在您主動操作時連線。'],
     ],
     mobile: {
       meta: [
-        '適用範圍：iOS 與 Android（ai.opendeaf.app · CE）',
-        '生效日期：2026-12-27',
-        '法規依據：香港 PDPO（第 486 章）· App Store · Google Play',
+        '更新於 2026 年 12 月 30 日',
+        'iOS 及 Android · ai.opendeaf.app',
+        '個人版 · iOS 1.0.0 · Android 1.0.1',
+        '本機手語預覽',
       ],
       lead:
-        'OpenDeaf 行動社群版（CE）以本機優先架構打造，讓日常對話留在您的裝置內——預設離線運作，無須註冊帳號、零廣告、零跨應用程式追蹤，亦不含任何第三方廣告、分析或當機追蹤 SDK。',
-      guaranteesTitle: '一、架構層面的隱私保護',
+        '免費個人版無須登入、填寫問卷或提供電郵。你可以離線打字、播放內置手語示範及閱讀字幕。手語預覽及文件輸入均在裝置上處理。打字無須授予相機或麥克風權限。0.8B 文字規劃模型、動作模型及六套手語詞庫隨程式安裝，可離線使用。',
+      guaranteesTitle: '一、手機上的資料',
       guarantees: [
-        '無須帳號或登入：使用 OpenDeaf 完全不需要註冊帳號、填寫電子郵件或提供電話號碼。',
-        '零廣告、零跨應用程式追蹤、絕不出售資料：不含廣告或行為追蹤 SDK，絕不出售、出租或交易個人資料。',
-        '預設 100% 離線運作：3D 手語員（Sam 與 Amy）、內建常用語句、選配經 SHA-256 驗證的 .opendeaf Edge 模型套件（OpenDeaf1-0.6B/0.8B）、裝置端相機／相片 OCR、私人家庭手語骨架錄製與裝置端語音轉字幕，皆可於飛航模式下本地執行。',
-        '所有傳送至 OpenDeaf 的資料均為自願選配且預設關閉：若您略過選填表單並保持遙測關閉，OpenDeaf 不會收集任何資料。',
+        '本版本只在本機處理手語，舊版的伺服器設定不再用作傳送文字或檔案。',
+        '應用程式不含廣告，不會跨應用程式追蹤廣告活動。我們不會出售或出租個人資料。',
+        '應用程式在本機讀取支援的文件，不會為了預覽手語而上載原檔。如你透過系統選擇雲端檔案，儲存服務或需先下載該檔案。將文字貼到意見表提交，或分享匯出檔案時，收件方會收到你選擇分享的內容。',
+        '下列資料透過 HTTPS 提交至 OpenDeaf。iPhone 在離線時可能暫存你選擇提交的資料，待恢復連線後送出。',
       ],
-      optionalTitle: '二、自願選配提交項目（架構隔離與預設關閉）',
-      optionalCols: ['選配途徑', '預設狀態', '可能傳送內容與隔離保護機制'],
+      optionalTitle: '二、自願提交給 OpenDeaf 的資料',
+      optionalCols: ['功能', '預設', '資料及用途'],
       optionalRows: [
         [
-          '可略過的新手問卷（/api/v3/mobile/survey）',
-          '自願選填，可略過',
-          '僅記錄平台、版本、介面語言、身分角色、手語種類、使用情境、PDPO 同意標記（pdpo_consent = true）及選填去識別化回饋，儲存於 mobile_surveys。若您另外勾選加入測試候補名單（beta_opt_in = true），聯絡電郵將寫入架構上完全獨立的 mobile_beta_waitlist 資料表，與 mobile_surveys 的角色或回饋資料零外鍵關聯、零連結，無法交叉回推個人身分。',
+          '問卷及測試邀請',
+          '可略過',
+          '你可略過問卷。同意提交後，我們會收到平台、版本、介面語言、身分、手語種類、使用情境、同意及自願參與選項和意見，以了解無障礙需要及改進產品。身分選項包括聾人或聽障人士（deaf_hoh）。如你選擇加入候補名單並填寫電郵，電郵會隨問卷一同送出。伺服器只會把候補電郵存放於獨立的 mobile_beta_waitlist，連同隨機候補編號、平台、介面語言及 UTC 日期，用作測試邀請。儲存的候補電郵不會連結問卷編號、身分、使用情境、意見或其他答案。問卷的電郵欄保持空白。電郵仍可識別個人身分。',
         ],
         [
-          '匿名模型改進遙測（/api/v3/mobile/telemetry）',
-          '預設關閉（false）',
-          '須明確選擇加入（opt_in_confirmed = true），並可隨時於設定關閉。嚴格限定 input_source 為 "keyboard" 或 "speech_text" 文字提示與結構化 gloss／NMM 輸出、缺漏詞彙、選填評分、模型 ID、手語代碼、平台與版本。絕不傳送音訊、相機畫面、OCR 文字、影片或文件。裝置端與伺服器端雙重自動排除醫療、法律、財務、診斷、劑量、貨幣與緊急求助（999/911/120/110）內容（伺服器直接回傳 HTTP 202 且零筆寫入）。雙重清除個人資料（電郵、香港身份證號碼、電話、卡號、憑證與網址參數），且不儲存任何裝置 ID、廣告 ID、使用者 ID 或原始 IP。',
+          '模型改進',
+          '關閉',
+          '如你在設定開啟分享，或接受同時開啟分享的評分提示，系統可提交符合條件的輸入文字或語音轉錄、手語詞彙及非手部標記、缺漏詞彙、選填評分、輸入來源、手語種類、模型編號、平台和版本，供模型評估及訓練。你可隨時在設定關閉日後分享。模型改進不收集錄音、相機畫面、掃描文字、影片或文件。伺服器在儲存前會排除偵測到的醫療、法律、財務及緊急內容，並遮蓋常見電郵、身份證號碼、電話、卡號及存取憑證。過濾可能有遺漏，請避免分享敏感資料。',
         ],
         [
-          '企業版查詢表單（/api/v3/enterprise/lead）',
-          '自願主動提交',
-          '僅於您主動洽詢企業版（EE）方案時，傳送聯絡電郵、選填機構名稱、申請身分、需求手語及已去識別化的備註內容。',
+          '企業查詢',
+          '按要求提交',
+          '如你要求機構支援，我們會把電郵連同機構、查詢來源、申請人身分、所需語言及經過濾的備註一併儲存，以便回覆。',
         ],
       ],
-      permissionsTitle: '三、裝置權限與 Android／iOS 平台揭露',
+      permissionsTitle: '三、相機、相片及語音',
       permissions: [
-        '相機與相簿（全程裝置端處理）：用於辨識印刷文字（OCR）及錄製私人家庭手語骨架關鍵點。原始畫面與相片絕不離開您的裝置；OCR 影像於辨識後立即捨棄，家庭手語僅於本機沙盒儲存去識別化骨架數值（不保留原始影片）。匯出 MP4／GIF 或 WhatsApp 貼圖皆於本機產生，僅於您點選儲存或分享時交由系統處理。',
-        'iOS 語音辨識：採用 Apple Vision 執行本機 OCR，並強制啟用裝置端語音辨識（requiresOnDeviceRecognition = true）。原始語音僅作即時字幕暫時運算，不錄音亦不傳送至 OpenDeaf 伺服器。',
-        'Android 平台特別揭露（Google ML Kit OCR 與系統語音備援）：Android 版本使用裝置端 Google ML Kit 文字辨識（OCR）處理掃描文字。語音轉字幕優先採用裝置端離線辨識；若裝置未安裝離線語音套件，僅在您於獨立同意提示中明確授權後，才啟用選配的系統語音辨識供應商備援（受裝置作業系統語音供應商隱私條款規範）。OpenDeaf 絕不錄製或向 OpenDeaf 伺服器傳送原始語音。',
-        '選配使用者自訂伺服器（「Spark Bridge」模式）：預設停用（離線模式零網路連線）。若您或所屬機構手動設定自訂區域網路或遠端伺服器網址，輸入文字、上傳文件或您主動送出的 OCR 文字將直接傳送至您指定的伺服器，並受該營運者之隱私政策規範；OpenDeaf 不會攔截或記錄該連線內容。',
+        '相機和相簿。 iOS 使用 Apple Vision，Android 使用 Google ML Kit 在本機辨識文字。文字辨識本身不會上載圖片。Android 的 ML Kit 可能向 Google 傳送應用程式及裝置資料、安裝識別碼、功能使用情況、錯誤及效能等診斷資料。這與 OpenDeaf 的模型改進選項分開處理。',
+        '家庭手語和匯出。 在 iPhone 錄製家庭手語時，應用程式會透過相機追蹤動作，並在本機儲存姿勢資料。你選擇儲存或分享的內容會交給指定相簿或應用程式，亦可能另有雲端備份。',
+        '語音。 iOS 只使用支援的本機語音辨識。Android 優先在本機辨識。若無法使用，你可單次允許系統語音服務。供應商或會把錄音傳至其伺服器，按其私隱政策處理和保留。希望保持離線時，可拒絕並改用打字。',
+        '如需查詢語音或檔案儲存服務處理的資料，請聯絡相關供應商。',
       ],
       pdpoTitle: '四、香港《個人資料（私隱）條例》（第 486 章）DPP1–DPP6 與資料權利',
-      pdpoCols: ['保障資料原則', 'OpenDeaf 行動版承諾'],
+      pdpoCols: ['保障資料原則', 'OpenDeaf 流動版承諾'],
       pdpoRows: [
-        ['DPP1 · 收集目的與方式', '僅於您主動操作時取用最低限度裝置感測器；選配伺服器提交須明確同意（pdpo_consent = true / opt_in_confirmed = true）。'],
-        ['DPP2 · 準確性與保留期限', '語音與相機皆為即時本機處理；高風險遙測以 HTTP 202 丟棄且零入庫；入庫前雙重清除 PII；候補電郵與企業查詢於完成目的或申請刪除後移除。'],
-        ['DPP3 · 資料使用限制', '絕不出售、出租或用於廣告、跨應用程式追蹤或個人剖析；遙測僅於明確選擇加入時用於改進手語模型品質。'],
-        ['DPP4 · 資料保安', '裝置沙盒加密、.opendeaf 套件 SHA-256 校驗、傳輸層 TLS 加密、SQLite WAL 權限隔離（0o700 / 0o600）、管理匯出強制驗證，以及候補電郵與問卷資料表物理分離。'],
-        ['DPP5 · 資訊公開', '完整資料實務、開放權重與 human_or_deaf_validation: false 誠實揭露均公開於 opendeaf.ai/zh-tw/charter/。'],
-        ['DPP6 · 查閱、更正與刪除', '可隨時於設定關閉遙測，並透過應用程式內清除功能、系統清除儲存空間或解除安裝移除本機資料。如需查閱、更正或刪除選填之候補電郵或企業查詢，請來信 support@opendeaf.ai（匿名遙測不含識別碼，無法回溯連結個人）。'],
+        ['DPP1 · 收集', '使用相機或麥克風前會要求授權。你可以拒絕並改用打字。'],
+        ['DPP2 · 保留', '資料按所述用途保留。用途完結或收到刪除要求後，我們會移除候補聯絡資料及企業查詢。'],
+        ['DPP3 · 使用', '獲授權的管理員可查閱問卷結果及獨立候補名單。分享作訓練須另行同意。'],
+        ['DPP4 · 保障', '問卷及模型改進資料表記錄提交編號及時間，不儲存帳戶、裝置或廣告識別碼或原始 IP 地址。服務以記憶體內的暫時加鹽雜湊值限制請求頻率。'],
+        ['DPP5 · 公開', '政策更新會在此公佈。關閉分享會停止日後提交，過往紀錄仍會保留。'],
+        ['DPP6 · 查閱及更正', '清除本機儲存或刪除應用程式後，請另行刪除匯出及備份副本。如需查閱、更正或刪除資料，請電郵聯絡我們。缺乏帳戶或裝置識別碼時，我們可能無法找出個別模型改進紀錄。'],
       ],
       safetyNote:
-        '兒童隱私與高風險安全提示：OpenDeaf 不會刻意收集 13 歲以下兒童之個人資料，亦無須註冊帳號。未經聾人認證的開源模型輸出皆誠實標示 human_or_deaf_validation: false——涉及醫療劑量、診斷、法律文件、財務簽署或 999 緊急狀況，請務必書面核對並聯絡合格真人手語傳譯員。',
+        '我們不會在知情下收集未滿 13 歲兒童的個人資料。手語預覽可能有誤，重要事項請以書面核對，並尋求合資格手語傳譯員協助。',
       contactLabel: `行動版隱私、查閱、更正與刪除聯絡：${OPENDEAF_CONTACT.email}`,
     },
     extension: {
@@ -564,12 +539,12 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     tierPrefix: '',
     summaryCards: [
       {
-        title: '默认离线运行',
-        detail: '日常手语在设备端以 0.8B Edge 套件运行，无需账号、零广告、零跟踪。',
+        title: '手机离线手语预览',
+        detail: '0.8B 模型和六套手语词典随应用安装，无需账号即可打字。',
       },
       {
-        title: '仅限选择加入训练',
-        detail: '模型改进遥测默认关闭，并自动排除医疗、法律与金融相关输入内容。',
+        title: '自选分享',
+        detail: '手机版默认关闭分享文字用于模型改进的功能，你可随时在设置中更改。',
       },
       {
         title: '仅分享骨架数据',
@@ -606,7 +581,7 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     evalIntro:
       '我们在每次公开模型发布时均同步标注诚实状态，绝不夸大准确度。自动化检查永远无法取代母语聋人手语用户的审查。',
     evalCallout:
-      '高风险自动排除：OpenDeaf 绝不收集医疗、诊断、剂量、法律、金融、货币与紧急求助（999/911/120/110）相关遥测。涉及任何重要决策时，请务必书面核对并咨询合格真人手语传译员。',
+      '过滤机制可能有遗漏。私人对话请关闭分享。医疗、法律、财务及紧急事项请书面核对，并寻求专业手语翻译人员的帮助。',
     provenanceTitle: '第一版预览模型的数据来源',
     provenanceSource:
       '源代码采用 Apache-2.0 许可证。A 级公共数据（包括符合条件的香港特区政府出版物）仍适用各自的条款。',
@@ -627,66 +602,67 @@ const EDITIONS: Record<SiteLang, CharterEdition> = {
     licensingNote:
       '永久免费离线使用：聋人个人用户可永久免费在自己的设备上离线使用 OpenDeaf 社区版（CE）Edge。公开的检查程序会在无法确认授权时自动拦截数据进入任何版本。',
     privacyArchIntro:
-      '我们通过系统架构而非仅靠声明来落实隐私。不需要的数据不会收集、不会关联，也绝不出售。',
+      '手语的处理方式与分享例句用于训练是两项独立设置。',
     privacyArchPoints: [
-      ['设备端 0.8B 默认离线', 'OpenDeaf 移动社区版（CE）在手机本地运行手语、内置语句、OCR 与可选的 OpenDeaf1-0.6B/0.8B Edge 套件，飞行模式下仍可正常运行。'],
-      ['仅限选择加入的训练遥测开关', '匿名模型改进遥测默认关闭；开启时也排除音频、摄像头、OCR 与医疗、法律、金融输入，在双端清除个人数据，并可随时在设置中关闭。'],
-      ['架构隔离的候补名单数据表', '如您自愿加入测试候补名单，电子邮件将独立写入 mobile_beta_waitlist 数据表，与 mobile_surveys 的角色或反馈零外键、零关联。'],
+      ['手机', '无需账户或连接服务器即可打字和使用内置手语。'],
+      ['模型改进', '分享默认关闭。开启后，即使在本机处理手语，仍可能发送符合条件的文字。'],
+      ['测试邀请', '如果你选择参加，邮箱会随问卷发送，单独存储。邮箱仍可识别你的身份。'],
       ['Chrome MV3 零后台跟踪', 'OpenDeaf for Chrome 采用 Manifest V3，零后台跟踪、零被动遥测、不读取浏览记录，仅在您主动操作时连接。'],
     ],
     mobile: {
       meta: [
-        '适用范围：iOS 与 Android（ai.opendeaf.app · CE）',
-        '生效日期：2026-12-27',
-        '法规依据：香港 PDPO（第 486 章）· App Store · Google Play',
+        '更新于 2026 年 12 月 30 日',
+        'iOS 和 Android · ai.opendeaf.app',
+        '个人版 · iOS 1.0.0 · Android 1.0.1',
+        '本机手语预览',
       ],
       lead:
-        'OpenDeaf 移动社区版（CE）以本地优先架构打造，让日常对话留在您的设备内——默认离线运行，无需注册账号、零广告、零跨应用跟踪，也不含任何第三方广告、分析或崩溃跟踪 SDK。',
-      guaranteesTitle: '一、架构层面的隐私保护',
+        '免费个人版无需登录、填写问卷或提供邮箱。你可以离线打字、播放内置手语演示和阅读字幕。手语预览和文档输入均在设备上处理。打字无需授予相机或麦克风权限。0.8B 文字规划模型、动作模型及六套手语词库随应用安装，可离线使用。',
+      guaranteesTitle: '一、手机上的数据',
       guarantees: [
-        '无需账号或登录：使用 OpenDeaf 完全不需要注册账号、填写电子邮件或提供电话号码。',
-        '零广告、零跨应用跟踪、绝不出售数据：不含广告或行为跟踪 SDK，绝不出售、出租或交易个人数据。',
-        '默认 100% 离线运行：3D 手语员（Sam 与 Amy）、内置常用语句、可选经 SHA-256 校验的 .opendeaf Edge 模型套件（OpenDeaf1-0.6B/0.8B）、设备端相机／照片 OCR、私人家庭手语骨架采集与设备端语音转字幕，均可在飞行模式下本地运行。',
-        '所有发送至 OpenDeaf 的数据均为自愿可选且默认关闭：如您跳过选填表单并保持遥测关闭，OpenDeaf 不会收集任何数据。',
+        '此版本只在本机处理手语，旧版的服务器设置不再用于发送文字或文件。',
+        '应用不含广告，不做跨应用广告跟踪。我们不会出售或出租个人信息。',
+        '应用在本机读取支持的文档，不会为了预览手语而上传原文件。通过系统选择云端文件时，存储服务可能需要先下载该文件。将文字粘贴到反馈表提交，或分享导出文件时，接收方会收到你选择分享的内容。',
+        '以下信息通过 HTTPS 提交给 OpenDeaf。iPhone 可能暂存你选择在离线时发送的信息，待恢复联网后提交。',
       ],
-      optionalTitle: '二、自愿可选提交项（架构隔离与默认关闭）',
-      optionalCols: ['可选途径', '默认状态', '可能发送内容与隔离保护机制'],
+      optionalTitle: '二、自愿提交给 OpenDeaf 的信息',
+      optionalCols: ['功能', '默认', '信息和用途'],
       optionalRows: [
         [
-          '可跳过的新手问卷（/api/v3/mobile/survey）',
-          '自愿选填，可跳过',
-          '仅记录平台、版本、界面语言、身份角色、手语种类、使用场景、PDPO 同意标记（pdpo_consent = true）及选填去标识化反馈，存储于 mobile_surveys。如您另外勾选加入测试候补名单（beta_opt_in = true），联系邮箱将写入架构上完全独立的 mobile_beta_waitlist 数据表，与 mobile_surveys 的角色或反馈数据零外键关联、零连接，无法交叉反推个人身份。',
+          '问卷和测试邀请',
+          '可跳过',
+          '问卷可以跳过。同意提交后，我们会收到平台、版本、界面语言、身份、手语种类、使用场景、同意及自愿参与选项和意见，用于了解无障碍需求以及改进应用。身份选项包括聋人或听障人士（deaf_hoh）。如果你选择加入候补名单并填写邮箱，邮箱会随问卷一起发送。服务器将邮箱单独存入 mobile_beta_waitlist，只附随机候补编号、平台、界面语言和 UTC 日期，用于测试邀请。存储的邮箱不关联问卷编号、身份选项、使用场景、意见或其他答案。邮箱仍可识别个人身份。',
         ],
         [
-          '匿名模型改进遥测（/api/v3/mobile/telemetry）',
-          '默认关闭（false）',
-          '须明确选择加入（opt_in_confirmed = true），并可随时在设置中关闭。严格限定 input_source 为 "keyboard" 或 "speech_text" 文本提示与结构化 gloss／NMM 输出、缺失词条、可选评分、模型 ID、手语代码、平台与版本。绝不发送音频、相机画面、OCR 文本、视频或文档。设备端与服务器端双重自动排除医疗、法律、财务、诊断、剂量、货币与紧急求助（999/911/120/110）内容（服务器直接返回 HTTP 202 且零行写入）。双重清除个人数据（电子邮箱、香港身份证号码、电话、卡号、凭据与网址参数），且不存储任何设备 ID、广告 ID、用户 ID 或原始 IP。',
+          '模型改进',
+          '关闭',
+          '如果你在设置中开启分享，或接受同时开启分享的评分提示，符合条件的输入文字、语音转录、手语词汇和非手部标记、缺漏词汇、评分、输入来源、手语、模型编号、平台和版本可用于模型评估和训练。模型改进不接收音频、照片、扫描文字、视频或文档。服务器会过滤识别出的医疗、法律、财务和紧急内容并遮盖常见个人信息。过滤可能遗漏细节，请避免分享敏感信息。你可在设置中停止今后的分享。',
         ],
         [
-          '企业版咨询表单（/api/v3/enterprise/lead）',
-          '自愿主动提交',
-          '仅在您主动洽询企业版（EE）方案时，发送联系邮箱、选填机构名称、申请身份、需求手语及已去标识化的备注内容。',
+          '企业咨询',
+          '按需提交',
+          '我们会将邮箱、机构、咨询来源、申请人身份、所需语言和经过滤的备注一起存储，以便回复。',
         ],
       ],
-      permissionsTitle: '三、设备权限与 Android／iOS 平台披露',
+      permissionsTitle: '三、相机、照片和语音',
       permissions: [
-        '相机与相册（全程设备端处理）：用于识别印刷文字（OCR）及采集私人家庭手语骨架关键点。原始画面与照片绝不离开您的设备；OCR 图像在识别后立即丢弃，家庭手语仅在本地沙盒存储去标识化骨架数值（不保留原始视频）。导出 MP4／GIF 或 WhatsApp 贴纸均在本地生成，仅在您点击保存或分享时交由系统处理。',
-        'iOS 语音识别：采用 Apple Vision 执行本地 OCR，并强制启用设备端语音识别（requiresOnDeviceRecognition = true）。原始语音仅作实时字幕临时运算，不录音也不发送至 OpenDeaf 服务器。',
-        'Android 平台特别披露（Google ML Kit OCR 与系统语音后备）：Android 版本使用设备端 Google ML Kit 文字识别（OCR）处理扫描文字。语音转字幕优先采用设备端离线识别；若设备未安装离线语音包，仅在您于独立同意提示中明确授权后，才启用可选的系统语音识别服务商后备（受设备操作系统语音服务商隐私条款规范）。OpenDeaf 绝不录制或向 OpenDeaf 服务器传输原始语音。',
-        '可选用户自定义服务器（“Spark Bridge”模式）：默认禁用（离线模式零网络连接）。若您或所属机构手动配置自定义局域网或远程服务器网址，输入文本、上传文档或您主动发送的 OCR 文本将直接传输至您指定的服务器，并受该运营方自身的隐私政策规范；OpenDeaf 不会拦截或记录该连接内容。',
+        '相机和相册。 iOS 使用 Apple Vision，Android 使用 Google ML Kit 在本机识别文字。识别本身不会上传图片。ML Kit 可能向 Google 发送应用和设备信息、安装标识、功能使用情况、错误和性能数据。这些诊断数据与 OpenDeaf 模型改进分开处理。',
+        '家庭手语和导出。 在 iPhone 上录制家庭手语时，应用通过相机跟踪动作并在本机保存姿势数据。你选择保存或分享的内容会发送到指定相册或应用，也可能另有云备份。',
+        '语音。 iOS 只使用受支持的本机语音识别。Android 优先在本机识别。若不可用，你可以单次允许系统语音服务。提供商可能将录音传至其服务器，并按其隐私政策处理和保留。你可以拒绝并改用打字。',
+        '如需咨询语音或文件存储服务处理的数据，请联系相应提供商。',
       ],
       pdpoTitle: '四、香港《个人资料（私隐）条例》（第 486 章）DPP1–DPP6 与数据权利',
       pdpoCols: ['保障数据原则', 'OpenDeaf 移动版承诺'],
       pdpoRows: [
-        ['DPP1 · 收集目的与方式', '仅在您主动操作时调用最低限度设备传感器；可选服务器提交须明确同意（pdpo_consent = true / opt_in_confirmed = true）。'],
-        ['DPP2 · 准确性与保留期限', '语音与相机均为实时本地处理；高风险遥测以 HTTP 202 丢弃且零入库；入库前双重清除 PII；候补邮箱与企业咨询在完成目的或申请删除后移除。'],
-        ['DPP3 · 数据使用限制', '绝不出售、出租或用于广告、跨应用跟踪或个人画像；遥测仅在明确选择加入时用于改进手语模型质量。'],
-        ['DPP4 · 数据安全', '设备沙盒加密、.opendeaf 套件 SHA-256 校验、传输层 TLS 加密、SQLite WAL 权限隔离（0o700 / 0o600）、失败关闭的管理导出鉴权，以及候补邮箱与问卷数据表物理隔离。'],
-        ['DPP5 · 信息公开', '完整数据实践、开放权重与 human_or_deaf_validation: false 诚实披露均公开于 opendeaf.ai/zh-cn/charter/。'],
-        ['DPP6 · 查阅、更正与删除', '可随时在设置中关闭遥测，并通过应用内清除功能、系统清除存储空间或卸载移除本地数据。如需查阅、更正或删除选填的候补邮箱或企业咨询，请发邮件至 support@opendeaf.ai（匿名遥测不含标识符，无法反向关联个人）。'],
+        ['DPP1 · 收集', '使用相机或麦克风前会请求授权。你可以拒绝并改用打字。'],
+        ['DPP2 · 保留', '信息按所述用途保留。用途结束或收到删除请求后，我们会移除候补联系方式和企业咨询。'],
+        ['DPP3 · 使用', '获授权的管理员可以查看问卷结果和独立候补名单。分享用于训练须另行同意。'],
+        ['DPP4 · 保护', '问卷及模型改进数据表记录提交编号和时间，不保存账户、设备或广告标识或原始 IP 地址。服务使用内存中的临时加盐哈希值限制请求频率。'],
+        ['DPP5 · 公开', '政策更新会在此公布。关闭分享会停止今后的提交，过往记录仍会保留。'],
+        ['DPP6 · 访问和更正', '清除本机存储或删除应用后，请另行删除导出和备份副本。如需访问、更正或删除信息，请发邮件联系我们。缺少账户或设备标识时，我们可能无法找到特定的模型改进记录。'],
       ],
       safetyNote:
-        '儿童隐私与高风险安全提示：OpenDeaf 不会刻意收集 13 岁以下儿童的个人数据，也无需注册账号。未经聋人认证的开源模型输出均诚实标注 human_or_deaf_validation: false——涉及医疗剂量、诊断、法律文件、财务签署或 999 紧急状况，请务必书面核对并联系合格真人手语传译员。',
+        '我们不会在知情的情况下收集未满 13 岁儿童的个人信息。手语预览可能有误，重要事项请书面核对，并寻求专业手语翻译人员的帮助。',
       contactLabel: `移动版隐私、查阅、更正与删除联系：${OPENDEAF_CONTACT.email}`,
     },
     extension: {
