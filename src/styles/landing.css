@@ -854,19 +854,36 @@ html[lang^='zh'] .hero-title {
   flex: 1;
 }
 
-.bento-link {
-  display: inline-flex;
+.bento-links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 10px 16px;
   width: 100%;
   margin-top: 2px;
   padding-top: 12px;
   border-top: 1px solid var(--light-line);
+}
+
+.bento-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
   font-size: 13.5px;
   font-weight: 560;
   color: var(--accent-light);
   text-decoration: none;
   transition: color 0.15s ease;
+}
+
+.bento-link--secondary {
+  color: var(--light-muted);
+  font-weight: 500;
 }
 
 .bento-link:hover {

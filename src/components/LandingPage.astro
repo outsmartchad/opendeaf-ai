@@ -44,7 +44,14 @@ const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
           <p class="hero-sub">{copy.hero.subhead}</p>
 
           <div class="hero-actions">
-            <a class="btn btn-solid-light" href="#demos">{copy.hero.ctaPrimary}</a>
+            <a
+              class="btn btn-solid-light"
+              href={copy.hero.ctaPrimaryHref || '#demos'}
+              target={copy.hero.ctaPrimaryExternal ? '_blank' : undefined}
+              rel={copy.hero.ctaPrimaryExternal ? 'noopener noreferrer' : undefined}
+            >
+              {copy.hero.ctaPrimary}
+            </a>
             <a class="btn btn-ghost-dark" href={enterpriseHref}>{copy.hero.ctaSecondary}</a>
           </div>
         </div>
@@ -162,7 +169,26 @@ const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
             </div>
             <h3>{card.title}</h3>
             <p>{card.body}</p>
-            <a class="bento-link" href={card.actionHref}>{card.actionLabel}</a>
+            <div class="bento-links">
+              <a
+                class="bento-link"
+                href={card.actionHref}
+                target={card.external ? '_blank' : undefined}
+                rel={card.external ? 'noopener noreferrer' : undefined}
+              >
+                {card.actionLabel}
+              </a>
+              {card.secondaryActionLabel && card.secondaryActionHref && (
+                <a
+                  class="bento-link bento-link--secondary"
+                  href={card.secondaryActionHref}
+                  target={card.secondaryExternal ? '_blank' : undefined}
+                  rel={card.secondaryExternal ? 'noopener noreferrer' : undefined}
+                >
+                  {card.secondaryActionLabel}
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
@@ -261,6 +287,14 @@ const extensionPrivacyHref = routeFor('charter', lang, 'extension-privacy');
           <div class="edition-actions">
             <a class="btn btn-outline-light" href={evalHref}>{copy.editions.free.ctaPrimary}</a>
             <span class="edition-sub-links">
+              <a
+                class="text-link"
+                href={copy.editions.free.appStoreHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.editions.free.ctaAppStore}
+              </a>
               <a class="text-link" href="#models">{copy.editions.free.ctaModels}</a>
               <a class="text-link" href={charterHref}>{copy.editions.free.ctaSecondary}</a>
             </span>

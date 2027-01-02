@@ -19,6 +19,10 @@ export interface ProductCard {
   body: string;
   actionLabel: string;
   actionHref: string;
+  external?: boolean;
+  secondaryActionLabel?: string;
+  secondaryActionHref?: string;
+  secondaryExternal?: boolean;
 }
 
 export interface ShowcaseItem {
@@ -64,6 +68,8 @@ export interface LandingCopy {
     title: string;
     subhead: string;
     ctaPrimary: string;
+    ctaPrimaryHref?: string;
+    ctaPrimaryExternal?: boolean;
     ctaSecondary: string;
     playLabel: string;
     pauseLabel: string;
@@ -90,6 +96,8 @@ export interface LandingCopy {
       desc: string;
       bullets: [string, string, string, string];
       ctaPrimary: string;
+      ctaAppStore: string;
+      appStoreHref: string;
       ctaModels: string;
       ctaSecondary: string;
     };
@@ -172,7 +180,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       title: 'Real-time 3D sign language for everyone.',
       subhead:
         'Starting with Hong Kong Sign Language (HKSL) — free apps for everyday people, certified enterprise tools for public institutions.',
-      ctaPrimary: 'Explore Products',
+      ctaPrimary: 'Download on App Store ↗',
+      ctaPrimaryHref: 'https://apps.apple.com/us/app/opendeaf-sign-language-ai/id6854030650',
+      ctaPrimaryExternal: true,
       ctaSecondary: 'For Organizations',
       playLabel: 'Play',
       pauseLabel: 'Pause',
@@ -214,16 +224,20 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       cards: [
         {
           id: 'mobile',
-          badge: 'iOS & Android · Free',
+          badge: 'iOS Live · Android Alpha · Free',
           tier: 'free',
           title: 'Mobile Apps',
           body: 'Offline everyday signing, live voice-to-sign, camera scan for printed notices, and shareable clips — private on your phone.',
-          actionLabel: 'Free Preview & Privacy →',
-          actionHref: routeFor('charter', 'en', 'mobile-privacy'),
+          actionLabel: 'Download on App Store ↗',
+          actionHref: 'https://apps.apple.com/us/app/opendeaf-sign-language-ai/id6854030650',
+          external: true,
+          secondaryActionLabel: 'Android Closed Test ↗',
+          secondaryActionHref: 'https://play.google.com/apps/testing/ai.opendeaf.app',
+          secondaryExternal: true,
         },
         {
           id: 'extension',
-          badge: 'Browser · Free',
+          badge: 'Chrome · In Review · Free',
           tier: 'free',
           title: 'Chrome Extension',
           body: 'One-click 3D signing overlay on websites and videos so Deaf readers can preview pages at their own pace.',
@@ -287,12 +301,14 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         title: 'Free Personal Apps & Open Weights',
         desc: 'Private everyday tools for Deaf individuals, families, and researchers.',
         bullets: [
-          'Offline iOS & Android apps — conversations stay on your device',
+          'Live free on iOS App Store (174 territories) & Android closed testing — stays private on your device',
           'Free Chrome extension for instant web and video previews',
           'Open-weight models for researchers and Deaf communities',
           'Transparent Apache-2.0 codebase & public blind evaluation',
         ],
         ctaPrimary: 'Try Blind Eval →',
+        ctaAppStore: 'App Store ↗',
+        appStoreHref: 'https://apps.apple.com/us/app/opendeaf-sign-language-ai/id6854030650',
         ctaModels: 'Open Models',
         ctaSecondary: 'Privacy Charter',
       },
@@ -409,7 +425,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       title: '為每個人打造的即時 3D 手語。',
       subhead:
         '從香港手語（HKSL）出發——個人永久免費使用，公私機構享有專業認證的企業無障礙工具。',
-      ctaPrimary: '探索產品',
+      ctaPrimary: 'App Store 免費下載 ↗',
+      ctaPrimaryHref: 'https://apps.apple.com/hk/app/opendeaf-3d-%E6%89%8B%E8%AA%9E%E6%BA%9D%E9%80%9A%E5%8A%A9%E6%89%8B/id6854030650',
+      ctaPrimaryExternal: true,
       ctaSecondary: '企業與機構方案',
       playLabel: '播放',
       pauseLabel: '暫停',
@@ -451,16 +469,20 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       cards: [
         {
           id: 'mobile',
-          badge: 'iOS 與 Android · 免費',
+          badge: 'iOS 已上架 · Android 封閉測試 · 免費',
           tier: 'free',
           title: '行動應用程式',
           body: '日常離線手語、即時語音轉手語、相機掃描印刷通知，並可匯出分享片段——全程保護裝置隱私。',
-          actionLabel: '免費預覽與隱私政策 →',
-          actionHref: routeFor('charter', 'zh-TW', 'mobile-privacy'),
+          actionLabel: '前往 App Store 下載 ↗',
+          actionHref: 'https://apps.apple.com/hk/app/opendeaf-3d-%E6%89%8B%E8%AA%9E%E6%BA%9D%E9%80%9A%E5%8A%A9%E6%89%8B/id6854030650',
+          external: true,
+          secondaryActionLabel: 'Android 封閉測試 ↗',
+          secondaryActionHref: 'https://play.google.com/apps/testing/ai.opendeaf.app',
+          secondaryExternal: true,
         },
         {
           id: 'extension',
-          badge: '瀏覽器 · 免費',
+          badge: 'Chrome · 審核中 · 免費',
           tier: 'free',
           title: 'Chrome 擴充功能',
           body: '一鍵於網頁與影片開啟 3D 手語視窗，讓聾人讀者能依自己的節奏輕鬆瀏覽資訊。',
@@ -524,12 +546,14 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         title: '免費個人應用與開放權重',
         desc: '專為聾人朋友、家庭與研究者打造的隱私日常工具。',
         bullets: [
-          '離線 iOS 與 Android 應用，日常對話留在自己手機內',
+          'iOS App Store 已免費上架（174 地區），Android 封閉測試中——對話留在自己手機內',
           '免費 Chrome 擴充功能，隨時預覽網頁與影片手語',
           '公開模型權重，歡迎研究人員與聾人社群共同檢驗',
           'Apache-2.0 透明原始碼與公開無字幕盲測平台',
         ],
         ctaPrimary: '參與無字幕盲測 →',
+        ctaAppStore: 'App Store 下載 ↗',
+        appStoreHref: 'https://apps.apple.com/hk/app/opendeaf-3d-%E6%89%8B%E8%AA%9E%E6%BA%9D%E9%80%9A%E5%8A%A9%E6%89%8B/id6854030650',
         ctaModels: '開放模型',
         ctaSecondary: '隱私與倫理憲章',
       },
@@ -645,7 +669,9 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       title: '为每个人打造的实时 3D 手语。',
       subhead:
         '从香港手语（HKSL）出发——个人永久免费使用，公私机构享有专业认证的企业无障碍工具。',
-      ctaPrimary: '探索产品',
+      ctaPrimary: 'App Store 免费下载 ↗',
+      ctaPrimaryHref: 'https://apps.apple.com/hk/app/opendeaf-3d-%E6%89%8B%E8%AA%9E%E6%BA%9D%E9%80%9A%E5%8A%A9%E6%89%8B/id6854030650',
+      ctaPrimaryExternal: true,
       ctaSecondary: '企业与机构方案',
       playLabel: '播放',
       pauseLabel: '暂停',
@@ -687,16 +713,20 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
       cards: [
         {
           id: 'mobile',
-          badge: 'iOS 与 Android · 免费',
+          badge: 'iOS 已上架 · Android 封闭测试 · 免费',
           tier: 'free',
           title: '移动应用',
           body: '日常端侧手语、实时语音转手语、相机扫描纸质通知，并可导出分享片段——全程保护设备隐私。',
-          actionLabel: '免费预览与隐私政策 →',
-          actionHref: routeFor('charter', 'zh-CN', 'mobile-privacy'),
+          actionLabel: '前往 App Store 下载 ↗',
+          actionHref: 'https://apps.apple.com/hk/app/opendeaf-3d-%E6%89%8B%E8%AA%9E%E6%BA%9D%E9%80%9A%E5%8A%A9%E6%89%8B/id6854030650',
+          external: true,
+          secondaryActionLabel: 'Android 封闭测试 ↗',
+          secondaryActionHref: 'https://play.google.com/apps/testing/ai.opendeaf.app',
+          secondaryExternal: true,
         },
         {
           id: 'extension',
-          badge: '浏览器 · 免费',
+          badge: 'Chrome · 审核中 · 免费',
           tier: 'free',
           title: 'Chrome 扩展插件',
           body: '一键在网页与视频上开启 3D 手语浮窗，让聋人读者按自己的节奏轻松获取信息。',
@@ -760,12 +790,14 @@ export const LANDING_COPY: Record<SiteLang, LandingCopy> = {
         title: '免费个人应用与开放权重',
         desc: '专为聋人朋友、家庭与研究者打造的隐私日常工具。',
         bullets: [
-          '端侧 iOS 与 Android 应用，日常对话留在自己手机内',
+          'iOS App Store 已免费上架（174 地区），Android 封闭测试中——对话留在自己手机内',
           '免费 Chrome 扩展插件，随时预览网页与视频手语',
           '公开模型权重，欢迎研究人员与聋人社区共同检验',
           'Apache-2.0 透明源码与公开无字幕盲测平台',
         ],
         ctaPrimary: '参与无字幕盲测 →',
+        ctaAppStore: 'App Store 下载 ↗',
+        appStoreHref: 'https://apps.apple.com/hk/app/opendeaf-3d-%E6%89%8B%E8%AA%9E%E6%BA%9D%E9%80%9A%E5%8A%A9%E6%89%8B/id6854030650',
         ctaModels: '开放模型',
         ctaSecondary: '隐私与伦理宪章',
       },
